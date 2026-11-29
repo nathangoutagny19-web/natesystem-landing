@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { FOUNDER_PROFILES } from '@/lib/constants'
 import { localeAlternates } from '@/lib/en-metadata'
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ const personJsonLd = {
   jobTitle: 'Fondateur · Ingénieur logiciel & IA appliquée',
   worksFor: { '@id': 'https://www.natesystem.com/#organization' },
   homeLocation: { '@type': 'Place', name: 'Tivat, Montenegro' },
-  sameAs: ['https://www.linkedin.com/in/nathan-goutagny'],
+  sameAs: FOUNDER_PROFILES,
   knowsAbout: [
     'Logiciel métier sur-mesure',
     'Intégration de l\'IA en entreprise',

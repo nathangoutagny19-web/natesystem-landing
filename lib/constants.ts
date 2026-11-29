@@ -12,6 +12,15 @@ export const CAL_LINK = '/#rendez-vous'
 // Menu, barre mobile, pied de page, hero, fins de page : tout pointe ici.
 export const AUDIT_LINK = '/#rendez-vous'
 export const SITE_URL = 'https://www.natesystem.com'
+
+/** Les profils publics de Nathan (donnés par lui le 29/11/2026). Ce sont des
+ *  comptes personnels : ils vont sur la Person du fondateur (sameAs), pas sur
+ *  l'Organization, que Google traite comme une autre entité. */
+export const FOUNDER_PROFILES = [
+  'https://www.linkedin.com/in/nathan-goutagny/',
+  'https://www.youtube.com/@nathan.goutagny',
+  'https://www.instagram.com/nathangoutagny/',
+]
 export const API_URL = 'https://natesystem-backend.vercel.app'
 
 // Calendly, appel diagnostic de 30 min (depuis le 24/10/2026). Après réservation,

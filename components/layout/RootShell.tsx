@@ -9,6 +9,7 @@ import WhatsAppFloat from '@/components/layout/WhatsAppFloat'
 import CookieConsent from '@/components/site/CookieConsent'
 import { Analytics } from '@vercel/analytics/next'
 import type { Lang } from '@/lib/i18n'
+import { FOUNDER_PROFILES } from '@/lib/constants'
 
 /**
  * LE SOCLE COMMUN DES TROIS LAYOUTS RACINES (19/11/2026).
@@ -87,11 +88,15 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
               logo: 'https://www.natesystem.com/logo.png',
               image: 'https://www.natesystem.com/logo.png',
               description: text.description,
+              /* Même @id que la Person de la page À propos et que l'auteur des
+                 articles et des guides : une seule personne pour Google. */
               founder: {
                 '@type': 'Person',
+                '@id': 'https://www.natesystem.com/a-propos#nathan',
                 name: 'Nathan Goutagny',
                 jobTitle: text.jobTitle,
-                url: 'https://www.natesystem.com',
+                url: 'https://www.natesystem.com/a-propos/',
+                sameAs: FOUNDER_PROFILES,
               },
               /* Les pays de la carte de la page À propos (Nathan, 14/11/2026). */
               areaServed: ['FR', 'CH', 'HU', 'ME', 'ES', 'US', 'AE'],

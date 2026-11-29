@@ -31,7 +31,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
       datePublished: guide.date,
       dateModified: guide.date,
       mainEntityOfPage: url,
-      author: { '@type': 'Person', name: 'Nathan Goutagny', url: `${SITE_URL}/a-propos/` },
+      author: { '@type': 'Person', '@id': `${SITE_URL}/a-propos#nathan`, name: 'Nathan Goutagny', url: `${SITE_URL}/a-propos/` },
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
     {
