@@ -293,7 +293,7 @@ export const CONCIERGE: Pillar = {
   glyph: 2,
   path: { fr: '/logiciel-conciergerie-de-luxe', en: '/en/luxury-concierge-software' },
   meta: {
-    title: { fr: 'Logiciel sur mesure pour conciergerie de luxe | NateSystem', en: 'Custom Luxury Concierge Software | NateSystem' },
+    title: { fr: 'Logiciel sur mesure pour conciergerie de luxe | NateSystem', en: 'Luxury Concierge Company Software | NateSystem' },
     description: {
       fr: 'Demandes, préférences clients, prestataires, devis et facturation au même endroit : un logiciel construit autour de votre conciergerie. Le code vous appartient.',
       en: 'Requests, client preferences, partners, quotes and invoicing in one place: software built around your concierge or travel design company. You own the code.',
@@ -303,7 +303,7 @@ export const CONCIERGE: Pillar = {
   label: { fr: 'Conciergerie privée · Lifestyle · Travel designers', en: 'Private concierge · Lifestyle management · Travel designers' },
   h1: {
     fr: ['Un logiciel pour votre conciergerie, ', 'qui se souvient de chaque client.'],
-    en: ['Concierge software ', 'that remembers every client.'],
+    en: ['Software for luxury concierge companies ', 'that remembers every client.'],
   },
   sub: {
     fr: 'Les demandes, les préférences, les prestataires, les devis et la facturation au même endroit, construits sur la façon dont votre maison travaille déjà. Le code et les données vous appartiennent.',
