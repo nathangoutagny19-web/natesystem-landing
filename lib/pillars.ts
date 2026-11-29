@@ -50,8 +50,8 @@ export const YACHTING: Pillar = {
       en: 'Custom Yacht Management Software | NateSystem',
     },
     description: {
-      fr: 'Demandes, devis, APA, relevés propriétaires, équipage et documents : un logiciel construit autour de votre société de yachting. Le code vous appartient.',
-      en: 'Enquiries, quotes, APA, owner statements, crew and documents: software built around your yacht charter or management company. You own the code.',
+      fr: 'Demandes, devis, facturation, APA, relevés propriétaires et fichier clients : un logiciel construit autour de votre société de yachting. Le code est à vous.',
+      en: 'Enquiries, quotes, invoicing, APA, owner statements and client CRM: software built around your yacht charter or management company. You own the code.',
     },
   },
   serviceType: { fr: 'Logiciel de gestion de yachts sur mesure', en: 'Custom yacht management software' },
@@ -114,11 +114,26 @@ export const YACHTING: Pillar = {
         en: 'For each booking: what is paid, what is still due, and by when.',
       },
     },
+    /* Facturation et CRM confirmés par Nathan le 29/11/2026 (« oui bah oui carrément »). */
     {
-      title: { fr: 'Les relevés propriétaires', en: 'Owner statements' },
+      title: { fr: 'La facturation', en: 'Invoicing' },
+      text: {
+        fr: 'Les factures de charter et de prestations partent de l’outil, au client ou au propriétaire, avec votre numérotation. Rien à ressaisir depuis un tableur.',
+        en: 'Charter and service invoices go out from the tool, to the client or the owner, with your numbering. Nothing to retype from a spreadsheet.',
+      },
+    },
+    {
+      title: { fr: 'Dépenses par yacht et relevés propriétaires', en: 'Expenses per yacht and owner statements' },
       text: {
         fr: 'Chaque dépense rattachée à son yacht avec sa facture, refacturée avec votre commission. Le relevé du mois part au propriétaire après votre validation.',
         en: 'Every expense tied to its yacht with its invoice, recharged with your commission. The monthly statement goes to the owner once you approve it.',
+      },
+    },
+    {
+      title: { fr: 'Le fichier clients et propriétaires', en: 'Client and owner CRM' },
+      text: {
+        fr: 'Chaque client et chaque propriétaire a sa fiche : ses charters passés, ses demandes, ses préférences et vos échanges. Celui qui reprend le dossier sait tout de suite à qui il parle.',
+        en: 'Each client and owner has a record: past charters, requests, preferences and your exchanges. Whoever picks up the file knows straight away who they are dealing with.',
       },
     },
     {
@@ -196,6 +211,20 @@ export const YACHTING: Pillar = {
       a: {
         fr: 'Non. On part de ce que vous avez : certaines sociétés gardent leur outil de comptabilité ou de réservation, d’autres remplacent des tableurs et des fils WhatsApp. L’audit décide de ce qu’on garde.',
         en: 'No. We start from what you have. Some companies keep their accounting or booking tool, others replace spreadsheets and WhatsApp threads. The audit decides what stays.',
+      },
+    },
+    {
+      q: { fr: 'Est-ce un logiciel de comptabilité pour yachts ?', en: 'Is it yacht accounting software?' },
+      a: {
+        fr: 'Il couvre la partie opérationnelle de l’argent : les dépenses par yacht avec leurs justificatifs, les factures aux clients et aux propriétaires, les acomptes, l’APA et le relevé mensuel du propriétaire. Votre comptable garde son logiciel de comptabilité et part de documents déjà classés.',
+        en: 'It covers the operational side of the money: expenses per yacht with their receipts, invoices to clients and owners, deposits, APA and the monthly owner statement. Your accountant keeps their accounting software and works from documents that are already sorted.',
+      },
+    },
+    {
+      q: { fr: 'Peut-il servir de CRM pour le charter ?', en: 'Can it be our yacht charter CRM?' },
+      a: {
+        fr: 'Oui. Clients, propriétaires, brokers et leurs demandes y sont réunis, avec l’historique de chaque charter : les devis et les relances partent de ce que vous savez déjà.',
+        en: 'Yes. Clients, owners, brokers and their requests sit in one place, with the history of every charter, so quotes and follow-ups start from what you already know.',
       },
     },
     {
