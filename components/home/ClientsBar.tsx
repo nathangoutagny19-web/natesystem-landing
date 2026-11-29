@@ -65,6 +65,13 @@ const clients: ClientRef[] = [
      site (favicon de wanderingyacht.com), récupéré le 08/11/2026. */
   { name: 'Services Exclusifs', type: 'logo', src: '/logos/services-exclusifs.png', href: 'https://services-exclusifs.ch/' },
   { name: 'Wandering Yacht', type: 'logo', src: '/logos/wandering-yacht.png', href: 'https://www.wanderingyacht.com/' },
+  /* The Chefs International : ajouté le 29/11/2026 sur ORDRE de Nathan
+     (« ajoute le logo : ordre »). Même fondatrice que Wandering Yacht
+     (Judith Freiha) ; le travail livré est la page « Chef's Experience » du
+     site de Wandering Yacht. Pas d'accord écrit de The Chefs au moment de
+     l'ajout : signalé à Nathan, qui a tranché. Logo officiel blanc
+     (The-Chefs-logo-big.png de thechefs.vip, 450 px), teinté par le CSS. */
+  { name: 'The Chefs International', type: 'logo-white', src: '/logos/the-chefs.png', href: 'https://thechefs.vip/' },
   /* ⚠︎ LES RENCONTRES (photos) NE DÉFILENT PLUS DANS LA RANGÉE DE LOGOS
      depuis le 8 novembre 2026 (Nathan : « dans la bande de logos supprime
      les images »). La rangée ne montre que des logos, partout. Les photos ne
