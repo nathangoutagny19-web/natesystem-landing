@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "generate-banner": "node generate-banner.js",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
