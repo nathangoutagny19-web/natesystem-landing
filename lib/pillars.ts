@@ -38,6 +38,9 @@ export type Pillar = {
   builds: { title: L; text: L }[]
   compare: { intro: L; rows: { criterion: L; market: L; custom: L }[] }
   faq: { q: L; a: L }[]
+  /** Une maquette à la place du dessin, en haut de page (pages « Services »,
+   *  01/12/2026). Une démo porte toujours la légende « données fictives ». */
+  mock?: { kind: 'browser' | 'phone'; src: L; alt: L; caption: L; host?: string; ratio: string }
 }
 
 export const YACHTING: Pillar = {

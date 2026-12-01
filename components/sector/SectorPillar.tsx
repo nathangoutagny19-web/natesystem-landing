@@ -8,6 +8,7 @@ import MobileCta from '@/components/layout/MobileCta'
 import FadeUp from '@/components/ui/FadeUp'
 import ClientsBar from '@/components/home/ClientsBar'
 import SectorGlyph from '@/components/home/SectorGlyph'
+import DeviceMockup from '@/components/ui/DeviceMockup'
 import WorldMap from '@/components/about/WorldMap'
 import AuditFinal from '@/components/home/AuditFinal'
 import { useLang } from '@/components/providers/LangProvider'
@@ -88,9 +89,22 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
             </div>
           </FadeUp>
           <FadeUp delay={0.1}>
-            <div className="sp-card" aria-hidden="true">
-              <SectorGlyph index={pillar.glyph} size={220} stroke={0.6} />
-            </div>
+            {pillar.mock ? (
+              /* Pages « Services » : le travail montré en maquette (01/12/2026). */
+              <DeviceMockup
+                kind={pillar.mock.kind}
+                src={t(pillar.mock.src)}
+                alt={t(pillar.mock.alt)}
+                caption={t(pillar.mock.caption)}
+                host={pillar.mock.host}
+                ratio={pillar.mock.ratio}
+                priority
+              />
+            ) : (
+              <div className="sp-card" aria-hidden="true">
+                <SectorGlyph index={pillar.glyph} size={220} stroke={0.6} />
+              </div>
+            )}
           </FadeUp>
         </div>
       </section>
