@@ -7,6 +7,7 @@ import { AUDIT_LINK } from '@/lib/constants'
 import { localizedHref } from '@/lib/routes'
 import { useTheme } from '@/components/providers/ThemeProvider'
 import { SECTOR_LIST, sectorHash, sectorHref } from '@/lib/sectors'
+import { BUILD_LIST, buildHref } from '@/lib/capabilities'
 
 /**
  * LE PIED DE PAGE, VERSION NUIT (refonte du 14 novembre 2026). Toujours sur
@@ -32,8 +33,9 @@ export default function Footer() {
               <span className="ft-logo-dot" />
             </Link>
             <p className="font-serif ft-phrase">
-              {d('Logiciels sur mesure pour ', 'Bespoke software for ', 'Egyedi szoftverek a ')}
-              <em>{d('l’hospitalité de luxe.', 'luxury hospitality.', 'luxusvendéglátásnak.')}</em>
+              {/* Studio de développement sur mesure, à Tivat (Nathan, 01/12/2026). */}
+              {d('Studio de développement sur mesure, ', 'Custom development studio, ', 'Egyedi fejlesztőstúdió, ')}
+              <em>{d('à Tivat.', 'in Tivat.', 'Tivatban.')}</em>
             </p>
             <Link href={localizedHref(AUDIT_LINK, lang)} className="v3-pill ft-cta">
               {t('hero.ctaAudit')} <span aria-hidden="true">→</span>
@@ -50,14 +52,16 @@ export default function Footer() {
               ))}
             </div>
             <div className="ft-col">
-              <span className="font-mono ft-col-label">{d('Services', 'Services', 'Szolgáltatások')}</span>
-              <FtLink href="/services/audit">{d('Le diagnostic', 'The diagnostic', 'A diagnózis')}</FtLink>
-              <FtLink href="/services/logiciel-sur-mesure">{d('L’outil sur mesure', 'The bespoke tool', 'Az egyedi eszköz')}</FtLink>
-              <FtLink href="/services/ia">{d('Les tâches qui se font seules', 'Tasks that run themselves', 'Magától elvégzett feladatok')}</FtLink>
-              <FtLink href="/services/formation">{d('Accompagnement et suivi', 'Support and follow-up', 'Támogatás és nyomon követés')}</FtLink>
+              <span className="font-mono ft-col-label">{d('Ce qu’on construit', 'What we build', 'Amit építünk')}</span>
+              {BUILD_LIST.map((b) => (
+                <Link key={b.key} href={buildHref(b, lang)} className="font-sans ft-link">
+                  {b.name[lang]}
+                </Link>
+              ))}
+              <FtLink href="/services">{d('Tous nos services', 'All our services', 'Összes szolgáltatás')}</FtLink>
             </div>
             <div className="ft-col">
-              <span className="font-mono ft-col-label">{d('L’agence', 'The agency', 'Az ügynökség')}</span>
+              <span className="font-mono ft-col-label">{d('Le studio', 'The studio', 'A stúdió')}</span>
               <FtLink href="/case-studies">{t('nav.realisations')}</FtLink>
               <FtLink href="/resources">{t('nav.resources')}</FtLink>
               <FtLink href="/a-propos">{t('nav.about')}</FtLink>
@@ -68,7 +72,7 @@ export default function Footer() {
               <span className="font-mono ft-col-label">{d('Contact', 'Contact', 'Kapcsolat')}</span>
               <a href="mailto:nathan@natesystem.com" className="font-sans ft-link">nathan@natesystem.com</a>
               <a href="https://www.linkedin.com/in/nathan-goutagny/" target="_blank" rel="noopener noreferrer" className="font-sans ft-link">LinkedIn</a>
-              <a href="https://www.youtube.com/channel/UC4FHx5cD7xsePnIVZ13abmw" target="_blank" rel="noopener noreferrer" className="font-sans ft-link">YouTube</a>
+              <a href="https://www.youtube.com/@nathan.goutagny" target="_blank" rel="noopener noreferrer" className="font-sans ft-link">YouTube</a>
             </div>
           </div>
         </div>

@@ -1,0 +1,623 @@
+import type { Pillar } from './pillars'
+import { ROW_WAY, ROW_OWN, ROW_CHANGE, FAQ_OWN, FAQ_WHERE, FAQ_WHO, FAQ_START } from './pillars'
+
+/**
+ * « CE QU'ON CONSTRUIT » : LES QUATRE PAGES DU STUDIO (1er décembre 2026).
+ *
+ * Décision de Nathan : NateSystem se présente comme un studio de
+ * développement sur mesure, à Tivat (natesystem-os/brain/decisions/
+ * 2026-12-01-studio-developpement-tivat.md). Ces pages disent ce qu'on
+ * construit ; les pages piliers (lib/pillars.ts) disent les secteurs où on
+ * est spécialisé. Même gabarit (components/sector/SectorPillar.tsx).
+ *
+ * Règle de vérité : n'est écrit que ce qui a été livré (application utilisée
+ * sur téléphone à bord, espaces propriétaires et clients, prestataires qui
+ * voient leur mission sans le client, site en plusieurs langues relié aux
+ * demandes, logiciel interne des Chartreux). Aucun délai, aucun prix. La
+ * seule preuve chiffrée : les Chartreux, citables depuis le 3 octobre 2026,
+ * 40 h par mois rapportées par le client.
+ *
+ * Deux adresses françaises existaient déjà, écrites pour les PME :
+ * /application-web-sur-mesure et /logiciel-gestion-sur-mesure. Elles sont
+ * reprises ici, pour garder leur historique dans Google.
+ */
+
+const ROW_BEST = (market: { fr: string; en: string }, custom: { fr: string; en: string }) => ({
+  criterion: { fr: 'Le meilleur choix quand', en: 'The better choice when' },
+  market,
+  custom,
+})
+
+const FAQ_DIFF = {
+  q: {
+    fr: 'Application, logiciel, plateforme : quelle différence ?',
+    en: 'App, software, platform: what is the difference?',
+  },
+  a: {
+    fr: 'Un logiciel métier sert d’abord votre équipe, en interne. Une application est souvent utilisée par vos clients ou sur le terrain. Une plateforme réunit plusieurs parties : clients, équipes et partenaires. Dans les faits, on construit souvent un peu des trois, et l’audit dit par où commencer.',
+    en: 'Business software serves your team first, internally. An app is often used by your clients or in the field. A platform brings several parties together: clients, team and partners. In practice we often build a bit of all three, and the audit tells you where to start.',
+  },
+}
+
+export const APPS: Pillar = {
+  key: 'apps',
+  glyph: 7,
+  path: { fr: '/application-web-sur-mesure', en: '/en/app-development' },
+  meta: {
+    title: {
+      fr: 'Développement d’application sur mesure | NateSystem',
+      en: 'Custom App Development Studio in Tivat | NateSystem',
+    },
+    description: {
+      fr: 'Applications sur mesure pour vos clients, vos équipes et vos partenaires, sur ordinateur et sur téléphone. Studio de développement à Tivat. Le code est à vous.',
+      en: 'Custom apps for your clients, your team and your partners, on desktop and on mobile. A development studio in Tivat, Montenegro. You own the code.',
+    },
+  },
+  serviceType: { fr: 'Développement d’application sur mesure', en: 'Custom app development' },
+  label: { fr: 'Applications · Ordinateur · Téléphone', en: 'Apps · Desktop · Mobile' },
+  h1: {
+    fr: ['Une application sur mesure, ', 'pensée pour ceux qui l’utilisent.'],
+    en: ['A custom app, ', 'built for the people who use it.'],
+  },
+  sub: {
+    fr: 'Une application pour vos clients, vos équipes sur le terrain ou vos partenaires. Elle suit votre façon de travailler au lieu de vous imposer la sienne. Codée à Tivat, et le code vous appartient.',
+    en: 'An app for your clients, your field team or your partners. It follows the way you work instead of imposing its own. Coded in Tivat, and you own the code.',
+  },
+  whoTitle: {
+    fr: ['Une application ', 'pour chacun de vos publics.'],
+    en: ['An app ', 'for each of your audiences.'],
+  },
+  buildsTitle: {
+    fr: ['Ce qu’on construit, ', 'de l’idée à la mise en ligne.'],
+    en: ['What we build, ', 'from idea to launch.'],
+  },
+  forWho: [
+    {
+      title: { fr: 'Vos clients', en: 'Your clients' },
+      text: {
+        fr: 'Réserver, suivre une demande, voir ce qu’ils ont payé : une application à votre nom, qui prolonge le service que vous leur offrez.',
+        en: 'Book, follow a request, see what they have paid: an app in your name that extends the service you give them.',
+      },
+    },
+    {
+      title: { fr: 'Vos équipes', en: 'Your team' },
+      text: {
+        fr: 'Les tâches du jour, les check-in avec photos, les validations : depuis le téléphone, sur le terrain ou à bord.',
+        en: 'Today’s tasks, check-ins with photos, approvals: from a phone, in the field or on board.',
+      },
+    },
+    {
+      title: { fr: 'Vos partenaires', en: 'Your partners' },
+      text: {
+        fr: 'Prestataires, chauffeurs, propriétaires : chacun voit ce qui le concerne, et rien d’autre.',
+        en: 'Suppliers, drivers, owners: each sees what concerns them, and nothing else.',
+      },
+    },
+  ],
+  pain: {
+    fr: 'Une application achetée toute faite vous oblige à travailler comme elle. Une application montée avec trois outils no-code finit souvent par casser au moment où l’activité décolle. Entre les deux, il y a l’application construite pour votre façon de faire, qui grandit avec vous.',
+    en: 'An off-the-shelf app makes you work its way. An app assembled from three no-code tools often breaks just as the business takes off. In between, there is the app built for the way you work, which grows with you.',
+  },
+  builds: [
+    {
+      title: { fr: 'Le cadrage', en: 'Scoping' },
+      text: {
+        fr: 'On part de vos utilisateurs : qui ouvre l’application, pour faire quoi, à quel moment. On l’écrit avant de coder.',
+        en: 'We start from your users: who opens the app, to do what, and when. We write it down before coding.',
+      },
+    },
+    {
+      title: { fr: 'Les écrans', en: 'The screens' },
+      text: {
+        fr: 'Des écrans simples, à vos couleurs, montrés aux personnes qui s’en serviront avant d’être finis.',
+        en: 'Simple screens, in your colours, shown to the people who will use them before they are finished.',
+      },
+    },
+    {
+      title: { fr: 'Ordinateur et téléphone', en: 'Desktop and mobile' },
+      text: {
+        fr: 'La même application sur ordinateur, tablette et téléphone, pour le bureau comme pour le terrain.',
+        en: 'The same app on desktop, tablet and phone, for the office and for the field.',
+      },
+    },
+    {
+      title: { fr: 'Les comptes et les accès', en: 'Accounts and access' },
+      text: {
+        fr: 'Chaque personne a son compte et voit ce qui la concerne : client, équipe, partenaire, direction.',
+        en: 'Everyone has an account and sees what concerns them: client, team, partner, management.',
+      },
+    },
+    {
+      title: { fr: 'Les notifications', en: 'Notifications' },
+      text: {
+        fr: 'Un e-mail ou un message au bon moment : une demande reçue, une tâche à faire, un paiement attendu.',
+        en: 'An email or a message at the right time: a request received, a task to do, a payment due.',
+      },
+    },
+    {
+      title: { fr: 'Après la mise en ligne', en: 'After launch' },
+      text: {
+        fr: 'On reste là : corrections, évolutions et nouvelles fonctions, au rythme de votre activité.',
+        en: 'We stay on: fixes, changes and new features, at the pace of your business.',
+      },
+    },
+  ],
+  compare: {
+    intro: {
+      fr: 'Une application toute faite ou un outil no-code peuvent suffire, et l’audit vous le dira. Le sur mesure se justifie quand l’application fait partie de l’expérience que vous offrez.',
+      en: 'An off-the-shelf app or a no-code tool may be enough, and the audit will tell you so. Custom makes sense when the app is part of the experience you offer.',
+    },
+    rows: [
+      ROW_WAY,
+      ROW_OWN,
+      ROW_CHANGE,
+      ROW_BEST(
+        { fr: 'Votre besoin est standard', en: 'Your need is standard' },
+        { fr: 'L’application fait partie de votre service', en: 'The app is part of your service' }
+      ),
+    ],
+  },
+  faq: [FAQ_DIFF, FAQ_OWN, FAQ_WHO, FAQ_WHERE, FAQ_START],
+}
+
+export const PLATFORMS: Pillar = {
+  key: 'platforms',
+  glyph: 8,
+  path: { fr: '/plateforme-sur-mesure', en: '/en/platform-development' },
+  meta: {
+    title: {
+      fr: 'Développement de plateforme sur mesure | NateSystem',
+      en: 'Custom Platform Development in Tivat | NateSystem',
+    },
+    description: {
+      fr: 'Portails clients, espaces propriétaires, plateformes de réservation ou de partenaires, codés sur mesure à Tivat. Le code vous appartient.',
+      en: 'Client portals, owner spaces, booking and partner platforms, coded to measure in Tivat, Montenegro. You own the code.',
+    },
+  },
+  serviceType: { fr: 'Développement de plateforme sur mesure', en: 'Custom platform development' },
+  label: { fr: 'Portails · Réservation · Partenaires', en: 'Portals · Booking · Partners' },
+  h1: {
+    fr: ['Une plateforme sur mesure, ', 'qui réunit clients, équipes et partenaires.'],
+    en: ['A custom platform ', 'that brings clients, team and partners together.'],
+  },
+  sub: {
+    fr: 'Quand plusieurs personnes travaillent sur la même demande, la même réservation ou le même bien, chacune a sa porte d’entrée et voit ce qui la concerne. Codée à Tivat, et elle vous appartient.',
+    en: 'When several people work on the same request, booking or property, each has their own way in and sees what concerns them. Coded in Tivat, and it is yours.',
+  },
+  whoTitle: {
+    fr: ['Chacun sa porte d’entrée, ', 'une seule plateforme.'],
+    en: ['Everyone has their own way in, ', 'one platform.'],
+  },
+  buildsTitle: {
+    fr: ['Ce qu’on construit, ', 'pièce par pièce.'],
+    en: ['What we build, ', 'piece by piece.'],
+  },
+  forWho: [
+    {
+      title: { fr: 'Les portails clients', en: 'Client portals' },
+      text: {
+        fr: 'Le client suit sa demande, voit ses documents et ce qu’il a payé, sans écrire pour savoir où ça en est.',
+        en: 'The client follows their request and sees their documents and what they have paid, without writing to ask where things stand.',
+      },
+    },
+    {
+      title: { fr: 'Les espaces propriétaires', en: 'Owner spaces' },
+      text: {
+        fr: 'Le propriétaire d’un bien ou d’un yacht voit ses relevés et ses documents, et valide ce qui doit l’être.',
+        en: 'The owner of a property or a yacht sees their statements and documents, and approves what needs approving.',
+      },
+    },
+    {
+      title: { fr: 'Les plateformes de partenaires', en: 'Partner platforms' },
+      text: {
+        fr: 'Prestataires et partenaires reçoivent leur mission sans voir vos clients ni vos marges.',
+        en: 'Suppliers and partners receive their assignment without seeing your clients or your margins.',
+      },
+    },
+  ],
+  pain: {
+    fr: 'Une plateforme du marché affiche sa marque, applique ses règles et facture chaque utilisateur. Vos clients passent par chez elle, et la relation avec eux aussi. Une plateforme à vous garde votre nom, vos règles et vos clients.',
+    en: 'A marketplace platform shows its own brand, applies its own rules and charges for every user. Your clients go through it, and so does your relationship with them. A platform of your own keeps your name, your rules and your clients.',
+  },
+  builds: [
+    {
+      title: { fr: 'Les rôles et les accès', en: 'Roles and access' },
+      text: {
+        fr: 'Client, équipe, propriétaire, partenaire : chacun a ses droits, et rien ne fuit d’un espace à l’autre.',
+        en: 'Client, team, owner, partner: each has their own rights, and nothing leaks from one space to another.',
+      },
+    },
+    {
+      title: { fr: 'Vos couleurs, votre nom', en: 'Your colours, your name' },
+      text: {
+        fr: 'Chaque espace est à votre marque. Vos clients restent chez vous.',
+        en: 'Every space carries your brand. Your clients stay with you.',
+      },
+    },
+    {
+      title: { fr: 'Les demandes et les réservations', en: 'Requests and bookings' },
+      text: {
+        fr: 'Une demande entre une fois et suit son chemin : devis, validation, réalisation, facture.',
+        en: 'A request comes in once and follows its path: quote, approval, delivery, invoice.',
+      },
+    },
+    {
+      title: { fr: 'Le suivi des paiements', en: 'Payment tracking' },
+      text: {
+        fr: 'Ce qui est payé, ce qui reste dû et pour quand, visible par ceux qui doivent le voir.',
+        en: 'What is paid, what is still due and by when, visible to those who need to see it.',
+      },
+    },
+    {
+      title: { fr: 'Les documents', en: 'Documents' },
+      text: {
+        fr: 'Contrats, relevés et factures rangés au bon endroit, avec leur statut.',
+        en: 'Contracts, statements and invoices filed in the right place, with their status.',
+      },
+    },
+    {
+      title: { fr: 'Les messages et les notifications', en: 'Messages and notifications' },
+      text: {
+        fr: 'Chacun est prévenu de ce qui le concerne, sans fil WhatsApp à suivre.',
+        en: 'Everyone is told what concerns them, with no WhatsApp thread to follow.',
+      },
+    },
+  ],
+  compare: {
+    intro: {
+      fr: 'Pour beaucoup d’activités, une plateforme du marché fait le travail, et l’audit vous le dira. La vôtre se justifie quand la relation avec vos clients est ce que vous vendez.',
+      en: 'For many businesses a marketplace platform does the job, and the audit will tell you so. Your own makes sense when the relationship with your clients is what you sell.',
+    },
+    rows: [
+      ROW_WAY,
+      ROW_OWN,
+      {
+        criterion: { fr: 'La marque que voient vos clients', en: 'The brand your clients see' },
+        market: { fr: 'La leur', en: 'Theirs' },
+        custom: { fr: 'La vôtre', en: 'Yours' },
+      },
+      ROW_CHANGE,
+    ],
+  },
+  faq: [FAQ_DIFF, FAQ_OWN, FAQ_WHO, FAQ_WHERE, FAQ_START],
+}
+
+export const SOFTWARE: Pillar = {
+  key: 'software',
+  glyph: 9,
+  path: { fr: '/logiciel-gestion-sur-mesure', en: '/en/custom-software-development' },
+  meta: {
+    title: {
+      fr: 'Développement de logiciel métier sur mesure | NateSystem',
+      en: 'Custom Software Development Studio in Tivat | NateSystem',
+    },
+    description: {
+      fr: 'Le logiciel qui fait tourner votre maison : demandes, plannings, stocks et facturation au même endroit. Codé sur mesure à Tivat. Le code vous appartient.',
+      en: 'The software that runs your business: requests, rotas, stock and invoicing in one place. Coded to measure in Tivat, Montenegro. You own the code.',
+    },
+  },
+  serviceType: { fr: 'Développement de logiciel métier sur mesure', en: 'Custom software development' },
+  label: { fr: 'Logiciel métier · Outils internes · Données', en: 'Business software · Internal tools · Data' },
+  h1: {
+    fr: ['Le logiciel métier ', 'qui suit votre façon de travailler.'],
+    en: ['Business software ', 'that follows the way you work.'],
+  },
+  sub: {
+    fr: 'Tableurs, fils WhatsApp, logiciels qui ne se parlent pas : on réunit ce qui fait tourner votre maison dans un seul outil, construit pour elle. Vous saisissez une fois, toute l’équipe suit.',
+    en: 'Spreadsheets, WhatsApp threads, tools that don’t talk to each other: we bring what runs your business into one tool, built for it. Enter it once, the whole team follows.',
+  },
+  whoTitle: {
+    fr: ['Un seul outil, ', 'pour toute la maison.'],
+    en: ['One tool ', 'for the whole business.'],
+  },
+  buildsTitle: {
+    fr: ['Ce qu’on construit, ', 'autour de votre activité.'],
+    en: ['What we build, ', 'around your business.'],
+  },
+  forWho: [
+    {
+      title: { fr: 'La direction', en: 'Management' },
+      text: {
+        fr: 'Les chiffres et l’état du jour sans avoir à les demander à trois personnes.',
+        en: 'Today’s figures and status without asking three people for them.',
+      },
+    },
+    {
+      title: { fr: 'Les équipes', en: 'The team' },
+      text: {
+        fr: 'Les tâches, les plannings et les check-in au même endroit, sur ordinateur ou sur téléphone.',
+        en: 'Tasks, rotas and check-ins in one place, on a computer or a phone.',
+      },
+    },
+    {
+      title: { fr: 'La comptabilité', en: 'Accounting' },
+      text: {
+        fr: 'Factures et dépenses classées au fil de l’eau, plutôt que reconstruites en fin de mois.',
+        en: 'Invoices and expenses filed as they happen, rather than rebuilt at month end.',
+      },
+    },
+  ],
+  pain: {
+    fr: 'Dans la plupart des maisons, l’essentiel vit dans des tableurs, des fils WhatsApp et la mémoire d’une ou deux personnes. À l’Institut des Chartreux, à Lyon, neuf tableurs ont été remplacés par un seul outil, et l’équipe rapporte 40 heures par mois rendues.',
+    en: 'In most businesses, what matters lives in spreadsheets, WhatsApp threads and the memory of one or two people. At the Institut des Chartreux in Lyon, nine spreadsheets were replaced by a single tool, and the team reports 40 hours a month given back.',
+  },
+  builds: [
+    {
+      title: { fr: 'Les demandes et le suivi', en: 'Requests and follow-up' },
+      text: {
+        fr: 'Toutes les demandes dans une liste, chacune avec un responsable et son statut.',
+        en: 'Every request in one list, each with an owner and a status.',
+      },
+    },
+    {
+      title: { fr: 'Les plannings et le pointage', en: 'Rotas and clock-in' },
+      text: {
+        fr: 'Qui travaille quand, qui est arrivé, sur un seul planning qui suit chaque changement.',
+        en: 'Who works when and who has arrived, on one rota that follows every change.',
+      },
+    },
+    {
+      title: { fr: 'Les stocks', en: 'Stock' },
+      text: {
+        fr: 'Ce qui entre, ce qui sort, ce qui manque, sans inventaire refait à la main.',
+        en: 'What comes in, what goes out, what is missing, with no inventory redone by hand.',
+      },
+    },
+    {
+      title: { fr: 'La facturation', en: 'Invoicing' },
+      text: {
+        fr: 'Les factures partent de l’outil, avec votre numérotation, sans ressaisie.',
+        en: 'Invoices go out from the tool, with your numbering, with nothing retyped.',
+      },
+    },
+    {
+      title: { fr: 'Les tableaux de bord', en: 'Dashboards' },
+      text: {
+        fr: 'Les chiffres qui comptent pour vous, à jour, sans export vers un tableur.',
+        en: 'The figures that matter to you, up to date, with no export to a spreadsheet.',
+      },
+    },
+    {
+      title: { fr: 'Les tâches qui se font seules', en: 'Tasks that run themselves' },
+      text: {
+        fr: 'Relances, rappels et comptes rendus partent au bon moment. Une personne valide.',
+        en: 'Reminders, follow-ups and reports go out at the right time. A person approves.',
+      },
+    },
+  ],
+  compare: {
+    intro: {
+      fr: 'Il existe de bons logiciels prêts à l’emploi. Si l’un d’eux couvre ce que vous faites, prenez-le : l’audit vous le dira. Le sur mesure se justifie quand votre façon de travailler ne rentre pas dans leurs cases.',
+      en: 'There are good ready-made software packages. If one of them covers what you do, take it: the audit will tell you so. Custom makes sense when the way you work does not fit their boxes.',
+    },
+    rows: [
+      ROW_WAY,
+      ROW_OWN,
+      ROW_CHANGE,
+      ROW_BEST(
+        { fr: 'Votre activité suit le modèle standard', en: 'Your business follows the standard model' },
+        { fr: 'Votre service est ce qui vous distingue', en: 'Your service is what sets you apart' }
+      ),
+    ],
+  },
+  faq: [
+    {
+      q: { fr: 'Faut-il abandonner les logiciels que nous utilisons déjà ?', en: 'Do we have to drop the software we already use?' },
+      a: {
+        fr: 'Non. On part de ce que vous avez : certaines maisons gardent leur comptabilité ou leur outil de réservation, d’autres remplacent des tableurs et des fils WhatsApp. L’audit décide de ce qu’on garde.',
+        en: 'No. We start from what you have. Some businesses keep their accounting or booking tool, others replace spreadsheets and WhatsApp threads. The audit decides what stays.',
+      },
+    },
+    FAQ_DIFF,
+    FAQ_OWN,
+    FAQ_WHO,
+    FAQ_WHERE,
+    FAQ_START,
+  ],
+}
+
+export const WEBSITES: Pillar = {
+  key: 'websites',
+  glyph: 10,
+  path: { fr: '/creation-site-internet-sur-mesure', en: '/en/web-design-development' },
+  meta: {
+    title: {
+      fr: 'Création de site internet sur mesure | NateSystem',
+      en: 'Web Design & Development Studio in Tivat | NateSystem',
+    },
+    description: {
+      fr: 'Un site rapide, en plusieurs langues, à la hauteur de votre service et relié à vos demandes. Créé sur mesure à Tivat. Le site et son code vous appartiennent.',
+      en: 'A fast, multilingual website that matches your level of service, connected to your enquiries. Built in Tivat, Montenegro. You own the site and its code.',
+    },
+  },
+  serviceType: { fr: 'Création de site internet sur mesure', en: 'Web design and development' },
+  label: { fr: 'Sites internet · Plusieurs langues · Référencement', en: 'Websites · Multilingual · SEO' },
+  h1: {
+    fr: ['Un site internet ', 'à la hauteur de votre service.'],
+    en: ['A website ', 'that matches your level of service.'],
+  },
+  sub: {
+    fr: 'Vos clients décident en quelques secondes si votre site leur ressemble. On le dessine et on le code sur mesure, en plusieurs langues, relié à vos demandes pour qu’aucune ne se perde.',
+    en: 'Your clients decide in a few seconds whether your website feels right. We design and code it to measure, in several languages, connected to your enquiries so none of them gets lost.',
+  },
+  whoTitle: {
+    fr: ['Un site qui travaille, ', 'pas seulement une vitrine.'],
+    en: ['A website that works, ', 'not just a shop window.'],
+  },
+  buildsTitle: {
+    fr: ['Ce qu’on construit, ', 'du premier écran au référencement.'],
+    en: ['What we build, ', 'from the first screen to search.'],
+  },
+  forWho: [
+    {
+      title: { fr: 'Ceux qui reçoivent des demandes', en: 'If you receive enquiries' },
+      text: {
+        fr: 'Chaque demande arrive au bon endroit, avec ce qu’il faut pour y répondre vite.',
+        en: 'Every enquiry lands in the right place, with what you need to answer it fast.',
+      },
+    },
+    {
+      title: { fr: 'Ceux qui vendent à l’international', en: 'If you sell internationally' },
+      text: {
+        fr: 'Le site parle la langue de vos clients, chaque version avec ses propres adresses pour Google.',
+        en: 'The site speaks your clients’ language, each version with its own addresses for Google.',
+      },
+    },
+    {
+      title: { fr: 'Ceux qui veulent être trouvés', en: 'If you want to be found' },
+      text: {
+        fr: 'Rapide, bien construit, bien référencé : un site que Google comprend et que vos clients trouvent.',
+        en: 'Fast, well built, well indexed: a site Google understands and your clients find.',
+      },
+    },
+  ],
+  pain: {
+    fr: 'Beaucoup de sites sont beaux, mais leurs demandes arrivent dans une boîte mail que personne ne suit, ou dans un formulaire qui ne dit pas d’où vient le client. Le site fait partie du service : il doit répondre aussi bien que vous.',
+    en: 'Many websites look good, but their enquiries land in an inbox nobody follows, or in a form that does not say where the client came from. The website is part of the service: it should respond as well as you do.',
+  },
+  builds: [
+    {
+      title: { fr: 'Le design', en: 'Design' },
+      text: {
+        fr: 'Un site à votre image, pensé pour vos clients, sur ordinateur comme sur téléphone.',
+        en: 'A site that looks like you, designed for your clients, on desktop and on mobile.',
+      },
+    },
+    {
+      title: { fr: 'Plusieurs langues', en: 'Several languages' },
+      text: {
+        fr: 'Chaque langue a ses pages et ses adresses, pour que Google montre la bonne version au bon client.',
+        en: 'Each language has its own pages and addresses, so Google shows the right version to the right client.',
+      },
+    },
+    {
+      title: { fr: 'La vitesse', en: 'Speed' },
+      text: {
+        fr: 'Des pages qui s’affichent vite, même sur un téléphone en 4G, parce que Google le mesure.',
+        en: 'Pages that load fast, even on a phone over 4G, because Google measures it.',
+      },
+    },
+    {
+      title: { fr: 'Le référencement', en: 'Search (SEO)' },
+      text: {
+        fr: 'Titres, adresses, données structurées et pages pensées pour ce que vos clients cherchent.',
+        en: 'Titles, addresses, structured data and pages built around what your clients search for.',
+      },
+    },
+    {
+      title: { fr: 'Les formulaires reliés', en: 'Connected forms' },
+      text: {
+        fr: 'Une demande envoyée depuis le site arrive dans votre outil, pas seulement dans une boîte mail.',
+        en: 'An enquiry sent from the site lands in your tool, not just in an inbox.',
+      },
+    },
+    {
+      title: { fr: 'Les mises à jour', en: 'Updates' },
+      text: {
+        fr: 'Un texte, une page, une langue de plus : le site évolue avec votre activité.',
+        en: 'A new text, a new page, one more language: the site evolves with your business.',
+      },
+    },
+  ],
+  compare: {
+    intro: {
+      fr: 'Un site monté sur un outil grand public peut suffire, et l’audit vous le dira. Le sur mesure se justifie quand le site doit être aussi soigné que votre service et relié à votre façon de travailler.',
+      en: 'A site built on a mainstream website builder may be enough, and the audit will tell you so. Custom makes sense when the site must be as polished as your service and connected to the way you work.',
+    },
+    rows: [
+      {
+        criterion: { fr: 'Le design', en: 'Design' },
+        market: { fr: 'Un modèle, adapté', en: 'A template, adapted' },
+        custom: { fr: 'Dessiné pour vous', en: 'Designed for you' },
+      },
+      ROW_OWN,
+      {
+        criterion: { fr: 'Les demandes reçues', en: 'Enquiries received' },
+        market: { fr: 'Dans une boîte mail', en: 'In an inbox' },
+        custom: { fr: 'Dans votre outil, suivies', en: 'In your tool, followed up' },
+      },
+      ROW_CHANGE,
+    ],
+  },
+  faq: [
+    {
+      q: { fr: 'Pouvez-vous refaire notre site actuel ?', en: 'Can you rebuild our current website?' },
+      a: {
+        fr: 'Oui. On garde ce qui marche, on reprend les textes et les adresses pour ne pas perdre votre place dans Google, et on relie le nouveau site à vos demandes.',
+        en: 'Yes. We keep what works, carry over the texts and addresses so you do not lose your place in Google, and connect the new site to your enquiries.',
+      },
+    },
+    FAQ_OWN,
+    FAQ_WHO,
+    FAQ_WHERE,
+    FAQ_START,
+  ],
+}
+
+/** L'ordre du menu « Ce qu'on construit ». */
+export const CAPABILITIES: Pillar[] = [APPS, PLATFORMS, SOFTWARE, WEBSITES]
+
+/**
+ * Le menu « Ce qu'on construit » (panneau du menu, menu mobile, pied de page).
+ * Le hongrois n'a pas ces pages : il mène aux pages anglaises, comme les
+ * secteurs (lib/sectors.ts, sectorHref).
+ */
+export type BuildItem = {
+  key: string
+  glyph: number
+  name: Record<'fr' | 'en' | 'hu', string>
+  line: Record<'fr' | 'en' | 'hu', string>
+  path: { fr: string; en: string }
+}
+
+export const BUILD_LIST: BuildItem[] = [
+  {
+    key: 'apps',
+    glyph: 7,
+    name: { fr: 'Applications', en: 'Apps', hu: 'Alkalmazások' },
+    line: {
+      fr: 'Pour vos clients, vos équipes et vos partenaires, sur ordinateur et sur téléphone.',
+      en: 'For your clients, your team and your partners, on desktop and on mobile.',
+      hu: 'Ügyfeleinek, csapatának és partnereinek, számítógépen és telefonon.',
+    },
+    path: APPS.path,
+  },
+  {
+    key: 'platforms',
+    glyph: 8,
+    name: { fr: 'Plateformes', en: 'Platforms', hu: 'Platformok' },
+    line: {
+      fr: 'Portails clients, espaces propriétaires, plateformes de réservation et de partenaires.',
+      en: 'Client portals, owner spaces, booking and partner platforms.',
+      hu: 'Ügyfélportálok, tulajdonosi felületek, foglalási és partnerplatformok.',
+    },
+    path: PLATFORMS.path,
+  },
+  {
+    key: 'software',
+    glyph: 9,
+    name: { fr: 'Logiciels métier', en: 'Business software', hu: 'Üzleti szoftverek' },
+    line: {
+      fr: 'Le logiciel qui fait tourner votre maison : demandes, plannings, stocks, facturation.',
+      en: 'The software that runs your business: requests, rotas, stock, invoicing.',
+      hu: 'A szoftver, amely a vállalkozását működteti: kérések, beosztások, készlet, számlázás.',
+    },
+    path: SOFTWARE.path,
+  },
+  {
+    key: 'websites',
+    glyph: 10,
+    name: { fr: 'Sites internet', en: 'Websites', hu: 'Weboldalak' },
+    line: {
+      fr: 'Rapides, en plusieurs langues, reliés à vos demandes.',
+      en: 'Fast, multilingual, connected to your enquiries.',
+      hu: 'Gyorsak, többnyelvűek, összekötve a beérkező kérésekkel.',
+    },
+    path: WEBSITES.path,
+  },
+]
+
+/** Le lien d'un type de développement, dans la langue affichée. */
+export function buildHref(item: BuildItem, lang: 'fr' | 'en' | 'hu'): string {
+  return lang === 'fr' ? item.path.fr : item.path.en
+}

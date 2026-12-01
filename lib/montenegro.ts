@@ -90,13 +90,13 @@ const SERVICES_BASE = {
 export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPageData> = {
   '/montenegro': {
     path: '/montenegro',
-    title: 'Web Design & Digital Agency in Montenegro | NateSystem',
+    title: 'Software & Web Development Studio in Montenegro | NateSystem',
     description:
-      'Digital agency based in Tivat: websites, custom software, content and ads for luxury hospitality in Montenegro and abroad. You own the code. Free audit.',
+      'Development studio based in Tivat: apps, platforms, software and websites coded to measure for businesses in Montenegro and abroad. You own the code.',
     eyebrow: 'Montenegro · Tivat · Kotor · Budva',
-    h1: 'Websites, software and ads for luxury hospitality in Montenegro.',
+    h1: 'A custom software and web development studio in Montenegro.',
     intro:
-      'Based in Tivat, NateSystem is a web design, software and marketing agency for yacht charter and management, villas, concierge services, boutique hotels and tours. We build your website, the software your team runs on, your content and your ads, all connected, all yours.',
+      'Based in Tivat, NateSystem is a custom development studio. We build apps, platforms, business software and websites, and we also handle content and ads. We specialise in businesses that give their clients a unique experience: yacht charter and management, villas, concierge services, boutique hotels and tours. Everything is connected, and everything is yours.',
     breadcrumb: [
       { name: 'NateSystem', href: '/en' },
       { name: 'Montenegro', href: '/en/montenegro' },
@@ -139,6 +139,9 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
       { label: 'Web design and software in Tivat', href: '/en/montenegro/tivat' },
       { label: 'Web design and software in Kotor', href: '/en/montenegro/kotor' },
       { label: 'Yacht charter software for the Adriatic', href: '/en/adriatic' },
+      { label: 'Custom app development', href: '/en/app-development' },
+      { label: 'Custom software development', href: '/en/custom-software-development' },
+      { label: 'Web design and development', href: '/en/web-design-development' },
     ],
     why: WHY,
     faq: [
@@ -165,13 +168,13 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
 
   '/montenegro/tivat': {
     path: '/montenegro/tivat',
-    title: 'Web Design & Software Agency in Tivat | NateSystem',
+    title: 'Software & Web Development Studio in Tivat | NateSystem',
     description:
-      'Web design, software and marketing agency based in Tivat, for yacht charter, yacht management and luxury businesses. Clients across Europe.',
+      'Custom software, app and web development studio based in Tivat, for yacht charter and management and for businesses around Porto Montenegro. You own the code.',
     eyebrow: 'Based in Tivat · Porto Montenegro',
-    h1: 'Websites, software and ads for yacht and luxury businesses in Tivat.',
+    h1: 'A software, app and web development studio in Tivat.',
     intro:
-      'Based in Tivat, NateSystem is a web design, software and marketing agency for charter companies, yacht managers, superyacht agents, villas and concierge services around Porto Montenegro. We build the website your clients see and the software your team runs on, connected and owned by you. And we work worldwide, with clients in Montenegro, Switzerland, France and Hungary.',
+      'Based in Tivat, NateSystem is a custom development studio: apps, platforms, business software and websites for charter companies, yacht managers, superyacht agents, villas and concierge services around Porto Montenegro, and for any business in Tivat that wants a tool of its own. We also handle content and ads. Everything is connected and owned by you. And we work worldwide, with clients in Montenegro, Switzerland, France and Hungary.',
     breadcrumb: [
       { name: 'NateSystem', href: '/en' },
       { name: 'Montenegro', href: '/en/montenegro' },
@@ -223,12 +226,15 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
       { label: 'All of Montenegro', href: '/en/montenegro' },
       { label: 'Web design and software in Kotor', href: '/en/montenegro/kotor' },
       { label: 'Yacht charter software for the Adriatic', href: '/en/adriatic' },
+      { label: 'Custom app development', href: '/en/app-development' },
+      { label: 'Custom software development', href: '/en/custom-software-development' },
+      { label: 'Web design and development', href: '/en/web-design-development' },
     ],
     why: WHY,
     faq: [
       {
         q: 'Is NateSystem based in Tivat?',
-        a: 'Yes. NateSystem is based in Tivat, Montenegro, and works worldwide, with clients in Montenegro, Switzerland, France and Hungary.',
+        a: 'Yes. NateSystem is a software, app and web development studio based in Tivat, Montenegro, and works worldwide, with clients in Montenegro, Switzerland, France and Hungary.',
       },
       {
         q: 'Do you build software for yacht management companies in Tivat?',
@@ -253,11 +259,11 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
 
   '/montenegro/kotor': {
     path: '/montenegro/kotor',
-    title: 'Web Design & Software Agency in Kotor | NateSystem',
+    title: 'Web Design & Software Development in Kotor | NateSystem',
     description:
       'Web design, software and marketing agency for boutique hotels, villas, tours and concierge services in Kotor and the Bay of Kotor. You own the code.',
     eyebrow: 'Kotor · Bay of Kotor',
-    h1: 'Websites, software and ads for hotels, villas and tours in Kotor.',
+    h1: 'Websites, apps and software for hotels, villas and tours in Kotor.',
     intro:
       'A web design, software and marketing agency for boutique hotels in the Old Town, villas around the bay, private tours and concierge services. We build the website guests book on, the software your team runs on, and the content and ads that bring guests in.',
     breadcrumb: [

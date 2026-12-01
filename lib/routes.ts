@@ -55,6 +55,8 @@ export const EN_ONLY_ROUTES = [
   '/montenegro', '/montenegro/tivat', '/montenegro/kotor', '/adriatic',
   '/yacht-management-software', '/luxury-concierge-software', '/luxury-villa-management-software', '/luxury-hotel-software',
   '/guides/yacht-charter-apa-tracking', '/guides/owner-statement',
+  /* « Ce qu'on construit » (studio, 01/12/2026) : version anglaise. */
+  '/app-development', '/platform-development', '/custom-software-development', '/web-design-development',
 ] as const
 
 /**
@@ -68,6 +70,11 @@ export const PILLAR_ROUTE_PAIRS: { fr: string; en: string }[] = [
   { fr: '/logiciel-gestion-villas-de-luxe', en: '/luxury-villa-management-software' },
   { fr: '/logiciel-hotel-de-luxe-sur-mesure', en: '/luxury-hotel-software' },
   { fr: '/guides/releve-proprietaire', en: '/guides/owner-statement' },
+  /* « Ce qu'on construit » (studio, 01/12/2026). */
+  { fr: '/application-web-sur-mesure', en: '/app-development' },
+  { fr: '/plateforme-sur-mesure', en: '/platform-development' },
+  { fr: '/logiciel-gestion-sur-mesure', en: '/custom-software-development' },
+  { fr: '/creation-site-internet-sur-mesure', en: '/web-design-development' },
 ]
 
 const EN_ONLY_SET = new Set<string>(EN_ONLY_ROUTES)

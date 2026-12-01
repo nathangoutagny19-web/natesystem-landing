@@ -1,6 +1,6 @@
 # NateSystem
 
-> Logiciels sur mesure pour les métiers du service dans l'hospitalité de luxe : yachting (charter, management, agents et brokers), conciergerie de luxe et travel designers, gestion de propriétés de luxe (villas, chalets, domaines, hôtels particuliers) et hôtels de luxe. Chaque outil est construit autour de la façon dont la maison travaille déjà, et il lui appartient : le code et les données sont au client, à 100 %.
+> Studio de développement sur mesure basé à Tivat, au Monténégro : applications, plateformes, logiciels métier et sites internet. Spécialisé dans les maisons qui offrent une expérience unique à leurs clients : yachting (charter, management, agents et brokers), conciergerie de luxe et travel designers, gestion de propriétés (villas, chalets, domaines) et hôtellerie. Chaque outil est construit autour de la façon dont la maison travaille déjà, et il lui appartient : le code et les données sont au client, à 100 %.
 
 NateSystem est fondée et dirigée par Nathan Goutagny, qui conçoit et code lui-même chaque outil : pas de commercial, pas de développeur junior entre le client et lui. Basée à Tivat (Monténégro, baie de Kotor) et en France, l'agence travaille pour des clients en France, en Suisse, en Hongrie, au Monténégro, en Espagne, aux États-Unis et aux Émirats arabes unis.
 
@@ -35,6 +35,10 @@ NateSystem est fondée et dirigée par Nathan Goutagny, qui conçoit et code lui
 ## Pages principales
 
 - Accueil : https://www.natesystem.com/
+- Applications sur mesure : https://www.natesystem.com/application-web-sur-mesure/
+- Plateformes sur mesure : https://www.natesystem.com/plateforme-sur-mesure/
+- Logiciel métier sur mesure : https://www.natesystem.com/logiciel-gestion-sur-mesure/
+- Création de site internet sur mesure : https://www.natesystem.com/creation-site-internet-sur-mesure/
 - Services : https://www.natesystem.com/services/
 - Le détail par secteur : https://www.natesystem.com/services/#secteurs
 - Réalisations : https://www.natesystem.com/case-studies/
@@ -43,9 +47,13 @@ NateSystem est fondée et dirigée par Nathan Goutagny, qui conçoit et code lui
 
 ## In English
 
-NateSystem builds bespoke software for service businesses in luxury hospitality: yacht charter and yacht management companies, superyacht agents and brokers, luxury concierge services and travel designers, luxury property managers (villas, chalets, estates) and luxury hotels. Every tool is built around how the business already works, and the client owns 100% of the code and data. Founded and coded by Nathan Goutagny, based in Tivat, Montenegro (Bay of Kotor) and in France, working worldwide. Start with a free audit: https://www.natesystem.com/en#rendez-vous
+NateSystem is a custom software development studio based in Tivat, Montenegro: apps, platforms, business software and websites. It specialises in businesses that give their clients a unique experience: yacht charter and yacht management companies, superyacht agents and brokers, luxury concierge services and travel designers, property managers (villas, chalets, estates) and hotels. Every tool is built around how the business already works, and the client owns 100% of the code and data. Founded and coded by Nathan Goutagny, based in Tivat, Montenegro (Bay of Kotor) and in France, working worldwide. Start with a free audit: https://www.natesystem.com/en#rendez-vous
 
-- Software and web for yacht and luxury businesses in Tivat: https://www.natesystem.com/en/montenegro/tivat/
+- Custom app development: https://www.natesystem.com/en/app-development/
+- Custom platform development: https://www.natesystem.com/en/platform-development/
+- Custom software development: https://www.natesystem.com/en/custom-software-development/
+- Web design and development: https://www.natesystem.com/en/web-design-development/
+- Software, app and web development studio in Tivat: https://www.natesystem.com/en/montenegro/tivat/
 - Montenegro: https://www.natesystem.com/en/montenegro/
 - Kotor: https://www.natesystem.com/en/montenegro/kotor/
 - Yacht charter and management software for the Adriatic (Montenegro on site, Croatia remotely): https://www.natesystem.com/en/adriatic/

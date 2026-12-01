@@ -4,6 +4,7 @@ import { allCaseSlugs } from '@/lib/case-studies'
 import { TRANSLATED_ROUTES } from '@/lib/routes'
 import { isPruned } from '@/lib/seo-pruned'
 import { PILLARS } from '@/lib/pillars'
+import { CAPABILITIES } from '@/lib/capabilities'
 import { GUIDES } from '@/lib/guides'
 
 const BASE_URL = 'https://www.natesystem.com'
@@ -47,7 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         : {}),
     })),
     // Pages piliers par métier (19/11/2026), françaises et anglaises reliées.
-    ...PILLARS.flatMap((p) => {
+    /* « Ce qu'on construit » + secteurs : mêmes paires FR/EN reliées. */
+    ...[...CAPABILITIES, ...PILLARS].flatMap((p) => {
       const languages = { 'fr-FR': `${BASE_URL}${p.path.fr}`, en: `${BASE_URL}${p.path.en}` }
       return [
         { url: `${BASE_URL}${p.path.fr}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.95, alternates: { languages } },
@@ -66,10 +68,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/logiciel-interne-clermont-ferrand`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE_URL}/logiciel-interne-annecy`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE_URL}/logiciel-interne-chambery`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${BASE_URL}/logiciel-gestion-sur-mesure`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/crm-sur-mesure`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/agence-logiciel-sur-mesure`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/application-web-sur-mesure`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/services/logiciel-sur-mesure`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/services/audit`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },

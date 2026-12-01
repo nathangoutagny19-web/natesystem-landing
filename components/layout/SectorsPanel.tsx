@@ -6,6 +6,7 @@ import SectorGlyph from '@/components/home/SectorGlyph'
 import { makeD } from '@/lib/lang'
 import type { Lang } from '@/lib/i18n'
 import { SECTOR_LIST, sectorHash, type SectorSlug, sectorHref } from '@/lib/sectors'
+import { BUILD_LIST, buildHref } from '@/lib/capabilities'
 
 /**
  * LE PANNEAU « SECTEURS » DU MENU (14 novembre 2026). Nathan, sur la première
@@ -20,8 +21,12 @@ import { SECTOR_LIST, sectorHash, type SectorSlug, sectorHref } from '@/lib/sect
  * Rendu hors de .nav-links (qui est décalé par un transform) pour pouvoir
  * prendre toute la largeur ; le voile est rendu hors du header, que le flou
  * du mode clair transformerait en bloc conteneur.
+ *
+ * `kind` (1er décembre 2026, studio) : le même panneau sert « Ce qu'on
+ * construit » (applications, plateformes, logiciels, sites) et « Secteurs ».
  */
 export function SectorsPanel({
+  kind = 'sectors',
   open,
   lang,
   href,
@@ -29,6 +34,7 @@ export function SectorsPanel({
   onLeave,
   onPick,
 }: {
+  kind?: 'sectors' | 'builds'
   open: boolean
   lang: Lang
   /** Construit le lien localisé (/services, /en/services…). */
@@ -39,7 +45,11 @@ export function SectorsPanel({
 }) {
   const d = makeD(lang)
   const [hover, setHover] = useState(0)
-  const cur = SECTOR_LIST[hover]
+  const builds = kind === 'builds'
+  const items = builds
+    ? BUILD_LIST.map((b) => ({ key: b.key, glyph: b.glyph, name: b.name[lang], line: b.line[lang], href: buildHref(b, lang), slug: undefined as SectorSlug | undefined }))
+    : SECTOR_LIST.map((s) => ({ key: s.slug, glyph: s.glyph, name: s.name[lang], line: s.line[lang], href: sectorHref(s.slug, lang), slug: s.slug as SectorSlug | undefined }))
+  const cur = items[hover]
 
   return (
     <div
@@ -52,21 +62,36 @@ export function SectorsPanel({
     >
       <div className="smp-inner">
         <div className="smp-intro">
-          <span className="font-mono smp-eyebrow">{d('Secteurs', 'Industries', 'Ágazatok')}</span>
-          <p className="font-serif smp-title">
-            {d('Les maisons qui servent ', 'Businesses that serve ', 'Vállalkozások, amelyek ')}
-            <span className="accent">{d('une clientèle exigeante.', 'demanding clients.', 'igényes ügyfeleket szolgálnak ki.')}</span>
-          </p>
-          <Link href={href('/services') + '#secteurs'} className="font-sans smp-all" tabIndex={open ? 0 : -1} onClick={() => onPick()}>
-            {d('Tous les secteurs', 'All industries', 'Összes ágazat')} <span aria-hidden="true">→</span>
-          </Link>
+          {builds ? (
+            <>
+              <span className="font-mono smp-eyebrow">{d('Ce qu’on construit', 'What we build', 'Amit építünk')}</span>
+              <p className="font-serif smp-title">
+                {d('Ce que le studio ', 'What the studio ', 'Amit a stúdió ')}
+                <span className="accent">{d('code sur mesure.', 'codes to measure.', 'egyedileg fejleszt.')}</span>
+              </p>
+              <Link href={href('/services')} className="font-sans smp-all" tabIndex={open ? 0 : -1} onClick={() => onPick()}>
+                {d('Tous nos services', 'All our services', 'Összes szolgáltatás')} <span aria-hidden="true">→</span>
+              </Link>
+            </>
+          ) : (
+            <>
+              <span className="font-mono smp-eyebrow">{d('Secteurs', 'Industries', 'Ágazatok')}</span>
+              <p className="font-serif smp-title">
+                {d('Les maisons qui servent ', 'Businesses that serve ', 'Vállalkozások, amelyek ')}
+                <span className="accent">{d('une clientèle exigeante.', 'demanding clients.', 'igényes ügyfeleket szolgálnak ki.')}</span>
+              </p>
+              <Link href={href('/services') + '#secteurs'} className="font-sans smp-all" tabIndex={open ? 0 : -1} onClick={() => onPick()}>
+                {d('Tous les secteurs', 'All industries', 'Összes ágazat')} <span aria-hidden="true">→</span>
+              </Link>
+            </>
+          )}
         </div>
 
         <ol className="smp-list">
-          {SECTOR_LIST.map((s, i) => (
-            <li key={s.slug} style={{ ['--i' as string]: i }}>
+          {items.map((s, i) => (
+            <li key={s.key} style={{ ['--i' as string]: i }}>
               <Link
-                href={sectorHref(s.slug, lang)}
+                href={s.href}
                 className={`smp-item${i === hover ? ' smp-on' : ''}`}
                 tabIndex={open ? 0 : -1}
                 onMouseEnter={() => setHover(i)}
@@ -75,8 +100,8 @@ export function SectorsPanel({
               >
                 <span className="font-mono smp-num">{String(i + 1).padStart(2, '0')}</span>
                 <span className="smp-text">
-                  <span className="font-serif smp-name">{s.name[lang]}</span>
-                  <span className="font-sans smp-line">{s.line[lang]}</span>
+                  <span className="font-serif smp-name">{s.name}</span>
+                  <span className="font-sans smp-line">{s.line}</span>
                 </span>
                 <span className="smp-arrow" aria-hidden="true">→</span>
               </Link>
@@ -86,12 +111,12 @@ export function SectorsPanel({
 
         <div className="smp-card" aria-hidden="true">
           <span className="font-mono smp-card-idx">
-            {String(hover + 1).padStart(2, '0')} / {String(SECTOR_LIST.length).padStart(2, '0')}
+            {String(hover + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
           </span>
-          <div className="smp-card-art" key={cur.slug}>
+          <div className="smp-card-art" key={cur.key}>
             <SectorGlyph index={cur.glyph} size={196} stroke={0.6} />
           </div>
-          <span className="font-mono smp-card-label">{cur.name[lang]}</span>
+          <span className="font-mono smp-card-label">{cur.name}</span>
         </div>
       </div>
 

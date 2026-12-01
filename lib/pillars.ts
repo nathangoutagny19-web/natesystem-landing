@@ -267,43 +267,43 @@ export const YACHTING: Pillar = {
 
 
 /* ——— Briques communes aux pages piliers (mêmes faits, mêmes mots) ——— */
-const ROW_WAY = {
+export const ROW_WAY = {
   criterion: { fr: 'Votre façon de travailler', en: 'The way you work' },
   market: { fr: 'Vous vous adaptez au logiciel', en: 'You adapt to the software' },
   custom: { fr: 'Le logiciel suit votre façon de faire', en: 'The software follows the way you work' },
 }
-const ROW_OWN = {
+export const ROW_OWN = {
   criterion: { fr: 'Propriété', en: 'Ownership' },
   market: { fr: 'Un abonnement, sur leurs serveurs', en: 'A subscription, on their servers' },
   custom: { fr: 'Le code et les données sont à vous', en: 'The code and the data are yours' },
 }
-const ROW_CHANGE = {
+export const ROW_CHANGE = {
   criterion: { fr: 'Une évolution dont vous avez besoin', en: 'A change you need' },
   market: { fr: 'Elle attend leur feuille de route', en: 'It waits for their roadmap' },
   custom: { fr: 'Elle se construit quand vous en avez besoin', en: 'It gets built when you need it' },
 }
-const FAQ_OWN = {
+export const FAQ_OWN = {
   q: { fr: 'À qui appartient le logiciel ?', en: 'Who owns the software?' },
   a: {
     fr: 'À vous. Le code et les données vous appartiennent à 100 %, hébergés en Europe ou aux États-Unis selon où vous êtes.',
     en: 'You do. The code and the data are 100% yours, hosted in Europe or in the United States depending on where you are.',
   },
 }
-const FAQ_WHERE = {
+export const FAQ_WHERE = {
   q: { fr: 'Travaillez-vous seulement au Monténégro ?', en: 'Do you only work in Montenegro?' },
   a: {
     fr: 'Non. Nous sommes basés à Tivat et rencontrons nos clients sur place autour de la baie de Kotor. Le reste du travail se fait à distance, avec des clients en France, en Suisse, en Espagne, en Hongrie, aux États-Unis et aux Émirats.',
     en: 'No. We are based in Tivat and meet clients in person around the Bay of Kotor. The rest of the work is remote, with clients in France, Switzerland, Spain, Hungary, the United States and the UAE.',
   },
 }
-const FAQ_WHO = {
+export const FAQ_WHO = {
   q: { fr: 'Qui construit l’outil ?', en: 'Who builds the tool?' },
   a: {
     fr: 'Nathan Goutagny, le fondateur. Celui qui vous écoute est celui qui code : pas de commercial, pas de développeur junior entre vous.',
     en: 'Nathan Goutagny, the founder. The person who listens to you is the person who writes the code: no sales rep, no junior developer in between.',
   },
 }
-const FAQ_START = {
+export const FAQ_START = {
   q: { fr: 'Comment on commence ?', en: 'How do we start?' },
   a: {
     fr: 'Par un audit gratuit : on regarde ensemble comment vous travaillez aujourd’hui, et vous repartez avec votre audit.',

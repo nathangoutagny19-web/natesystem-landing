@@ -44,7 +44,7 @@ export default function HeroNight() {
             className="v3-label ns-in"
             style={{ animationDelay: '0s', animationDuration: '0.8s', '--ns-y': '12px' } as React.CSSProperties}
           >
-            {d('Logiciels sur mesure · Hospitalité de luxe', 'Bespoke software · Luxury hospitality', 'Egyedi szoftverek · Luxusvendéglátás')}
+            {t('hero.label')}
           </p>
 
           <h1

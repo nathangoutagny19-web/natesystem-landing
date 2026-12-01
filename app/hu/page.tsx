@@ -23,8 +23,8 @@ export const metadata: Metadata = {
     locale: 'hu_HU',
     url: `${SITE_URL}/hu/`,
     siteName: 'NateSystem',
-    title: 'Egyedi szoftver a luxusvendéglátásnak | NateSystem',
-    description: 'Az Ön vendégfogadása egyedi. A szoftvere is legyen az. Concierge-szolgáltatások, villák, faházak, jachtok. A forráskód az Öné.',
+    title: 'Egyedi szoftver- és alkalmazásfejlesztés | NateSystem',
+    description: 'Az Ön vendégfogadása egyedi. A szoftvere is legyen az. Egyedi fejlesztőstúdió Tivatban, Montenegróban.',
     images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
   },
 }

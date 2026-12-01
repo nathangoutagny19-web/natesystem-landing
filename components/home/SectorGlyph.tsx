@@ -118,6 +118,55 @@ export default function SectorGlyph({ index, size = 56, stroke = 1.4 }: { index:
             <path className="g-soft" d="M8 50 H56" />
           </>
         )}
+
+        {/* CE QU'ON CONSTRUIT (studio, 1er décembre 2026) : 7 application,
+            8 plateforme, 9 logiciel métier, 10 site web. Même trait, un seul
+            détail rouge qui s'allume. */}
+        {index === 7 && (
+          /* Application : une notification s'allume sur l'écran du téléphone. */
+          <>
+            <rect x="22" y="11" width="20" height="42" rx="3.5" />
+            <path className="g-soft" d="M29 15.5 H35" />
+            <path className="g-soft" d="M29.5 48.5 H34.5" />
+            <rect className="g-light g-light-a" x="25.5" y="20" width="13" height="5" rx="1.2" />
+            <path className="g-soft" d="M25.5 30 H38.5" />
+            <path className="g-soft" d="M25.5 34.5 H35" />
+            <path className="g-soft" d="M25.5 39 H37" />
+          </>
+        )}
+        {index === 8 && (
+          /* Plateforme : trois couches, celle du dessus s'allume. */
+          <>
+            <path className="g-soft" d="M14 39 L32 48 L50 39" />
+            <path d="M14 31.5 L32 40.5 L50 31.5" />
+            <path className="g-light g-light-a" d="M32 15 L50 24 L32 33 L14 24 Z" />
+          </>
+        )}
+        {index === 9 && (
+          /* Logiciel métier : le tableau de bord, les barres s'allument. */
+          <>
+            <rect x="11" y="15" width="42" height="34" rx="2.5" />
+            <path d="M11 22 H53" />
+            <path className="g-soft" d="M16 18.5 H22" />
+            <rect className="g-light g-light-a" x="18" y="36" width="5" height="8" rx="0.6" />
+            <rect className="g-light g-light-b" x="27" y="31" width="5" height="13" rx="0.6" />
+            <rect className="g-light g-light-c" x="36" y="27" width="5" height="17" rx="0.6" />
+            <path className="g-soft" d="M45 44 V30" />
+          </>
+        )}
+        {index === 10 && (
+          /* Site web : le navigateur, le bouton d'appel s'allume. */
+          <>
+            <rect x="9" y="15" width="46" height="34" rx="2.5" />
+            <path d="M9 22 H55" />
+            <circle cx="13.5" cy="18.5" r="0.9" />
+            <circle cx="17" cy="18.5" r="0.9" />
+            <circle cx="20.5" cy="18.5" r="0.9" />
+            <path d="M15 29 H40" />
+            <path className="g-soft" d="M15 34 H34" />
+            <rect className="g-light g-light-a" x="15" y="39" width="12" height="5" rx="2.5" />
+          </>
+        )}
       </svg>
 
       <style jsx>{`

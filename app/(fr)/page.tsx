@@ -33,9 +33,9 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/`,
     siteName: 'NateSystem',
     locale: 'fr_FR',
-    title: 'Logiciel sur mesure pour l’hospitalité de luxe | NateSystem',
+    title: 'Studio de développement sur mesure à Tivat | NateSystem',
     description:
-      'Votre façon de servir vos clients est unique. Votre logiciel devrait l’être aussi. Conciergeries, villas, chalets, yachts. Le code vous appartient.',
+      'Votre façon de servir vos clients est unique. Votre logiciel devrait l’être aussi. Studio de développement sur mesure à Tivat, Monténégro.',
     images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
   },
 }

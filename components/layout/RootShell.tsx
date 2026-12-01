@@ -52,14 +52,15 @@ const instrumentSerif = Instrument_Serif({
 
 const ORG_TEXT = {
   fr: {
+    /* Studio de développement sur mesure à Tivat (décision de Nathan, 01/12/2026). */
     description:
-      'NateSystem construit des logiciels sur mesure pour les métiers du service dans l’hospitalité de luxe : yachting (charter, management, agents et brokers), conciergerie de luxe et travel designers, gestion de propriétés de luxe (villas, chalets, domaines) et hôtels de luxe. Chaque outil est construit autour de la façon dont la maison travaille déjà. Le client possède 100 % du code et des données.',
+      'NateSystem est un studio de développement sur mesure basé à Tivat, au Monténégro : applications, plateformes, logiciels métier et sites web. Spécialisé dans les maisons qui offrent une expérience unique à leurs clients, notamment le yachting, la conciergerie de luxe, la gestion de propriétés et l’hôtellerie. Le client possède 100 % du code et des données.',
     jobTitle: 'Fondateur · Ingénieur logiciel',
     slogan: 'Votre façon de servir vos clients est unique. Votre logiciel devrait l’être aussi.',
   },
   en: {
     description:
-      'NateSystem builds bespoke software for service businesses in luxury hospitality: yachting (charter, yacht management, agents and brokers), luxury concierge services and travel designers, luxury property management (villas, chalets, estates) and luxury hotels. Each tool is built around the way the business already works. The client owns 100% of the code and data. Based in Tivat, Montenegro.',
+      'NateSystem is a custom software development studio based in Tivat, Montenegro: apps, platforms, business software and websites. It specialises in businesses that give their clients a unique experience, including yachting, luxury concierge services, property management and hospitality. The client owns 100% of the code and data.',
     jobTitle: 'Founder · Software engineer',
     slogan: 'The way you serve your clients is unique. Your software should be too.',
   },
@@ -109,6 +110,10 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
                 addressCountry: 'ME',
               },
               knowsAbout: [
+                'Custom software development',
+                'App development',
+                'Web design and development',
+                'Studio de développement sur mesure',
                 'Logiciel sur mesure',
                 'Bespoke software',
                 'Logiciel de gestion de yachts et de charter',

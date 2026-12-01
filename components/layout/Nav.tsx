@@ -12,6 +12,7 @@ import { PREFIXED_LANGS } from '@/lib/i18n'
 import ScreenMock from '@/components/ui/ScreenMock'
 import { SECTOR_LIST, SECTOR_EVENT, sectorHash, type SectorSlug, sectorHref } from '@/lib/sectors'
 import { SectorsPanel, SectorsVeil, useHoverPanel } from '@/components/layout/SectorsPanel'
+import { BUILD_LIST, buildHref } from '@/lib/capabilities'
 
 /* Ouvre le secteur sur la page Services quand on y est déjà (sinon la page
    le lit dans l'adresse en arrivant). */
@@ -139,6 +140,12 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
   const langRef = useRef<HTMLDivElement>(null)
   /* Le panneau « Secteurs » (14 novembre 2026, version luxe). */
   const sec = useHoverPanel()
+  /* Le panneau « Ce qu'on construit » (studio, 1er décembre 2026). Un seul
+     panneau ouvert à la fois : ouvrir l'un ferme l'autre. */
+  const bld = useHoverPanel()
+  const openBuilds = () => { sec.closeNow(); bld.openNow() }
+  const openSectors = () => { bld.closeNow(); sec.openNow() }
+  const anyOpen = sec.open || bld.open
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40)
@@ -157,7 +164,7 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
   return (
     <>
       {/* ——— Full-width nav bar ——— */}
-      <header className={`nav-bar ${scrolled ? 'nav-scrolled' : ''}${sec.open ? ' nav-menu-open' : ''}${tone === 'dark' ? ' nav-dark' : ''}`}>
+      <header className={`nav-bar ${scrolled ? 'nav-scrolled' : ''}${anyOpen ? ' nav-menu-open' : ''}${tone === 'dark' ? ' nav-dark' : ''}`}>
         <div className="nav-inner">
           {/* Logo */}
           {/* Le logo écrit en entier, « NateSystem » et le point rouge (Nathan,
@@ -181,13 +188,26 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
               quatre secteurs de la cible de Nathan (lib/sectors.ts), chacun
               ouvre son détail sur la page Services. */}
           <nav className="nav-links">
-            <Link href={l('/services')} className="nav-link">{t('nav.services')}</Link>
-            <div className={`nav-sec-trigger${sec.open ? ' is-open' : ''}`} onMouseEnter={sec.openNow} onMouseLeave={sec.closeSoon}>
+            {/* 1er décembre 2026 : « Services » devient « Ce qu'on construit »,
+                le signal du studio de développement (décision de Nathan). */}
+            <div className={`nav-sec-trigger${bld.open ? ' is-open' : ''}`} onMouseEnter={openBuilds} onMouseLeave={bld.closeSoon}>
+              <Link
+                href={l('/services')}
+                className="nav-link nav-link-dropdown"
+                aria-expanded={bld.open}
+                onFocus={openBuilds}
+                onBlur={bld.closeSoon}
+                onClick={bld.closeNow}
+              >
+                {d('Ce qu’on construit', 'What we build', 'Amit építünk')} <Chevron />
+              </Link>
+            </div>
+            <div className={`nav-sec-trigger${sec.open ? ' is-open' : ''}`} onMouseEnter={openSectors} onMouseLeave={sec.closeSoon}>
               <Link
                 href={l('/services') + '#secteurs'}
                 className="nav-link nav-link-dropdown"
                 aria-expanded={sec.open}
-                onFocus={sec.openNow}
+                onFocus={openSectors}
                 onBlur={sec.closeSoon}
                 onClick={sec.closeNow}
               >
@@ -231,6 +251,15 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
           </div>
         </div>
         <SectorsPanel
+          kind="builds"
+          open={bld.open}
+          lang={lang}
+          href={l}
+          onEnter={bld.openNow}
+          onLeave={bld.closeSoon}
+          onPick={() => bld.closeNow()}
+        />
+        <SectorsPanel
           open={sec.open}
           lang={lang}
           href={l}
@@ -242,7 +271,7 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
           }}
         />
       </header>
-      <SectorsVeil open={sec.open} onClose={sec.closeNow} />
+      <SectorsVeil open={anyOpen} onClose={() => { sec.closeNow(); bld.closeNow() }} />
 
       {/* ——— Barre mobile (8 novembre 2026, sur le modèle de frontal.so) :
           une vraie barre fixe avec fond, le logo, l'audit gratuit toujours
@@ -287,6 +316,13 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
         style={{ backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)', background: 'var(--mobile-menu-bg, rgba(14,14,18,0.95))' }}
       >
         <div className="pt-20 px-6 flex flex-col gap-1">
+          <span className="font-mono nav-msec-label">{d('Ce qu’on construit', 'What we build', 'Amit építünk')}</span>
+          {BUILD_LIST.map((b, i) => (
+            <Link key={b.key} href={buildHref(b, lang)} className="nav-msec-item" onClick={() => setMenuOpen(false)}>
+              <span className="font-mono nav-msec-num">{String(i + 1).padStart(2, '0')}</span>
+              <span>{b.name[lang]}</span>
+            </Link>
+          ))}
           <MobileLink href={l('/services')} onClick={() => setMenuOpen(false)}>{t('nav.services')}</MobileLink>
           <span className="font-mono nav-msec-label">{d('Secteurs', 'Industries', 'Ágazatok')}</span>
           {SECTOR_LIST.map((s) => (

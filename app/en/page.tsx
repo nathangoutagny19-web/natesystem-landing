@@ -23,8 +23,8 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: `${SITE_URL}/en/`,
     siteName: 'NateSystem',
-    title: 'Custom software for luxury hospitality | NateSystem',
-    description: 'The way you serve your clients is unique. Your software should be too. Concierge services, villas, chalets, yachts. You own the code.',
+    title: 'Software & App Development Studio in Tivat | NateSystem',
+    description: 'The way you serve your clients is unique. Your software should be too. A custom development studio in Tivat, Montenegro.',
     images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
   },
 }

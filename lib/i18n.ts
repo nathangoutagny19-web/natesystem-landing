@@ -109,10 +109,11 @@ export const translations = {
      headline porte la promesse. L'ancienne headline, « Le partenaire digital
      qui developpe vos... », remonte donc ici en petit, et la headline reprend
      la ligne deja posee sur les couvertures Facebook. */
+  /* Studio de développement sur mesure, à Tivat (Nathan, 01/12/2026). */
   'hero.label': {
-    en: 'Bespoke software for luxury hospitality',
-    fr: 'Logiciels sur mesure pour l’hospitalité de luxe',
-    hu: 'Egyedi szoftver a luxusvendéglátásnak',
+    en: 'Custom development studio · Tivat, Montenegro',
+    fr: 'Studio de développement sur mesure · Tivat, Monténégro',
+    hu: 'Egyedi fejlesztőstúdió · Tivat, Montenegró',
   },
   'hero.titlePrefix': {
     en: 'The way you',
@@ -155,10 +156,11 @@ export const translations = {
      11+ équipes, 35 h par mois en moyenne (remplace les 40 h), réactivité ×2.
      ⚠︎ Aucun délai de livraison ni prix ici, même règle qu'avant. */
   /* Raccourci le 9 novembre 2026 (refonte) : une phrase, plus « écosystème ». */
+  /* 01/12/2026 (studio) : ce qu'on construit, et pour qui. */
   'hero.sub': {
-    en: 'A tool built around the way your business already works: requests, suppliers, bookings and invoicing, all in one place. And it belongs to you.',
-    fr: 'Un outil construit autour de la façon dont votre maison travaille déjà : demandes, prestataires, réservations, facturation, tout au même endroit. Et il vous appartient.',
-    hu: 'Egy eszköz, amely a vállalkozása meglévő munkamódjára épül: kérések, beszállítók, foglalások és számlázás, minden egy helyen. És az Öné.',
+    en: 'Apps, platforms, software and websites coded to measure, for businesses that give their clients a unique experience. And you own the code.',
+    fr: 'Applications, plateformes, logiciels et sites web codés sur mesure, pour les maisons qui offrent une expérience unique à leurs clients. Et le code vous appartient.',
+    hu: 'Alkalmazások, platformok, szoftverek és weboldalak egyedi fejlesztéssel, azoknak, akik egyedi élményt nyújtanak az ügyfeleiknek. És a forráskód az Öné.',
   },
   /* Ligne de preuve (8 novembre 2026, Nathan) : 40 h rapportées par les
      clients, réactivité ×2, expérience client unique. */

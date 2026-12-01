@@ -15,16 +15,18 @@ import { BASE_METADATA } from '@/lib/root-metadata'
 export const metadata: Metadata = {
   ...BASE_METADATA,
   /* Title ≤ 60 et description ≤ 155 caractères : au-delà, Google coupe (08/11/2026). */
-  title: 'Logiciel sur mesure pour l’hospitalité de luxe | NateSystem',
+  title: 'Studio de développement sur mesure à Tivat | NateSystem',
   description:
-    'Conciergeries, villas, chalets, yachts : un logiciel construit autour de votre façon de servir vos clients. Le code vous appartient. Audit gratuit.',
+    'Applications, plateformes, logiciels et sites web codés sur mesure, pour les maisons qui offrent une expérience unique à leurs clients. Le code est à vous.',
+  /* Studio de développement sur mesure (décision de Nathan, 01/12/2026). */
   keywords: [
+    'studio de développement sur mesure',
+    'développement d’application sur mesure',
+    'logiciel métier sur mesure',
+    'création de site internet sur mesure',
+    'développeur Tivat Monténégro',
     'logiciel sur mesure conciergerie de luxe',
-    'logiciel gestion villa de luxe',
-    'logiciel maison de réception',
-    'logiciel hôtel de groupe sur mesure',
-    'site internet conciergerie de luxe',
-    'suivi des demandes clients hospitalité',
+    'logiciel de gestion de yachts',
     'NateSystem',
     'Nathan Goutagny',
   ],
@@ -34,9 +36,9 @@ export const metadata: Metadata = {
      L'accueil déclare les siens dans app/page.tsx, chaque page les siens. */
   openGraph: {
     type: 'website',
-    title: 'Logiciel sur mesure pour l’hospitalité de luxe | NateSystem',
+    title: 'Studio de développement sur mesure à Tivat | NateSystem',
     description:
-      'Votre façon de servir vos clients est unique. Votre logiciel devrait l’être aussi. Conciergeries, villas, chalets, yachts. Le code vous appartient.',
+      'Votre façon de servir vos clients est unique. Votre logiciel devrait l’être aussi. Studio de développement sur mesure à Tivat, Monténégro.',
     siteName: 'NateSystem',
     images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
     locale: 'fr_FR',
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Logiciel sur mesure pour l’hospitalité de luxe | NateSystem',
+    title: 'Studio de développement sur mesure à Tivat | NateSystem',
     description: 'Votre façon de servir vos clients est unique. Votre logiciel devrait l’être aussi.',
     images: ['/og-image-2026-11.png'],
   },
