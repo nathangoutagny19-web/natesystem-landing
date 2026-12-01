@@ -442,14 +442,15 @@ export const SOFTWARE: Pillar = {
 export const WEBSITES: Pillar = {
   key: 'websites',
   glyph: 10,
-  /* ⚠︎ Le site de Wandering Yacht : en préversion seulement, à publier après
-     l'accord écrit de Ray (son accord du 16/11 couvre le logo, pas le site). */
+  /* Le site montré est natesystem.com lui-même : un vrai site codé par le
+     studio, sans aucune information de client (Nathan, 01/12/2026 : « pas
+     envie de partager les infos de mes clients »). */
   mock: {
     kind: 'browser',
     src: { fr: '/showcase/website-fr.jpg', en: '/showcase/website-en.jpg' },
-    alt: { fr: 'Le site de Wandering Yacht, société de yachting à Tivat', en: 'The Wandering Yacht website, a yachting company in Tivat' },
-    caption: { fr: 'Site de Wandering Yacht, Tivat', en: 'Wandering Yacht website, Tivat' },
-    host: 'wanderingyacht.com',
+    alt: { fr: 'Le site natesystem.com, codé par le studio', en: 'The natesystem.com website, coded by the studio' },
+    caption: { fr: 'Ce site, codé par le studio', en: 'This website, coded by the studio' },
+    host: 'natesystem.com',
     ratio: '1440 / 900',
   },
   path: { fr: '/creation-site-internet-sur-mesure', en: '/en/web-design-development' },
