@@ -38,11 +38,23 @@ export type Pillar = {
   builds: { title: L; text: L }[]
   compare: { intro: L; rows: { criterion: L; market: L; custom: L }[] }
   faq: { q: L; a: L }[]
+  /** Une maquette à la place du dessin, en haut de page (pages « Services »,
+   *  01/12/2026). Une démo porte toujours la légende « données fictives ». */
+  mock?: { kind: 'browser' | 'phone'; src: L; alt: L; caption: L; host?: string; ratio: string }
 }
 
 export const YACHTING: Pillar = {
   key: 'yachting',
   glyph: 0,
+  /* Maquette de démo (01/12/2026), données fictives : aucune information client. */
+  mock: {
+    kind: 'browser',
+    src: { fr: '/showcase/yachting-fr.jpg', en: '/showcase/yachting-en.jpg' },
+    alt: { fr: 'Yachts : prochain embarquement, avitaillement et brief d’équipage, démo', en: 'Yachts: next boarding, provisioning and crew brief, demo' },
+    caption: { fr: 'Démo · données fictives', en: 'Demo · sample data' },
+    host: 'app.demeures-cimes.demo',
+    ratio: '1440 / 820',
+  },
   path: { fr: '/logiciel-gestion-yacht-sur-mesure', en: '/en/yacht-management-software' },
   meta: {
     title: {
@@ -320,6 +332,15 @@ export const FAQ_START = {
 export const CONCIERGE: Pillar = {
   key: 'conciergerie',
   glyph: 2,
+  /* Maquette de démo (01/12/2026), données fictives : aucune information client. */
+  mock: {
+    kind: 'browser',
+    src: { fr: '/showcase/concierge-fr.jpg', en: '/showcase/concierge-en.jpg' },
+    alt: { fr: 'Conciergerie : les demandes à traiter, démo', en: 'Concierge: the requests to handle, demo' },
+    caption: { fr: 'Démo · données fictives', en: 'Demo · sample data' },
+    host: 'app.demeures-cimes.demo',
+    ratio: '1440 / 820',
+  },
   path: { fr: '/logiciel-conciergerie-de-luxe', en: '/en/luxury-concierge-software' },
   meta: {
     title: { fr: 'Logiciel sur mesure pour conciergerie de luxe | NateSystem', en: 'Luxury Concierge Company Software | NateSystem' },
@@ -412,6 +433,15 @@ export const CONCIERGE: Pillar = {
 export const PROPERTIES: Pillar = {
   key: 'proprietes',
   glyph: 1,
+  /* Maquette de démo (01/12/2026), données fictives : aucune information client. */
+  mock: {
+    kind: 'browser',
+    src: { fr: '/showcase/villas-fr.jpg', en: '/showcase/villas-en.jpg' },
+    alt: { fr: 'Séjours : chiffres de la saison et réservations par villa, démo', en: 'Stays: season figures and bookings per villa, demo' },
+    caption: { fr: 'Démo · données fictives', en: 'Demo · sample data' },
+    host: 'app.demeures-cimes.demo',
+    ratio: '1440 / 820',
+  },
   path: { fr: '/logiciel-gestion-villas-de-luxe', en: '/en/luxury-villa-management-software' },
   meta: {
     title: { fr: 'Logiciel de gestion de villas et domaines de luxe', en: 'Luxury Villa & Estate Management Software | NateSystem' },
@@ -504,6 +534,14 @@ export const PROPERTIES: Pillar = {
 export const HOTELS: Pillar = {
   key: 'hotels',
   glyph: 6,
+  /* Maquette de démo (01/12/2026), données fictives : aucune information client. */
+  mock: {
+    kind: 'phone',
+    src: { fr: '/showcase/hotel-fr.jpg', en: '/showcase/hotel-en.jpg' },
+    alt: { fr: 'Application de l’équipe d’étage : la journée d’une gouvernante, démo', en: 'Housekeeping app: a housekeeper’s day, demo' },
+    caption: { fr: 'Démo · données fictives', en: 'Demo · sample data' },
+    ratio: '390 / 760',
+  },
   path: { fr: '/logiciel-hotel-de-luxe-sur-mesure', en: '/en/luxury-hotel-software' },
   meta: {
     title: { fr: 'Logiciel sur mesure pour hôtels de luxe | NateSystem', en: 'Custom Software for Luxury Hotels | NateSystem' },
