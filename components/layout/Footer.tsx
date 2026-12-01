@@ -52,7 +52,7 @@ export default function Footer() {
               ))}
             </div>
             <div className="ft-col">
-              <span className="font-mono ft-col-label">{d('Ce qu’on construit', 'What we build', 'Amit építünk')}</span>
+              <span className="font-mono ft-col-label">{d('Services', 'Services', 'Szolgáltatások')}</span>
               {BUILD_LIST.map((b) => (
                 <Link key={b.key} href={buildHref(b, lang)} className="font-sans ft-link">
                   {b.name[lang]}

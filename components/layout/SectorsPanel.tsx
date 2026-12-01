@@ -64,7 +64,7 @@ export function SectorsPanel({
         <div className="smp-intro">
           {builds ? (
             <>
-              <span className="font-mono smp-eyebrow">{d('Ce qu’on construit', 'What we build', 'Amit építünk')}</span>
+              <span className="font-mono smp-eyebrow">{d('Services', 'Services', 'Szolgáltatások')}</span>
               <p className="font-serif smp-title">
                 {d('Ce que le studio ', 'What the studio ', 'Amit a stúdió ')}
                 <span className="accent">{d('code sur mesure.', 'codes to measure.', 'egyedileg fejleszt.')}</span>

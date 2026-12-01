@@ -188,8 +188,9 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
               quatre secteurs de la cible de Nathan (lib/sectors.ts), chacun
               ouvre son détail sur la page Services. */}
           <nav className="nav-links">
-            {/* 1er décembre 2026 : « Services » devient « Ce qu'on construit »,
-                le signal du studio de développement (décision de Nathan). */}
+            {/* 1er décembre 2026 : « Services » ouvre le panneau des quatre
+                types de développement (applications, plateformes, logiciels,
+                sites). Nathan a gardé le mot « Services » le même jour. */}
             <div className={`nav-sec-trigger${bld.open ? ' is-open' : ''}`} onMouseEnter={openBuilds} onMouseLeave={bld.closeSoon}>
               <Link
                 href={l('/services')}
@@ -199,7 +200,7 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
                 onBlur={bld.closeSoon}
                 onClick={bld.closeNow}
               >
-                {d('Ce qu’on construit', 'What we build', 'Amit építünk')} <Chevron />
+                {d('Services', 'Services', 'Szolgáltatások')} <Chevron />
               </Link>
             </div>
             <div className={`nav-sec-trigger${sec.open ? ' is-open' : ''}`} onMouseEnter={openSectors} onMouseLeave={sec.closeSoon}>
@@ -316,7 +317,7 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
         style={{ backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)', background: 'var(--mobile-menu-bg, rgba(14,14,18,0.95))' }}
       >
         <div className="pt-20 px-6 flex flex-col gap-1">
-          <span className="font-mono nav-msec-label">{d('Ce qu’on construit', 'What we build', 'Amit építünk')}</span>
+          <span className="font-mono nav-msec-label">{d('Services', 'Services', 'Szolgáltatások')}</span>
           {BUILD_LIST.map((b, i) => (
             <Link key={b.key} href={buildHref(b, lang)} className="nav-msec-item" onClick={() => setMenuOpen(false)}>
               <span className="font-mono nav-msec-num">{String(i + 1).padStart(2, '0')}</span>
