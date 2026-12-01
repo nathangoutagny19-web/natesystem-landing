@@ -64,6 +64,9 @@ export function useLang() {
  * `/services/` ↔ `/en/services/`, `/` ↔ `/en`.
  */
 export function mirrorPath(pathname: string, target: Lang): string {
+  /* La page en monténégrin (/me, 01/12/2026) : son équivalent anglais est la
+     page Tivat ; les autres langues ramènent à leur accueil. */
+  if (/^\/me(\/|$)/.test(pathname)) return target === 'en' ? '/en/montenegro/tivat' : target === 'fr' ? '/' : `/${target}`
   const withoutPrefix = pathname.replace(/^\/(en|hu)(?=\/|$)/, '') || '/'
   /* Pages piliers : la version française et l'anglaise ont chacune leur adresse. */
   const cleanPath = withoutPrefix.replace(/\/+$/, '') || '/'

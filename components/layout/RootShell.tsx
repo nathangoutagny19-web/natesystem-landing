@@ -66,11 +66,14 @@ const ORG_TEXT = {
   },
 } as const
 
-export default function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+/* `htmlLang` (1er décembre 2026) : la page en monténégrin (/me) a sa langue
+   dans le HTML, mais le menu et le pied de page restent en anglais : le site
+   n'a pas encore de quatrième langue complète. */
+export default function RootShell({ lang, htmlLang, children }: { lang: Lang; htmlLang?: string; children: React.ReactNode }) {
   const text = lang === 'fr' ? ORG_TEXT.fr : ORG_TEXT.en
 
   return (
-    <html lang={lang} className={`${dmSans.variable} ${instrumentSerif.variable} light`} suppressHydrationWarning>
+    <html lang={htmlLang ?? lang} className={`${dmSans.variable} ${instrumentSerif.variable} light`} suppressHydrationWarning>
       <head>
         {/* Organization + LocalBusiness schema (JSON-LD), invisible to users,
             powers Google rich results and AI citability (ChatGPT / Perplexity /

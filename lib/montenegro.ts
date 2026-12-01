@@ -455,7 +455,14 @@ export function montenegroMetadata(path: MontenegroPageData['path']) {
   return {
     title: d.title,
     description: d.description,
-    alternates: { canonical: url, languages: { en: url, 'x-default': url } },
+    /* La page Tivat a une version en monténégrin, /me (01/12/2026). */
+    alternates: {
+      canonical: url,
+      languages:
+        path === '/montenegro/tivat'
+          ? { en: url, 'sr-ME': 'https://www.natesystem.com/me/', 'x-default': url }
+          : { en: url, 'x-default': url },
+    },
     openGraph: {
       title: d.title,
       description: d.description,

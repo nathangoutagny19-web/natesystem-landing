@@ -33,6 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/en/montenegro`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/en/montenegro/tivat`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/en/montenegro/kotor`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    // La page en monténégrin (01/12/2026), reliée à la page Tivat anglaise.
+    { url: `${BASE_URL}/me`, changeFrequency: 'monthly', priority: 0.9, alternates: { languages: { 'sr-ME': `${BASE_URL}/me`, en: `${BASE_URL}/en/montenegro/tivat` } } },
     // Adriatique, Monténégro et Croatie (19/11/2026).
     { url: `${BASE_URL}/en/adriatic`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     // Guides « problèmes » (19/11/2026), avec l'autre langue quand elle existe.
