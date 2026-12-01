@@ -44,8 +44,8 @@ export const APPS: Pillar = {
   glyph: 7,
   mock: {
     kind: 'phone',
-    src: { fr: '/showcase/app-fr.jpg', en: '/showcase/app-en.jpg' },
-    alt: { fr: 'Application terrain : la journée d’une gouvernante, démo', en: 'Field app: a housekeeper’s day, demo' },
+    src: { fr: '/showcase/app-team-fr.jpg', en: '/showcase/app-team-en.jpg' },
+    alt: { fr: 'Application mobile : le tableau de bord du jour, démo', en: 'Mobile app: today’s dashboard, demo' },
     caption: { fr: 'Démo · données fictives', en: 'Demo · sample data' },
     ratio: '390 / 760',
   },
@@ -447,7 +447,7 @@ export const WEBSITES: Pillar = {
      envie de partager les infos de mes clients »). */
   mock: {
     kind: 'browser',
-    src: { fr: '/showcase/website-fr.jpg', en: '/showcase/website-en.jpg' },
+    src: { fr: '/showcase/site-natesystem-fr.jpg', en: '/showcase/site-natesystem-en.jpg' },
     alt: { fr: 'Le site natesystem.com, codé par le studio', en: 'The natesystem.com website, coded by the studio' },
     caption: { fr: 'Ce site, codé par le studio', en: 'This website, coded by the studio' },
     host: 'natesystem.com',
