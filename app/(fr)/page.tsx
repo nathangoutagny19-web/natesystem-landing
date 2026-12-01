@@ -25,7 +25,7 @@ export const metadata: Metadata = {
       'fr-FR': `${SITE_URL}/`,
       en: `${SITE_URL}/en/`,
       hu: `${SITE_URL}/hu/`,
-      'x-default': `${SITE_URL}/`,
+      'x-default': `${SITE_URL}/en/`, // anglophone d'abord (Nathan, 01/12/2026)
     },
   },
   openGraph: {

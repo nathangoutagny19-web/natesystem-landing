@@ -32,7 +32,9 @@ export function localeAlternates(lang: Lang, path: string): NonNullable<Metadata
       'fr-FR': fr,
       en: `${SITE_URL}/en${path}`,
       hu: `${SITE_URL}/hu${path}`,
-      'x-default': fr,
+      /* Anglophone d'abord (Nathan, 01/12/2026) : hors français et hongrois,
+         Google montre la version anglaise. */
+      'x-default': `${SITE_URL}/en${path}`,
     },
   }
 }
@@ -67,7 +69,8 @@ export function localeMetadata({
         'fr-FR': fr,
         en: `${SITE_URL}/en${path}`,
         hu: `${SITE_URL}/hu${path}`,
-        'x-default': fr,
+        /* Anglophone d'abord (01/12/2026). */
+        'x-default': `${SITE_URL}/en${path}`,
       },
     },
     /* L'image est reprise explicitement : Next remplace l'objet `openGraph`

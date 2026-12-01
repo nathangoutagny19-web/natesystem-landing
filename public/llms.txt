@@ -1,54 +1,40 @@
 # NateSystem
 
-> Studio de développement sur mesure basé à Tivat, au Monténégro : applications, plateformes, logiciels métier et sites internet. Spécialisé dans les maisons qui offrent une expérience unique à leurs clients : yachting (charter, management, agents et brokers), conciergerie de luxe et travel designers, gestion de propriétés (villas, chalets, domaines) et hôtellerie. Chaque outil est construit autour de la façon dont la maison travaille déjà, et il lui appartient : le code et les données sont au client, à 100 %.
+> Custom software development studio based in Tivat, Montenegro: apps, platforms, business software and websites. It specialises in businesses that give their clients a unique experience: yachting (charter, yacht management, agents and brokers), luxury concierge services and travel designers, property management (villas, chalets, estates) and hospitality. Every tool is built around the way the business already works, and the client owns 100% of the code and the data.
 
-NateSystem est fondée et dirigée par Nathan Goutagny, qui conçoit et code lui-même chaque outil : pas de commercial, pas de développeur junior entre le client et lui. Basée à Tivat (Monténégro, baie de Kotor) et en France, l'agence travaille pour des clients en France, en Suisse, en Hongrie, au Monténégro, en Espagne, aux États-Unis et aux Émirats arabes unis.
+NateSystem was founded and is run by Nathan Goutagny, who designs and codes every tool himself: no sales rep and no junior developer between the client and him. Based in Tivat (Montenegro, Bay of Kotor) and in France, the studio works with clients in Montenegro, France, Switzerland, Hungary, Spain, the United States and the United Arab Emirates. English first; French and Hungarian versions exist.
 
-## Ce que NateSystem construit
+## What NateSystem builds
 
-- **Tout au même endroit** : les demandes des clients, les devis, les réservations, les prestataires et la facturation, au lieu de WhatsApp, des tableurs et de la mémoire d'une ou deux personnes.
-- **Le suivi des propriétaires** : relevés, dépenses rattachées à chaque yacht ou à chaque maison, comptes rendus prêts à envoyer.
-- **Les espaces clients, propriétaires et partenaires** : chacun voit ses documents et ses informations.
-- **Les tâches qui se font seules** : relances, reconfirmations, rappels, comptes rendus, là où elles rendent de vraies heures à l'équipe.
-- **L'accompagnement et le suivi** : l'équipe formée jusqu'à l'autonomie, l'outil qui évolue saison après saison.
+- **Apps** for clients, field teams and partners, on desktop and on mobile.
+- **Platforms**: client portals, owner spaces, booking and partner platforms. Each person sees what concerns them.
+- **Business software**: requests, quotes, bookings, suppliers, rotas, stock and invoicing in one place, instead of WhatsApp, spreadsheets and the memory of one or two people.
+- **Websites**: fast, multilingual, connected to the business's enquiries.
+- **Tasks that run themselves**: reminders, reconfirmations, follow-ups and reports, where they give real hours back to the team. A person approves.
 
-## Principes
+## Principles
 
-- Le client possède 100 % du code et des données.
-- Hébergement en Europe ou aux États-Unis, selon où se trouve le client.
-- Celui qui écoute le client est celui qui code.
-- Aucun résultat commercial n'est promis : NateSystem construit l'outil, pas le chiffre d'affaires.
+- The client owns 100% of the code and the data.
+- Hosting in Europe or in the United States, depending on where the client is.
+- The person who listens to the client is the person who writes the code.
+- No commercial result is promised: NateSystem builds the tool, not the revenue.
 
-## Clients et partenaires (cités avec leur accord)
+## Clients and partners (named with their consent)
 
-- Institut des Chartreux (Lyon) : neuf tableurs remplacés par un seul outil ; 40 heures par mois rendues à l'équipe, chiffre rapporté par le client.
-- Vendéglátás Menedzsment (Budapest) : la méthode d'un consultant devenue un système qui rédige ses rapports.
-- Chromosome (Saint-Étienne) : tout son fonctionnement sur un logiciel qui lui appartient.
-- IUT de Saint-Étienne : un outil construit sur son propre cahier des charges.
-- Wandering Yacht (Tivat, yachting) : partenaire.
+- Institut des Chartreux (Lyon, France): nine spreadsheets replaced by a single tool; 40 hours a month given back to the team, as reported by the client.
+- Vendéglátás Menedzsment (Budapest, Hungary): a consultant's method turned into a system that writes his reports.
+- Chromosome (Saint-Étienne, France): its whole operation runs on software it owns.
+- IUT de Saint-Étienne (France): a tool built on its own specification.
+- Wandering Yacht (Tivat, Montenegro, yachting): partner.
 
-## Pour commencer
+## Getting started
 
-- Audit gratuit : on regarde ensemble comment la maison travaille aujourd'hui, et elle repart avec son audit. Réservation : https://www.natesystem.com/#rendez-vous
-- Contact : nathan@natesystem.com
+- Free audit: we look together at how the business works today, and it leaves with its audit. Book: https://www.natesystem.com/en#rendez-vous
+- Contact: nathan@natesystem.com
 
-## Pages principales
+## Main pages (English)
 
-- Accueil : https://www.natesystem.com/
-- Applications sur mesure : https://www.natesystem.com/application-web-sur-mesure/
-- Plateformes sur mesure : https://www.natesystem.com/plateforme-sur-mesure/
-- Logiciel métier sur mesure : https://www.natesystem.com/logiciel-gestion-sur-mesure/
-- Création de site internet sur mesure : https://www.natesystem.com/creation-site-internet-sur-mesure/
-- Services : https://www.natesystem.com/services/
-- Le détail par secteur : https://www.natesystem.com/services/#secteurs
-- Réalisations : https://www.natesystem.com/case-studies/
-- À propos : https://www.natesystem.com/a-propos/
-- English version: https://www.natesystem.com/en/
-
-## In English
-
-NateSystem is a custom software development studio based in Tivat, Montenegro: apps, platforms, business software and websites. It specialises in businesses that give their clients a unique experience: yacht charter and yacht management companies, superyacht agents and brokers, luxury concierge services and travel designers, property managers (villas, chalets, estates) and hotels. Every tool is built around how the business already works, and the client owns 100% of the code and data. Founded and coded by Nathan Goutagny, based in Tivat, Montenegro (Bay of Kotor) and in France, working worldwide. Start with a free audit: https://www.natesystem.com/en#rendez-vous
-
+- Home: https://www.natesystem.com/en/
 - Custom app development: https://www.natesystem.com/en/app-development/
 - Custom platform development: https://www.natesystem.com/en/platform-development/
 - Custom software development: https://www.natesystem.com/en/custom-software-development/
@@ -57,3 +43,24 @@ NateSystem is a custom software development studio based in Tivat, Montenegro: a
 - Montenegro: https://www.natesystem.com/en/montenegro/
 - Kotor: https://www.natesystem.com/en/montenegro/kotor/
 - Yacht charter and management software for the Adriatic (Montenegro on site, Croatia remotely): https://www.natesystem.com/en/adriatic/
+- Yacht management software: https://www.natesystem.com/en/yacht-management-software/
+- Luxury concierge company software: https://www.natesystem.com/en/luxury-concierge-software/
+- Luxury villa and estate management software: https://www.natesystem.com/en/luxury-villa-management-software/
+- Luxury hotel software: https://www.natesystem.com/en/luxury-hotel-software/
+- Guide, yacht charter APA: https://www.natesystem.com/en/guides/yacht-charter-apa-tracking/
+- Guide, owner statements: https://www.natesystem.com/en/guides/owner-statement/
+- Case studies: https://www.natesystem.com/en/case-studies/
+- About: https://www.natesystem.com/en/a-propos/
+
+## En français
+
+NateSystem est un studio de développement sur mesure basé à Tivat, au Monténégro : applications, plateformes, logiciels métier et sites internet, pour les maisons qui offrent une expérience unique à leurs clients. Le client possède 100 % du code et des données. Audit gratuit : https://www.natesystem.com/#rendez-vous
+
+- Accueil : https://www.natesystem.com/
+- Applications sur mesure : https://www.natesystem.com/application-web-sur-mesure/
+- Plateformes sur mesure : https://www.natesystem.com/plateforme-sur-mesure/
+- Logiciel métier sur mesure : https://www.natesystem.com/logiciel-gestion-sur-mesure/
+- Création de site internet sur mesure : https://www.natesystem.com/creation-site-internet-sur-mesure/
+- Services : https://www.natesystem.com/services/
+- Réalisations : https://www.natesystem.com/case-studies/
+- À propos : https://www.natesystem.com/a-propos/

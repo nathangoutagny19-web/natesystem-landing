@@ -43,7 +43,7 @@ export function caseStudyMetadata(slug: string, lang: Lang): Metadata {
         'fr-FR': frUrl,
         en: `${BASE}/en/case-studies/${study.slug}`,
         hu: `${BASE}/hu/case-studies/${study.slug}`,
-        'x-default': frUrl,
+        'x-default': `${BASE}/en/case-studies/${study.slug}`, // anglophone d'abord (01/12/2026)
       },
     },
     openGraph: {
