@@ -75,13 +75,25 @@ export default function HeroNight() {
             </Link>
           </div>
 
-          <p
+          {/* LA PROMESSE, OPTION A (validée par Nathan le 02/12/2026) : les trois
+              bénéfices sous le titre. Remplace la ligne « 40 h rapportées ·
+              Réactivité ×2 · Une expérience client unique » : Nathan ne veut plus
+              que les 40 h soient nuancées, et « ×2 » n'avait pas de source. */}
+          <ul
             className="font-mono hn-proof ns-in"
             style={{ animationDelay: '0.6s', animationDuration: '1s', '--ns-y': '0px' } as React.CSSProperties}
           >
-            <span className="hn-proof-dot" aria-hidden="true" />
-            {t('hero.aiNote')}
-          </p>
+            {[
+              d('40\u00A0h par mois rendues à l’équipe', '40 hours a month given back to the team', 'Havi 40 óra visszaadva a csapatnak'),
+              d('Une expérience client à la hauteur', 'A client experience that matches your standards', 'Az Ön színvonalához méltó ügyfélélmény'),
+              d('Des clients qui reviennent', 'Clients who come back', 'Visszatérő ügyfelek'),
+            ].map((b) => (
+              <li key={b} className="hn-proof-item">
+                <span className="hn-proof-dot" aria-hidden="true" />
+                {b}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div
@@ -142,10 +154,11 @@ export default function HeroNight() {
         .hn :global(.hn-ctas) { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 38px; }
         .hn :global(.hn-ctas) :global(.hn-link) { color: #f0f0f2; }
         .hn :global(.hn-proof) {
-          display: flex; align-items: flex-start; gap: 10px; margin: 40px 0 0; max-width: 560px;
-          font-size: 10.5px; letter-spacing: 1.3px; text-transform: uppercase; line-height: 1.8; color: rgba(240, 240, 242, 0.5);
+          display: flex; flex-direction: column; gap: 10px; margin: 40px 0 0; padding: 0; list-style: none; max-width: 620px;
+          font-size: 11px; letter-spacing: 1.3px; text-transform: uppercase; line-height: 1.6; color: rgba(240, 240, 242, 0.72);
         }
-        .hn-proof-dot { flex: none; width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: var(--accent); }
+        .hn :global(.hn-proof-item) { display: flex; align-items: flex-start; gap: 10px; }
+        .hn-proof-dot { flex: none; width: 6px; height: 6px; margin-top: 5px; border-radius: 50%; background: var(--accent); }
         .hn :global(.hn-video) { width: 100%; }
         .hn :global(.hn-video) > :global(*) { max-width: 100%; }
 

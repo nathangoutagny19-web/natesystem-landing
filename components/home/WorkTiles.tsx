@@ -120,7 +120,8 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
         {variant === 'home' && (
           <FadeUp>
             <span className="lx-eyebrow">{d('Réalisations', 'Case studies', 'Esettanulmányok')}</span>
-            <h2 className="lx-title" style={{ maxWidth: 'none' }}>{d('Ce qui a changé ', 'What changed ', 'Ami megváltozott ')}<span className="accent">{d('chez eux.', 'for them.', 'náluk.')}</span></h2>
+            {/* La promesse, option B (validée par Nathan le 02/12/2026) : le bénéfice, pas la technique. */}
+            <h2 className="lx-title" style={{ maxWidth: 'none' }}>{d('Des outils qui font ', 'Software your clients ', 'Szoftver, amiért az ügyfelei ')}<span className="accent">{d('revenir vos clients.', 'come back for.', 'visszatérnek.')}</span></h2>
           </FadeUp>
         )}
 
