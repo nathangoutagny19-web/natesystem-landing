@@ -7,6 +7,7 @@ import MobileCta from '@/components/layout/MobileCta'
 import FadeUp from '@/components/ui/FadeUp'
 import Divider from '@/components/ui/Divider'
 import LiteYouTube from '@/components/ui/LiteYouTube'
+import DeviceMockup from '@/components/ui/DeviceMockup'
 import { AUDIT_LINK } from '@/lib/constants'
 import { useLang } from '@/components/providers/LangProvider'
 import { makeD } from '@/lib/lang'
@@ -32,7 +33,7 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
         <div className="mx-auto" style={{ maxWidth: '820px' }}>
           <FadeUp>
             <span className="section-label">
-              Réalisation · {study.sector} · {study.location}
+              {d('Réalisation', 'Case study', 'Esettanulmány')} · {study.sector} · {study.location}
             </span>
             <h1
               className="font-serif italic"
@@ -62,7 +63,8 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
         </div>
       </section>
 
-      {/* Métriques */}
+      {/* Métriques : seulement quand le cas en a de sourcées (jamais de chiffre inventé). */}
+      {study.metrics.length > 0 && (
       <section style={{ padding: '16px 24px 48px' }}>
         <div className="mx-auto" style={{ maxWidth: '900px' }}>
           <FadeUp>
@@ -101,12 +103,18 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
           </FadeUp>
         </div>
       </section>
+      )}
 
-      {/* Vidéo témoignage */}
-      {study.videoId && (
+      {/* Le média : vidéo YouTube, vidéo servie par le site, ou maquette de démo. */}
+      {(study.videoId || study.localVideo || study.mock) && (
         <section style={{ padding: '0 24px 64px' }}>
           <div className="mx-auto" style={{ maxWidth: '900px' }}>
             <FadeUp>
+              {study.mock ? (
+                <div style={{ maxWidth: 820, margin: '0 auto' }}>
+                  <DeviceMockup {...study.mock} tone="light" />
+                </div>
+              ) : (
               <div
                 style={{
                   position: 'relative',
@@ -117,8 +125,25 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
                   border: '1px solid var(--border)',
                 }}
               >
-                <LiteYouTube id={study.videoId} start={study.videoStart} title={d(`Témoignage vidéo, ${study.title}`, `Video testimonial, ${study.title}`)} />
+                {study.localVideo ? (
+                  <video
+                    src={study.localVideo.src}
+                    poster={study.localVideo.poster}
+                    controls
+                    playsInline
+                    preload="none"
+                    aria-label={study.videoTitle ?? study.title}
+                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                ) : study.videoId ? (
+                  <LiteYouTube
+                    id={study.videoId}
+                    start={study.videoStart}
+                    title={study.videoTitle ?? d(`Témoignage vidéo, ${study.title}`, `Video testimonial, ${study.title}`, `Videós ajánlás, ${study.title}`)}
+                  />
+                ) : null}
               </div>
+              )}
             </FadeUp>
 
             {study.photo && (
@@ -224,7 +249,7 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
                 </div>
               </blockquote>
             </FadeUp>
-          ) : (
+          ) : study.anonymous ? (
             <FadeUp>
               <div
                 style={{
@@ -236,11 +261,15 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
                 }}
               >
                 <p className="font-sans" style={{ fontSize: '14px', fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                  Cas client réel, présenté ici de façon anonyme. Le témoignage nominatif du fondateur sera ajouté prochainement, avec son accord.
+                  {d(
+                    'Client réel, présenté sans son nom : nous ne publions pas les informations de nos clients. L’écran montré plus haut est une démo, avec des données fictives.',
+                    'A real client, shown without its name: we do not publish our clients’ information. The screen shown above is a demo, with sample data.',
+                    'Valódi ügyfél, név nélkül bemutatva: ügyfeleink adatait nem tesszük közzé. A fent látható képernyő demó, fiktív adatokkal.'
+                  )}
                 </p>
               </div>
             </FadeUp>
-          )}
+          ) : null}
         </div>
       </section>
 

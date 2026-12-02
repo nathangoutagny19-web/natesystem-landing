@@ -56,7 +56,7 @@ export function SectorsSplit() {
            secteurs, « 40 h » faisait passer l'Institut des Chartreux pour un
            hôtel. La photo, et son nom, rien d'autre. */
         tag: 'Institut des Chartreux',
-        href: localizedHref('/case-studies', lang),
+        href: localizedHref('/case-studies/institut-des-chartreux', lang),
       }}
     />
   )

@@ -16,8 +16,21 @@ export type CaseStudy = {
   videoId?: string
   /** Seconde de départ de la vidéo. Sert à sauter l'intro. */
   videoStart?: number
+  /** Vidéo servie par le site plutôt que par YouTube (le témoignage de l'IUT). */
+  localVideo?: { src: string; poster: string }
+  /** Titre de la vidéo, quand ce n'est pas un témoignage (la vidéo de Nathan sur les Chartreux). */
+  videoTitle?: string
   /** Une photo prise sur place, sous la vidéo. */
   photo?: { src: string; alt: string; caption: string }
+  /** Une maquette de démo, pour les cas sans vidéo ni photo publiable. Données fictives. */
+  mock?: { kind: 'browser' | 'phone'; src: string; alt: string; caption: string; host?: string; ratio: string }
+  /** Le titre de l'onglet, quand le titre construit depuis le titre, le secteur et le lieu ne va pas. */
+  metaTitle?: string
+  /** Client réel présenté sans son nom (01/12/2026 : Nathan ne veut pas partager les infos de ses clients). */
+  anonymous?: boolean
+  /** Citation sans nom de personne : pas de balisage Review (schema.org attend une personne). */
+  quoteUnnamed?: boolean
+  /** Peut être vide : jamais de chiffre inventé pour remplir la grille. */
   metrics: CaseMetric[]
   problemTitle: string
   problem: string[]
@@ -116,6 +129,136 @@ const caseStudiesFr: CaseStudy[] = [
     metaDescription:
       'Le cabinet de Kis Zoltán, à Budapest, a mis 25 ans d’expertise dans une IA sur-mesure : rapports clients automatisés sur 280 KPIs et portail client.',
   },
+  /* LES PAGES PAR RÉALISATION (02/12/2026, plan validé par Nathan : « oui »).
+     Chartreux et IUT nommés, faits tirés de ce qui est déjà publié (vidéo de
+     Nathan, témoignage IUT accordé sans nom). Les deux cas anonymes sont réels
+     et en production depuis novembre 2026 : aucun nom, aucun écran ni donnée du
+     client, illustration = démo à données fictives, aucun chiffre de résultat
+     (rien de mesuré à ce jour). */
+  {
+    slug: "institut-des-chartreux",
+    sector: "Groupe scolaire privé",
+    location: "Lyon",
+    title: "Institut des Chartreux",
+    subtitle: "Neuf établissements comptaient les heures de leurs équipes dans neuf tableurs. Un logiciel sur mesure les a remplacés en 63 jours, et rend 40 h par mois à l’équipe.",
+    videoId: "pfkWU9IDeGE",
+    videoStart: 34,
+    videoTitle: "Le comptage des heures des Chartreux, de neuf tableurs à un logiciel sur mesure",
+    photo: { src: "/realisations/chartreux-terrasse.webp", alt: "Nathan Goutagny sur la terrasse des Chartreux, à Lyon, avec Fourvière en arrière-plan", caption: "Sur la terrasse des Chartreux, à Lyon." },
+    metrics: [
+      { value: "40 h", label: "par mois rendues à l’équipe" },
+      { value: "9", label: "établissements équipés, de la maternelle au supérieur" },
+      { value: "9 tableurs", label: "remplacés par un seul outil" },
+      { value: "63 jours", label: "de développement et de mise en production" },
+    ],
+    problemTitle: "Là où les heures se perdaient",
+    problem: [
+      "L’Institut des Chartreux, à Lyon, regroupe neuf établissements, de la maternelle au supérieur : 4 700 élèves, 300 enseignants et 300 salariés. Dans chaque établissement, des équipes de restauration dont il faut compter les heures pour la paie.",
+      "Ces heures vivaient dans neuf tableurs, un par établissement. Entre le badge et la fiche de paie, il y avait quinze étapes, et six personnes y passaient du temps chaque mois. Quand deux chiffres ne collaient pas, rien ne permettait de dire lequel était juste, et la paie prenait du retard.",
+    ],
+    solutionTitle: "Ce qu’on a construit",
+    solution: [
+      "Un logiciel de gestion des heures construit sur leur façon de travailler. Dans chaque établissement, une tablette sert de borne : chacun pointe avec son code, une photo est prise à chaque passage, et la borne continue de fonctionner quand le réseau tombe.",
+      "Côté direction : le planning de la semaine, les journées coupées en deux services, le compteur de congés, une alerte quand une semaine dépasse 48 heures, et l’export des heures par période de paie, prêt pour le comptable.",
+      "Deux passages sur place pour installer les tablettes et former les équipes, jusqu’à ce qu’elles s’en servent seules.",
+    ],
+    resultsTitle: "Ce qui a changé",
+    results: [
+      "Un seul outil à la place des neuf tableurs, utilisé chaque jour depuis la rentrée de septembre 2026.",
+      "Chaque heure a sa trace : un pointage, un horaire, une photo. La direction, les équipes et le comptable voient les mêmes heures.",
+      "40 heures par mois rendues à l’équipe, qui les passe ailleurs que dans les tableurs.",
+    ],
+    metaDescription: "Institut des Chartreux, Lyon : neuf tableurs d’heures remplacés par un logiciel sur mesure en 63 jours. 40 h par mois rendues à l’équipe.",
+  },
+  {
+    slug: "iut-saint-etienne",
+    sector: "Enseignement supérieur",
+    location: "Saint-Étienne",
+    title: "IUT de Saint-Étienne",
+    metaTitle: "CRM de l’IUT de Saint-Étienne : étude de cas | NateSystem",
+    subtitle: "Un CRM construit sur le cahier des charges du département Techniques de commercialisation, pour que les étudiants apprennent à prospecter sur un vrai outil.",
+    localVideo: { src: "/realisations/iut-temoignage.mp4", poster: "/realisations/iut-temoignage-poster.jpg" },
+    videoTitle: "Témoignage de l’IUT de Saint-Étienne sur le CRM du département TC",
+    metrics: [],
+    problemTitle: "Ce que le département voulait",
+    problem: [
+      "Le département Techniques de commercialisation de l’IUT de Saint-Étienne forme de futurs commerciaux. Il voulait deux choses : que les étudiants comprennent ce qu’est un CRM et pourquoi il compte, et qu’ils s’en servent vraiment quand ils prospectent, en cours comme en évaluation.",
+      "L’outil devait donc être simple à prendre en main pour un étudiant, et assez complet pour ressembler au travail d’un vrai commercial.",
+    ],
+    solutionTitle: "Ce qu’on a construit",
+    solution: [
+      "Un CRM en ligne, construit à partir du cahier des charges listé avec l’équipe pédagogique.",
+      "En route, des fonctions ajoutées pour chacun de ceux qui s’en servent : l’étudiant qui prospecte, le commercial, et l’enseignant, qui suit le travail comme le ferait un directeur commercial.",
+      "Les e-mails de prospection personnalisés partent directement du CRM.",
+    ],
+    resultsTitle: "Ce qu’ils en disent",
+    results: [
+      "Le département a son propre CRM, construit pour ses cours et ses évaluations. Le témoignage ci-dessus vient de l’IUT, et il parle du travail fait pour lui.",
+    ],
+    quote: "Ce que je peux dire au niveau de Nathan, c’est qu’effectivement il est hyper sérieux, hyper réactif et force de proposition, et vous pouvez faire appel à lui en toute confiance.",
+    quoteAuthor: "Interlocuteur IUT de Saint-Étienne",
+    quoteRole: "Département Techniques de commercialisation",
+    quoteUnnamed: true,
+    metaDescription: "Un CRM sur mesure pour le département Techniques de commercialisation de l’IUT de Saint-Étienne : les étudiants prospectent sur un vrai outil.",
+  },
+  {
+    slug: "yacht-management-company-tivat",
+    sector: "Charter et gestion de yachts",
+    location: "Tivat",
+    title: "Une société de yachting à Tivat",
+    metaTitle: "Logiciel de yachting à Tivat : étude de cas | NateSystem",
+    anonymous: true,
+    subtitle: "Une société de charter et de gestion de yachts basée à Tivat : un nouveau site, et un logiciel qui suit chaque bateau, de son entrée en gestion au rapport mensuel pour le propriétaire.",
+    mock: { kind: "browser", src: "/showcase/yachting-fr.jpg", alt: "Yachts : prochain embarquement, avitaillement et brief d’équipage, démo", caption: "Démo · données fictives", host: "app.demeures-cimes.demo", ratio: "1440 / 820" },
+    metrics: [],
+    problemTitle: "Le point de départ",
+    problem: [
+      "Une société de charter et de gestion de yachts, installée à Tivat, au Monténégro. Gérer un yacht pour son propriétaire, c’est suivre beaucoup de choses à la fois : l’entrée du bateau en gestion, les documents de douane, l’équipage, l’entretien, les dépenses, et un compte rendu à envoyer chaque mois.",
+      "Tout passait par des fichiers Excel et des messages. La direction voulait voir où en était chaque bateau, en temps réel, sans avoir à le demander.",
+    ],
+    solutionTitle: "Ce qu’on a construit",
+    solution: [
+      "Un nouveau site, en plusieurs langues, dont les demandes arrivent directement dans le logiciel.",
+      "Un logiciel de gestion où chaque bateau a sa page. L’entrée en gestion suit des étapes claires : l’évaluation, l’accord du propriétaire et celui de la direction, l’accès de l’équipage, puis les documents de douane avec leur statut.",
+      "Sur le téléphone du capitaine, les contrôles du bateau, avec photos quand quelque chose ne va pas. Au bureau, les tâches d’entretien, le calendrier partagé de l’équipe, et un espace client qui montre ce qui est payé et ce qui reste à payer.",
+      "Chaque mois, un rapport par yacht se prépare à partir de ce que l’équipe a déjà saisi : travaux faits, état du bateau, photos, recommandations. Il reste un brouillon tant que la direction ne décide pas de l’envoyer au propriétaire.",
+    ],
+    resultsTitle: "Où on en est",
+    results: [
+      "Le site est en ligne, et le logiciel est en production depuis novembre 2026.",
+      "On avance mois par mois, sur des objectifs fixés par écrit au début de chaque mois.",
+    ],
+    metaDescription: "Une société de charter et de gestion de yachts à Tivat : nouveau site et logiciel sur mesure, de l’entrée d’un yacht en gestion au rapport mensuel.",
+  },
+  {
+    slug: "concierge-company-switzerland",
+    sector: "Conciergerie et entretien de propriétés",
+    location: "Suisse",
+    title: "Une conciergerie en Suisse",
+    metaTitle: "Logiciel de conciergerie, Suisse : étude de cas | NateSystem",
+    anonymous: true,
+    subtitle: "Une conciergerie familiale qui entretient chalets et immeubles dans une station de montagne : un logiciel pour le bureau, une appli pour l’équipe, de la tournée de neige à la facture.",
+    mock: { kind: "browser", src: "/showcase/concierge-fr.jpg", alt: "Conciergerie : les demandes à traiter, démo", caption: "Démo · données fictives", host: "app.demeures-cimes.demo", ratio: "1440 / 820" },
+    metrics: [],
+    problemTitle: "Le point de départ",
+    problem: [
+      "Une entreprise familiale de conciergerie et d’entretien de propriétés, dans une station de montagne en Suisse : chalets, immeubles, espaces verts, déneigement. Une petite équipe sur le terrain, et le fondateur au bureau.",
+      "Les tâches, le planning, les clés et les factures se suivaient dans des fichiers séparés. Le fondateur voulait un outil fait pour son métier, et ne plus s’occuper lui-même de l’informatique.",
+    ],
+    solutionTitle: "Ce qu’on a construit",
+    solution: [
+      "Un logiciel pour le bureau. Chaque immeuble et chaque propriété a son adresse et son payeur, les tâches qui reviennent ont leur rythme, et le planning se génère deux semaines à l’avance.",
+      "La facturation suisse, à sa façon : ses numéros de facture, la QR-facture, l’arrondi aux 5 centimes. En fin de mois, tout ce qui sort du forfait se prépare en facture, sans risque de facturer deux fois.",
+      "Une appli sur le téléphone de chaque collaborateur : la journée, l’arrivée sur place, les photos, les passages de déneigement. Elle marche sans réseau et se synchronise au retour, et le bureau voit tout dans la minute.",
+      "Le reste du quotidien est dans le même outil : la tournée de neige lancée en un clic, l’historique des clés, les demandes de congés, un compte rendu de visite par lieu.",
+    ],
+    resultsTitle: "Où on en est",
+    results: [
+      "En production depuis novembre 2026. Le fondateur s’en sert depuis le bureau comme depuis son téléphone, et il a lancé la première tournée de neige de la saison depuis l’appli.",
+      "Le code et les données lui appartiennent : c’est écrit dans le contrat.",
+    ],
+    metaDescription: "Une conciergerie familiale en Suisse : logiciel de bureau et appli terrain sur mesure, du planning et de la tournée de neige à la QR-facture.",
+  },
 ]
 
 
@@ -209,6 +352,130 @@ const caseStudiesEn: CaseStudy[] = [
     metaDescription:
       'Kis Zoltán’s consulting firm in Budapest put 25 years of expertise into a custom AI: client reports automated across 280 KPIs, plus a client portal.',
   },
+  {
+    slug: "institut-des-chartreux",
+    sector: "Private school group",
+    location: "Lyon",
+    title: "Institut des Chartreux",
+    subtitle: "Nine schools counted their staff hours in nine spreadsheets. Custom software replaced them in 63 days, and gives the team 40 hours a month back.",
+    videoId: "pfkWU9IDeGE",
+    videoStart: 34,
+    videoTitle: "Time tracking at Les Chartreux, from nine spreadsheets to custom software",
+    photo: { src: "/realisations/chartreux-terrasse.webp", alt: "Nathan Goutagny on the Les Chartreux terrace in Lyon, with Fourvière behind", caption: "On the Les Chartreux terrace, in Lyon." },
+    metrics: [
+      { value: "40 h", label: "a month given back to the team" },
+      { value: "9", label: "schools equipped, from nursery to higher education" },
+      { value: "9 spreadsheets", label: "replaced by one tool" },
+      { value: "63 days", label: "of development and go-live" },
+    ],
+    problemTitle: "Where the hours were going",
+    problem: [
+      "Institut des Chartreux, in Lyon, runs nine schools, from nursery to higher education: 4,700 students, 300 teachers and 300 staff. Each school has catering teams whose hours have to be counted for payroll.",
+      "Those hours lived in nine spreadsheets, one per school. Between the badge and the payslip there were fifteen steps, and six people spent time on them every month. When two figures disagreed, nothing showed which one was right, and payroll ran late.",
+    ],
+    solutionTitle: "What we built",
+    solution: [
+      "Time-tracking software built around the way they already work. In each school a tablet is the time clock: everyone clocks in with their code, a photo is taken each time, and the clock keeps working when the network drops.",
+      "For management: the weekly rota, split shifts, the leave counter, an alert when a week goes over 48 hours, and an export of hours per pay period, ready for the accountant.",
+      "Two visits on site to set up the tablets and train the teams until they used it on their own.",
+    ],
+    resultsTitle: "What changed",
+    results: [
+      "One tool instead of nine spreadsheets, used every day since the school year started in September 2026.",
+      "Every hour has a record: a clock-in, a time, a photo. Management, the teams and the accountant all see the same hours.",
+      "40 hours a month given back to the team, spent somewhere other than in spreadsheets.",
+    ],
+    metaDescription: "Institut des Chartreux, Lyon: nine time-tracking spreadsheets replaced by custom software in 63 days. 40 hours a month given back to the team.",
+  },
+  {
+    slug: "iut-saint-etienne",
+    sector: "Higher education",
+    location: "Saint-Étienne",
+    title: "IUT de Saint-Étienne",
+    metaTitle: "IUT de Saint-Étienne CRM: Case Study | NateSystem",
+    subtitle: "A CRM built on the Sales & Marketing department’s own specification, so students learn to prospect with a real tool.",
+    localVideo: { src: "/realisations/iut-temoignage.mp4", poster: "/realisations/iut-temoignage-poster.jpg" },
+    videoTitle: "IUT de Saint-Étienne testimonial on the Sales & Marketing department CRM",
+    metrics: [],
+    problemTitle: "What the department wanted",
+    problem: [
+      "The Sales & Marketing department (Techniques de commercialisation) of IUT de Saint-Étienne trains future salespeople. It wanted two things: students who understand what a CRM is and why it matters, and who actually use one when they prospect, in class and in assessments.",
+      "So the tool had to be easy for a student to pick up, and complete enough to feel like a real salesperson’s work.",
+    ],
+    solutionTitle: "What we built",
+    solution: [
+      "A web-based CRM, built from the specification drawn up with the teaching team.",
+      "Along the way, features added for each person who uses it: the student prospecting, the salesperson, and the teacher, who follows the work the way a sales director would.",
+      "Personalised prospecting emails go out straight from the CRM.",
+    ],
+    resultsTitle: "What they say",
+    results: [
+      "The department has its own CRM, built for its classes and assessments. The testimonial above comes from the IUT, and it is about the work done for them.",
+    ],
+    quote: "What I can say about Nathan is that he is extremely serious, extremely responsive and full of ideas, and you can call on him with complete confidence.",
+    quoteAuthor: "Contact at IUT de Saint-Étienne",
+    quoteRole: "Sales & Marketing department",
+    quoteUnnamed: true,
+    metaDescription: "A custom CRM for the Sales & Marketing department of IUT de Saint-Étienne, so students prospect with a real tool. A NateSystem case study.",
+  },
+  {
+    slug: "yacht-management-company-tivat",
+    sector: "Yacht charter & management",
+    location: "Tivat",
+    title: "A yachting company in Tivat",
+    metaTitle: "Yacht Management Software in Tivat: Case Study | NateSystem",
+    anonymous: true,
+    subtitle: "A yacht charter and management company based in Tivat: a new website, and software that follows every yacht, from the day it comes into management to the owner’s monthly report.",
+    mock: { kind: "browser", src: "/showcase/yachting-en.jpg", alt: "Yachts: next boarding, provisioning and crew brief, demo", caption: "Demo · sample data", host: "app.demeures-cimes.demo", ratio: "1440 / 820" },
+    metrics: [],
+    problemTitle: "Where they started",
+    problem: [
+      "A yacht charter and management company in Tivat, Montenegro. Managing a yacht for its owner means tracking a lot at once: bringing the boat into management, customs documents, crew, maintenance, expenses, and a report to send every month.",
+      "All of it ran through Excel files and messages. Management wanted to see where each yacht stood, in real time, without having to ask.",
+    ],
+    solutionTitle: "What we built",
+    solution: [
+      "A new multilingual website whose enquiries land straight in the software.",
+      "Management software where every yacht has its own page. Bringing a yacht into management follows clear steps: the assessment, the owner’s approval and management’s approval, crew access, then customs documents with their status.",
+      "On the captain’s phone, yacht checks, with photos when something is wrong. In the office, maintenance tasks, the team’s shared calendar, and a client space that shows what is paid and what is still due.",
+      "Every month, a report per yacht is prepared from what the team has already entered: work done, condition, photos, recommendations. It stays a draft until management decides to send it to the owner.",
+    ],
+    resultsTitle: "Where it stands",
+    results: [
+      "The website is live, and the software has been in production since November 2026.",
+      "We move forward month by month, on goals agreed in writing at the start of each month.",
+    ],
+    metaDescription: "A yacht charter and management company in Tivat: a new website and custom software, from onboarding a yacht to the owner’s monthly report.",
+  },
+  {
+    slug: "concierge-company-switzerland",
+    sector: "Concierge & property care",
+    location: "Switzerland",
+    title: "A concierge company in Switzerland",
+    metaTitle: "Concierge Software in Switzerland: Case Study | NateSystem",
+    anonymous: true,
+    subtitle: "A family concierge business that looks after chalets and apartment buildings in a mountain resort: software for the office, an app for the team, from the snow round to the invoice.",
+    mock: { kind: "browser", src: "/showcase/concierge-en.jpg", alt: "Concierge: the requests to handle, demo", caption: "Demo · sample data", host: "app.demeures-cimes.demo", ratio: "1440 / 820" },
+    metrics: [],
+    problemTitle: "Where they started",
+    problem: [
+      "A family concierge and property care business in a Swiss mountain resort: chalets, apartment buildings, gardens, snow clearing. A small team in the field, and the founder in the office.",
+      "Tasks, schedules, keys and invoices were tracked in separate files. The founder wanted a tool made for his trade, and to stop handling the IT himself.",
+    ],
+    solutionTitle: "What we built",
+    solution: [
+      "Software for the office. Every building and property has its address and its payer, recurring tasks have their rhythm, and the schedule is generated two weeks ahead.",
+      "Swiss invoicing, his way: his invoice numbers, the QR-bill, rounding to 5 centimes. At the end of the month, everything outside the flat fee is prepared as an invoice, with no risk of billing twice.",
+      "An app on every team member’s phone: the day’s work, arrival on site, photos, snow-clearing passes. It works without a network and syncs when it is back, and the office sees everything within a minute.",
+      "The rest of the day-to-day lives in the same tool: the snow round launched in one click, the history of who holds which key, leave requests, a visit report per site.",
+    ],
+    resultsTitle: "Where it stands",
+    results: [
+      "In production since November 2026. The founder uses it from the office and from his phone, and launched the season’s first snow round from the app.",
+      "The code and the data belong to him: it is written in the contract.",
+    ],
+    metaDescription: "A family concierge business in Switzerland: custom office software and a field app, from schedules and snow rounds to the Swiss QR-bill.",
+  },
 ]
 
 /** LA VERSION HONGROISE. Mêmes chiffres, même témoin, mêmes limites. */
@@ -293,6 +560,130 @@ const caseStudiesHu: CaseStudy[] = [
     ],
     metaDescription:
       'Kis Zoltán budapesti tanácsadó cége 25 év szaktudását mentette egyedi MI-be, és automatizálta az ügyfélriportjait 280 KPI-n.',
+  },
+  {
+    slug: "institut-des-chartreux",
+    sector: "Magán iskolacsoport",
+    location: "Lyon",
+    title: "Institut des Chartreux",
+    subtitle: "Kilenc intézmény kilenc táblázatban számolta a dolgozók óráit. Egy egyedi szoftver 63 nap alatt váltotta ki őket, és havi 40 órát ad vissza a csapatnak.",
+    videoId: "pfkWU9IDeGE",
+    videoStart: 34,
+    videoTitle: "A Chartreux óranyilvántartása, kilenc táblázattól az egyedi szoftverig",
+    photo: { src: "/realisations/chartreux-terrasse.webp", alt: "Nathan Goutagny a lyoni Chartreux teraszán, háttérben a Fourvière-rel", caption: "A Chartreux teraszán, Lyonban." },
+    metrics: [
+      { value: "40 óra", label: "havonta visszaadva a csapatnak" },
+      { value: "9", label: "intézmény, az óvodától a felsőoktatásig" },
+      { value: "9 táblázat", label: "helyett egyetlen eszköz" },
+      { value: "63 nap", label: "fejlesztés és éles indulás" },
+    ],
+    problemTitle: "Ahol az órák elvesztek",
+    problem: [
+      "A lyoni Institut des Chartreux kilenc intézményt fog össze az óvodától a felsőoktatásig: 4700 diák, 300 tanár és 300 alkalmazott. Minden intézményben vannak étkeztetési csapatok, akiknek az óráit a bérszámfejtéshez számolni kell.",
+      "Ezek az órák kilenc táblázatban éltek, intézményenként egyben. A beléptetőkártyától a bérpapírig tizenöt lépés vezetett, és hat ember foglalkozott vele minden hónapban. Ha két szám nem egyezett, semmi sem mutatta meg, melyik a helyes, és a bérszámfejtés csúszott.",
+    ],
+    solutionTitle: "Amit építettünk",
+    solution: [
+      "Óranyilvántartó szoftver, az ő működésükre szabva. Minden intézményben egy tablet a beléptető: mindenki a saját kódjával jelentkezik be, minden alkalommal fotó készül, és a terminál akkor is működik, ha nincs hálózat.",
+      "A vezetésnek: heti beosztás, osztott műszakok, szabadságszámláló, figyelmeztetés, ha egy hét átlépi a 48 órát, és az órák exportja bérszámfejtési időszakonként, a könyvelőnek előkészítve.",
+      "Két helyszíni látogatás a tabletek telepítésére és a csapatok betanítására, amíg önállóan nem használták.",
+    ],
+    resultsTitle: "Ami megváltozott",
+    results: [
+      "Egyetlen eszköz kilenc táblázat helyett, minden nap használatban a 2026 szeptemberi tanévkezdés óta.",
+      "Minden órának nyoma van: egy bejelentkezés, egy időpont, egy fotó. A vezetés, a csapatok és a könyvelő ugyanazokat az órákat látják.",
+      "Havi 40 óra visszaadva a csapatnak, amit már nem táblázatokra fordít.",
+    ],
+    metaDescription: "Institut des Chartreux, Lyon: kilenc óranyilvántartó táblázatot egyedi szoftver váltott ki 63 nap alatt. Havi 40 óra visszaadva a csapatnak.",
+  },
+  {
+    slug: "iut-saint-etienne",
+    sector: "Felsőoktatás",
+    location: "Saint-Étienne",
+    title: "IUT de Saint-Étienne",
+    metaTitle: "Az IUT de Saint-Étienne CRM-je: esettanulmány | NateSystem",
+    subtitle: "A kereskedelmi tanszék saját követelményeire épített CRM, hogy a hallgatók valódi eszközön tanulják az ügyfélszerzést.",
+    localVideo: { src: "/realisations/iut-temoignage.mp4", poster: "/realisations/iut-temoignage-poster.jpg" },
+    videoTitle: "A Saint-Étienne-i IUT ajánlása a kereskedelmi tanszék CRM-jéről",
+    metrics: [],
+    problemTitle: "Amit a tanszék szeretett volna",
+    problem: [
+      "A Saint-Étienne-i IUT kereskedelmi tanszéke (Techniques de commercialisation) leendő értékesítőket képez. Két dolgot akart: hogy a hallgatók értsék, mi a CRM és miért fontos, és hogy valóban használják is, amikor ügyfeleket keresnek, órán és vizsgán egyaránt.",
+      "Az eszköznek tehát egy hallgató számára is könnyen kezelhetőnek kellett lennie, és elég teljesnek ahhoz, hogy valódi értékesítői munkát idézzen.",
+    ],
+    solutionTitle: "Amit építettünk",
+    solution: [
+      "Webes CRM, az oktatókkal közösen összeállított követelmények alapján.",
+      "Menet közben új funkciók mindenkinek, aki használja: az ügyfeleket kereső hallgatónak, az értékesítőnek és az oktatónak, aki úgy követi a munkát, mint egy kereskedelmi igazgató.",
+      "A személyre szabott megkereső e-mailek közvetlenül a CRM-ből mennek ki.",
+    ],
+    resultsTitle: "Amit mondanak",
+    results: [
+      "A tanszéknek saját CRM-je van, az óráihoz és a vizsgáihoz építve. A fenti ajánlás az IUT-tól származik, és a nekik végzett munkáról szól.",
+    ],
+    quote: "Nathanről annyit mondhatok, hogy rendkívül megbízható, rendkívül gyorsan reagál és tele van javaslatokkal, teljes bizalommal fordulhat hozzá.",
+    quoteAuthor: "Kapcsolattartó, IUT de Saint-Étienne",
+    quoteRole: "Kereskedelmi tanszék",
+    quoteUnnamed: true,
+    metaDescription: "Egyedi CRM a Saint-Étienne-i IUT kereskedelmi tanszékének: a hallgatók valódi eszközön tanulják az ügyfélszerzést. NateSystem esettanulmány.",
+  },
+  {
+    slug: "yacht-management-company-tivat",
+    sector: "Jachtbérlés és -kezelés",
+    location: "Tivat",
+    title: "Egy tivati jachtcég",
+    metaTitle: "Jachtkezelő szoftver Tivatban: esettanulmány | NateSystem",
+    anonymous: true,
+    subtitle: "Tivati jachtbérlő és -kezelő cég: új weboldal, és egy szoftver, amely minden jachtot követ, a kezelésbe vételtől a tulajdonos havi jelentéséig.",
+    mock: { kind: "browser", src: "/showcase/yachting-en.jpg", alt: "Jachtok: következő beszállás, ellátmány és legénységi eligazítás, demó", caption: "Demó · fiktív adatok", host: "app.demeures-cimes.demo", ratio: "1440 / 820" },
+    metrics: [],
+    problemTitle: "A kiindulópont",
+    problem: [
+      "Jachtbérléssel és jachtkezeléssel foglalkozó cég a montenegrói Tivatban. Egy jacht kezelése a tulajdonos nevében sok mindent jelent egyszerre: a hajó kezelésbe vételét, a vámdokumentumokat, a legénységet, a karbantartást, a költségeket és egy havi jelentést.",
+      "Mindez Excel-fájlokon és üzeneteken keresztül ment. A vezetés valós időben akarta látni, hol tart az egyes jachtok ügye, kérdezés nélkül.",
+    ],
+    solutionTitle: "Amit építettünk",
+    solution: [
+      "Új, többnyelvű weboldal, amelynek megkeresései egyenesen a szoftverbe érkeznek.",
+      "Kezelőszoftver, amelyben minden jachtnak saját oldala van. A kezelésbe vétel világos lépéseken megy végig: felmérés, a tulajdonos és a vezetés jóváhagyása, a legénység hozzáférése, majd a vámdokumentumok az állapotukkal.",
+      "A kapitány telefonján a hajó ellenőrzései, fotókkal, ha valami nincs rendben. Az irodában a karbantartási feladatok, a csapat közös naptára, és egy ügyfélfelület, amely mutatja, mi van kifizetve és mi van még hátra.",
+      "Minden hónapban jachtonként jelentés készül abból, amit a csapat már rögzített: elvégzett munka, állapot, fotók, javaslatok. Piszkozat marad, amíg a vezetés úgy nem dönt, hogy elküldi a tulajdonosnak.",
+    ],
+    resultsTitle: "Hol tartunk",
+    results: [
+      "A weboldal él, a szoftver 2026 novembere óta éles üzemben van.",
+      "Hónapról hónapra haladunk, minden hónap elején írásban rögzített célokkal.",
+    ],
+    metaDescription: "Tivati jachtbérlő és -kezelő cég: új weboldal és egyedi kezelőszoftver, a jacht kezelésbe vételétől a tulajdonos havi jelentéséig.",
+  },
+  {
+    slug: "concierge-company-switzerland",
+    sector: "Concierge és ingatlangondozás",
+    location: "Svájc",
+    title: "Egy svájci concierge-cég",
+    metaTitle: "Concierge szoftver Svájcban: esettanulmány | NateSystem",
+    anonymous: true,
+    subtitle: "Családi concierge-vállalkozás, amely faházakat és társasházakat gondoz egy hegyi üdülőhelyen: szoftver az irodának, alkalmazás a csapatnak, a hókotrási körtől a számláig.",
+    mock: { kind: "browser", src: "/showcase/concierge-en.jpg", alt: "Concierge: a kezelendő kérések, demó", caption: "Demó · fiktív adatok", host: "app.demeures-cimes.demo", ratio: "1440 / 820" },
+    metrics: [],
+    problemTitle: "A kiindulópont",
+    problem: [
+      "Családi concierge- és ingatlangondozó vállalkozás egy svájci hegyi üdülőhelyen: faházak, társasházak, kertek, hóeltakarítás. Kis csapat a terepen, az alapító az irodában.",
+      "A feladatokat, a beosztást, a kulcsokat és a számlákat külön fájlokban követték. Az alapító a szakmájára szabott eszközt akart, és nem akart többé maga foglalkozni az informatikával.",
+    ],
+    solutionTitle: "Amit építettünk",
+    solution: [
+      "Szoftver az irodának. Minden épületnek és ingatlannak megvan a címe és a fizetője, az ismétlődő feladatoknak a ritmusa, és a beosztás két héttel előre elkészül.",
+      "Svájci számlázás, az ő módján: a saját számlaszámai, QR-számla, 5 centes kerekítés. A hónap végén minden, ami az átalánydíjon kívül esik, számlává áll össze, kettős számlázás veszélye nélkül.",
+      "Alkalmazás minden munkatárs telefonján: a napi munka, a helyszínre érkezés, fotók, hóeltakarítási menetek. Hálózat nélkül is működik, és visszatéréskor szinkronizál; az iroda egy percen belül mindent lát.",
+      "A mindennapok többi része ugyanabban az eszközben van: egy kattintással indított hókotrási kör, a kulcsok története, szabadságkérések, látogatási jelentés helyszínenként.",
+    ],
+    resultsTitle: "Hol tartunk",
+    results: [
+      "2026 novembere óta éles üzemben. Az alapító az irodából és a telefonjáról is használja, és az alkalmazásból indította a szezon első hókotrási körét.",
+      "A forráskód és az adatok az övéi: ez a szerződésben áll.",
+    ],
+    metaDescription: "Családi concierge-vállalkozás Svájcban: egyedi irodai szoftver és terepi alkalmazás, a beosztástól és a hókotrástól a svájci QR-számláig.",
   },
 ]
 

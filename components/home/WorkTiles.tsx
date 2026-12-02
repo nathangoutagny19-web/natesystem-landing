@@ -54,7 +54,7 @@ const TILES: Tile[] = [
       en: 'Nine spreadsheets replaced by one tool. 40 hours a month given back to the team.',
       hu: 'Kilenc táblázat helyett egyetlen eszköz. Havi 40 óra visszaadva a csapatnak.',
     },
-    href: '/case-studies',
+    href: '/case-studies/institut-des-chartreux',
     photo: '/realisations/chartreux-terrasse.webp',
     pos: 'center 18%',
   },
@@ -78,9 +78,34 @@ const TILES: Tile[] = [
       en: 'A tool built on their own specification, so students prospect with a real tool.',
       hu: 'A saját követelményeikre épített eszköz, hogy a hallgatók valódi eszközzel dolgozzanak.',
     },
-    href: '/case-studies',
+    href: '/case-studies/iut-saint-etienne',
     photo: '/realisations/iut-temoignage-poster.jpg',
     pos: 'left center',
+  },
+  /* Les deux cas anonymes (02/12/2026) : clients réels, en production depuis
+     novembre 2026, présentés sans nom. Pas de photo (aucune image client) :
+     le dessin au trait du secteur, comme sur les pages secteur. */
+  {
+    key: 'yachting-tivat',
+    label: { fr: 'Charter et gestion de yachts · Tivat', en: 'Yacht charter & management · Tivat', hu: 'Jachtbérlés és -kezelés · Tivat' },
+    line: {
+      fr: 'Chaque bateau suivi dans un seul logiciel, de son entrée en gestion au rapport du propriétaire.',
+      en: 'Every yacht followed in one piece of software, from coming into management to the owner’s report.',
+      hu: 'Minden jacht egyetlen szoftverben, a kezelésbe vételtől a tulajdonos jelentéséig.',
+    },
+    href: '/case-studies/yacht-management-company-tivat',
+    glyph: 0,
+  },
+  {
+    key: 'conciergerie-suisse',
+    label: { fr: 'Conciergerie · Suisse', en: 'Concierge company · Switzerland', hu: 'Concierge-cég · Svájc' },
+    line: {
+      fr: 'Le bureau et l’équipe sur le même outil, de la tournée de neige à la facture.',
+      en: 'The office and the team on the same tool, from the snow round to the invoice.',
+      hu: 'Az iroda és a csapat ugyanazon az eszközön, a hókotrási körtől a számláig.',
+    },
+    href: '/case-studies/concierge-company-switzerland',
+    glyph: 2,
   },
 ]
 
@@ -147,7 +172,7 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
           display: flex; align-items: center; justify-content: center;
           background: #0e0e12; color: #f0f0f2;
         }
-        .wt-glyph { transform: scale(1.6); color: #f0f0f2; }
+        .wt-glyph { transform: scale(3.2); color: #f0f0f2; }
         .wt-glyph :global(.glyph) { color: #f0f0f2; margin-bottom: 0; }
         .wt-label {
           margin-top: 20px; font-size: 10.5px; letter-spacing: 1.8px; text-transform: uppercase;
@@ -160,6 +185,7 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
           .wt-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
           .wt-grid-all { margin-top: 0; }
           .wt-line { font-size: 19px; }
+          .wt-glyph { transform: scale(2.4); }
         }
       `}</style>
     </section>

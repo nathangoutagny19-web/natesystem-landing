@@ -27,6 +27,7 @@ export function caseStudyMetadata(slug: string, lang: Lang): Metadata {
   /* Le premier titre qui tient dans les 60 caractères que Google affiche (19/11/2026). */
   const label = lang === 'en' ? 'case study' : lang === 'hu' ? 'esettanulmány' : 'étude de cas'
   const title =
+    study.metaTitle ??
     [
       `${study.title}, ${study.sector}, ${study.location} | NateSystem`,
       `${study.title}, ${study.location}, ${label} | NateSystem`,
@@ -74,7 +75,7 @@ export function CaseStudyRoute({ slug, lang }: { slug: string; lang: Lang }) {
         isPartOf: { '@id': `${BASE}/#organization` },
         mainEntityOfPage: `${root}/case-studies/${study.slug}`,
         // Review seulement si un vrai témoignage nominatif existe (règle d'or)
-        ...(study.quote
+        ...(study.quote && !study.quoteUnnamed
           ? {
               review: {
                 '@type': 'Review',

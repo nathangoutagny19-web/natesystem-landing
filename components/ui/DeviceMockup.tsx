@@ -20,6 +20,7 @@ export default function DeviceMockup({
   host,
   ratio,
   priority = false,
+  tone = 'dark',
 }: {
   kind: 'browser' | 'phone'
   src: string
@@ -30,6 +31,8 @@ export default function DeviceMockup({
   /** Largeur / hauteur de la capture, par exemple '1440 / 820'. */
   ratio: string
   priority?: boolean
+  /** Le fond sous la maquette : nuit (pages secteur et services) ou clair (pages de cas). */
+  tone?: 'dark' | 'light'
 }) {
   return (
     <figure className="dm">
@@ -52,7 +55,7 @@ export default function DeviceMockup({
           </div>
         </div>
       )}
-      {caption && <figcaption className="font-sans dm-cap">{caption}</figcaption>}
+      {caption && <figcaption className={`font-sans dm-cap${tone === 'light' ? ' dm-cap-light' : ''}`}>{caption}</figcaption>}
 
       <style jsx>{`
         .dm { margin: 0; display: flex; flex-direction: column; align-items: center; }
@@ -73,6 +76,7 @@ export default function DeviceMockup({
         }
         .dm-phone-screen { position: relative; width: 100%; border-radius: 36px; overflow: hidden; background: #f4f3ef; }
         .dm-cap { margin-top: 18px; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(240, 240, 242, 0.5); text-align: center; }
+        .dm-cap-light { color: var(--text-muted); }
       `}</style>
     </figure>
   )
