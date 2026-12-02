@@ -46,8 +46,10 @@ export const APPS: Pillar = {
     kind: 'phone',
     src: { fr: '/showcase/app-team-fr.jpg', en: '/showcase/app-team-en.jpg' },
     alt: { fr: 'Application mobile : le tableau de bord du jour, démo', en: 'Mobile app: today’s dashboard, demo' },
-    caption: { fr: 'Démo · données fictives', en: 'Demo · sample data' },
+    caption: { fr: 'Démo interactive · données fictives', en: 'Interactive demo · sample data' },
     ratio: '390 / 760',
+    /* Nathan, 02/12/2026 : « que les visiteurs puissent jouer avec l'application ». */
+    live: true,
   },
   path: { fr: '/application-web-sur-mesure', en: '/en/app-development' },
   meta: {

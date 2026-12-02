@@ -1,5 +1,6 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { useState } from 'react'
 import Link from 'next/link'
 import Nav from '@/components/layout/Nav'
@@ -16,6 +17,9 @@ import { localizedHref } from '@/lib/routes'
 import { AUDIT_LINK, SITE_URL } from '@/lib/constants'
 import type { Pillar } from '@/lib/pillars'
 import { GUIDES } from '@/lib/guides'
+
+/* La démo jouable n'est chargée que par la page qui l'affiche (rendue côté serveur quand même). */
+const LivePhoneDemo = dynamic(() => import('@/components/demo/LivePhoneDemo'))
 
 /**
  * LE GABARIT DES PAGES PILIERS PAR MÉTIER (stratégie SEO du 19 novembre 2026).
@@ -89,7 +93,10 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
             </div>
           </FadeUp>
           <FadeUp delay={0.1}>
-            {pillar.mock ? (
+            {pillar.mock?.live ? (
+              /* La démo jouable (02/12/2026) : une vraie petite appli, rendue côté serveur. */
+              <LivePhoneDemo lang={fr ? 'fr' : 'en'} caption={t(pillar.mock.caption)} />
+            ) : pillar.mock ? (
               /* Pages « Services » : le travail montré en maquette (01/12/2026). */
               <DeviceMockup
                 kind={pillar.mock.kind}
