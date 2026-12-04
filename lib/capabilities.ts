@@ -674,10 +674,10 @@ export const VIZ3D: Pillar = {
       },
     },
     {
-      title: { fr: 'Jour et nuit, pièce par pièce', en: 'Day and night, room by room' },
+      title: { fr: 'La visite à 360°, porte après porte', en: 'A 360° walk-through, door by door' },
       text: {
-        fr: 'La façade de jour et de nuit, la coupe 3D de l’appartement, puis chaque pièce en plein écran.',
-        en: 'The facade by day and by night, a 3D cutaway of the apartment, then each room full screen.',
+        fr: 'La façade de jour et de nuit, la coupe 3D de l’appartement, puis chaque pièce à 360° : on regarde autour de soi et on passe d’une pièce à l’autre par les portes.',
+        en: 'The facade by day and by night, a 3D cutaway of the apartment, then each room in 360°: look around, and walk from room to room through the doors.',
       },
     },
     {
