@@ -12,8 +12,9 @@ import { useEffect, useState } from 'react'
  * (~/Projects/Prototypes/vela-residences), exportée en fichiers statiques dans
  * public/demo/vela/ : elle ne pèse rien sur cette page tant qu'on n'y arrive pas.
  *
- * Ordinateur : la démo jouable dans un cadre de navigateur (iframe, chargée
- * paresseusement). Téléphone : la façade et un bouton qui ouvre la démo en
+ * Ordinateur : la démo jouable, directement dans un cadre arrondi (iframe,
+ * chargée paresseusement). Plus de fausse barre de navigateur au-dessus :
+ * Nathan, 4 décembre, « c'est quoi ce truc noir en haut, non surtout pas ». Téléphone : la façade et un bouton qui ouvre la démo en
  * plein écran, parce qu'un site dans un cadre de 350 px ne se joue pas.
  * Programme fictif, images générées par IA : la légende le dit.
  */
@@ -32,12 +33,6 @@ export default function VelaEmbed({ lang, caption }: { lang: 'fr' | 'en'; captio
   return (
     <figure className="ve">
       <div className="ve-frame">
-        <div className="ve-bar" aria-hidden="true">
-          <span className="ve-dot" />
-          <span className="ve-dot" />
-          <span className="ve-dot" />
-          <span className="font-sans ve-host">Vela Residences</span>
-        </div>
         <div className="ve-screen">
           {wide ? (
             <iframe
@@ -72,14 +67,8 @@ export default function VelaEmbed({ lang, caption }: { lang: 'fr' | 'en'; captio
       <style jsx>{`
         .ve { margin: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
         .ve-frame {
-          width: 100%; border-radius: 14px; overflow: hidden; background: #1b1b21;
+          width: 100%; border-radius: 14px; overflow: hidden; background: #0e1220;
           box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 60px 110px -50px rgba(0, 0, 0, 0.85), 0 0 140px -50px rgba(230, 57, 70, 0.25);
-        }
-        .ve-bar { display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-        .ve-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
-        .ve-host {
-          margin: 0 auto; transform: translateX(-24px); padding: 3px 14px; border-radius: 999px;
-          background: rgba(255, 255, 255, 0.06); font-size: 11px; letter-spacing: 0.3px; color: rgba(240, 240, 242, 0.6);
         }
         .ve-screen { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #0e1220; }
         .ve-screen :global(.ve-iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
