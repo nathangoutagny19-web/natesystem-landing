@@ -676,8 +676,8 @@ export const VIZ3D: Pillar = {
     {
       title: { fr: 'On entre par le balcon, on visite par les portes', en: 'Fly in by the balcony, walk through the doors' },
       text: {
-        fr: 'Un clic sur un étage, et la caméra vole jusqu’au balcon puis entre dans le salon. Chaque pièce s’affiche en plein écran, et on passe de l’une à l’autre par les portes, en vidéo.',
-        en: 'Click a floor and the camera flies to the balcony, then into the living room. Each room fills the screen, and you walk from one to the next through the doors, on video.',
+        fr: 'Un clic sur un étage, et la caméra s’approche de cet étage, passe le balcon et entre dans le salon. Dans chaque pièce, on fait glisser l’image pour regarder à gauche et à droite, et on passe à la suivante par les portes, en vidéo.',
+        en: 'Click a floor and the camera closes in on it, crosses the balcony and enters the living room. In each room you drag to look left and right, and you walk to the next one through the doors, on video.',
       },
     },
     {

@@ -718,8 +718,8 @@ export const DEVELOPERS: Pillar = {
     {
       title: { fr: 'De l’étage à la pièce', en: 'From floor to room' },
       text: {
-        fr: 'La coupe 3D de l’appartement, puis chaque pièce en plein écran, et on passe de l’une à l’autre par les portes.',
-        en: 'A 3D cutaway of the apartment, then each room full screen, and you walk from one to the next through the doors.',
+        fr: 'La coupe 3D de l’appartement, puis chaque pièce en plein écran : on regarde autour de soi en faisant glisser l’image, et on passe de l’une à l’autre par les portes.',
+        en: 'A 3D cutaway of the apartment, then each room full screen: you drag to look around, and you walk from one to the next through the doors.',
       },
     },
     {
