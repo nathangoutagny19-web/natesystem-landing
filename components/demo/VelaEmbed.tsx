@@ -45,8 +45,8 @@ export default function VelaEmbed({ lang, caption }: { lang: 'fr' | 'en'; captio
           ) : (
             <a href="/demo/vela/" className="ve-poster">
               <Image
-                src="/demo/vela/img/vela-facade.jpg"
-                alt={fr ? 'Vela Residences, une tour fictive sur la baie de Tivat, au coucher du soleil' : 'Vela Residences, a fictional tower on the Bay of Tivat at sunset'}
+                src="/demo/vela/img/day/vela-tower-day.jpg"
+                alt={fr ? 'Vela Residences, une tour fictive sur la baie de Tivat, en plein jour' : 'Vela Residences, a fictional tower on the Bay of Tivat, in daylight'}
                 fill
                 sizes="92vw"
                 style={{ objectFit: 'cover', objectPosition: 'center' }}
