@@ -674,10 +674,10 @@ export const VIZ3D: Pillar = {
       },
     },
     {
-      title: { fr: 'La visite à 360°, porte après porte', en: 'A 360° walk-through, door by door' },
+      title: { fr: 'On entre par le balcon, on visite par les portes', en: 'Fly in by the balcony, walk through the doors' },
       text: {
-        fr: 'La façade de jour et de nuit, la coupe 3D de l’appartement, puis chaque pièce à 360° : on regarde autour de soi et on passe d’une pièce à l’autre par les portes.',
-        en: 'The facade by day and by night, a 3D cutaway of the apartment, then each room in 360°: look around, and walk from room to room through the doors.',
+        fr: 'Un clic sur un étage, et la caméra vole jusqu’au balcon puis entre dans le salon. Chaque pièce s’affiche en plein écran, et on passe de l’une à l’autre par les portes, en vidéo.',
+        en: 'Click a floor and the camera flies to the balcony, then into the living room. Each room fills the screen, and you walk from one to the next through the doors, on video.',
       },
     },
     {
