@@ -48,7 +48,7 @@ export type Pillar = {
    *  01/12/2026). Une démo porte toujours la légende « données fictives ». */
   /** `live` : le téléphone devient la démo jouable (components/demo/LivePhoneDemo.tsx, 02/12/2026). */
   mock?: { kind: 'browser' | 'phone'; src: L; alt: L; caption: L; host?: string; ratio: string; live?: boolean }
-  /** La démo 3D jouable, en pleine largeur sous le titre (components/demo/Live3DDemo.tsx, 04/12/2026). */
+  /** La démo 3D jouable, en pleine largeur sous le titre (components/demo/VelaEmbed.tsx, la démo Vela Residences, 04/12/2026). */
   scene3d?: { caption: L }
 }
 
@@ -643,7 +643,7 @@ export const HOTELS: Pillar = {
 export const DEVELOPERS: Pillar = {
   key: 'promoteurs',
   glyph: 12,
-  scene3d: { caption: { fr: 'Démo interactive · programme fictif', en: 'Interactive demo · fictional development' } },
+  scene3d: { caption: { fr: 'Démo interactive · programme fictif, images générées par IA', en: 'Interactive demo · fictional development, AI-generated imagery' } },
   path: { fr: '/logiciel-promoteur-immobilier', en: '/en/real-estate-developer-software' },
   meta: {
     title: {
@@ -662,8 +662,8 @@ export const DEVELOPERS: Pillar = {
     en: ['Your development in 3D, ', 'before the first stone is laid.'],
   },
   sub: {
-    fr: 'Une maquette 3D interactive de votre résidence : l’acheteur tourne autour, choisit son appartement, voit la vue et ce qui reste disponible. Sur votre site, en salle de vente et sur téléphone. Codée à Tivat, et le code vous appartient.',
-    en: 'An interactive 3D model of your residence: buyers turn around it, pick their apartment, see the view and what is still available. On your website, in the sales gallery and on phones. Coded in Tivat, and you own the code.',
+    fr: 'Vos rendus, devenus interactifs : l’acheteur survole un étage, entre dans l’appartement, visite chaque pièce et voit ce qui reste disponible. Sur votre site, en salle de vente et sur téléphone. Codé à Tivat, et le code vous appartient.',
+    en: 'Your renders, made interactive: buyers hover a floor, step into the apartment, walk through each room and see what is still available. On your website, in the sales gallery and on phones. Coded in Tivat, and you own the code.',
   },
   whoTitle: {
     fr: ['Pour ceux qui vendent ', 'un programme sur plan.'],
@@ -702,10 +702,10 @@ export const DEVELOPERS: Pillar = {
   },
   builds: [
     {
-      title: { fr: 'La résidence en 3D', en: 'The residence in 3D' },
+      title: { fr: 'La façade qui s’éclaire', en: 'A facade that lights up' },
       text: {
-        fr: 'Les bâtiments, le terrain, la mer et les montagnes, modélisés à partir de vos plans. On tourne autour et on zoome, sur ordinateur comme sur téléphone.',
-        en: 'The buildings, terrain, sea and mountains, modelled from your plans. Turn around it and zoom in, on desktop and on phones.',
+        fr: 'Sur le rendu de votre résidence, chaque étage s’éclaire au passage de la souris ou du doigt, avec ses lots, leur statut et leur prix.',
+        en: 'On the render of your residence, each floor lights up under the cursor or a finger, with its units, their status and their price.',
       },
     },
     {
@@ -716,17 +716,17 @@ export const DEVELOPERS: Pillar = {
       },
     },
     {
-      title: { fr: 'La vue et la lumière', en: 'View and light' },
+      title: { fr: 'De l’étage à la pièce', en: 'From floor to room' },
       text: {
-        fr: 'La vue depuis la terrasse de chaque lot, et le soleil du matin au soir.',
-        en: 'The view from each unit’s terrace, and the sun from morning to evening.',
+        fr: 'La coupe 3D de l’appartement, puis chaque pièce en plein écran, de jour comme de nuit.',
+        en: 'A 3D cutaway of the apartment, then each room full screen, by day and by night.',
       },
     },
     {
       title: { fr: 'Les disponibilités en direct', en: 'Live availability' },
       text: {
-        fr: 'Disponible, réservé, vendu : votre équipe met à jour un seul endroit, et la maquette suit.',
-        en: 'Available, reserved, sold: your team updates one place, and the model follows.',
+        fr: 'Disponible, réservé, vendu : votre équipe met à jour un seul endroit, et la façade suit.',
+        en: 'Available, reserved, sold: your team updates one place, and the facade follows.',
       },
     },
     {
@@ -746,19 +746,19 @@ export const DEVELOPERS: Pillar = {
   ],
   compare: {
     title: {
-      fr: ['Plans et images, ', 'ou maquette 3D ?'],
-      en: ['Plans and images, ', 'or a 3D model?'],
+      fr: ['Des images à regarder, ', 'ou à explorer ?'],
+      en: ['Images to look at, ', 'or to explore?'],
     },
     marketLabel: { fr: 'Plans, images et films', en: 'Plans, images and films' },
     intro: {
-      fr: 'Des rendus et un film donnent l’ambiance d’un programme, et ils restent utiles. La maquette 3D interactive sert à autre chose : laisser l’acheteur choisir, comparer et voir ce qui est encore libre.',
-      en: 'Renders and a film convey the feel of a development, and they remain useful. An interactive 3D model does something else: it lets buyers choose, compare and see what is still free.',
+      fr: 'Des rendus et un film donnent l’ambiance d’un programme, mais l’acheteur les regarde sans pouvoir choisir. Les mêmes rendus, devenus interactifs, le laissent choisir son étage, comparer les lots et voir ce qui est encore libre.',
+      en: 'Renders and a film convey the feel of a development, but buyers can only look at them. The same renders, made interactive, let them choose a floor, compare units and see what is still free.',
     },
     rows: [
       {
         criterion: { fr: 'Ce que voit l’acheteur', en: 'What buyers see' },
         market: { fr: 'Des images et des plans en PDF', en: 'Images and PDF plans' },
-        custom: { fr: 'La résidence en 3D, lot par lot, avec la vue', en: 'The residence in 3D, unit by unit, with the view' },
+        custom: { fr: 'La résidence étage par étage, puis pièce par pièce', en: 'The residence floor by floor, then room by room' },
       },
       {
         criterion: { fr: 'Les disponibilités', en: 'Availability' },
@@ -773,22 +773,22 @@ export const DEVELOPERS: Pillar = {
     {
       q: { fr: 'Que faut-il pour commencer ?', en: 'What do you need to start?' },
       a: {
-        fr: 'Les plans du programme, et la maquette numérique de l’architecte si elle existe. Le reste se décide ensemble, pendant l’audit.',
-        en: 'The plans of the development, and the architect’s digital model if there is one. The rest is decided together, during the audit.',
+        fr: 'Les rendus et les plans de votre architecte. S’il manque des vues, on en parle pendant l’audit.',
+        en: 'Your architect’s renders and plans. If some views are missing, we talk about it during the audit.',
       },
     },
     {
       q: { fr: 'Ça marche sur téléphone ?', en: 'Does it work on phones?' },
       a: {
-        fr: 'Oui. La maquette tourne dans le navigateur, sur ordinateur, tablette et téléphone, sans rien installer.',
-        en: 'Yes. The model runs in the browser, on desktop, tablet and phone, with nothing to install.',
+        fr: 'Oui. Tout se passe dans le navigateur, sur ordinateur, tablette et téléphone, sans rien installer.',
+        en: 'Yes. Everything runs in the browser, on desktop, tablet and phone, with nothing to install.',
       },
     },
     {
       q: { fr: 'Et les rendus photo-réalistes ?', en: 'What about photoreal renders?' },
       a: {
-        fr: 'Ils restent utiles pour l’ambiance, et on peut les afficher dans l’outil. La maquette interactive, elle, sert à choisir un lot et à voir ce qui reste disponible.',
-        en: 'They remain useful for the mood, and they can be shown inside the tool. The interactive model is for choosing a unit and seeing what is still available.',
+        fr: 'Ils sont la base de l’outil : chaque étage, chaque lot et chaque pièce de vos rendus devient cliquable. La démo ci-dessus utilise des images générées par IA pour un programme fictif.',
+        en: 'They are the base of the tool: every floor, unit and room in your renders becomes clickable. The demo above uses AI-generated images for a fictional development.',
       },
     },
     FAQ_WHERE,

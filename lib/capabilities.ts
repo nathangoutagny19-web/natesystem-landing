@@ -601,7 +601,7 @@ export const WEBSITES: Pillar = {
 export const VIZ3D: Pillar = {
   key: '3d',
   glyph: 11,
-  scene3d: { caption: { fr: 'Démo interactive · programme fictif', en: 'Interactive demo · fictional development' } },
+  scene3d: { caption: { fr: 'Démo interactive · programme fictif, images générées par IA', en: 'Interactive demo · fictional development, AI-generated imagery' } },
   path: { fr: '/visualisation-3d-interactive', en: '/en/interactive-3d-visualization' },
   meta: {
     title: {
@@ -620,16 +620,16 @@ export const VIZ3D: Pillar = {
     en: ['Your project in 3D, ', 'to explore with a fingertip.'],
   },
   sub: {
-    fr: 'Une résidence, un port, un domaine : une maquette 3D qu’on explore dans le navigateur, sur ordinateur, tablette et téléphone. On tourne autour, on touche un élément, on voit sa fiche. Codée à Tivat, et le code vous appartient.',
-    en: 'A residence, a marina, an estate: a 3D model people explore in the browser, on desktop, tablet and phone. Turn around it, tap an element, see its details. Coded in Tivat, and you own the code.',
+    fr: 'Une résidence, un port, un domaine : des rendus 3D qu’on explore dans le navigateur, sur ordinateur, tablette et téléphone. On survole un étage, on ouvre un appartement, on visite chaque pièce. Codé à Tivat, et le code vous appartient.',
+    en: 'A residence, a marina, an estate: 3D renders people explore in the browser, on desktop, tablet and phone. Hover a floor, open an apartment, walk through each room. Coded in Tivat, and you own the code.',
   },
   whoTitle: {
     fr: ['La 3D, ', 'là où elle aide à décider.'],
     en: ['3D, ', 'where it helps people decide.'],
   },
   buildsTitle: {
-    fr: ['Ce qu’on construit, ', 'de la maquette à la mise en ligne.'],
-    en: ['What we build, ', 'from model to launch.'],
+    fr: ['Ce qu’on construit, ', 'des rendus à la mise en ligne.'],
+    en: ['What we build, ', 'from renders to launch.'],
   },
   forWho: [
     {
@@ -655,15 +655,15 @@ export const VIZ3D: Pillar = {
     },
   ],
   pain: {
-    fr: 'Un plan en PDF et quelques images ne répondent pas aux vraies questions : est-ce que le salon voit la mer, qu’est-ce qui reste au troisième étage, où se trouve le parking. Une maquette 3D interactive y répond, et elle se met à jour avec vos données.',
-    en: 'A PDF plan and a few images do not answer the real questions: does the living room see the sea, what is left on the third floor, where is the parking. An interactive 3D model answers them, and it updates with your data.',
+    fr: 'Un plan en PDF et quelques images ne répondent pas aux vraies questions : est-ce que le salon voit la mer, qu’est-ce qui reste au troisième étage, à quoi ressemble la chambre. Des rendus interactifs y répondent, et ils se mettent à jour avec vos données.',
+    en: 'A PDF plan and a few images do not answer the real questions: does the living room see the sea, what is left on the third floor, what does the bedroom look like. Interactive renders answer them, and they update with your data.',
   },
   builds: [
     {
-      title: { fr: 'La maquette 3D', en: 'The 3D model' },
+      title: { fr: 'Vos rendus, interactifs', en: 'Your renders, interactive' },
       text: {
-        fr: 'Le lieu modélisé à partir de vos plans, ou de la maquette numérique de l’architecte quand elle existe : bâtiments, terrain, mer, montagnes.',
-        en: 'The place modelled from your plans, or from the architect’s digital model when there is one: buildings, terrain, sea, mountains.',
+        fr: 'Les rendus de votre architecte deviennent une interface : chaque étage, chaque lot, chaque pièce se touche et ouvre sa fiche.',
+        en: 'Your architect’s renders become an interface: every floor, unit and room can be touched and opens its record.',
       },
     },
     {
@@ -674,10 +674,10 @@ export const VIZ3D: Pillar = {
       },
     },
     {
-      title: { fr: 'La lumière et la vue', en: 'Light and view' },
+      title: { fr: 'Jour et nuit, pièce par pièce', en: 'Day and night, room by room' },
       text: {
-        fr: 'Le soleil du matin au soir, et la vue depuis une terrasse, pour voir le lieu comme on le vivra.',
-        en: 'The sun from morning to evening, and the view from a terrace, to see the place as it will be lived in.',
+        fr: 'La façade de jour et de nuit, la coupe 3D de l’appartement, puis chaque pièce en plein écran.',
+        en: 'The facade by day and by night, a 3D cutaway of the apartment, then each room full screen.',
       },
     },
     {
@@ -697,8 +697,8 @@ export const VIZ3D: Pillar = {
     {
       title: { fr: 'Un site qui reste rapide', en: 'A website that stays fast' },
       text: {
-        fr: 'La 3D se charge quand le visiteur arrive dessus, pas avant. Le reste de la page s’affiche tout de suite.',
-        en: 'The 3D loads when the visitor reaches it, not before. The rest of the page shows straight away.',
+        fr: 'Les images se chargent quand le visiteur arrive dessus, pas avant. Le reste de la page s’affiche tout de suite.',
+        en: 'The images load when the visitor reaches them, not before. The rest of the page shows straight away.',
       },
     },
   ],
@@ -709,8 +709,8 @@ export const VIZ3D: Pillar = {
     },
     marketLabel: { fr: 'Images, PDF et films', en: 'Images, PDFs and films' },
     intro: {
-      fr: 'Des rendus photo-réalistes et un film montrent l’ambiance, et ils ont leur place. La 3D interactive fait autre chose : elle laisse chacun chercher sa réponse, à son rythme.',
-      en: 'Photoreal renders and a film show the atmosphere, and they have their place. Interactive 3D does something else: it lets each person look for their own answer, at their own pace.',
+      fr: 'Des rendus et un film montrent l’ambiance, mais on les regarde sans pouvoir choisir. Les mêmes images, rendues interactives, laissent chacun chercher sa réponse, à son rythme.',
+      en: 'Renders and a film show the atmosphere, but people can only look at them. The same images, made interactive, let each person look for their own answer, at their own pace.',
     },
     rows: [
       {
@@ -721,7 +721,7 @@ export const VIZ3D: Pillar = {
       {
         criterion: { fr: 'Quand une donnée change', en: 'When something changes' },
         market: { fr: 'Il faut refaire l’image ou le film', en: 'The image or the film has to be redone' },
-        custom: { fr: 'La maquette suit vos données', en: 'The model follows your data' },
+        custom: { fr: 'Les images suivent vos données', en: 'The images follow your data' },
       },
       ROW_OWN,
       ROW_BEST(
@@ -734,22 +734,22 @@ export const VIZ3D: Pillar = {
     {
       q: { fr: 'Faut-il installer quelque chose ?', en: 'Does anything need installing?' },
       a: {
-        fr: 'Non. La maquette tourne dans le navigateur, sur ordinateur, tablette et téléphone.',
-        en: 'No. The model runs in the browser, on desktop, tablet and phone.',
+        fr: 'Non. Tout se passe dans le navigateur, sur ordinateur, tablette et téléphone.',
+        en: 'No. Everything runs in the browser, on desktop, tablet and phone.',
       },
     },
     {
-      q: { fr: 'D’où vient la 3D ?', en: 'Where does the 3D come from?' },
+      q: { fr: 'D’où viennent les images ?', en: 'Where do the images come from?' },
       a: {
-        fr: 'De vos plans, ou de la maquette numérique de l’architecte quand elle existe. Une première version tient avec les volumes et l’environnement ; les détails viennent ensuite.',
-        en: 'From your plans, or from the architect’s digital model when there is one. A first version works with the volumes and the surroundings; the details come next.',
+        fr: 'De vos rendus et de vos plans. La démo ci-dessus utilise des images générées par IA, pour un programme fictif.',
+        en: 'From your renders and plans. The demo above uses AI-generated images, for a fictional development.',
       },
     },
     {
       q: { fr: 'Est-ce que ça remplace les rendus photo-réalistes ?', en: 'Does it replace photoreal renders?' },
       a: {
-        fr: 'Non, ça les complète. Les rendus donnent l’ambiance. La maquette interactive sert à choisir, comparer et voir ce qui reste disponible.',
-        en: 'No, it complements them. Renders give the mood. The interactive model is for choosing, comparing and seeing what is still available.',
+        fr: 'Non, ça les met au travail. Les rendus donnent l’ambiance ; une fois interactifs, ils servent aussi à choisir, comparer et voir ce qui reste disponible.',
+        en: 'No, it puts them to work. Renders give the mood; made interactive, they also help people choose, compare and see what is still available.',
       },
     },
     FAQ_OWN,
@@ -824,8 +824,8 @@ export const BUILD_LIST: BuildItem[] = [
     glyph: 11,
     name: { fr: 'Visualisation 3D', en: '3D visualization', hu: '3D vizualizáció' },
     line: {
-      fr: 'Votre projet en 3D interactive : on tourne autour, on touche, on choisit.',
-      en: 'Your project in interactive 3D: turn around it, tap, choose.',
+      fr: 'Vos rendus 3D, interactifs : on survole un étage, on entre, on choisit.',
+      en: 'Your 3D renders, interactive: hover a floor, step in, choose.',
       hu: 'A projektje interaktív 3D-ben: körbejárható, megérinthető, választható.',
     },
     path: VIZ3D.path,

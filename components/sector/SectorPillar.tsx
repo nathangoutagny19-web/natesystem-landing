@@ -20,8 +20,8 @@ import { GUIDES } from '@/lib/guides'
 
 /* La démo jouable n'est chargée que par la page qui l'affiche (rendue côté serveur quand même). */
 const LivePhoneDemo = dynamic(() => import('@/components/demo/LivePhoneDemo'))
-/* La démo 3D : son affiche est dans la page, three.js n'arrive que quand elle approche de l'écran. */
-const Live3DDemo = dynamic(() => import('@/components/demo/Live3DDemo'))
+/* La démo Vela Residences (04/12/2026) : une appli à part, servie sous /demo/vela/, jouable dans un cadre. */
+const VelaEmbed = dynamic(() => import('@/components/demo/VelaEmbed'))
 
 /**
  * LE GABARIT DES PAGES PILIERS PAR MÉTIER (stratégie SEO du 19 novembre 2026).
@@ -120,7 +120,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
         </div>
         {pillar.scene3d && (
           <div className="sp-3d">
-            <Live3DDemo lang={fr ? 'fr' : 'en'} caption={t(pillar.scene3d.caption)} />
+            <VelaEmbed lang={fr ? 'fr' : 'en'} caption={t(pillar.scene3d.caption)} />
           </div>
         )}
       </section>
