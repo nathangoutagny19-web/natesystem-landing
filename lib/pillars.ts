@@ -36,12 +36,20 @@ export type Pillar = {
   forWho: { title: L; text: L }[]
   pain: L
   builds: { title: L; text: L }[]
-  compare: { intro: L; rows: { criterion: L; market: L; custom: L }[] }
+  compare: {
+    intro: L
+    rows: { criterion: L; market: L; custom: L }[]
+    /** Pour les pages 3D (04/12/2026) : le titre et la colonne d'en face ne sont pas « logiciel du marché ». */
+    title?: { fr: [string, string]; en: [string, string] }
+    marketLabel?: L
+  }
   faq: { q: L; a: L }[]
   /** Une maquette à la place du dessin, en haut de page (pages « Services »,
    *  01/12/2026). Une démo porte toujours la légende « données fictives ». */
   /** `live` : le téléphone devient la démo jouable (components/demo/LivePhoneDemo.tsx, 02/12/2026). */
   mock?: { kind: 'browser' | 'phone'; src: L; alt: L; caption: L; host?: string; ratio: string; live?: boolean }
+  /** La démo 3D jouable, en pleine largeur sous le titre (components/demo/Live3DDemo.tsx, 04/12/2026). */
+  scene3d?: { caption: L }
 }
 
 export const YACHTING: Pillar = {
@@ -626,7 +634,170 @@ export const HOTELS: Pillar = {
   ],
 }
 
-export const PILLARS: Pillar[] = [YACHTING, CONCIERGE, PROPERTIES, HOTELS]
+/* ——— Promoteurs immobiliers (4 décembre 2026) ———
+   Décision de Nathan : apps 3D interactives pour les promoteurs, Monténégro
+   d'abord (natesystem-os/brain/decisions/2026-12-04-3d-apps-real-estate-developers.md).
+   ⚠︎ Aucun promoteur n'est encore client : la page dit ce qu'on construit pour
+   un programme, sans référence, sans chiffre, sans prix ni délai. La démo
+   du haut de page est un programme fictif (« Résidence Vela »). */
+export const DEVELOPERS: Pillar = {
+  key: 'promoteurs',
+  glyph: 12,
+  scene3d: { caption: { fr: 'Démo interactive · programme fictif', en: 'Interactive demo · fictional development' } },
+  path: { fr: '/logiciel-promoteur-immobilier', en: '/en/real-estate-developer-software' },
+  meta: {
+    title: {
+      fr: 'Maquette 3D interactive pour promoteurs | NateSystem',
+      en: '3D Sales Tools for Real Estate Developers | NateSystem',
+    },
+    description: {
+      fr: 'Votre programme immobilier en 3D interactive : choix du lot, vue, disponibilités en direct, demandes de visite. Pour les promoteurs au Monténégro.',
+      en: 'Your development in interactive 3D: unit selection, views, live availability, viewing requests. For real estate developers in Montenegro.',
+    },
+  },
+  serviceType: { fr: 'Outil de vente 3D pour promoteurs immobiliers', en: '3D sales software for real estate developers' },
+  label: { fr: 'Promoteurs immobiliers · Monténégro', en: 'Real estate developers · Montenegro' },
+  h1: {
+    fr: ['Votre programme en 3D, ', 'avant la première pierre.'],
+    en: ['Your development in 3D, ', 'before the first stone is laid.'],
+  },
+  sub: {
+    fr: 'Une maquette 3D interactive de votre résidence : l’acheteur tourne autour, choisit son appartement, voit la vue et ce qui reste disponible. Sur votre site, en salle de vente et sur téléphone. Codée à Tivat, et le code vous appartient.',
+    en: 'An interactive 3D model of your residence: buyers turn around it, pick their apartment, see the view and what is still available. On your website, in the sales gallery and on phones. Coded in Tivat, and you own the code.',
+  },
+  whoTitle: {
+    fr: ['Pour ceux qui vendent ', 'un programme sur plan.'],
+    en: ['For those selling ', 'a development off-plan.'],
+  },
+  buildsTitle: {
+    fr: ['Ce qu’on construit ', 'pour un programme.'],
+    en: ['What we build ', 'for a development.'],
+  },
+  forWho: [
+    {
+      title: { fr: 'Promoteurs', en: 'Developers' },
+      text: {
+        fr: 'Résidences, villas, programmes en bord de mer : montrer le projet avant qu’il existe, et ce qui reste à vendre.',
+        en: 'Residences, villas, seafront developments: show the project before it exists, and what is left to sell.',
+      },
+    },
+    {
+      title: { fr: 'Équipes de vente et agences', en: 'Sales teams and agencies' },
+      text: {
+        fr: 'Un seul outil pour présenter le programme, filtrer les lots et noter les demandes, au bureau comme en visite.',
+        en: 'One tool to present the development, filter units and log enquiries, in the office or on a site visit.',
+      },
+    },
+    {
+      title: { fr: 'Acheteurs à distance', en: 'Remote buyers' },
+      text: {
+        fr: 'Pour les acheteurs qui ne peuvent pas venir : ils explorent la résidence dans leur langue, depuis leur téléphone.',
+        en: 'For buyers who cannot come: they explore the residence in their language, from their phone.',
+      },
+    },
+  ],
+  pain: {
+    fr: 'Sur plan, l’acheteur doit imaginer. Les plans en PDF et quelques images ne disent pas si le salon voit la mer, ni ce qui reste au troisième étage. Et le tableau des disponibilités, envoyé par e-mail, n’est déjà plus à jour.',
+    en: 'Off-plan, buyers have to imagine. PDF plans and a few images do not say whether the living room sees the sea, or what is left on the third floor. And the availability sheet sent by email is already out of date.',
+  },
+  builds: [
+    {
+      title: { fr: 'La résidence en 3D', en: 'The residence in 3D' },
+      text: {
+        fr: 'Les bâtiments, le terrain, la mer et les montagnes, modélisés à partir de vos plans. On tourne autour et on zoome, sur ordinateur comme sur téléphone.',
+        en: 'The buildings, terrain, sea and mountains, modelled from your plans. Turn around it and zoom in, on desktop and on phones.',
+      },
+    },
+    {
+      title: { fr: 'Le choix du lot', en: 'Choosing a unit' },
+      text: {
+        fr: 'Chaque appartement est cliquable : chambres, surface, terrasse, étage, vue, prix. Des filtres pour ne voir que ce qui correspond.',
+        en: 'Every apartment is clickable: bedrooms, area, terrace, floor, view, price. Filters to see only what fits.',
+      },
+    },
+    {
+      title: { fr: 'La vue et la lumière', en: 'View and light' },
+      text: {
+        fr: 'La vue depuis la terrasse de chaque lot, et le soleil du matin au soir.',
+        en: 'The view from each unit’s terrace, and the sun from morning to evening.',
+      },
+    },
+    {
+      title: { fr: 'Les disponibilités en direct', en: 'Live availability' },
+      text: {
+        fr: 'Disponible, réservé, vendu : votre équipe met à jour un seul endroit, et la maquette suit.',
+        en: 'Available, reserved, sold: your team updates one place, and the model follows.',
+      },
+    },
+    {
+      title: { fr: 'Les demandes de visite', en: 'Viewing requests' },
+      text: {
+        fr: 'Une demande arrive avec le lot que l’acheteur regardait, et part à la bonne personne de l’équipe.',
+        en: 'An enquiry arrives with the unit the buyer was looking at, and goes to the right person on the team.',
+      },
+    },
+    {
+      title: { fr: 'Après la vente', en: 'After the sale' },
+      text: {
+        fr: 'Si vous le souhaitez, un espace acquéreur pour suivre l’avancement du chantier, les documents et les échéances.',
+        en: 'If you want one, a buyer space to follow construction progress, documents and the payment schedule.',
+      },
+    },
+  ],
+  compare: {
+    title: {
+      fr: ['Plans et images, ', 'ou maquette 3D ?'],
+      en: ['Plans and images, ', 'or a 3D model?'],
+    },
+    marketLabel: { fr: 'Plans, images et films', en: 'Plans, images and films' },
+    intro: {
+      fr: 'Des rendus et un film donnent l’ambiance d’un programme, et ils restent utiles. La maquette 3D interactive sert à autre chose : laisser l’acheteur choisir, comparer et voir ce qui est encore libre.',
+      en: 'Renders and a film convey the feel of a development, and they remain useful. An interactive 3D model does something else: it lets buyers choose, compare and see what is still free.',
+    },
+    rows: [
+      {
+        criterion: { fr: 'Ce que voit l’acheteur', en: 'What buyers see' },
+        market: { fr: 'Des images et des plans en PDF', en: 'Images and PDF plans' },
+        custom: { fr: 'La résidence en 3D, lot par lot, avec la vue', en: 'The residence in 3D, unit by unit, with the view' },
+      },
+      {
+        criterion: { fr: 'Les disponibilités', en: 'Availability' },
+        market: { fr: 'Un tableau envoyé par e-mail', en: 'A spreadsheet sent by email' },
+        custom: { fr: 'À jour en direct, au même endroit', en: 'Live, in one place' },
+      },
+      ROW_OWN,
+      ROW_CHANGE,
+    ],
+  },
+  faq: [
+    {
+      q: { fr: 'Que faut-il pour commencer ?', en: 'What do you need to start?' },
+      a: {
+        fr: 'Les plans du programme, et la maquette numérique de l’architecte si elle existe. Le reste se décide ensemble, pendant l’audit.',
+        en: 'The plans of the development, and the architect’s digital model if there is one. The rest is decided together, during the audit.',
+      },
+    },
+    {
+      q: { fr: 'Ça marche sur téléphone ?', en: 'Does it work on phones?' },
+      a: {
+        fr: 'Oui. La maquette tourne dans le navigateur, sur ordinateur, tablette et téléphone, sans rien installer.',
+        en: 'Yes. The model runs in the browser, on desktop, tablet and phone, with nothing to install.',
+      },
+    },
+    {
+      q: { fr: 'Et les rendus photo-réalistes ?', en: 'What about photoreal renders?' },
+      a: {
+        fr: 'Ils restent utiles pour l’ambiance, et on peut les afficher dans l’outil. La maquette interactive, elle, sert à choisir un lot et à voir ce qui reste disponible.',
+        en: 'They remain useful for the mood, and they can be shown inside the tool. The interactive model is for choosing a unit and seeing what is still available.',
+      },
+    },
+    FAQ_WHERE,
+    FAQ_OWN,
+    FAQ_START,
+  ],
+}
+
+export const PILLARS: Pillar[] = [YACHTING, CONCIERGE, PROPERTIES, HOTELS, DEVELOPERS]
 
 /** Les paires français ↔ anglais, pour le drapeau de langue et le sitemap. */
 export const PILLAR_PAIRS: { fr: string; en: string }[] = PILLARS.map((p) => p.path)

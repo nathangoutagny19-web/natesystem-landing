@@ -13,7 +13,7 @@ import { localizedHref } from '@/lib/routes'
  *
  * `glyph` : le petit dessin du métier (components/home/SectorGlyph.tsx).
  */
-export type SectorSlug = 'hotels' | 'conciergerie' | 'proprietes' | 'yachting'
+export type SectorSlug = 'hotels' | 'conciergerie' | 'proprietes' | 'yachting' | 'promoteurs'
 
 export type SectorInfo = {
   slug: SectorSlug
@@ -64,6 +64,19 @@ export const SECTOR_LIST: SectorInfo[] = [
       hu: 'Árajánlatok, kiadások és tulajdonosi kimutatások, hajóról hajóra.',
     },
   },
+  /* Cinquième secteur, 4 décembre 2026 (Nathan : apps 3D pour les promoteurs,
+     Monténégro d'abord). Contredit « quatre secteurs » du 14/11 : signalé dans
+     natesystem-os/brain/decisions/2026-12-04-3d-apps-real-estate-developers.md. */
+  {
+    slug: 'promoteurs',
+    glyph: 12,
+    name: { fr: 'Promoteurs immobiliers', en: 'Real estate developers', hu: 'Ingatlanfejlesztők' },
+    line: {
+      fr: 'Le programme en 3D interactive : on choisit son lot, on voit la vue et ce qui reste.',
+      en: 'The development in interactive 3D: pick a unit, see the view and what is left.',
+      hu: 'A projekt interaktív 3D-ben: lakásválasztás, kilátás, és ami még szabad.',
+    },
+  },
 ]
 
 /** Le lien vers le détail d'un secteur, sur la page Services. */
@@ -79,6 +92,7 @@ const PILLAR_HREF: Partial<Record<SectorSlug, { fr: string; en: string }>> = {
   conciergerie: { fr: '/logiciel-conciergerie-de-luxe', en: '/en/luxury-concierge-software' },
   proprietes: { fr: '/logiciel-gestion-villas-de-luxe', en: '/en/luxury-villa-management-software' },
   hotels: { fr: '/logiciel-hotel-de-luxe-sur-mesure', en: '/en/luxury-hotel-software' },
+  promoteurs: { fr: '/logiciel-promoteur-immobilier', en: '/en/real-estate-developer-software' },
 }
 
 export function sectorHref(slug: SectorSlug, lang: Lang): string {

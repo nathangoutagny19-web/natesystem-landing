@@ -590,8 +590,176 @@ export const WEBSITES: Pillar = {
   ],
 }
 
+/* ——— Visualisation 3D interactive (4 décembre 2026) ———
+   Décision de Nathan : apps 3D interactives, pas de rendus ni de films
+   (natesystem-os/brain/decisions/2026-12-04-3d-apps-real-estate-developers.md).
+   Ce qui est réellement livré en 3D : le port de Tivat en 3D dans une appli
+   en production (yachting, novembre 2026 : vue du ciel, navigation, un bateau
+   touché ouvre sa fiche), le relief d'une baie en 3D dans un prototype. Rien
+   n'a encore été livré à un promoteur : la page décrit ce qu'on construit,
+   sans référence ni chiffre. La démo du haut de page est fictive. */
+export const VIZ3D: Pillar = {
+  key: '3d',
+  glyph: 11,
+  scene3d: { caption: { fr: 'Démo interactive · programme fictif', en: 'Interactive demo · fictional development' } },
+  path: { fr: '/visualisation-3d-interactive', en: '/en/interactive-3d-visualization' },
+  meta: {
+    title: {
+      fr: 'Visualisation 3D interactive sur mesure | NateSystem',
+      en: 'Interactive 3D Apps & Visualization Studio | NateSystem',
+    },
+    description: {
+      fr: 'Applications 3D interactives : un programme immobilier, un port ou un domaine en 3D dans le navigateur, sur ordinateur et téléphone. Studio à Tivat.',
+      en: 'Interactive 3D apps: a development, a marina or an estate in 3D in the browser, on desktop and mobile. A custom development studio in Tivat, Montenegro.',
+    },
+  },
+  serviceType: { fr: 'Développement d’applications 3D interactives', en: 'Interactive 3D app development' },
+  label: { fr: 'Visualisation 3D · Navigateur · Téléphone', en: '3D visualization · Browser · Mobile' },
+  h1: {
+    fr: ['Votre projet en 3D, ', 'à explorer du bout du doigt.'],
+    en: ['Your project in 3D, ', 'to explore with a fingertip.'],
+  },
+  sub: {
+    fr: 'Une résidence, un port, un domaine : une maquette 3D qu’on explore dans le navigateur, sur ordinateur, tablette et téléphone. On tourne autour, on touche un élément, on voit sa fiche. Codée à Tivat, et le code vous appartient.',
+    en: 'A residence, a marina, an estate: a 3D model people explore in the browser, on desktop, tablet and phone. Turn around it, tap an element, see its details. Coded in Tivat, and you own the code.',
+  },
+  whoTitle: {
+    fr: ['La 3D, ', 'là où elle aide à décider.'],
+    en: ['3D, ', 'where it helps people decide.'],
+  },
+  buildsTitle: {
+    fr: ['Ce qu’on construit, ', 'de la maquette à la mise en ligne.'],
+    en: ['What we build, ', 'from model to launch.'],
+  },
+  forWho: [
+    {
+      title: { fr: 'Promoteurs immobiliers', en: 'Real estate developers' },
+      text: {
+        fr: 'Le programme en 3D, lot par lot, avec la vue et ce qui reste à vendre. Pour le site, la salle de vente et les acheteurs à distance.',
+        en: 'The development in 3D, unit by unit, with the view and what is left to sell. For the website, the sales gallery and remote buyers.',
+      },
+    },
+    {
+      title: { fr: 'Ports et marinas', en: 'Ports and marinas' },
+      text: {
+        fr: 'Le port en 3D : les quais, les bateaux et les services à leur place. On touche un bateau, on voit sa fiche.',
+        en: 'The marina in 3D: quays, boats and services in their place. Tap a boat, see its record.',
+      },
+    },
+    {
+      title: { fr: 'Domaines et resorts', en: 'Estates and resorts' },
+      text: {
+        fr: 'Villas, hôtels, domaines : le lieu en 3D pour situer chaque maison, chaque service, chaque accès.',
+        en: 'Villas, hotels, estates: the place in 3D, to locate every house, every service, every access.',
+      },
+    },
+  ],
+  pain: {
+    fr: 'Un plan en PDF et quelques images ne répondent pas aux vraies questions : est-ce que le salon voit la mer, qu’est-ce qui reste au troisième étage, où se trouve le parking. Une maquette 3D interactive y répond, et elle se met à jour avec vos données.',
+    en: 'A PDF plan and a few images do not answer the real questions: does the living room see the sea, what is left on the third floor, where is the parking. An interactive 3D model answers them, and it updates with your data.',
+  },
+  builds: [
+    {
+      title: { fr: 'La maquette 3D', en: 'The 3D model' },
+      text: {
+        fr: 'Le lieu modélisé à partir de vos plans, ou de la maquette numérique de l’architecte quand elle existe : bâtiments, terrain, mer, montagnes.',
+        en: 'The place modelled from your plans, or from the architect’s digital model when there is one: buildings, terrain, sea, mountains.',
+      },
+    },
+    {
+      title: { fr: 'Toucher pour voir', en: 'Tap to see' },
+      text: {
+        fr: 'Chaque élément est cliquable : un appartement, un bateau, une villa ouvre sa fiche, avec ce qui compte pour vous.',
+        en: 'Every element is clickable: an apartment, a boat, a villa opens its record, with what matters to you.',
+      },
+    },
+    {
+      title: { fr: 'La lumière et la vue', en: 'Light and view' },
+      text: {
+        fr: 'Le soleil du matin au soir, et la vue depuis une terrasse, pour voir le lieu comme on le vivra.',
+        en: 'The sun from morning to evening, and the view from a terrace, to see the place as it will be lived in.',
+      },
+    },
+    {
+      title: { fr: 'Vos données en direct', en: 'Your data, live' },
+      text: {
+        fr: 'Disponibilités, statuts, réservations : reliés à votre logiciel et mis à jour par votre équipe, sans retoucher la 3D.',
+        en: 'Availability, statuses, bookings: connected to your software and updated by your team, without touching the 3D.',
+      },
+    },
+    {
+      title: { fr: 'Partout, sans installation', en: 'Everywhere, nothing to install' },
+      text: {
+        fr: 'Dans le navigateur : sur votre site, sur un écran en salle de vente, sur téléphone. En plusieurs langues.',
+        en: 'In the browser: on your website, on a screen in the sales gallery, on a phone. In several languages.',
+      },
+    },
+    {
+      title: { fr: 'Un site qui reste rapide', en: 'A website that stays fast' },
+      text: {
+        fr: 'La 3D se charge quand le visiteur arrive dessus, pas avant. Le reste de la page s’affiche tout de suite.',
+        en: 'The 3D loads when the visitor reaches it, not before. The rest of the page shows straight away.',
+      },
+    },
+  ],
+  compare: {
+    title: {
+      fr: ['Images et films, ', 'ou 3D interactive ?'],
+      en: ['Images and films, ', 'or interactive 3D?'],
+    },
+    marketLabel: { fr: 'Images, PDF et films', en: 'Images, PDFs and films' },
+    intro: {
+      fr: 'Des rendus photo-réalistes et un film montrent l’ambiance, et ils ont leur place. La 3D interactive fait autre chose : elle laisse chacun chercher sa réponse, à son rythme.',
+      en: 'Photoreal renders and a film show the atmosphere, and they have their place. Interactive 3D does something else: it lets each person look for their own answer, at their own pace.',
+    },
+    rows: [
+      {
+        criterion: { fr: 'Ce que voit le visiteur', en: 'What visitors see' },
+        market: { fr: 'Des vues choisies pour lui', en: 'Views chosen for them' },
+        custom: { fr: 'Le lieu entier, qu’il explore lui-même', en: 'The whole place, explored at their own pace' },
+      },
+      {
+        criterion: { fr: 'Quand une donnée change', en: 'When something changes' },
+        market: { fr: 'Il faut refaire l’image ou le film', en: 'The image or the film has to be redone' },
+        custom: { fr: 'La maquette suit vos données', en: 'The model follows your data' },
+      },
+      ROW_OWN,
+      ROW_BEST(
+        { fr: 'Vous montrez une ambiance', en: 'You are showing a mood' },
+        { fr: 'Le visiteur doit choisir et comparer', en: 'Visitors need to choose and compare' }
+      ),
+    ],
+  },
+  faq: [
+    {
+      q: { fr: 'Faut-il installer quelque chose ?', en: 'Does anything need installing?' },
+      a: {
+        fr: 'Non. La maquette tourne dans le navigateur, sur ordinateur, tablette et téléphone.',
+        en: 'No. The model runs in the browser, on desktop, tablet and phone.',
+      },
+    },
+    {
+      q: { fr: 'D’où vient la 3D ?', en: 'Where does the 3D come from?' },
+      a: {
+        fr: 'De vos plans, ou de la maquette numérique de l’architecte quand elle existe. Une première version tient avec les volumes et l’environnement ; les détails viennent ensuite.',
+        en: 'From your plans, or from the architect’s digital model when there is one. A first version works with the volumes and the surroundings; the details come next.',
+      },
+    },
+    {
+      q: { fr: 'Est-ce que ça remplace les rendus photo-réalistes ?', en: 'Does it replace photoreal renders?' },
+      a: {
+        fr: 'Non, ça les complète. Les rendus donnent l’ambiance. La maquette interactive sert à choisir, comparer et voir ce qui reste disponible.',
+        en: 'No, it complements them. Renders give the mood. The interactive model is for choosing, comparing and seeing what is still available.',
+      },
+    },
+    FAQ_OWN,
+    FAQ_WHO,
+    FAQ_START,
+  ],
+}
+
 /** L'ordre du menu « Ce qu'on construit ». */
-export const CAPABILITIES: Pillar[] = [APPS, PLATFORMS, SOFTWARE, WEBSITES]
+export const CAPABILITIES: Pillar[] = [APPS, PLATFORMS, SOFTWARE, WEBSITES, VIZ3D]
 
 /**
  * Le menu « Ce qu'on construit » (panneau du menu, menu mobile, pied de page).
@@ -650,6 +818,17 @@ export const BUILD_LIST: BuildItem[] = [
       hu: 'Gyorsak, többnyelvűek, összekötve a beérkező kérésekkel.',
     },
     path: WEBSITES.path,
+  },
+  {
+    key: '3d',
+    glyph: 11,
+    name: { fr: 'Visualisation 3D', en: '3D visualization', hu: '3D vizualizáció' },
+    line: {
+      fr: 'Votre projet en 3D interactive : on tourne autour, on touche, on choisit.',
+      en: 'Your project in interactive 3D: turn around it, tap, choose.',
+      hu: 'A projektje interaktív 3D-ben: körbejárható, megérinthető, választható.',
+    },
+    path: VIZ3D.path,
   },
 ]
 

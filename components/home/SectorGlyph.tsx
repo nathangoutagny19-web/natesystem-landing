@@ -167,6 +167,28 @@ export default function SectorGlyph({ index, size = 56, stroke = 1.4 }: { index:
             <rect className="g-light g-light-a" x="15" y="39" width="12" height="5" rx="2.5" />
           </>
         )}
+        {index === 11 && (
+          /* Visualisation 3D (04/12/2026) : le cube en perspective, une face s'allume. */
+          <>
+            <path d="M32 12 L51 22 L51 42 L32 52 L13 42 L13 22 Z" />
+            <path d="M13 22 L32 32 L51 22" />
+            <path d="M32 32 V52" />
+            <path className="g-soft" d="M22.5 27 V47 M41.5 27 V47" />
+            <path className="g-light g-light-a" d="M32 32 L51 22 L51 42 L32 52 Z" />
+          </>
+        )}
+        {index === 12 && (
+          /* Promoteurs immobiliers (04/12/2026) : l'immeuble en terrasses et sa grue, une fenêtre s'allume. */
+          <>
+            <path d="M10 52 H54" />
+            <path d="M16 52 V38 H40 V52" />
+            <path d="M19 38 V30 H37 V38" />
+            <path d="M22 30 V23 H34 V30" />
+            <path className="g-soft" d="M47 52 V14 M41 14 H58 M47 14 L55 20 V26" />
+            <rect className="g-light g-light-a" x="25" y="42" width="5" height="5" rx="0.6" />
+            <rect className="g-light g-light-b" x="27" y="32.5" width="4" height="3.5" rx="0.5" />
+          </>
+        )}
       </svg>
 
       <style jsx>{`

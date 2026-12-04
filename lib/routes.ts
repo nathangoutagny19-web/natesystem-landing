@@ -57,6 +57,8 @@ export const EN_ONLY_ROUTES = [
   '/guides/yacht-charter-apa-tracking', '/guides/owner-statement',
   /* « Ce qu'on construit » (studio, 01/12/2026) : version anglaise. */
   '/app-development', '/platform-development', '/custom-software-development', '/web-design-development',
+  /* La 3D (04/12/2026). */
+  '/interactive-3d-visualization', '/real-estate-developer-software',
 ] as const
 
 /**
@@ -75,6 +77,9 @@ export const PILLAR_ROUTE_PAIRS: { fr: string; en: string }[] = [
   { fr: '/plateforme-sur-mesure', en: '/platform-development' },
   { fr: '/logiciel-gestion-sur-mesure', en: '/custom-software-development' },
   { fr: '/creation-site-internet-sur-mesure', en: '/web-design-development' },
+  /* La 3D (04/12/2026) : le service et le secteur promoteurs. */
+  { fr: '/visualisation-3d-interactive', en: '/interactive-3d-visualization' },
+  { fr: '/logiciel-promoteur-immobilier', en: '/real-estate-developer-software' },
 ]
 
 const EN_ONLY_SET = new Set<string>(EN_ONLY_ROUTES)

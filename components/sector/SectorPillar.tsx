@@ -20,6 +20,8 @@ import { GUIDES } from '@/lib/guides'
 
 /* La démo jouable n'est chargée que par la page qui l'affiche (rendue côté serveur quand même). */
 const LivePhoneDemo = dynamic(() => import('@/components/demo/LivePhoneDemo'))
+/* La démo 3D : son affiche est dans la page, three.js n'arrive que quand elle approche de l'écran. */
+const Live3DDemo = dynamic(() => import('@/components/demo/Live3DDemo'))
 
 /**
  * LE GABARIT DES PAGES PILIERS PAR MÉTIER (stratégie SEO du 19 novembre 2026).
@@ -73,7 +75,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
 
       {/* 1, nuit : le titre et le dessin du métier */}
       <section className="sp-hero v3-night">
-        <div className="sp-hero-inner">
+        <div className={`sp-hero-inner${pillar.scene3d ? ' sp-hero-solo' : ''}`}>
           <FadeUp>
             <div>
               <p className="v3-label">{t(pillar.label)}</p>
@@ -92,6 +94,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
               </div>
             </div>
           </FadeUp>
+          {!pillar.scene3d && (
           <FadeUp delay={0.1}>
             {pillar.mock?.live ? (
               /* La démo jouable (02/12/2026) : une vraie petite appli, rendue côté serveur. */
@@ -113,7 +116,13 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
               </div>
             )}
           </FadeUp>
+          )}
         </div>
+        {pillar.scene3d && (
+          <div className="sp-3d">
+            <Live3DDemo lang={fr ? 'fr' : 'en'} caption={t(pillar.scene3d.caption)} />
+          </div>
+        )}
       </section>
 
       <ClientsBar />
@@ -184,8 +193,8 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
           <FadeUp>
             <span className="v3-label">{fr ? 'Le vrai choix' : 'The real choice'}</span>
             <h2 className="lx-title">
-              {fr ? 'Sur mesure ou ' : 'Custom or '}
-              <span className="accent">{fr ? 'logiciel du marché ?' : 'off-the-shelf?'}</span>
+              {pillar.compare.title ? pillar.compare.title[lang][0] : fr ? 'Sur mesure ou ' : 'Custom or '}
+              <span className="accent">{pillar.compare.title ? pillar.compare.title[lang][1] : fr ? 'logiciel du marché ?' : 'off-the-shelf?'}</span>
             </h2>
             <p className="lx-lead">{t(pillar.compare.intro)}</p>
           </FadeUp>
@@ -193,7 +202,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
             <div className="sp-table" role="table" aria-label={fr ? 'Comparaison' : 'Comparison'}>
               <div className="sp-row sp-row-head" role="row">
                 <span role="columnheader" />
-                <span role="columnheader" className="font-sans">{fr ? 'Logiciel du marché' : 'Off-the-shelf'}</span>
+                <span role="columnheader" className="font-sans">{pillar.compare.marketLabel ? t(pillar.compare.marketLabel) : fr ? 'Logiciel du marché' : 'Off-the-shelf'}</span>
                 <span role="columnheader" className="font-sans sp-col-us">{fr ? 'Sur mesure, avec NateSystem' : 'Custom, with NateSystem'}</span>
               </div>
               {pillar.compare.rows.map((r) => (
@@ -286,6 +295,9 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
           max-width: 1240px; margin: 0 auto;
           display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(40px, 6vw, 88px); align-items: center;
         }
+        .sp-hero-solo { grid-template-columns: minmax(0, 1fr); }
+        .sp-hero-solo .sp-h1 { max-width: 980px; }
+        .sp-3d { position: relative; z-index: 1; max-width: 1240px; margin: clamp(48px, 6vw, 76px) auto 0; }
         .sp-h1 { margin: 26px 0 0; font-weight: 400; color: #f0f0f2; font-size: clamp(40px, 5vw, 72px); line-height: 1.02; letter-spacing: -0.015em; }
         .sp-h1 em { font-style: italic; color: var(--accent); }
         .sp-sub { margin: 30px 0 0; max-width: 560px; font-size: clamp(15.5px, 1.4vw, 17.5px); font-weight: 300; line-height: 1.7; color: rgba(240, 240, 242, 0.68); }
