@@ -93,6 +93,17 @@ const nextConfig = {
         source: '/pour/:slug/',
         destination: '/pour/:slug/index.html',
       },
+      /* La démo Vela Residences (04/12/2026) : une appli exportée en statique
+         dans public/demo/vela/ (~/Projects/Prototypes/vela-residences,
+         STATIC_EXPORT=1). Même raison : chaque page est un index.html. */
+      {
+        source: '/demo/vela/',
+        destination: '/demo/vela/index.html',
+      },
+      {
+        source: '/demo/vela/:path+/',
+        destination: '/demo/vela/:path+/index.html',
+      },
     ]
   },
 }

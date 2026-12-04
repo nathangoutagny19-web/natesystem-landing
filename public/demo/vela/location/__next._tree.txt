@@ -1,0 +1,7 @@
+:HL["/demo/vela/_next/static/media/7b89a4fd5e90ede0-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/vela/_next/static/media/8760c4774489e4ba-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/vela/_next/static/media/e18f83c737786aa7-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/vela/_next/static/css/6656a9d699ed13d1.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"location","h":96,"c":"$Q2"}]]
+0:{"b":"ayH0sDGN0864zereh9EBs","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
