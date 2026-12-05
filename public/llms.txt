@@ -52,6 +52,9 @@ NateSystem was founded and is run by Nathan Goutagny, who designs and codes ever
 - Luxury hotel software: https://www.natesystem.com/en/luxury-hotel-software/
 - Guide, yacht charter APA: https://www.natesystem.com/en/guides/yacht-charter-apa-tracking/
 - Guide, owner statements: https://www.natesystem.com/en/guides/owner-statement/
+- Guide, yacht management software, custom or off-the-shelf: https://www.natesystem.com/en/guides/yacht-management-software-custom-or-off-the-shelf/
+- Guide, luxury concierge software, custom or off-the-shelf: https://www.natesystem.com/en/guides/luxury-concierge-software-custom-or-off-the-shelf/
+- Glossary, yachting, concierge and villa management terms: https://www.natesystem.com/en/guides/yachting-concierge-villa-glossary/
 - Case studies: https://www.natesystem.com/en/case-studies/
 - Case study, Institut des Chartreux (Lyon, nine schools, time tracking): https://www.natesystem.com/en/case-studies/institut-des-chartreux/
 - Case study, Chromosome (Saint-Étienne): https://www.natesystem.com/en/case-studies/chromosome/
@@ -72,6 +75,9 @@ NateSystem est un studio de développement sur mesure basé à Tivat, au Montén
 - Création de site internet sur mesure : https://www.natesystem.com/creation-site-internet-sur-mesure/
 - Visualisation 3D interactive : https://www.natesystem.com/visualisation-3d-interactive/
 - Maquette 3D interactive pour promoteurs immobiliers : https://www.natesystem.com/logiciel-promoteur-immobilier/
+- Guide, logiciel de gestion de yacht, sur mesure ou du marché : https://www.natesystem.com/guides/logiciel-gestion-yacht-sur-mesure-ou-du-marche/
+- Guide, logiciel de conciergerie, sur mesure ou du marché : https://www.natesystem.com/guides/logiciel-conciergerie-sur-mesure-ou-du-marche/
+- Lexique du yachting, de la conciergerie et des villas : https://www.natesystem.com/guides/lexique-yachting-conciergerie-villas/
 - Services : https://www.natesystem.com/services/
 - Réalisations : https://www.natesystem.com/case-studies/
 - À propos : https://www.natesystem.com/a-propos/
