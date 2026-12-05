@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Guides « problèmes » (19/11/2026), avec l'autre langue quand elle existe.
     ...GUIDES.map((g) => ({
       url: `${BASE_URL}${g.path}`,
-      lastModified: g.date,
+      lastModified: g.updated ?? g.date,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
       ...(g.alternate

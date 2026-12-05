@@ -30,7 +30,13 @@ export type Guide = {
   /** La page pilier du métier. */
   pillar: { href: string; label: string }
   faq: { q: string; a: string }[]
+  /** Date de publication (AAAA-MM-JJ). */
   date: string
+  /** Dernière mise à jour, si le guide a été repris depuis : affichée et déclarée en dateModified. */
+  updated?: string
+  /** Un lexique (05/12/2026) : chaque section est un terme (h2) et sa définition
+   *  (premier paragraphe). Données structurées DefinedTermSet en plus. */
+  glossary?: boolean
 }
 
 export const GUIDES: Guide[] = [

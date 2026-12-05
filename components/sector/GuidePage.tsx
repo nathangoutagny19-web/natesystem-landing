@@ -9,6 +9,7 @@ import FadeUp from '@/components/ui/FadeUp'
 import AuditFinal from '@/components/home/AuditFinal'
 import { SITE_URL } from '@/lib/constants'
 import type { Guide } from '@/lib/guides'
+import { updatedLabel } from '@/lib/dates'
 
 /**
  * LE GABARIT DES GUIDES « PROBLÈMES » (stratégie SEO du 19/11/2026).
@@ -20,8 +21,9 @@ export default function GuidePage({ guide }: { guide: Guide }) {
   const fr = guide.lang === 'fr'
   const [open, setOpen] = useState(0)
   const url = `${SITE_URL}${guide.path}/`
+  const modified = guide.updated ?? guide.date
 
-  const jsonLd = [
+  const jsonLd: Record<string, unknown>[] = [
     {
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -29,16 +31,10 @@ export default function GuidePage({ guide }: { guide: Guide }) {
       description: guide.description,
       inLanguage: guide.lang,
       datePublished: guide.date,
-      dateModified: guide.date,
+      dateModified: modified,
       mainEntityOfPage: url,
       author: { '@type': 'Person', '@id': `${SITE_URL}/a-propos#nathan`, name: 'Nathan Goutagny', url: `${SITE_URL}/a-propos/` },
       publisher: { '@id': `${SITE_URL}/#organization` },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      inLanguage: guide.lang,
-      mainEntity: guide.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
     {
       '@context': 'https://schema.org',
@@ -50,6 +46,30 @@ export default function GuidePage({ guide }: { guide: Guide }) {
       ],
     },
   ]
+  if (guide.faq.length) {
+    jsonLd.splice(1, 0, {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      inLanguage: guide.lang,
+      mainEntity: guide.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    })
+  }
+  if (guide.glossary) {
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'DefinedTermSet',
+      '@id': `${url}#terms`,
+      name: guide.h1.join(''),
+      inLanguage: guide.lang,
+      url,
+      hasDefinedTerm: guide.sections.map((s) => ({
+        '@type': 'DefinedTerm',
+        name: s.h2,
+        description: s.paras[0],
+        inDefinedTermSet: `${url}#terms`,
+      })),
+    })
+  }
 
   return (
     <main>
@@ -67,6 +87,8 @@ export default function GuidePage({ guide }: { guide: Guide }) {
             <p className="font-sans gp-answer">{guide.answer}</p>
             <p className="font-sans gp-by">
               {fr ? 'Par Nathan Goutagny, fondateur de NateSystem' : 'By Nathan Goutagny, founder of NateSystem'}
+              {' · '}
+              <time dateTime={modified}>{updatedLabel(modified, fr ? 'fr' : 'en')}</time>
             </p>
           </FadeUp>
         </div>
@@ -100,6 +122,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
             </Link>
           </FadeUp>
 
+          {guide.faq.length > 0 && (
           <section className="gp-faq">
             <h2 className="font-serif gp-h2">{fr ? 'Questions fréquentes' : 'Frequently asked questions'}</h2>
             <ol className="gp-faq-list">
@@ -120,6 +143,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
               })}
             </ol>
           </section>
+          )}
         </div>
       </article>
 
