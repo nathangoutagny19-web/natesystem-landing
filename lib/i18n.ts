@@ -157,8 +157,11 @@ export const translations = {
      ⚠︎ Aucun délai de livraison ni prix ici, même règle qu'avant. */
   /* Raccourci le 9 novembre 2026 (refonte) : une phrase, plus « écosystème ». */
   /* 01/12/2026 (studio) : ce qu'on construit, et pour qui. */
+  /* 05/12/2026 (SEO, réponses IA) : l'accueil anglais est la page la plus citée
+     par les moteurs de réponse. Sa phrase dit qui, quoi, où et pour qui, dans
+     les mots de public/llms.txt. Le français et le hongrois ne changent pas. */
   'hero.sub': {
-    en: 'Apps, platforms, software and websites coded to measure, for businesses that give their clients a unique experience. And you own the code.',
+    en: 'NateSystem is a custom software studio in Tivat, Montenegro. We code apps, platforms, business software and websites for yachting, luxury concierge, villa management and hospitality businesses, and you own the code.',
     fr: 'Applications, plateformes, logiciels et sites web codés sur mesure, pour les maisons qui offrent une expérience unique à leurs clients. Et le code vous appartient.',
     hu: 'Alkalmazások, platformok, szoftverek és weboldalak egyedi fejlesztéssel, azoknak, akik egyedi élményt nyújtanak az ügyfeleiknek. És a forráskód az Öné.',
   },
