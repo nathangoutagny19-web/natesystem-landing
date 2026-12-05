@@ -17,6 +17,7 @@ import { localizedHref } from '@/lib/routes'
 import { AUDIT_LINK, SITE_URL } from '@/lib/constants'
 import type { Pillar } from '@/lib/pillars'
 import { GUIDES } from '@/lib/guides'
+import { updatedLabel } from '@/lib/dates'
 
 /* La démo jouable n'est chargée que par la page qui l'affiche (rendue côté serveur quand même). */
 const LivePhoneDemo = dynamic(() => import('@/components/demo/LivePhoneDemo'))
@@ -42,8 +43,22 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
 
   const jsonLd = [
     {
+      /* La page elle-même : sa réponse directe et sa date de mise à jour (05/12/2026). */
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: t(pillar.meta.title),
+      description: t(pillar.answer),
+      inLanguage: lang,
+      dateModified: pillar.updated,
+      about: { '@id': `${url}#service` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
       '@context': 'https://schema.org',
       '@type': 'Service',
+      '@id': `${url}#service`,
       name: t(pillar.meta.title).replace(' | NateSystem', ''),
       serviceType: t(pillar.serviceType),
       description: t(pillar.meta.description),
@@ -123,6 +138,15 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
             <VelaEmbed lang={fr ? 'fr' : 'en'} caption={t(pillar.scene3d.caption)} />
           </div>
         )}
+        {/* La réponse directe : qui, quoi, où, pour qui (05/12/2026). C'est le
+            passage que reprennent Google et les moteurs de réponse. */}
+        <div className="sp-brief">
+          <p className="v3-label">{fr ? 'En bref' : 'In short'}</p>
+          <p className="font-sans sp-answer">{t(pillar.answer)}</p>
+          <p className="font-mono sp-updated">
+            <time dateTime={pillar.updated}>{updatedLabel(pillar.updated, lang)}</time>
+          </p>
+        </div>
       </section>
 
       <ClientsBar />
@@ -297,6 +321,18 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
         }
         .sp-hero-solo { grid-template-columns: minmax(0, 1fr); }
         .sp-hero-solo .sp-h1 { max-width: 980px; }
+        .sp-brief {
+          position: relative; z-index: 1; max-width: 1240px; margin: clamp(56px, 7vw, 88px) auto 0;
+          padding-top: clamp(28px, 3vw, 36px); border-top: 1px solid rgba(255, 255, 255, 0.1);
+          display: grid; grid-template-columns: minmax(120px, 0.22fr) minmax(0, 1fr); gap: 12px clamp(24px, 4vw, 56px);
+        }
+        .sp-brief .v3-label { margin: 4px 0 0; }
+        .sp-answer { margin: 0; max-width: 820px; font-size: clamp(15.5px, 1.35vw, 17px); font-weight: 300; line-height: 1.75; color: rgba(240, 240, 242, 0.74); }
+        .sp-updated { grid-column: 2; margin: 4px 0 0; font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(240, 240, 242, 0.42); }
+        @media (max-width: 720px) {
+          .sp-brief { grid-template-columns: minmax(0, 1fr); }
+          .sp-updated { grid-column: 1; }
+        }
         .sp-3d { position: relative; z-index: 1; max-width: 1240px; margin: clamp(48px, 6vw, 76px) auto 0; }
         .sp-h1 { margin: 26px 0 0; font-weight: 400; color: #f0f0f2; font-size: clamp(40px, 5vw, 72px); line-height: 1.02; letter-spacing: -0.015em; }
         .sp-h1 em { font-style: italic; color: var(--accent); }

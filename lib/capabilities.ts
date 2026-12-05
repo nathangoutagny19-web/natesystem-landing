@@ -72,6 +72,11 @@ export const APPS: Pillar = {
     fr: 'Une application pour vos clients, vos équipes sur le terrain ou vos partenaires. Elle suit votre façon de travailler au lieu de vous imposer la sienne. Codée à Tivat, et le code vous appartient.',
     en: 'An app for your clients, your field team or your partners. It follows the way you work instead of imposing its own. Coded in Tivat, and you own the code.',
   },
+  answer: {
+    fr: 'Une application sur mesure est construite pour ceux qui l’utilisent, clients, équipe sur le terrain ou partenaires, sur ordinateur et sur téléphone, et elle suit la façon dont l’entreprise travaille déjà. NateSystem conçoit et code des applications sur mesure à Tivat, au Monténégro, avec une spécialité : le yachting, la conciergerie de luxe, la gestion de villas et l’hôtellerie. Le code appartient au client.',
+    en: 'A custom app is built for the people who use it, whether clients, a field team or partners, on desktop and on mobile, and it follows the way the business already works. NateSystem designs and codes custom apps in Tivat, Montenegro, with a speciality in yachting, luxury concierge, villa management and hospitality. The client owns the code.',
+  },
+  updated: '2026-12-05',
   whoTitle: {
     fr: ['Une application ', 'pour chacun de vos publics.'],
     en: ['An app ', 'for each of your audiences.'],
@@ -201,6 +206,11 @@ export const PLATFORMS: Pillar = {
     fr: 'Quand plusieurs personnes travaillent sur la même demande, la même réservation ou le même bien, chacune a sa porte d’entrée et voit ce qui la concerne. Codée à Tivat, et elle vous appartient.',
     en: 'When several people work on the same request, booking or property, each has their own way in and sees what concerns them. Coded in Tivat, and it is yours.',
   },
+  answer: {
+    fr: 'Une plateforme sur mesure donne à chaque personne qui travaille sur la même demande, la même réservation ou le même bien sa propre porte d’entrée : clients, propriétaires, partenaires et équipe voient chacun ce qui les concerne. NateSystem conçoit et code des espaces clients, des espaces propriétaires et des plateformes partenaires à Tivat, au Monténégro, aux couleurs et au nom du client. Le code et les données lui appartiennent.',
+    en: 'A custom platform gives each person working on the same request, booking or property their own way in: clients, owners, partners and the team each see what concerns them. NateSystem designs and codes client portals, owner spaces and partner platforms in Tivat, Montenegro, in the client’s colours and name. The client owns the code and the data.',
+  },
+  updated: '2026-12-05',
   whoTitle: {
     fr: ['Chacun sa porte d’entrée, ', 'une seule plateforme.'],
     en: ['Everyone has their own way in, ', 'one platform.'],
@@ -331,6 +341,11 @@ export const SOFTWARE: Pillar = {
     fr: 'Tableurs, fils WhatsApp, logiciels qui ne se parlent pas : on réunit ce qui fait tourner votre maison dans un seul outil, construit pour elle. Vous saisissez une fois, toute l’équipe suit.',
     en: 'Spreadsheets, WhatsApp threads, tools that don’t talk to each other: we bring what runs your business into one tool, built for it. Enter it once, the whole team follows.',
   },
+  answer: {
+    fr: 'Un logiciel métier sur mesure réunit ce qui fait tourner une entreprise, souvent des tableurs, des fils WhatsApp et des logiciels qui ne se parlent pas, dans un seul outil construit pour elle : demandes, plannings, pointage, stocks, facturation et tableaux de bord. NateSystem le conçoit et le code à Tivat, au Monténégro. L’information est saisie une fois et toute l’équipe travaille à partir d’elle ; le code et les données appartiennent à l’entreprise.',
+    en: 'Custom business software brings what runs a company, often spreadsheets, WhatsApp threads and tools that don’t talk to each other, into one tool built for it: requests, rotas, clock-in, stock, invoicing and dashboards. NateSystem designs and codes it in Tivat, Montenegro. Information is entered once and the whole team works from it, and the company owns the code and the data.',
+  },
+  updated: '2026-12-05',
   whoTitle: {
     fr: ['Un seul outil, ', 'pour toute la maison.'],
     en: ['One tool ', 'for the whole business.'],
@@ -476,6 +491,11 @@ export const WEBSITES: Pillar = {
     fr: 'Vos clients décident en quelques secondes si votre site leur ressemble. On le dessine et on le code sur mesure, en plusieurs langues, relié à vos demandes pour qu’aucune ne se perde.',
     en: 'Your clients decide in a few seconds whether your website feels right. We design and code it to measure, in several languages, connected to your enquiries so none of them gets lost.',
   },
+  answer: {
+    fr: 'Un site internet sur mesure est dessiné et codé pour une seule entreprise, sans modèle tout fait : en plusieurs langues, rapide, pensé pour être trouvé sur Google, avec chaque formulaire relié aux demandes pour qu’aucune ne se perde. NateSystem conçoit et code des sites à Tivat, au Monténégro, pour les maisons qui vendent un service haut de gamme, souvent à une clientèle internationale. Le code appartient au client.',
+    en: 'A custom website is designed and coded for one business, with no ready-made template: in several languages, fast, built to be found on Google, with every form connected to your enquiries so none gets lost. NateSystem designs and codes websites in Tivat, Montenegro, for businesses that sell a high-end service, often to international clients. The client owns the code.',
+  },
+  updated: '2026-12-05',
   whoTitle: {
     fr: ['Un site qui travaille, ', 'pas seulement une vitrine.'],
     en: ['A website that works, ', 'not just a shop window.'],
@@ -623,6 +643,11 @@ export const VIZ3D: Pillar = {
     fr: 'Une résidence, un port, un domaine : des rendus 3D qu’on explore dans le navigateur, sur ordinateur, tablette et téléphone. On survole un étage, on ouvre un appartement, on visite chaque pièce. Codé à Tivat, et le code vous appartient.',
     en: 'A residence, a marina, an estate: 3D renders people explore in the browser, on desktop, tablet and phone. Hover a floor, open an apartment, walk through each room. Coded in Tivat, and you own the code.',
   },
+  answer: {
+    fr: 'Une application 3D interactive permet d’explorer une résidence, un port ou un domaine dans le navigateur, sur ordinateur, tablette et téléphone, sans rien installer : survoler un étage, ouvrir un appartement, visiter chaque pièce, voir des données à jour comme les disponibilités. NateSystem conçoit et code ces applications à Tivat, au Monténégro, pour les promoteurs immobiliers, les ports et marinas, les domaines et les resorts. Le code appartient au client.',
+    en: 'An interactive 3D app lets people explore a residence, a marina or an estate in the browser, on desktop, tablet and phone, with nothing to install: hover a floor, open an apartment, walk through each room, see live data such as availability. NateSystem designs and codes these apps in Tivat, Montenegro, for real estate developers, ports and marinas, estates and resorts. The client owns the code.',
+  },
+  updated: '2026-12-05',
   whoTitle: {
     fr: ['La 3D, ', 'là où elle aide à décider.'],
     en: ['3D, ', 'where it helps people decide.'],

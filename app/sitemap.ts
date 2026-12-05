@@ -52,8 +52,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...[...CAPABILITIES, ...PILLARS].flatMap((p) => {
       const languages = { 'fr-FR': `${BASE_URL}${p.path.fr}`, en: `${BASE_URL}${p.path.en}` }
       return [
-        { url: `${BASE_URL}${p.path.fr}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.95, alternates: { languages } },
-        { url: `${BASE_URL}${p.path.en}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.95, alternates: { languages } },
+        { url: `${BASE_URL}${p.path.fr}`, lastModified: p.updated, changeFrequency: 'monthly' as const, priority: 0.95, alternates: { languages } },
+        { url: `${BASE_URL}${p.path.en}`, lastModified: p.updated, changeFrequency: 'monthly' as const, priority: 0.95, alternates: { languages } },
       ]
     }),
     { url: `${BASE_URL}/hu/atelier`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },

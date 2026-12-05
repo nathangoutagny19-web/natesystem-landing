@@ -30,6 +30,13 @@ export type Pillar = {
   label: L
   h1: { fr: [string, string]; en: [string, string] }
   sub: L
+  /** La réponse directe, juste sous l'en-tête : qui, quoi, où, pour qui. C'est
+   *  le passage que reprennent Google et les moteurs de réponse (05/12/2026).
+   *  Mêmes règles que le reste : aucun chiffre, aucun prix, aucune durée. */
+  answer: L
+  /** Dernière mise à jour du contenu (AAAA-MM-JJ) : affichée sur la page,
+   *  déclarée en dateModified et reprise dans le sitemap. */
+  updated: string
   /** Titres de section : [début, fin en italique rouge]. */
   whoTitle: { fr: [string, string]; en: [string, string] }
   buildsTitle: { fr: [string, string]; en: [string, string] }
@@ -85,6 +92,11 @@ export const YACHTING: Pillar = {
     fr: 'Demandes, devis, APA, relevés propriétaires, équipage et documents au même endroit, sur la façon dont votre société travaille déjà. Conçu et codé à Tivat, au bord de Porto Montenegro. Le code et les données vous appartiennent.',
     en: 'Enquiries, quotes, APA, owner statements, crew and documents in one place, shaped on the way your company already works. Designed and coded in Tivat, by Porto Montenegro. You own the code and the data.',
   },
+  answer: {
+    fr: 'Un logiciel de gestion de yachts sur mesure est un outil construit sur la façon dont une société de charter ou de gestion travaille déjà, plutôt qu’un produit tout fait auquel l’équipe s’adapte. NateSystem le conçoit et le code à Tivat, au Monténégro, pour les sociétés de charter, les gestionnaires de yachts, les agents et les brokers : demandes, devis, APA, relevés propriétaires, équipage et documents au même endroit, sur l’ordinateur du bureau et sur le téléphone à bord. Le code et les données appartiennent à la société.',
+    en: 'Custom yacht management software is a tool built around the way one charter or yacht management company already works, rather than a ready-made product the team adapts to. NateSystem designs and codes it in Tivat, Montenegro, for charter companies, yacht managers, agents and brokers: enquiries, quotes, APA, owner statements, crew and documents in one place, on the office computer and on a phone on board. The company owns the code and the data.',
+  },
+  updated: '2026-12-05',
   whoTitle: {
     fr: ['Les sociétés qui font ', 'tourner les yachts.'],
     en: ['The companies that run ', 'the yachts.'],
@@ -368,6 +380,11 @@ export const CONCIERGE: Pillar = {
     fr: 'Les demandes, les préférences, les prestataires, les devis et la facturation au même endroit, construits sur la façon dont votre maison travaille déjà. Le code et les données vous appartiennent.',
     en: 'Requests, preferences, partners, quotes and invoicing in one place, shaped on the way your house already works. You own the code and the data.',
   },
+  answer: {
+    fr: 'Un logiciel de conciergerie de luxe sur mesure réunit les demandes, les préférences de chaque client, les prestataires, les devis et les factures au même endroit, sur la façon dont la maison travaille déjà. NateSystem le conçoit et le code à Tivat, au Monténégro, pour les conciergeries privées, les travel designers, les DMC et les conciergeries de destination. Les prestataires voient leur mission sans le numéro du client, et la conciergerie possède le code et les données.',
+    en: 'Custom luxury concierge software keeps every request, each client’s preferences, partners, quotes and invoices in one place, shaped on the way the house already works. NateSystem designs and codes it in Tivat, Montenegro, for private concierge services, travel designers, DMCs and destination concierges. Partners see their job without the client’s number, and the concierge owns the code and the data.',
+  },
+  updated: '2026-12-05',
   whoTitle: { fr: ['Les maisons qui servent ', 'une clientèle exigeante.'], en: ['Houses that serve ', 'demanding clients.'] },
   buildsTitle: { fr: ['Chaque demande suivie, ', 'jusqu’à la facture.'], en: ['Every request followed ', 'through to the invoice.'] },
   forWho: [
@@ -469,6 +486,11 @@ export const PROPERTIES: Pillar = {
     fr: 'Les interventions, les prestataires, les propriétaires et la facturation au même endroit, construits sur la façon dont vous gérez déjà vos maisons. Le code et les données vous appartiennent.',
     en: 'Jobs, suppliers, owners and invoicing in one place, shaped on the way you already run your houses. You own the code and the data.',
   },
+  answer: {
+    fr: 'Un logiciel de gestion de villas sur mesure suit chaque maison : interventions prouvées en photo, tâches récurrentes, prestataires, linge et stocks, extras refacturés et compte rendu à chaque propriétaire. NateSystem le conçoit et le code à Tivat, au Monténégro, pour les gestionnaires de villas et de chalets, les domaines, les résidences privées et les conciergeries de propriétés. Le gestionnaire possède le code et les données.',
+    en: 'Custom villa management software follows each house: jobs proven with photos, recurring tasks, suppliers, linen and stock, extras recharged and a report for each owner. NateSystem designs and codes it in Tivat, Montenegro, for villa and chalet managers, estates, private residences and property concierge services. The manager owns the code and the data.',
+  },
+  updated: '2026-12-05',
   whoTitle: { fr: ['Ceux qui gèrent ', 'les maisons des autres.'], en: ['The people who run ', 'other people’s homes.'] },
   buildsTitle: { fr: ['Chaque maison, ', 'son propriétaire, ses interventions.'], en: ['Every house, ', 'its owner, its jobs.'] },
   forWho: [
@@ -569,6 +591,11 @@ export const HOTELS: Pillar = {
     fr: 'Le logiciel hôtelier garde les réservations. Les groupes, le planning des équipes, le ménage, le linge et les stocks vivent souvent dans des Word et des Excel : on les réunit dans un outil construit pour votre maison. Le code et les données vous appartiennent.',
     en: 'Your PMS keeps the bookings. Groups, the staff rota, housekeeping, linen and stock often live in Word and Excel files: we bring them together in a tool built for your house. You own the code and the data.',
   },
+  answer: {
+    fr: 'Un logiciel sur mesure pour un hôtel de luxe couvre ce que le PMS laisse aux Word et aux Excel : les groupes et les événements, le planning des équipes, le pointage, le ménage, le linge et les stocks. Il travaille à côté du PMS, qui garde les réservations. NateSystem le conçoit et le code à Tivat, au Monténégro, pour les hôtels de luxe et de charme, les lieux d’événements et les groupes hôteliers, et l’hôtel possède le code et les données.',
+    en: 'Custom software for a luxury hotel covers what the PMS leaves to Word and Excel: groups and events, the staff rota, clock-in, housekeeping, linen and stock. It works alongside the PMS, which keeps the bookings. NateSystem designs and codes it in Tivat, Montenegro, for luxury and boutique hotels, event venues and hotel groups, and the hotel owns the code and the data.',
+  },
+  updated: '2026-12-05',
   whoTitle: { fr: ['Pour les hôtels ', 'et les maisons de réception.'], en: ['For hotels ', 'and event venues.'] },
   buildsTitle: { fr: ['Un seul planning, ', 'qui suit chaque changement.'], en: ['One planner ', 'that follows every change.'] },
   forWho: [
@@ -665,6 +692,11 @@ export const DEVELOPERS: Pillar = {
     fr: 'Vos rendus, devenus interactifs : l’acheteur survole un étage, entre dans l’appartement, visite chaque pièce et voit ce qui reste disponible. Sur votre site, en salle de vente et sur téléphone. Codé à Tivat, et le code vous appartient.',
     en: 'Your renders, made interactive: buyers hover a floor, step into the apartment, walk through each room and see what is still available. On your website, in the sales gallery and on phones. Coded in Tivat, and you own the code.',
   },
+  answer: {
+    fr: 'Une maquette 3D interactive transforme les rendus d’un programme en visite : l’acheteur survole un étage, ouvre un appartement, passe d’une pièce à l’autre et voit les lots encore disponibles, sur le site du promoteur, en salle de vente et sur téléphone. NateSystem la conçoit et la code à Tivat, au Monténégro, pour les promoteurs immobiliers et leurs équipes de vente. Le promoteur possède le code.',
+    en: 'An interactive 3D sales tool turns a development’s renders into a visit: buyers hover a floor, open an apartment, move from room to room and see which units are still available, on the developer’s website, in the sales gallery and on a phone. NateSystem designs and codes it in Tivat, Montenegro, for real estate developers and their sales teams. The developer owns the code.',
+  },
+  updated: '2026-12-05',
   whoTitle: {
     fr: ['Pour ceux qui vendent ', 'un programme sur plan.'],
     en: ['For those selling ', 'a development off-plan.'],
