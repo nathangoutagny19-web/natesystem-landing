@@ -260,6 +260,29 @@ export const YACHTING: Pillar = {
         en: 'Yes. Clients, owners, brokers and their requests sit in one place, with the history of every charter, so quotes and follow-ups start from what you already know.',
       },
     },
+    /* Questions longues de la niche (05/12/2026) : chaque réponse ne dit que ce
+       qui figure déjà dans « ce qu'on construit » plus haut. */
+    {
+      q: { fr: 'Les propriétaires voient-ils leurs relevés en ligne ?', en: 'Can owners see their statements online?' },
+      a: {
+        fr: 'Oui. Chaque propriétaire a son espace, avec ses relevés et ses documents. Le relevé du mois part une fois que vous l’avez validé.',
+        en: 'Yes. Each owner has a private space with their statements and documents. The monthly statement goes out once you have approved it.',
+      },
+    },
+    {
+      q: { fr: 'Comment l’APA est-elle suivie pour chaque charter ?', en: 'How is the APA tracked for each charter?' },
+      a: {
+        fr: 'Avec la réservation : acompte, solde et APA côte à côte, avec ce qui est payé, ce qui reste dû et pour quand.',
+        en: 'With the booking: deposit, balance and APA side by side, with what has been paid, what is still due and by when.',
+      },
+    },
+    {
+      q: { fr: 'Peut-il gérer plusieurs yachts et plusieurs propriétaires ?', en: 'Can it handle several yachts and several owners?' },
+      a: {
+        fr: 'Oui. Dépenses, documents, équipage et relevés sont classés par yacht, et chaque propriétaire ne voit que les siens.',
+        en: 'Yes. Expenses, documents, crew and statements are filed per yacht, and each owner only sees their own.',
+      },
+    },
     {
       q: { fr: 'À qui appartient le logiciel ?', en: 'Who owns the software?' },
       a: {
@@ -436,6 +459,35 @@ export const CONCIERGE: Pillar = {
         en: 'Your clients keep writing wherever they like. Each request is logged in the tool, assigned and followed, so nothing stays stuck in a phone.',
       },
     },
+    /* Questions longues de la niche (05/12/2026), dans le périmètre livré. */
+    {
+      q: { fr: 'Comment le logiciel garde-t-il les préférences de chaque client ?', en: 'How does the software remember each client’s preferences?' },
+      a: {
+        fr: 'Chaque client a sa fiche : préférences, adresses, habitudes et tout ce qui a été fait pour lui. Celui qui prend la demande suivante part de là.',
+        en: 'Each client has a profile with their preferences, addresses, habits and everything done for them. Whoever takes the next request starts from it.',
+      },
+    },
+    {
+      q: { fr: 'Nos prestataires voient-ils les coordonnées de nos clients ?', en: 'Do our suppliers see our clients’ contact details?' },
+      a: {
+        fr: 'Non. Le prestataire voit sa mission et répond s’il l’accepte. Les numéros de vos clients restent chez vous.',
+        en: 'No. A supplier sees their mission and replies whether they accept it. Your clients’ numbers stay with you.',
+      },
+    },
+    {
+      q: { fr: 'Les extras hors forfait se retrouvent-ils sur la facture ?', en: 'Do extras on top of a package end up on the invoice?' },
+      a: {
+        fr: 'Oui. L’outil sait ce que comprend le forfait et ce qui est facturé en plus, et chaque extra revient sur la facture.',
+        en: 'Yes. The tool knows what the package includes and what is billed on top, and every extra comes back on the invoice.',
+      },
+    },
+    {
+      q: { fr: 'Peut-on envoyer à chaque client un compte rendu du mois ?', en: 'Can we send each client a monthly report?' },
+      a: {
+        fr: 'Oui. Ce qui a été fait pour lui dans le mois est prêt à envoyer, tiré de ce que l’équipe a noté au fil des demandes.',
+        en: 'Yes. What was done for them during the month is ready to send, drawn from what the team logged request by request.',
+      },
+    },
     FAQ_OWN,
     {
       q: { fr: 'Est-ce adapté à un travel designer ?', en: 'Does it work for a travel designer?' },
@@ -542,6 +594,28 @@ export const PROPERTIES: Pillar = {
         en: 'No. If you also rent by the night, your booking tool can stay. The custom tool takes care of upkeep, suppliers and owner relations. The audit decides what stays.',
       },
     },
+    /* Questions longues de la niche (05/12/2026), dans le périmètre livré. */
+    {
+      q: { fr: 'Comment le propriétaire sait-il que le travail a été fait ?', en: 'How does the owner know the work was done?' },
+      a: {
+        fr: 'Chaque intervention est prouvée en photo sur place. Le compte rendu propriétaire en part, avec ce qui a été fait et ce qui a été dépensé, et le propriétaire le retrouve dans son espace.',
+        en: 'Each job is proven with photos on site. The owner report is prepared from them, with what was done and what was spent, and the owner finds it in their own space.',
+      },
+    },
+    {
+      q: { fr: 'Peut-on refacturer les dépenses et les extras au propriétaire ?', en: 'Can we recharge expenses and extras to the owner?' },
+      a: {
+        fr: 'Oui. L’outil sépare ce que comprend le forfait de ce qui est en plus, et refacture les dépenses au prix coûtant ou avec votre commission.',
+        en: 'Yes. The tool separates what the package includes from what is extra, and recharges expenses at cost or with your commission.',
+      },
+    },
+    {
+      q: { fr: 'Peut-il suivre le linge et les stocks maison par maison ?', en: 'Can it track linen and stock house by house?' },
+      a: {
+        fr: 'Oui. Ce qui part, ce qui revient et ce qu’il faut recommander, pour chaque maison.',
+        en: 'Yes. What goes out, what comes back and what to reorder, for each house.',
+      },
+    },
     FAQ_OWN,
     {
       q: { fr: 'Les équipes peuvent-elles l’utiliser sur place ?', en: 'Can the team use it on site?' },
@@ -645,6 +719,21 @@ export const HOTELS: Pillar = {
       a: {
         fr: 'Non. Votre PMS garde les réservations. L’outil prend ce qui vit aujourd’hui dans des Word et des Excel.',
         en: 'No. Your PMS keeps the bookings. The tool takes over what lives in Word and Excel files today.',
+      },
+    },
+    /* Questions longues de la niche (05/12/2026), dans le périmètre livré. */
+    {
+      q: { fr: 'Que se passe-t-il quand un groupe change ses effectifs ?', en: 'What happens when a group changes its numbers?' },
+      a: {
+        fr: 'Le changement se répercute tout seul : repas, chambres, salles et facture suivent, sans le ressaisir dans chaque fichier.',
+        en: 'The change carries through on its own: meals, rooms, function rooms and the invoice follow, with nothing retyped in each file.',
+      },
+    },
+    {
+      q: { fr: 'Le planning des équipes gère-t-il les coupures et les absences ?', en: 'Does the staff rota handle split shifts and absences?' },
+      a: {
+        fr: 'Oui. Heures, coupures et absences tiennent sur un seul planning, partagé avec chaque équipe.',
+        en: 'Yes. Hours, split shifts and absences sit on one rota, shared with each team.',
       },
     },
     FAQ_OWN,
