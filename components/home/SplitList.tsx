@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import FadeUp from '@/components/ui/FadeUp'
 import SectorGlyph from '@/components/home/SectorGlyph'
 
@@ -21,7 +21,8 @@ export type SplitItem = {
   /** Le petit dessin du métier (SectorGlyph), s'il y en a un. */
   glyph?: number
   body: ReactNode
-  href: string
+  /** Absent : pas de lien (07/12/2026, services sans page dédiée). */
+  href?: string
   linkLabel: string
 }
 
@@ -84,9 +85,11 @@ export default function SplitList({
                         <span className="sl-glyph"><SectorGlyph index={it.glyph} size={44} stroke={1.5} /></span>
                       )}
                       <div className="font-sans sl-text">{it.body}</div>
-                      <Link href={it.href} className="v3-link sl-more">
-                        {it.linkLabel} <span aria-hidden="true">→</span>
-                      </Link>
+                      {it.href && (
+                        <Link href={it.href} className="v3-link sl-more">
+                          {it.linkLabel} <span aria-hidden="true">→</span>
+                        </Link>
+                      )}
                     </div>
                   </li>
                 )

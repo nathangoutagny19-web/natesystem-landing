@@ -98,7 +98,7 @@ export function ServicesSplit() {
         d('Les devis préparés depuis vos tarifs', 'Quotes prepared from your rates', 'Az árai alapján előkészített árajánlatok'),
         d('Les comptes rendus et les relevés', 'Reports and owner statements', 'Jelentések és tulajdonosi kimutatások'),
       ],
-      href: '/services/ia',
+      href: '', /* 07/12/2026 : plus de page dédiée (redirigée, décision C) ; pas de lien. */
     },
     {
       key: 'formation',
@@ -109,7 +109,7 @@ export function ServicesSplit() {
         d('Un seul interlocuteur, celui qui code', 'One point of contact, the person who codes', 'Egyetlen kapcsolattartó, aki a kódot írja'),
         d('L’outil qui évolue, saison après saison', 'The tool keeps evolving, season after season', 'Az eszköz szezonról szezonra fejlődik'),
       ],
-      href: '/services/formation',
+      href: '/methode', // la formation est redirigée vers la méthode (décision C, 07/12/2026)
     },
   ]
 
@@ -134,7 +134,7 @@ export function ServicesSplit() {
             <ul>{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
           </>
         ),
-        href: localizedHref(s.href, lang),
+        href: s.href ? localizedHref(s.href, lang) : undefined,
         linkLabel: d('Le détail du service', 'The service in detail', 'A szolgáltatás részletei'),
       }))}
       media={{
@@ -144,7 +144,7 @@ export function ServicesSplit() {
         kpi: '100 %',
         kpiText: d('du code et des données vous appartiennent', 'of the code and data belong to you', 'a kód és az adatok az Önéi'),
         tag: d('Vendéglátás Menedzsment · Budapest', 'Vendéglátás Menedzsment · Budapest', 'Vendéglátás Menedzsment · Budapest'),
-        href: localizedHref('/case-studies/conseil-b2b-budapest', lang),
+        href: localizedHref('/case-studies', lang), // l'étude Budapest est redirigée (hors métier, 07/12/2026)
       }}
     />
   )

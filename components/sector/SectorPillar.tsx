@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import MobileCta from '@/components/layout/MobileCta'
@@ -77,7 +77,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: fr ? 'Accueil' : 'Home', item: fr ? `${SITE_URL}/` : `${SITE_URL}/en/` },
+        { '@type': 'ListItem', position: 1, name: fr ? 'Accueil' : 'Home', item: fr ? `${SITE_URL}/fr/` : `${SITE_URL}/` },
         { '@type': 'ListItem', position: 2, name: t(pillar.serviceType), item: url },
       ],
     },
@@ -103,7 +103,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
                 <Link href={localizedHref(AUDIT_LINK, lang)} className="v3-pill">
                   {fr ? 'Recevoir votre audit gratuit' : 'Get your free audit'} <span aria-hidden="true">→</span>
                 </Link>
-                <Link href="/en/montenegro/tivat" className="v3-link sp-link">
+                <Link href="/montenegro/tivat" className="v3-link sp-link">
                   {fr ? 'Notre base à Tivat (en anglais)' : 'Our base in Tivat'}
                 </Link>
               </div>

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import ClientsBar from '@/components/home/ClientsBar'
@@ -8,22 +8,22 @@ import type { MontenegroPageData } from '@/lib/montenegro'
 
 /* Les liens vers les pages métiers depuis chaque page locale (19/11/2026). */
 const PILLAR_LINKS = {
-  yacht: { href: '/en/yacht-management-software', label: 'Custom yacht management software' },
-  apa: { href: '/en/guides/yacht-charter-apa-tracking', label: 'Guide: tracking the APA on a yacht charter' },
-  concierge: { href: '/en/luxury-concierge-software', label: 'Software for luxury concierge services' },
-  villas: { href: '/en/luxury-villa-management-software', label: 'Luxury villa and estate management software' },
-  hotels: { href: '/en/luxury-hotel-software', label: 'Custom software for luxury hotels' },
-  owner: { href: '/en/guides/owner-statement', label: 'Guide: owner statements for villas and yachts' },
+  yacht: { href: '/yacht-management-software', label: 'Custom yacht management software' },
+  apa: { href: '/guides/yacht-charter-apa-tracking', label: 'Guide: tracking the APA on a yacht charter' },
+  concierge: { href: '/luxury-concierge-software', label: 'Software for luxury concierge services' },
+  villas: { href: '/luxury-villa-management-software', label: 'Luxury villa and estate management software' },
+  owner: { href: '/guides/owner-statement', label: 'Guide: owner statements for villas and yachts' },
 }
+/* 07/12/2026 : plus de lien vers la page hôtels (hors métier, redirigée). */
 const LOCAL_LINKS: Record<string, { href: string; label: string }[]> = {
-  '/montenegro': [PILLAR_LINKS.yacht, PILLAR_LINKS.concierge, PILLAR_LINKS.villas, PILLAR_LINKS.hotels],
+  '/montenegro': [PILLAR_LINKS.yacht, PILLAR_LINKS.concierge, PILLAR_LINKS.villas],
   '/montenegro/tivat': [PILLAR_LINKS.yacht, PILLAR_LINKS.apa, PILLAR_LINKS.concierge, PILLAR_LINKS.villas, PILLAR_LINKS.owner],
-  '/montenegro/kotor': [PILLAR_LINKS.hotels, PILLAR_LINKS.villas, PILLAR_LINKS.concierge],
+  '/montenegro/kotor': [PILLAR_LINKS.villas, PILLAR_LINKS.concierge],
   '/adriatic': [PILLAR_LINKS.yacht, PILLAR_LINKS.apa, PILLAR_LINKS.owner],
 }
 
 /**
- * Les pages Monténégro (/en/montenegro, /tivat, /kotor), anglais seulement.
+ * Les pages Monténégro (/montenegro, /montenegro/tivat, /montenegro/kotor, /adriatic), anglais seulement.
  *
  * Composant serveur : tout le texte est dans le HTML livré, ce que Google lit
  * en premier. La FAQ est en <details>, sans JavaScript, et son JSON-LD reprend
@@ -35,7 +35,7 @@ const LOCAL_LINKS: Record<string, { href: string; label: string }[]> = {
  * voir ClientsBar).
  */
 export default function MontenegroPage({ data }: { data: MontenegroPageData }) {
-  const url = `${SITE_URL}/en${data.path}/`
+  const url = `${SITE_URL}${data.path}/`
 
   const jsonLd = [
     {
@@ -60,7 +60,7 @@ export default function MontenegroPage({ data }: { data: MontenegroPageData }) {
         '@type': 'ListItem',
         position: i + 1,
         name: b.name,
-        item: `${SITE_URL}${b.href}`,
+        item: `${SITE_URL}${b.href === '/' ? '/' : `${b.href}/`}`,
       })),
     },
     {
@@ -193,7 +193,7 @@ export default function MontenegroPage({ data }: { data: MontenegroPageData }) {
         <section className="flex flex-col items-center text-center" style={{ padding: '24px 20px 96px' }}>
           <h2 className="font-serif italic font-normal" style={{ ...h2, maxWidth: 720 }}>{data.ctaTitle}</h2>
           <p className="font-sans" style={{ ...body, maxWidth: 600, marginTop: 16 }}>{data.ctaText}</p>
-          <Link href="/en#rendez-vous" className="btn-primary" style={{ fontSize: 14, marginTop: 28 }}>
+          <Link href="/#rendez-vous" className="btn-primary" style={{ fontSize: 14, marginTop: 28 }}>
             <span className="btn-primary-dot" />
             Get your free audit →
           </Link>

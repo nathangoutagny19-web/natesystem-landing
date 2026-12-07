@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import type { Lang } from './i18n'
 import { SITE_URL } from './constants'
+import { hasTranslation, urlFor } from './routes'
 
 /**
  * LES MÉTADONNÉES DES ROUTES TRADUITES.
@@ -17,26 +18,28 @@ import { SITE_URL } from './constants'
 
 const OG_LOCALE: Record<Lang, string> = { fr: 'fr_FR', en: 'en_US', hu: 'hu_HU' }
 
+/** L'adresse absolue, avec la barre finale du site (trailingSlash). */
+const abs = (p: string) => `${SITE_URL}${p === '/' ? '/' : `${p}/`}`
+
 /**
- * La canonique et les trois hreflang d'une route traduite, seuls.
- * Pour les layouts français qui gardent leurs propres titre, mots-clés et
- * Open Graph : un hreflang n'est pris en compte par Google que s'il est
- * réciproque, donc la page française doit déclarer /en et /hu comme celles-ci
- * la déclarent (19/11/2026, 16 pages françaises ne le faisaient pas).
+ * La canonique et les hreflang d'une page, à partir de son chemin logique
+ * (slug français). Seules les langues où la page existe sont déclarées : un
+ * hreflang vers une page absente, ou redirigée, est ignoré par Google
+ * (migration du 07/12/2026 : anglais à la racine, français sous /fr/).
  */
 export function localeAlternates(lang: Lang, path: string): NonNullable<Metadata['alternates']> {
-  const fr = `${SITE_URL}${path}`
-  return {
-    canonical: lang === 'fr' ? fr : `${SITE_URL}/${lang}${path}`,
-    languages: {
-      'fr-FR': fr,
-      en: `${SITE_URL}/en${path}`,
-      hu: `${SITE_URL}/hu${path}`,
-      /* Anglophone d'abord (Nathan, 01/12/2026) : hors français et hongrois,
-         Google montre la version anglaise. */
-      'x-default': `${SITE_URL}/en${path}`,
-    },
-  }
+  const canonical = abs(urlFor(path, lang))
+  /* Seulement les langues où la page existe : depuis le 07/12/2026, certaines
+     pages hongroises (glossaire, ressources) n'ont plus de sœur française, et
+     un hreflang vers une redirection est ignoré par Google. */
+  const languages: Record<string, string> = {}
+  if (hasTranslation(path, 'fr')) languages['fr-FR'] = abs(urlFor(path, 'fr'))
+  if (hasTranslation(path, 'en')) languages.en = abs(urlFor(path, 'en'))
+  if (hasTranslation(path, 'hu')) languages.hu = abs(urlFor(path, 'hu'))
+  if (Object.keys(languages).length < 2) return { canonical }
+  /* x-default : l'anglais quand il existe (Nathan, 01/12/2026 : anglophone d'abord). */
+  languages['x-default'] = languages.en ?? languages['fr-FR'] ?? canonical
+  return { canonical, languages }
 }
 
 export function localeMetadata({
@@ -48,34 +51,23 @@ export function localeMetadata({
   robots,
 }: {
   lang: Lang
-  /** Le chemin français, sans préfixe de langue. Par exemple '/services/audit'. */
   path: string
   title: string
   description: string
   keywords?: string[]
   robots?: Metadata['robots']
 }): Metadata {
-  const fr = `${SITE_URL}${path}`
-  const url = lang === 'fr' ? fr : `${SITE_URL}/${lang}${path}`
-
+  const alternates = localeAlternates(lang, path)
+  const url = alternates.canonical as string
   return {
     title,
     description,
     ...(keywords ? { keywords } : {}),
     ...(robots ? { robots } : {}),
-    alternates: {
-      canonical: url,
-      languages: {
-        'fr-FR': fr,
-        en: `${SITE_URL}/en${path}`,
-        hu: `${SITE_URL}/hu${path}`,
-        /* Anglophone d'abord (01/12/2026). */
-        'x-default': `${SITE_URL}/en${path}`,
-      },
-    },
-    /* L'image est reprise explicitement : Next remplace l'objet `openGraph`
-       du parent au lieu de le fusionner, donc sans cette ligne la page perd
-       l'image de partage du layout racine et LinkedIn affiche une carte nue. */
+    alternates,
+    /* L'image de partage : un openGraph de page remplace celui du layout
+       racine au lieu de le fusionner, donc sans cette ligne la page perd
+       l'image de partage et LinkedIn affiche une carte nue. */
     openGraph: {
       title,
       description,
@@ -87,7 +79,6 @@ export function localeMetadata({
   }
 }
 
-/** Ancien nom, conservé le temps que les layouts anglais soient migrés. */
 export function enMetadata(args: { path: string; title: string; description: string; keywords?: string[]; robots?: Metadata['robots'] }): Metadata {
   return localeMetadata({ ...args, lang: 'en' })
 }

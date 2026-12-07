@@ -4,11 +4,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTheme } from '@/components/providers/ThemeProvider'
 import { useLang } from '@/components/providers/LangProvider'
 import { CALENDLY_URL } from '@/lib/constants'
+import { localizedHref } from '@/lib/routes'
 
 /**
  * L'agenda Calendly intégré à la page (remplace l'embed Cal.com, 24/10/2026).
  *
- * Après la réservation, Calendly redirige vers /en/rdv-confirme avec le prénom
+ * Après la réservation, le site envoie vers /rdv-confirme/ (ou /fr/rdv-confirme/) avec le prénom
  * (réglage « Pass event details » côté Calendly) : la page de confirmation est
  * la nôtre, pas celle de Calendly.
  *
@@ -51,7 +52,7 @@ export default function CalendlyInline({ name, email, minHeight = 720 }: Props) 
       const data = e.data as { event?: string }
       if (data?.event !== 'calendly.event_scheduled') return
       const nameParam = name ? `?prenom=${encodeURIComponent(name.split(' ')[0])}` : ''
-      window.location.href = `${lang === 'en' ? '/en' : ''}/rdv-confirme/${nameParam}`
+      window.location.href = `${localizedHref('/rdv-confirme', lang)}/${nameParam}`
     }
     window.addEventListener('message', onScheduled)
     return () => window.removeEventListener('message', onScheduled)

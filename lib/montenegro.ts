@@ -98,8 +98,8 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
     intro:
       'Based in Tivat, NateSystem is a custom development studio. We build apps, platforms, business software and websites, and we also handle content and ads. We specialise in businesses that give their clients a unique experience: yacht charter and management, villas, concierge services, boutique hotels and tours. Everything is connected, and everything is yours.',
     breadcrumb: [
-      { name: 'NateSystem', href: '/en' },
-      { name: 'Montenegro', href: '/en/montenegro' },
+      { name: 'NateSystem', href: '/' },
+      { name: 'Montenegro', href: '/montenegro' },
     ],
     areaServed: ['Montenegro', 'Tivat', 'Kotor', 'Budva', 'Herceg Novi', 'Porto Montenegro', 'Switzerland', 'France', 'Hungary'],
     servicesTitle: 'What we build for Montenegro businesses',
@@ -136,12 +136,12 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
       'The tools and the message are not the same for each. A yacht manager needs expenses per boat and reports for owners. A villa company needs availability, cleaning and owner statements. A tour operator needs bookings, guides and reviews. We build for the business in front of us, not for a template.',
     ],
     related: [
-      { label: 'Web design and software in Tivat', href: '/en/montenegro/tivat' },
-      { label: 'Web design and software in Kotor', href: '/en/montenegro/kotor' },
-      { label: 'Yacht charter software for the Adriatic', href: '/en/adriatic' },
-      { label: 'Custom app development', href: '/en/app-development' },
-      { label: 'Custom software development', href: '/en/custom-software-development' },
-      { label: 'Web design and development', href: '/en/web-design-development' },
+      { label: 'Web design and software in Tivat', href: '/montenegro/tivat' },
+      { label: 'Web design and software in Kotor', href: '/montenegro/kotor' },
+      { label: 'Yacht charter software for the Adriatic', href: '/adriatic' },
+      { label: 'Custom app development', href: '/app-development' },
+      { label: 'Custom software development', href: '/custom-software-development' },
+      { label: 'Web design and development', href: '/web-design-development' },
     ],
     why: WHY,
     faq: [
@@ -176,9 +176,9 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
     intro:
       'Based in Tivat, NateSystem is a custom development studio: apps, platforms, business software and websites for charter companies, yacht managers, superyacht agents, villas and concierge services around Porto Montenegro, and for any business in Tivat that wants a tool of its own. We also handle content and ads. Everything is connected and owned by you. And we work worldwide, with clients in Montenegro, Switzerland, France and Hungary.',
     breadcrumb: [
-      { name: 'NateSystem', href: '/en' },
-      { name: 'Montenegro', href: '/en/montenegro' },
-      { name: 'Tivat', href: '/en/montenegro/tivat' },
+      { name: 'NateSystem', href: '/' },
+      { name: 'Montenegro', href: '/montenegro' },
+      { name: 'Tivat', href: '/montenegro/tivat' },
     ],
     areaServed: ['Tivat', 'Porto Montenegro', 'Montenegro', 'Switzerland', 'France', 'Hungary'],
     servicesTitle: 'What we build in Tivat',
@@ -223,12 +223,12 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
       'From Tivat, we also work for clients in Switzerland, France and Hungary: concierge and property services, schools, hospitality groups and consultants. Same method, same ownership of the code.',
     ],
     related: [
-      { label: 'All of Montenegro', href: '/en/montenegro' },
-      { label: 'Web design and software in Kotor', href: '/en/montenegro/kotor' },
-      { label: 'Yacht charter software for the Adriatic', href: '/en/adriatic' },
-      { label: 'Custom app development', href: '/en/app-development' },
-      { label: 'Custom software development', href: '/en/custom-software-development' },
-      { label: 'Web design and development', href: '/en/web-design-development' },
+      { label: 'All of Montenegro', href: '/montenegro' },
+      { label: 'Web design and software in Kotor', href: '/montenegro/kotor' },
+      { label: 'Yacht charter software for the Adriatic', href: '/adriatic' },
+      { label: 'Custom app development', href: '/app-development' },
+      { label: 'Custom software development', href: '/custom-software-development' },
+      { label: 'Web design and development', href: '/web-design-development' },
     ],
     why: WHY,
     faq: [
@@ -267,9 +267,9 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
     intro:
       'A web design, software and marketing agency for boutique hotels in the Old Town, villas around the bay, private tours and concierge services. We build the website guests book on, the software your team runs on, and the content and ads that bring guests in.',
     breadcrumb: [
-      { name: 'NateSystem', href: '/en' },
-      { name: 'Montenegro', href: '/en/montenegro' },
-      { name: 'Kotor', href: '/en/montenegro/kotor' },
+      { name: 'NateSystem', href: '/' },
+      { name: 'Montenegro', href: '/montenegro' },
+      { name: 'Kotor', href: '/montenegro/kotor' },
     ],
     areaServed: ['Kotor', 'Bay of Kotor', 'Perast', 'Montenegro'],
     servicesTitle: 'What we build in Kotor',
@@ -312,8 +312,8 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
       'That is exactly where the right website and the right tool make the difference: more direct bookings, fewer hours rebuilding the same information, and a guest experience that does not depend on who is on shift.',
     ],
     related: [
-      { label: 'All of Montenegro', href: '/en/montenegro' },
-      { label: 'Web design and software in Tivat', href: '/en/montenegro/tivat' },
+      { label: 'All of Montenegro', href: '/montenegro' },
+      { label: 'Web design and software in Tivat', href: '/montenegro/tivat' },
     ],
     why: WHY,
     faq: [
@@ -351,8 +351,8 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
     intro:
       'NateSystem builds custom software for yacht charter and yacht management companies on the Adriatic, from the Bay of Kotor to Dubrovnik, Split and the Croatian islands. We are based in Tivat, Montenegro. In Montenegro we meet you on site; with companies in Croatia we work remotely, by video call and shared screen. The tool is built around the way your team already works, and you own the code.',
     breadcrumb: [
-      { name: 'NateSystem', href: '/en' },
-      { name: 'Adriatic', href: '/en/adriatic' },
+      { name: 'NateSystem', href: '/' },
+      { name: 'Adriatic', href: '/adriatic' },
     ],
     areaServed: ['Adriatic Sea', 'Montenegro', 'Croatia', 'Tivat', 'Bay of Kotor', 'Dubrovnik', 'Split'],
     servicesTitle: 'What we build for charter and management companies',
@@ -409,8 +409,8 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
       'With charter and management companies in Croatia, we work remotely: video calls, shared screens and regular check-ins through the season. Same method, same ownership of the code.',
     ],
     related: [
-      { label: 'Web design and software in Tivat', href: '/en/montenegro/tivat' },
-      { label: 'All of Montenegro', href: '/en/montenegro' },
+      { label: 'Web design and software in Tivat', href: '/montenegro/tivat' },
+      { label: 'All of Montenegro', href: '/montenegro' },
     ],
     why: [
       WHY[1],
@@ -451,7 +451,7 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
  *  elle-même et aucun hreflang vers une version française qui n'existe pas. */
 export function montenegroMetadata(path: MontenegroPageData['path']) {
   const d = MONTENEGRO_PAGES[path]
-  const url = `https://www.natesystem.com/en${path}/`
+  const url = `https://www.natesystem.com${path}/`
   return {
     title: d.title,
     description: d.description,

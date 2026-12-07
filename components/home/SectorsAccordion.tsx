@@ -29,7 +29,7 @@ const SECTORS: Sector[] = [
       'Expenses and invoices per yacht, owner approvals, suppliers, crew, the monthly statement: we build the tool that follows each boat, and the website that brings the clients.',
       'Jachtonkénti költségek és számlák, tulajdonosi jóváhagyások, beszállítók, legénység, havi kimutatás: megépítjük az eszközt, amely minden hajót követ, és a weboldalt, amely ügyfeleket hoz.',
     ],
-    href: '/en/montenegro/tivat',
+    href: '/montenegro/tivat',
   },
   {
     name: ['Conciergeries de luxe', 'Luxury concierge services', 'Luxus concierge-szolgáltatások'],

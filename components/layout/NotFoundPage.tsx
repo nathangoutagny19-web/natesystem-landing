@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import SectorGlyph from '@/components/home/SectorGlyph'
@@ -13,7 +13,7 @@ import type { Lang } from '@/lib/i18n'
  * LA PAGE 404 (19/11/2026), une par langue.
  *
  * ⚠︎ Next 14 avec plusieurs layouts racines : un not-found.tsx posé au niveau
- * du layout racine (app/(fr)/, app/en/, app/hu/) n'est PAS utilisé, Next sert
+ * du layout racine (app/fr/, app/(en)/, app/hu/) n'est PAS utilisé, Next sert
  * sa 404 nue. Le not-found doit être un niveau plus bas : dans l'attrape-tout
  * de chaque langue, et dans les dossiers des routes dynamiques (blog, guides,
  * études de cas) dont la page appelle notFound().

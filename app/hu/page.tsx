@@ -1,23 +1,16 @@
 /**
  * La home hongroise. Elle ne duplique rien : elle rend exactement le même
- * composant que `/`, et c'est `app/hu/layout.tsx` qui fournit `lang="hu"` à
+ * composant que `/fr/`, et c'est `app/hu/layout.tsx` qui fournit `lang="hu"` à
  * tout l'arbre. Une seule page à maintenir, deux URL indexables.
  */
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
+import { localeAlternates } from '@/lib/en-metadata'
 
-export { default } from '../(fr)/page'
+export { default } from '../fr/page'
 
 export const metadata: Metadata = {
-  alternates: {
-    canonical: `${SITE_URL}/hu/`,
-    languages: {
-      'fr-FR': `${SITE_URL}/`,
-      en: `${SITE_URL}/en/`,
-      hu: `${SITE_URL}/hu/`,
-      'x-default': `${SITE_URL}/en/`, // anglophone d'abord (Nathan, 01/12/2026)
-    },
-  },
+  alternates: localeAlternates('hu', '/'),
   openGraph: {
     type: 'website',
     locale: 'hu_HU',

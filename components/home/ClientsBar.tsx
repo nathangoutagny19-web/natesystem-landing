@@ -110,7 +110,7 @@ const clients: ClientRef[] = [
     name: 'Kis Zoltán, à Budapest',
     type: 'photo',
     src: '/realisations/bandeau/zoltan.webp',
-    href: '/case-studies/conseil-b2b-budapest',
+    href: '/case-studies', // l'étude Budapest est redirigée (hors métier, 07/12/2026)
     internal: true,
   },
   // SimpleTeam, blue 'S' wordmark. Rendered as `logo-white`: the alpha-cut
@@ -123,7 +123,7 @@ const clients: ClientRef[] = [
     name: 'Catherine F., pendant le podcast',
     type: 'photo',
     src: '/realisations/bandeau/catherine.webp',
-    href: '/case-studies/chromosome',
+    href: '/case-studies', // l'étude Chromosome est redirigée (hors métier, 07/12/2026)
     internal: true,
   },
   // Association Aloess, wide horizontal logo (icon + "aloess" + baseline);

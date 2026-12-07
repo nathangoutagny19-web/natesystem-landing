@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { useLang } from '@/components/providers/LangProvider'
 import { useTheme } from '@/components/providers/ThemeProvider'
 import { AUDIT_LINK } from '@/lib/constants'
@@ -132,6 +132,10 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
   /* Les href sont écrits en français. Sous /en ils sont préfixés ici, sinon le
      premier clic d'un visiteur anglophone le renvoie dans l'arbre français. */
   const l = (path: string) => localizedHref(path, lang)
+  /* L'index des guides remplace Ressources en anglais et en français (07/12/2026) ;
+     le hongrois garde sa page Ressources. */
+  const guidesHref = lang === 'hu' ? l('/resources') : lang === 'fr' ? '/fr/guides/' : '/guides/'
+  const guidesLabel = lang === 'hu' ? t('nav.resources') : 'Guides'
   const { theme, toggleTheme } = useTheme()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -216,7 +220,7 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
               </Link>
             </div>
             <Link href={l('/case-studies')} className="nav-link">{t('nav.realisations')}</Link>
-            <Link href={l('/resources')} className="nav-link">{t('nav.resources')}</Link>
+            <Link href={guidesHref} className="nav-link">{guidesLabel}</Link>
             <Link href={l('/a-propos')} className="nav-link">{t('nav.about')}</Link>
           </nav>
 
@@ -341,7 +345,7 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
             </Link>
           ))}
           <MobileLink href={l('/case-studies')} onClick={() => setMenuOpen(false)}>{t('nav.realisations')}</MobileLink>
-          <MobileLink href={l('/resources')} onClick={() => setMenuOpen(false)}>{t('nav.resources')}</MobileLink>
+          <MobileLink href={guidesHref} onClick={() => setMenuOpen(false)}>{guidesLabel}</MobileLink>
           <MobileLink href={l('/a-propos')} onClick={() => setMenuOpen(false)}>{t('nav.about')}</MobileLink>
 
           <div className="flex gap-2 mt-4 flex-wrap">

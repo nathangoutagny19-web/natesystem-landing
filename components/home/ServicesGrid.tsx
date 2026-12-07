@@ -72,7 +72,7 @@ export default function ServicesGrid() {
             src="/realisations/zoltan-budapest.webp"
             alt={d('Nathan avec Kis Zoltán, à Budapest', 'Nathan with Kis Zoltán, in Budapest', 'Nathan Kis Zoltánnal Budapesten')}
             chip={d('Cas client · Budapest', 'Case study · Budapest', 'Esettanulmány · Budapest')}
-            href={localizedHref('/case-studies/conseil-b2b-budapest', lang)}
+            href={localizedHref('/case-studies', lang)}
           />
         </div>
       </div>

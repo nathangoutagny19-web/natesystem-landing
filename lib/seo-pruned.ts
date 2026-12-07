@@ -68,5 +68,16 @@ export function isPruned(path: string): boolean {
   return ROUTE_SET.has(clean) || BLOG_SET.has(clean)
 }
 
+/**
+ * LES ARTICLES REDIRIGÉS (migration du 07/12/2026) : les articles retirés de
+ * Google le 19/11, plus l'article sur l'hôtel indépendant (hôtels hors métier,
+ * décision F). Ils ne sont plus servis : /blog/<slug>/ et /fr/blog/<slug>/
+ * renvoient vers /fr/blog/ (next.config.mjs). Le blog ne liste et ne
+ * construit que les autres.
+ */
+export const REDIRECTED_BLOG_SLUGS = [...PRUNED_BLOG_SLUGS, 'logiciel-gestion-hotel-independant-pms'] as const
+const REDIRECTED_BLOG = new Set<string>(REDIRECTED_BLOG_SLUGS)
+export const isBlogRedirected = (slug: string) => REDIRECTED_BLOG.has(slug)
+
 /** À poser dans le `metadata` des pages retirées. */
 export const PRUNED_ROBOTS = { index: false, follow: true } as const

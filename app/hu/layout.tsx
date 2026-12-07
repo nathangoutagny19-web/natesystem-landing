@@ -6,7 +6,7 @@ import { BASE_METADATA } from '@/lib/root-metadata'
 /**
  * LE LAYOUT RACINE HONGROIS (19/11/2026).
  *
- * C'est un layout racine à part entière, au même niveau que `app/(fr)` :
+ * C'est un layout racine à part entière, au même niveau que `app/fr` :
  * le serveur sert donc `<html lang="hu">` dès le premier octet, sans
  * script de rattrapage. Tout ce qui est rendu sous /hu reçoit `lang="hu"`
  * par le LangProvider de RootShell, et les pages de /hu ré-exportent leur

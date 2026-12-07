@@ -51,7 +51,7 @@ export const APPS: Pillar = {
     /* Nathan, 02/12/2026 : « que les visiteurs puissent jouer avec l'application ». */
     live: true,
   },
-  path: { fr: '/application-web-sur-mesure', en: '/en/app-development' },
+  path: { fr: '/fr/application-web-sur-mesure', en: '/app-development' },
   meta: {
     title: {
       fr: 'Développement d’application sur mesure | NateSystem',
@@ -185,7 +185,7 @@ export const PLATFORMS: Pillar = {
     host: 'owners.demeures-cimes.demo',
     ratio: '1440 / 820',
   },
-  path: { fr: '/plateforme-sur-mesure', en: '/en/platform-development' },
+  path: { fr: '/fr/plateforme-sur-mesure', en: '/platform-development' },
   meta: {
     title: {
       fr: 'Développement de plateforme sur mesure | NateSystem',
@@ -320,7 +320,7 @@ export const SOFTWARE: Pillar = {
     host: 'app.demeures-cimes.demo',
     ratio: '1440 / 820',
   },
-  path: { fr: '/logiciel-gestion-sur-mesure', en: '/en/custom-software-development' },
+  path: { fr: '/fr/logiciel-gestion-sur-mesure', en: '/custom-software-development' },
   meta: {
     title: {
       fr: 'Développement de logiciel métier sur mesure | NateSystem',
@@ -470,7 +470,7 @@ export const WEBSITES: Pillar = {
     host: 'natesystem.com',
     ratio: '1440 / 900',
   },
-  path: { fr: '/creation-site-internet-sur-mesure', en: '/en/web-design-development' },
+  path: { fr: '/fr/creation-site-internet-sur-mesure', en: '/web-design-development' },
   meta: {
     title: {
       fr: 'Création de site internet sur mesure | NateSystem',
@@ -622,7 +622,7 @@ export const VIZ3D: Pillar = {
   key: '3d',
   glyph: 11,
   scene3d: { caption: { fr: 'Démo interactive · programme fictif, images générées par IA', en: 'Interactive demo · fictional development, AI-generated imagery' } },
-  path: { fr: '/visualisation-3d-interactive', en: '/en/interactive-3d-visualization' },
+  path: { fr: '/fr/visualisation-3d-interactive', en: '/interactive-3d-visualization' },
   meta: {
     title: {
       fr: 'Visualisation 3D interactive sur mesure | NateSystem',

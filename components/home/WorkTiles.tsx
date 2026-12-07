@@ -1,11 +1,11 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import FadeUp from '@/components/ui/FadeUp'
 import SectorGlyph from '@/components/home/SectorGlyph'
 import { useLang } from '@/components/providers/LangProvider'
 import { makeD } from '@/lib/lang'
-import { localizedHref } from '@/lib/routes'
+import { hasTranslation, localizedHref } from '@/lib/routes'
 import type { Lang } from '@/lib/i18n'
 
 /**
@@ -109,10 +109,14 @@ const TILES: Tile[] = [
   },
 ]
 
+/* 07/12/2026 : seuls les cas encore publiés ont leur tuile. Chromosome, le
+   conseil de Budapest et l'IUT sont hors métier, leur page est redirigée. */
+const LIVE_TILES = TILES.filter((t) => hasTranslation(t.href, 'fr'))
+
 export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'all' }) {
   const { lang } = useLang()
   const d = makeD(lang)
-  const tiles = variant === 'home' ? TILES.slice(0, 3) : TILES
+  const tiles = variant === 'home' ? LIVE_TILES.slice(0, 3) : LIVE_TILES
 
   return (
     <section id={variant === 'home' ? 'realisations' : 'tous-les-cas'} className="lx-section" style={{ paddingTop: variant === 'home' ? 0 : 24 }}>

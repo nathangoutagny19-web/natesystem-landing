@@ -88,11 +88,11 @@ export const sectorHash = (slug: SectorSlug) => `#secteur-${slug}`
  * accueil). Sinon, le détail sur la page Services.
  */
 const PILLAR_HREF: Partial<Record<SectorSlug, { fr: string; en: string }>> = {
-  yachting: { fr: '/logiciel-gestion-yacht-sur-mesure', en: '/en/yacht-management-software' },
-  conciergerie: { fr: '/logiciel-conciergerie-de-luxe', en: '/en/luxury-concierge-software' },
-  proprietes: { fr: '/logiciel-gestion-villas-de-luxe', en: '/en/luxury-villa-management-software' },
-  hotels: { fr: '/logiciel-hotel-de-luxe-sur-mesure', en: '/en/luxury-hotel-software' },
-  promoteurs: { fr: '/logiciel-promoteur-immobilier', en: '/en/real-estate-developer-software' },
+  yachting: { fr: '/fr/logiciel-gestion-yacht-sur-mesure', en: '/yacht-management-software' },
+  conciergerie: { fr: '/fr/logiciel-conciergerie-de-luxe', en: '/luxury-concierge-software' },
+  proprietes: { fr: '/fr/logiciel-gestion-villas-de-luxe', en: '/luxury-villa-management-software' },
+  /* hotels : plus de page pilier depuis le 07/12/2026 (hors métier, redirigée). */
+  promoteurs: { fr: '/fr/logiciel-promoteur-immobilier', en: '/real-estate-developer-software' },
 }
 
 export function sectorHref(slug: SectorSlug, lang: Lang): string {

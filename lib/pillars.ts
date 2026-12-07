@@ -71,7 +71,7 @@ export const YACHTING: Pillar = {
     host: 'app.demeures-cimes.demo',
     ratio: '1440 / 820',
   },
-  path: { fr: '/logiciel-gestion-yacht-sur-mesure', en: '/en/yacht-management-software' },
+  path: { fr: '/fr/logiciel-gestion-yacht-sur-mesure', en: '/yacht-management-software' },
   meta: {
     title: {
       fr: 'Logiciel de gestion de yachts sur mesure | NateSystem',
@@ -385,7 +385,7 @@ export const CONCIERGE: Pillar = {
     host: 'app.demeures-cimes.demo',
     ratio: '1440 / 820',
   },
-  path: { fr: '/logiciel-conciergerie-de-luxe', en: '/en/luxury-concierge-software' },
+  path: { fr: '/fr/logiciel-conciergerie-de-luxe', en: '/luxury-concierge-software' },
   meta: {
     title: { fr: 'Logiciel sur mesure pour conciergerie de luxe | NateSystem', en: 'Luxury Concierge Company Software | NateSystem' },
     description: {
@@ -520,7 +520,7 @@ export const PROPERTIES: Pillar = {
     host: 'app.demeures-cimes.demo',
     ratio: '1440 / 820',
   },
-  path: { fr: '/logiciel-gestion-villas-de-luxe', en: '/en/luxury-villa-management-software' },
+  path: { fr: '/fr/logiciel-gestion-villas-de-luxe', en: '/luxury-villa-management-software' },
   meta: {
     title: { fr: 'Logiciel de gestion de villas et domaines de luxe', en: 'Luxury Villa & Estate Management Software | NateSystem' },
     description: {
@@ -647,7 +647,7 @@ export const HOTELS: Pillar = {
     caption: { fr: 'Démo · données fictives', en: 'Demo · sample data' },
     ratio: '390 / 760',
   },
-  path: { fr: '/logiciel-hotel-de-luxe-sur-mesure', en: '/en/luxury-hotel-software' },
+  path: { fr: '/fr/logiciel-hotel-de-luxe-sur-mesure', en: '/luxury-hotel-software' },
   meta: {
     title: { fr: 'Logiciel sur mesure pour hôtels de luxe | NateSystem', en: 'Custom Software for Luxury Hotels | NateSystem' },
     description: {
@@ -760,7 +760,7 @@ export const DEVELOPERS: Pillar = {
   key: 'promoteurs',
   glyph: 12,
   scene3d: { caption: { fr: 'Démo interactive · programme fictif, images générées par IA', en: 'Interactive demo · fictional development, AI-generated imagery' } },
-  path: { fr: '/logiciel-promoteur-immobilier', en: '/en/real-estate-developer-software' },
+  path: { fr: '/fr/logiciel-promoteur-immobilier', en: '/real-estate-developer-software' },
   meta: {
     title: {
       fr: 'Maquette 3D interactive pour promoteurs | NateSystem',
@@ -918,7 +918,8 @@ export const DEVELOPERS: Pillar = {
   ],
 }
 
-export const PILLARS: Pillar[] = [YACHTING, CONCIERGE, PROPERTIES, HOTELS, DEVELOPERS]
+/* HOTELS reste écrit plus haut mais n'est plus publié : les hôtels sont hors métier (07/12/2026), sa page est redirigée. */
+export const PILLARS: Pillar[] = [YACHTING, CONCIERGE, PROPERTIES, DEVELOPERS]
 
 /** Les paires français ↔ anglais, pour le drapeau de langue et le sitemap. */
 export const PILLAR_PAIRS: { fr: string; en: string }[] = PILLARS.map((p) => p.path)

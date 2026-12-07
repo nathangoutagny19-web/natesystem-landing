@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { useLang } from '@/components/providers/LangProvider'
 import { makeD } from '@/lib/lang'
 import { AUDIT_LINK } from '@/lib/constants'
@@ -63,10 +63,11 @@ export default function Footer() {
             <div className="ft-col">
               <span className="font-mono ft-col-label">{d('Le studio', 'The studio', 'A stúdió')}</span>
               <FtLink href="/case-studies">{t('nav.realisations')}</FtLink>
-              <FtLink href="/resources">{t('nav.resources')}</FtLink>
+              {/* L'index des guides remplace Ressources (07/12/2026) ; le hongrois garde sa page. */}
+              <FtLink href={lang === 'hu' ? '/resources' : lang === 'fr' ? '/fr/guides' : '/guides'}>{lang === 'hu' ? t('nav.resources') : 'Guides'}</FtLink>
               <FtLink href="/a-propos">{t('nav.about')}</FtLink>
               {/* Pages Monténégro, anglaises seulement : leur seul lien interne. */}
-              <FtLink href="/en/montenegro">Montenegro · Tivat · Kotor</FtLink>
+              <FtLink href="/montenegro">Montenegro · Tivat · Kotor</FtLink>
             </div>
             <div className="ft-col">
               <span className="font-mono ft-col-label">{d('Contact', 'Contact', 'Kapcsolat')}</span>
@@ -151,7 +152,7 @@ export default function Footer() {
 }
 
 function FtLink({ href, children, small }: { href: string; children: React.ReactNode; small?: boolean }) {
-  /* Le href est écrit en français ; sous /en ou /hu il est préfixé ici. */
+  /* Le href est un chemin logique (slug français) ou une adresse déjà publique ; localizedHref le traduit. */
   const { lang } = useLang()
   return (
     <Link href={localizedHref(href, lang)} className={`font-sans ft-link${small ? ' ft-link-sm' : ''}`}>

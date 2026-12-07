@@ -1,3 +1,5 @@
+import { isBlogRedirected } from './seo-pruned'
+
 export interface BlogPost {
   slug: string
   title: string
@@ -58,7 +60,7 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Le niveau d'accompagnement.</strong> Formation des équipes jusqu'à l'autonomie, maintenance, évolutions continues : selon ce que vous voulez après la livraison, le coût total varie.</li>
 </ul>
 
-<p>C'est précisément pour cadrer tout ça qu'on commence par un <a href="/services/audit">audit</a> : on cartographie vos process, on chiffre l'impact, et on fixe un périmètre et un prix <strong>avant</strong> la première ligne de code. Pas de dérive, pas de facture surprise.</p>
+<p>C'est précisément pour cadrer tout ça qu'on commence par un <a href="/fr/services/audit/">audit</a> : on cartographie vos process, on chiffre l'impact, et on fixe un périmètre et un prix <strong>avant</strong> la première ligne de code. Pas de dérive, pas de facture surprise.</p>
 
 <h2 id="vs-saas">Sur-mesure vs SaaS : le vrai calcul sur la durée</h2>
 
@@ -68,7 +70,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>Ensuite, <strong>le coût caché des outils qui ne se parlent pas</strong> : les heures perdues à recopier des données d'un outil à l'autre, les erreurs, les tâches qui traînent. Ce coût ne figure sur aucune facture, mais il est bien réel.</p>
 
-<p>Le sur-mesure devient rentable quand l'addition des SaaS et de leurs frictions dépasse le coût d'un système unique que vous possédez. Pour aller plus loin, on a détaillé ce calcul dans notre comparatif <a href="/logiciel-sur-mesure-vs-saas">sur-mesure vs SaaS</a>.</p>
+<p>Le sur-mesure devient rentable quand l'addition des SaaS et de leurs frictions dépasse le coût d'un système unique que vous possédez. Pour aller plus loin, on a détaillé ce calcul dans notre comparatif <a href="/fr/logiciel-sur-mesure-vs-saas/">sur-mesure vs SaaS</a>.</p>
 
 <h2 id="pieges">Les pièges qui font exploser la facture</h2>
 
@@ -81,7 +83,7 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Pas de chiffrage du ROI.</strong> Un bon prestataire estime ce que le logiciel vous fait gagner. Si on ne vous parle que de coût, c'est mauvais signe.</li>
 </ul>
 
-<p>Pour creuser ce point, voir aussi notre guide pour <a href="/blog/comment-choisir-prestataire-logiciel-ia">choisir son prestataire</a>.</p>
+<p>Pour creuser ce point, voir aussi notre guide pour <a href="/fr/blog/comment-choisir-prestataire-logiciel-ia/">choisir son prestataire</a>.</p>
 
 <h2 id="faq">FAQ</h2>
 
@@ -103,7 +105,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>Le plus simple, c'est qu'on regarde votre cas ensemble et qu'on vous donne une fourchette honnête, rapidement.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -151,7 +153,7 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Formation & évolution.</strong> On forme vos équipes jusqu'à l'autonomie, puis on fait évoluer l'outil à votre rythme si vous le souhaitez.</li>
 </ol>
 
-<p>On a détaillé chaque étape sur notre page <a href="/services/audit">audit & consulting</a> et sur la page <a href="/services/logiciel-sur-mesure">logiciel sur-mesure</a>.</p>
+<p>On a détaillé chaque étape sur notre page <a href="/fr/services/audit/">audit & consulting</a> et sur la page <a href="/fr/services/logiciel-sur-mesure/">logiciel sur-mesure</a>.</p>
 
 <h2 id="facteurs">Ce qui accélère ou ralentit le projet</h2>
 
@@ -201,7 +203,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>Le plus simple, c'est qu'on regarde votre projet ensemble et qu'on vous donne un délai réaliste, rapidement.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -260,7 +262,7 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Plan d'action chiffré.</strong> On vous remet un plan clair, priorisé par impact, exécutable avec nous, en interne, ou un mix. Vous repartez avec.</li>
 </ol>
 
-<p>Tout est détaillé sur notre page <a href="/services/audit">audit & consulting</a>. Et si le projet avance, l'IA s'intègre le plus souvent dans le <a href="/services/logiciel-sur-mesure">logiciel sur-mesure</a> qu'on construit ensuite.</p>
+<p>Tout est détaillé sur notre page <a href="/fr/services/audit/">audit & consulting</a>. Et si le projet avance, l'IA s'intègre le plus souvent dans le <a href="/fr/services/logiciel-sur-mesure/">logiciel sur-mesure</a> qu'on construit ensuite.</p>
 
 <h2 id="erreur">L'erreur de foncer vers le développement</h2>
 
@@ -288,7 +290,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>Le plus simple pour savoir par où commencer, c'est qu'on regarde votre cas ensemble.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -392,7 +394,7 @@ export const blogPosts: BlogPost[] = [
   <li>Vous cherchez un effet "vitrine" plutôt qu'un ROI mesurable.</li>
 </ul>
 
-<p>C'est exactement pour ça qu'on commence toujours par un <a href="/services/audit">audit</a> : on identifie où l'IA a un vrai ROI avant de construire quoi que ce soit. Et l'IA agentique s'intègre le plus souvent dans un <a href="/services/logiciel-sur-mesure">logiciel sur-mesure</a>, là où elle a accès à vos données et vos outils.</p>
+<p>C'est exactement pour ça qu'on commence toujours par un <a href="/fr/services/audit/">audit</a> : on identifie où l'IA a un vrai ROI avant de construire quoi que ce soit. Et l'IA agentique s'intègre le plus souvent dans un <a href="/fr/services/logiciel-sur-mesure/">logiciel sur-mesure</a>, là où elle a accès à vos données et vos outils.</p>
 
 <h2 id="faq">FAQ</h2>
 
@@ -417,7 +419,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>La meilleure façon de savoir si elle peut vous aider, c'est de regarder vos vraies tâches. C'est ce qu'on fait avec vous, sans engagement.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -619,7 +621,7 @@ export const blogPosts: BlogPost[] = [
 
 <p><strong>Idéal pour :</strong> les PME qui veulent une base de données visuelle avec des automatisations intégrées, sans quitter l\'interface tableur.</p>
 
-<p>Airtable occupe une place unique dans cet écosystème : c\'est à la fois une <a href="/blog/base-de-donnees-vs-excel-pourquoi-migrer">base de données</a> et un outil d\'automatisation. Pour les PME qui migrent depuis Excel (et il y en a beaucoup), c\'est souvent la transition la plus naturelle. L\'interface ressemble à un tableur, mais sous le capot, c\'est une vraie base de données relationnelle avec des vues, des formules, et des automatisations.</p>
+<p>Airtable occupe une place unique dans cet écosystème : c\'est à la fois une <a href="/fr/blog/base-de-donnees-vs-excel-pourquoi-migrer/">base de données</a> et un outil d\'automatisation. Pour les PME qui migrent depuis Excel (et il y en a beaucoup), c\'est souvent la transition la plus naturelle. L\'interface ressemble à un tableur, mais sous le capot, c\'est une vraie base de données relationnelle avec des vues, des formules, et des automatisations.</p>
 
 <p>Les automations d\'Airtable permettent de déclencher des actions quand un enregistrement est créé, modifié ou atteint certaines conditions. Depuis 2025, les scripts IA intégrés peuvent analyser les données, générer du contenu et prendre des décisions directement dans vos workflows. C\'est moins puissant que Make ou n8n pour les orchestrations complexes, mais pour des automatisations centrées sur vos données, c\'est redoutablement efficace.</p>
 
@@ -670,7 +672,7 @@ export const blogPosts: BlogPost[] = [
   <li>Maintenance et évolution continue de l\'infrastructure</li>
 </ul>
 
-<p><strong>Tarifs :</strong> Sur devis selon la complexité. Infrastructure de base à partir de 2 000 €/mois (conception + maintenance). Voir le détail des <a href="/prix-logiciel-sur-mesure">fourchettes de prix d\'un logiciel sur-mesure</a>, ou demandez <a href="/#rendez-vous">votre audit gratuit</a> pour un chiffrage personnalisé.</p>
+<p><strong>Tarifs :</strong> Sur devis selon la complexité. Infrastructure de base à partir de 2 000 €/mois (conception + maintenance). Voir le détail des <a href="/prix-logiciel-sur-mesure">fourchettes de prix d\'un logiciel sur-mesure</a>, ou demandez <a href="/fr/#rendez-vous">votre audit gratuit</a> pour un chiffrage personnalisé.</p>
 
 <h2 id="comparatif">Tableau comparatif</h2>
 
@@ -818,7 +820,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>Chez NateSystem, on aide les PME à identifier ces opportunités et à construire l\'infrastructure qui les exploite. Pas outil par outil, mais comme un système intégré qui fonctionne ensemble. Découvrez nos <a href="/tools">outils gratuits d\'évaluation</a>, ou passez directement à l\'action.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour identifier vos 3 automatisations prioritaires &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour identifier vos 3 automatisations prioritaires &rarr;</a></strong></p>
 `,
   },
   {
@@ -1127,7 +1129,7 @@ export const blogPosts: BlogPost[] = [
 
 <h3>Quel budget prévoir ?</h3>
 
-<p>Infrastructure : 50-300 €/mois (Supabase + Make + hébergement). Accompagnement initial : 3 000-10 000 € selon la complexité. C\'est un investissement qui se rembourse en 1-3 mois grâce au temps économisé et aux erreurs évitées. Chez NateSystem, l\'audit initial est inclus dans nos packages, demandez <a href="/#rendez-vous">votre audit gratuit</a> pour en discuter.</p>
+<p>Infrastructure : 50-300 €/mois (Supabase + Make + hébergement). Accompagnement initial : 3 000-10 000 € selon la complexité. C\'est un investissement qui se rembourse en 1-3 mois grâce au temps économisé et aux erreurs évitées. Chez NateSystem, l\'audit initial est inclus dans nos packages, demandez <a href="/fr/#rendez-vous">votre audit gratuit</a> pour en discuter.</p>
 
 <h3>Peut-on centraliser sans compétence technique en interne ?</h3>
 
@@ -1149,9 +1151,9 @@ export const blogPosts: BlogPost[] = [
 
 <p>La première étape est gratuite : faites l\'audit. Listez vos sources, identifiez les trous, mesurez le temps perdu. Les chiffres parleront d\'eux-mêmes.</p>
 
-<p>Si vous voulez aller plus vite, nous pouvons faire l\'audit ensemble. Découvrez nos <a href="/tools">outils gratuits d\'évaluation</a> ou passons directement à l\'action.</p>
+<p>Si vous voulez aller plus vite, nous pouvons faire l\'audit ensemble.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour auditer vos données et planifier la centralisation &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour auditer vos données et planifier la centralisation &rarr;</a></strong></p>
 `,
   },
   {
@@ -1400,7 +1402,7 @@ export const blogPosts: BlogPost[] = [
 <p>Avant de déployer un agent IA, il faut préparer le terrain :</p>
 
 <ul>
-  <li><strong><a href="/blog/construire-base-donnees-centralisee-pme-guide">Centraliser vos données</a> :</strong> l\'agent a besoin d\'une source de vérité unique. Si vos données sont éparpillées dans 15 fichiers Excel, l\'agent ne peut pas fonctionner.</li>
+  <li><strong><a href="/fr/blog/construire-base-donnees-centralisee-pme-guide/">Centraliser vos données</a> :</strong> l\'agent a besoin d\'une source de vérité unique. Si vos données sont éparpillées dans 15 fichiers Excel, l\'agent ne peut pas fonctionner.</li>
   <li><strong>Documenter vos process :</strong> un agent IA a besoin de règles claires. "Comment on qualifie un lead ?" "Quel est le process de relance des impayés ?" Si c\'est dans la tête de Jean-Pierre, il faut le mettre par écrit.</li>
   <li><strong>Connecter vos outils :</strong> CRM, email, base de données, facturation, tout doit être accessible via API. C\'est le travail d\'un orchestrateur comme Make ou n8n.</li>
 </ul>
@@ -1459,7 +1461,7 @@ export const blogPosts: BlogPost[] = [
 
 <h3>1. Vos données sont-elles prêtes ?</h3>
 
-<p>C\'est la question n°1. Si vos données sont éparpillées, incomplètes ou incohérentes, aucun agent IA ne fonctionnera correctement. Investir dans un agent IA avant d\'avoir une <a href="/blog/construire-base-donnees-centralisee-pme-guide">base de données centralisée</a>, c\'est construire une maison sur du sable. Commencez par les fondations.</p>
+<p>C\'est la question n°1. Si vos données sont éparpillées, incomplètes ou incohérentes, aucun agent IA ne fonctionnera correctement. Investir dans un agent IA avant d\'avoir une <a href="/fr/blog/construire-base-donnees-centralisee-pme-guide/">base de données centralisée</a>, c\'est construire une maison sur du sable. Commencez par les fondations.</p>
 
 <h3>2. Avez-vous un process clair à automatiser ?</h3>
 
@@ -1515,7 +1517,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>La première étape est toujours la même : comprendre où vous en êtes et où vous pourriez être. Prenons un moment pour en parler.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour évaluer votre potentiel IA &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour évaluer votre potentiel IA &rarr;</a></strong></p>
 `,
   },
   {
@@ -1626,7 +1628,7 @@ export const blogPosts: BlogPost[] = [
 
 <h3>Étape 4 : Connecter vos outils</h3>
 
-<p>C'est le nerf de la guerre. Votre CRM, votre <a href="/blog/base-de-donnees-vs-excel-pourquoi-migrer">base de données</a>, votre outil d'email, et votre agent IA doivent communiquer. Concrètement :</p>
+<p>C'est le nerf de la guerre. Votre CRM, votre <a href="/fr/blog/base-de-donnees-vs-excel-pourquoi-migrer/">base de données</a>, votre outil d'email, et votre agent IA doivent communiquer. Concrètement :</p>
 
 <ul>
   <li>CRM → envoie les infos du nouveau client à la base de données</li>
@@ -1709,7 +1711,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>Les PME qui automatisent leur onboarding aujourd'hui prennent une avance considérable sur celles qui continuent à envoyer des emails "quand elles y pensent".</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour automatiser votre onboarding client &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour automatiser votre onboarding client &rarr;</a></strong></p>
 `,
   },
   {
@@ -1846,7 +1848,6 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Infrastructure custom NateSystem :</strong> inclus dans le package d'infrastructure IA. Pas de coût séparé pour la base de données, elle fait partie intégrante de votre système. C'est la solution la plus économique à long terme parce que tout est intégré.</li>
 </ul>
 
-<p>Pour calculer combien vos outils actuels vous coûtent vraiment (y compris le temps perdu sur Excel), utilisez notre <a href="/tools/saas-calculator">calculateur de coût SaaS</a>.</p>
 
 <h2>Le lien avec l'IA : pourquoi c'est la première brique</h2>
 
@@ -1864,7 +1865,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>C'est pour cette raison que <strong>chez NateSystem, on commence toujours par la base de données</strong>. Pas par l'IA. Pas par les automatisations. Par les fondations. Une fois que vos données sont structurées, propres et accessibles via API, déployer des agents IA devient naturel, presque trivial.</p>
 
-<p>L'inverse est impossible. Essayer de connecter un agent IA à des fichiers Excel, c'est comme essayer de construire un immeuble sur du sable. Ça ne tient pas. Pour approfondir ce sujet, lisez notre article sur <a href="/blog/cout-reel-outils-non-connectes-pme">le coût réel des outils non connectés</a>.</p>
+<p>L'inverse est impossible. Essayer de connecter un agent IA à des fichiers Excel, c'est comme essayer de construire un immeuble sur du sable. Ça ne tient pas. Pour approfondir ce sujet, lisez notre article sur <a href="/fr/blog/cout-reel-outils-non-connectes-pme/">le coût réel des outils non connectés</a>.</p>
 
 <h2>FAQ</h2>
 
@@ -1892,9 +1893,9 @@ export const blogPosts: BlogPost[] = [
 
 <p>Le meilleur moment pour migrer, c'était il y a un an. Le deuxième meilleur moment, c'est maintenant.</p>
 
-<p>Si vous hésitez entre un outil du marché et une solution qui vous appartient, lisez notre comparatif <a href="/logiciel-sur-mesure-vs-saas">logiciel sur-mesure vs SaaS</a>.</p>
+<p>Si vous hésitez entre un outil du marché et une solution qui vous appartient, lisez notre comparatif <a href="/fr/logiciel-sur-mesure-vs-saas/">logiciel sur-mesure vs SaaS</a>.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour planifier votre migration Excel → Base de données &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour planifier votre migration Excel → Base de données &rarr;</a></strong></p>
 `,
   },
   {
@@ -2069,7 +2070,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>Chez NateSystem, nous commençons toujours par un <strong>appel de consulting offert</strong> pour identifier vos 3 processus à plus fort potentiel d'automatisation. Pas de jargon technique, pas d'engagement, juste une analyse claire de ce que l'IA peut faire pour votre entreprise. Vous repartez avec une roadmap, même si on ne bosse pas ensemble.</p>
 
-<p><strong><a href="/#rendez-vous">Réserver votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Réserver votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -2303,7 +2304,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>Si vous utilisez déjà ChatGPT dans votre entreprise, vous avez fait le premier pas. Il est temps de passer au suivant.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour identifier vos premiers agents &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour identifier vos premiers agents &rarr;</a></strong></p>
 `,
   },
   {
@@ -2480,7 +2481,7 @@ export const blogPosts: BlogPost[] = [
 <p>Pour chaque paire d'outils, demandez-vous : "Est-ce qu'un humain transfère manuellement des informations entre ces deux outils ?" Si oui, notez la fréquence et le temps moyen.</p>
 
 <h3>Étape 3 : Calculez</h3>
-<p>Appliquez la formule : temps perdu x collaborateurs x jours x coût horaire. Vous pouvez utiliser notre <a href="/tools/saas-calculator">calculateur gratuit</a> pour faire le calcul automatiquement.</p>
+<p>Appliquez la formule : temps perdu x collaborateurs x jours x coût horaire.</p>
 
 <h3>Étape 4 : Priorisez</h3>
 <p>Classez vos ponts manuels par coût. Les 3 premiers représentent probablement 80% de votre perte. Ce sont vos cibles prioritaires pour l'automatisation.</p>
@@ -2505,9 +2506,9 @@ export const blogPosts: BlogPost[] = [
 
 <p>Calculer ce coût est la première étape. Y remédier est la seconde. Et la bonne nouvelle, c'est que les solutions existent, sont accessibles aux PME, et génèrent un ROI mesurable en quelques semaines.</p>
 
-<p>Commencez par chiffrer votre perte avec notre <a href="/tools/saas-calculator">calculateur de coût SaaS</a>. Puis, si les résultats vous interpellent (et ils le feront), parlons-en.</p>
+<p>Commencez par chiffrer votre perte avec la formule ci-dessus. Puis, si les résultats vous interpellent (et ils le feront), parlons-en.</p>
 
-<p><strong><a href="/#rendez-vous">Réserver votre audit gratuit pour identifier vos 3 automatisations prioritaires &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Réserver votre audit gratuit pour identifier vos 3 automatisations prioritaires &rarr;</a></strong></p>
 `,
   },
   {
@@ -2622,10 +2623,10 @@ export const blogPosts: BlogPost[] = [
 <h2 id="faq">FAQ</h2>
 
 <h3>Faut-il choisir un prestataire ou développer en interne ?</h3>
-<p>Développer en interne signifie recruter et maintenir une équipe (salaires, charges, time-to-market lent). Un prestataire en sur-mesure propriétaire vous donne la propriété du code <em>sans</em> le coût et le risque de l'équipe interne. On détaille ce choix dans notre comparatif <a href="/logiciel-sur-mesure-vs-saas">logiciel sur-mesure vs SaaS</a>.</p>
+<p>Développer en interne signifie recruter et maintenir une équipe (salaires, charges, time-to-market lent). Un prestataire en sur-mesure propriétaire vous donne la propriété du code <em>sans</em> le coût et le risque de l'équipe interne. On détaille ce choix dans notre comparatif <a href="/fr/logiciel-sur-mesure-vs-saas/">logiciel sur-mesure vs SaaS</a>.</p>
 
 <h3>Combien coûte un prestataire pour un logiciel sur-mesure ?</h3>
-<p>Pour une PME, comptez généralement entre 15 000 et 50 000 € d'investissement initial selon le périmètre, puis l'hébergement et la maintenance. Détail des fourchettes sur notre page <a href="/prix-logiciel-sur-mesure">prix d'un logiciel sur-mesure</a>.</p>
+<p>Pour une PME, comptez généralement entre 15 000 et 50 000 € d'investissement initial selon le périmètre, puis l'hébergement et la maintenance.</p>
 
 <h3>Comment vérifier qu'un prestataire IA est sérieux ?</h3>
 <p>Mêmes critères, plus deux spécifiques : où transitent les données envoyées à l'IA (idéalement des modèles hébergés en UE), et l'IA est-elle intégrée là où elle remplace de vraies heures de travail, ou juste comme argument marketing ?</p>
@@ -2634,9 +2635,9 @@ export const blogPosts: BlogPost[] = [
 
 <p>Le meilleur prestataire n'est pas le moins cher ni le plus impressionnant en réunion. C'est celui qui comprend votre métier, vous livre un outil <strong>qui vous appartient</strong>, et que vous pouvez quitter sans tout perdre. Propriété, réversibilité, compréhension métier : ces trois-là départagent.</p>
 
-<p>Chez NateSystem, le code source est livré, vous êtes propriétaire à 100 %, les données sont hébergées en UE, et l'IA n'est intégrée que là où elle remplace de vraies heures. <a href="/a-propos">Qui construit</a> · <a href="/logiciel-sur-mesure-vs-saas">Sur-mesure vs SaaS</a></p>
+<p>Chez NateSystem, le code source est livré, vous êtes propriétaire à 100 %, les données sont hébergées en UE, et l'IA n'est intégrée que là où elle remplace de vraies heures. <a href="/fr/a-propos/">Qui construit</a> · <a href="/fr/logiciel-sur-mesure-vs-saas/">Sur-mesure vs SaaS</a></p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour évaluer votre projet &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour évaluer votre projet &rarr;</a></strong></p>
 `,
   },
   {
@@ -2727,7 +2728,7 @@ export const blogPosts: BlogPost[] = [
   <li>Vous dépendez de l'éditeur pour toute évolution</li>
 </ul>
 
-<blockquote>Pour beaucoup de PME, un <strong>outil sur-mesure plus léger</strong>, qui ne couvre que les process qui comptent vraiment et que l'entreprise possède, délivre l'essentiel des bénéfices de l'ERP sans le poids ni la dépendance. On compare les deux approches dans <a href="/blog/erp-vs-logiciel-sur-mesure">ERP vs logiciel sur-mesure</a>.</blockquote>
+<blockquote>Pour beaucoup de PME, un <strong>outil sur-mesure plus léger</strong>, qui ne couvre que les process qui comptent vraiment et que l'entreprise possède, délivre l'essentiel des bénéfices de l'ERP sans le poids ni la dépendance. On compare les deux approches dans <a href="/fr/blog/erp-vs-logiciel-sur-mesure/">ERP vs logiciel sur-mesure</a>.</blockquote>
 
 <h2 id="faq">FAQ</h2>
 
@@ -2741,13 +2742,13 @@ export const blogPosts: BlogPost[] = [
 <p>Pas toujours. Si vos process sont spécifiques ou que vous n'utiliseriez qu'une partie des modules, un logiciel sur-mesure ciblé est souvent plus rentable et plus rapide à mettre en place.</p>
 
 <h3>Quelle différence entre un ERP et un logiciel de gestion sur-mesure ?</h3>
-<p>L'ERP est un produit standard que vous louez et auquel vous adaptez vos process ; le sur-mesure est bâti autour de votre métier et vous appartient. Voir le <a href="/blog/erp-vs-logiciel-sur-mesure">comparatif détaillé</a>.</p>
+<p>L'ERP est un produit standard que vous louez et auquel vous adaptez vos process ; le sur-mesure est bâti autour de votre métier et vous appartient. Voir le <a href="/fr/blog/erp-vs-logiciel-sur-mesure/">comparatif détaillé</a>.</p>
 
 <h2>En résumé</h2>
 
 <p>Un ERP centralise la gestion de l'entreprise dans une base unique, puissant, mais standardisé, coûteux dans la durée et long à déployer. Pour une PME aux process spécifiques, la vraie question n'est pas « quel ERP ? » mais « ai-je besoin d'un ERP complet, ou d'un outil sur-mesure qui ne fait que ce qui compte et m'appartient ? ».</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour en discuter &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour en discuter &rarr;</a></strong></p>
 `,
   },
   {
@@ -2780,7 +2781,7 @@ export const blogPosts: BlogPost[] = [
 <h2 id="trois">Les trois approches en une phrase</h2>
 
 <ul>
-  <li><strong>ERP standard</strong> (Sage, Business Central, Odoo) : un progiciel complet, loué, qui standardise vos process. Voir <a href="/blog/cest-quoi-un-erp-pme">c'est quoi un ERP</a>.</li>
+  <li><strong>ERP standard</strong> (Sage, Business Central, Odoo) : un progiciel complet, loué, qui standardise vos process.</li>
   <li><strong>No-code</strong> (Airtable, Bubble, AppSheet) : vous assemblez vous-même un outil sans coder. Rapide, mais limité et hébergé chez l'éditeur.</li>
   <li><strong>Sur-mesure propriétaire</strong> : un logiciel bâti autour de votre métier, dont le code vous est livré et vous appartient.</li>
 </ul>
@@ -2816,7 +2817,7 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Sur-mesure</strong> : un investissement initial plus élevé, puis seulement l'hébergement et la maintenance. La courbe s'aplatit.</li>
 </ul>
 
-<p>Le <strong>point de bascule</strong> se situe souvent entre 2 et 4 ans selon le nombre d'utilisateurs et d'abonnements remplacés. Au-delà, le sur-mesure devient nettement moins cher, et vous possédez un actif. On détaille les fourchettes sur <a href="/prix-logiciel-sur-mesure">prix d'un logiciel sur-mesure</a>.</p>
+<p>Le <strong>point de bascule</strong> se situe souvent entre 2 et 4 ans selon le nombre d'utilisateurs et d'abonnements remplacés. Au-delà, le sur-mesure devient nettement moins cher, et vous possédez un actif.</p>
 
 <h2 id="tendance">La tendance 2026 : l'écosystème connecté</h2>
 
@@ -2845,9 +2846,9 @@ export const blogPosts: BlogPost[] = [
 
 <p>L'ERP standardise, le no-code plafonne, le sur-mesure vous appartient. Pour une PME dont les process font la différence, posséder un outil bâti sur son métier, et capable de se connecter à tout le reste, bat un progiciel loué auquel on s'adapte. Tout dépend de votre horizon : sur 3 ans et plus, la propriété gagne presque toujours.</p>
 
-<p><a href="/logiciel-sur-mesure-vs-saas">Comparatif sur-mesure vs SaaS</a> · <a href="/prix-logiciel-sur-mesure">Prix d'un logiciel sur-mesure</a></p>
+<p><a href="/fr/logiciel-sur-mesure-vs-saas/">Comparatif sur-mesure vs SaaS</a></p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour chiffrer votre cas &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour chiffrer votre cas &rarr;</a></strong></p>
 `,
   },
   {
@@ -2947,7 +2948,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>Le no-code (Make, Zapier, n8n) est parfait pour démarrer. Mais à l'échelle, il montre ses limites : des chaînes fragiles qui cassent dès qu'un outil change, un « SaaS-spaghetti » difficile à maintenir, des données qui transitent par des outils tiers (souvent hors UE), et aucune propriété réelle de la mécanique.</p>
 
-<blockquote>Le signal qu'il faut passer au sur-mesure : quand vos automatisations no-code deviennent critiques pour l'entreprise mais que personne ne peut garantir qu'elles ne casseront pas. À ce stade, une automatisation <strong>intégrée à un logiciel que vous possédez</strong>, hébergée en UE, avec l'IA seulement là où elle remplace de vraies heures, est plus solide et plus souveraine. Voir <a href="/logiciel-sur-mesure-vs-saas">sur-mesure vs SaaS</a>.</blockquote>
+<blockquote>Le signal qu'il faut passer au sur-mesure : quand vos automatisations no-code deviennent critiques pour l'entreprise mais que personne ne peut garantir qu'elles ne casseront pas. À ce stade, une automatisation <strong>intégrée à un logiciel que vous possédez</strong>, hébergée en UE, avec l'IA seulement là où elle remplace de vraies heures, est plus solide et plus souveraine. Voir <a href="/fr/logiciel-sur-mesure-vs-saas/">sur-mesure vs SaaS</a>.</blockquote>
 
 <h2 id="faq">FAQ</h2>
 
@@ -2969,7 +2970,7 @@ export const blogPosts: BlogPost[] = [
 
 <p><a href="/blog/10-meilleurs-outils-ia-automatisation-operations-2026">Les 10 meilleurs outils IA d'automatisation</a></p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour identifier vos 3 automatisations prioritaires &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour identifier vos 3 automatisations prioritaires &rarr;</a></strong></p>
 `,
   },
   {
@@ -3020,7 +3021,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2 id="saas">Acheter un SaaS : rapide mais locatif</h2>
 
-<p>Le SaaS est immédiat et peu cher à l'entrée. Mais vous ne possédez rien (vous louez à vie), vous adaptez vos process à l'outil, et le coût court indéfiniment en montant avec le nombre d'utilisateurs. Pour un besoin standard, c'est parfait. Pour ce qui fait votre différence, c'est un compromis. Voir <a href="/logiciel-sur-mesure-vs-saas">sur-mesure vs SaaS</a>.</p>
+<p>Le SaaS est immédiat et peu cher à l'entrée. Mais vous ne possédez rien (vous louez à vie), vous adaptez vos process à l'outil, et le coût court indéfiniment en montant avec le nombre d'utilisateurs. Pour un besoin standard, c'est parfait. Pour ce qui fait votre différence, c'est un compromis. Voir <a href="/fr/logiciel-sur-mesure-vs-saas/">sur-mesure vs SaaS</a>.</p>
 
 <h2 id="troisieme">La troisième voie : le sur-mesure externalisé</h2>
 
@@ -3065,7 +3066,7 @@ export const blogPosts: BlogPost[] = [
 <p>Souvent oui, à cause des coûts cachés : recrutement, salaires chargés, maintenance, infrastructure, et lenteur de mise en route. Sauf si le logiciel est votre produit monétisé.</p>
 
 <h3>Si j'externalise, est-ce que je deviens dépendant du prestataire ?</h3>
-<p>Pas si le code source vous est livré avec sa documentation. C'est le critère à exiger : voir <a href="/blog/comment-choisir-prestataire-logiciel-ia">comment choisir son prestataire</a>.</p>
+<p>Pas si le code source vous est livré avec sa documentation. C'est le critère à exiger : voir <a href="/fr/blog/comment-choisir-prestataire-logiciel-ia/">comment choisir son prestataire</a>.</p>
 
 <h3>Combien de temps pour un premier logiciel métier ?</h3>
 <p>En sur-mesure externalisé, comptez 4 à 8 semaines pour une première version en production, selon le périmètre.</p>
@@ -3074,9 +3075,9 @@ export const blogPosts: BlogPost[] = [
 
 <p>Le faux dilemme « recruter une équipe vs louer un SaaS » oublie la voie la plus rationnelle pour la plupart des PME : le sur-mesure externalisé, qui donne la propriété de l'interne sans sa charge. Vous possédez l'outil, il colle à votre métier, et vous ne portez ni le recrutement ni la maintenance lourde.</p>
 
-<p><a href="/prix-logiciel-sur-mesure">Prix d'un logiciel sur-mesure</a> · <a href="/a-propos">Qui construit</a></p>
+<p><a href="/fr/a-propos/">Qui construit</a></p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -3189,7 +3190,7 @@ export const blogPosts: BlogPost[] = [
 
 <p><a href="/blog/agents-ia-vs-chatgpt-quelle-difference">Agents IA vs ChatGPT</a> · <a href="/logiciel-sur-mesure-conseil">L'IA pour les cabinets de conseil</a></p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour identifier vos cas d'usage IA &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour identifier vos cas d'usage IA &rarr;</a></strong></p>
 `,
   },
   {
@@ -3255,7 +3256,7 @@ export const blogPosts: BlogPost[] = [
 <h2 id="limite">La 4e option : posséder plutôt que louer</h2>
 <p>Ces trois outils ont un point commun que les comparatifs taisent : <strong>ils créent le « SaaS-spaghetti »</strong>. Dix scénarios qui cassent dès qu'une API change, un coût qui explose au volume, et aucune propriété réelle de la mécanique. Parfaits pour prototyper ; risqués pour le cœur durable de votre activité.</p>
 
-<blockquote>Quand une automatisation devient critique, l'alternative est de l'<strong>intégrer dans un logiciel que vous possédez</strong>, code livré, hébergé en UE, IA seulement là où elle remplace de vraies heures. Pas un abonnement de plus à maintenir. Voir <a href="/blog/automatisation-pme-guide-2026">notre guide de l'automatisation PME</a> et <a href="/logiciel-sur-mesure-vs-saas">sur-mesure vs SaaS</a>.</blockquote>
+<blockquote>Quand une automatisation devient critique, l'alternative est de l'<strong>intégrer dans un logiciel que vous possédez</strong>, code livré, hébergé en UE, IA seulement là où elle remplace de vraies heures. Pas un abonnement de plus à maintenir. Voir <a href="/blog/automatisation-pme-guide-2026">notre guide de l'automatisation PME</a> et <a href="/fr/logiciel-sur-mesure-vs-saas/">sur-mesure vs SaaS</a>.</blockquote>
 
 <h2 id="faq">FAQ</h2>
 <h3>Lequel est le moins cher ?</h3>
@@ -3268,7 +3269,7 @@ export const blogPosts: BlogPost[] = [
 <h2>En résumé</h2>
 <p>Zapier pour la simplicité, Make pour l'équilibre, n8n pour la puissance et la souveraineté. Et quand vos automatisations deviennent critiques, posséder le système bat la location d'un outil tiers.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -3359,7 +3360,7 @@ export const blogPosts: BlogPost[] = [
 
 <p><a href="/blog/integrer-ia-entreprise-guide-pme">Guide : intégrer l'IA en entreprise</a> · <a href="/prix-logiciel-sur-mesure">Prix d'un logiciel sur-mesure</a></p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour chiffrer votre cas &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour chiffrer votre cas &rarr;</a></strong></p>
 `,
   },
   {
@@ -3416,7 +3417,7 @@ export const blogPosts: BlogPost[] = [
 <p>Contrairement à une idée répandue, ce n'est pas le <em>volume</em> de données qui fait passer d'Airtable à Supabase, mais l'<strong>architecture</strong> : le besoin de rôles d'accès granulaires, de logique métier dense, ou le moment où la donnée devient le produit. Tant que vous organisez de l'info, Airtable suffit. Quand vous bâtissez un outil, il faut un vrai backend.</p>
 
 <h2 id="troisieme">La 3e voie : l'application sur-mesure</h2>
-<p>Le piège du faux choix « Airtable vs Supabase brut » : Airtable, c'est louer des sièges sur un outil US plafonné ; Supabase brut, c'est assumer soi-même tout le développement du backend. La 3e voie : une <strong>application métier sur-mesure</strong> bâtie sur des fondations de niveau Supabase (PostgreSQL), dont le code vous est livré et vous appartient, hébergée en UE, sans taxe par siège. Utiliser Airtable comme « outil interne », c'est souvent là que commence le SaaS-spaghetti. Voir <a href="/blog/erp-vs-logiciel-sur-mesure">ERP vs sur-mesure</a>.</p>
+<p>Le piège du faux choix « Airtable vs Supabase brut » : Airtable, c'est louer des sièges sur un outil US plafonné ; Supabase brut, c'est assumer soi-même tout le développement du backend. La 3e voie : une <strong>application métier sur-mesure</strong> bâtie sur des fondations de niveau Supabase (PostgreSQL), dont le code vous est livré et vous appartient, hébergée en UE, sans taxe par siège. Utiliser Airtable comme « outil interne », c'est souvent là que commence le SaaS-spaghetti. Voir <a href="/fr/blog/erp-vs-logiciel-sur-mesure/">ERP vs sur-mesure</a>.</p>
 
 <h2 id="faq">FAQ</h2>
 <h3>Airtable peut-il devenir mon logiciel métier ?</h3>
@@ -3429,7 +3430,7 @@ export const blogPosts: BlogPost[] = [
 <h2>En résumé</h2>
 <p>Airtable pour organiser vite à plusieurs, Supabase pour bâtir un vrai socle de données. Et quand l'outil devient le cœur de votre activité, une application sur-mesure que vous possédez bat les deux.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -3487,20 +3488,20 @@ export const blogPosts: BlogPost[] = [
 </ol>
 
 <h2 id="etendre">Remplacer ou étendre via API</h2>
-<p>Important : sur-mesure ne veut pas dire « tout refaire de zéro ». On peut remplacer un SaaS coûteux par un outil que vous possédez, OU garder vos outils existants et bâtir une couche sur-mesure par-dessus, reliée par API. L'objectif n'est pas la table rase, c'est de reprendre le contrôle là où ça compte. Voir <a href="/logiciel-sur-mesure-vs-saas">le comparatif détaillé sur-mesure vs SaaS</a>.</p>
+<p>Important : sur-mesure ne veut pas dire « tout refaire de zéro ». On peut remplacer un SaaS coûteux par un outil que vous possédez, OU garder vos outils existants et bâtir une couche sur-mesure par-dessus, reliée par API. L'objectif n'est pas la table rase, c'est de reprendre le contrôle là où ça compte. Voir <a href="/fr/logiciel-sur-mesure-vs-saas/">le comparatif détaillé sur-mesure vs SaaS</a>.</p>
 
 <h2 id="faq">FAQ</h2>
 <h3>À partir de quel budget SaaS faut-il envisager le sur-mesure ?</h3>
 <p>En général au-delà de 15-20k€/an d'abonnements sur un même périmètre, l'investissement sur-mesure s'amortit en 2-3 ans.</p>
 <h3>Le sur-mesure, c'est risqué ?</h3>
-<p>Le risque vient surtout du prestataire. Exigez la livraison du code et la réversibilité, voir <a href="/blog/comment-choisir-prestataire-logiciel-ia">comment choisir son prestataire</a>.</p>
+<p>Le risque vient surtout du prestataire. Exigez la livraison du code et la réversibilité, voir <a href="/fr/blog/comment-choisir-prestataire-logiciel-ia/">comment choisir son prestataire</a>.</p>
 <h3>Dois-je tout migrer d'un coup ?</h3>
 <p>Non. On peut remplacer progressivement, ou étendre l'existant par API. Pas de big bang.</p>
 
 <h2>En résumé</h2>
 <p>Le SaaS est parfait pour démarrer, mais à l'échelle vous louez de plus en plus cher sans rien posséder. Au-delà de 15-20k€/an sur un périmètre qui fait votre différence, le sur-mesure devient un actif rentable.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit pour faire le calcul &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit pour faire le calcul &rarr;</a></strong></p>
 `,
   },
   {
@@ -3569,7 +3570,7 @@ export const blogPosts: BlogPost[] = [
 
 <p><a href="/blog/integrer-ia-entreprise-guide-pme">Guide : intégrer l'IA en entreprise</a></p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -3648,7 +3649,7 @@ export const blogPosts: BlogPost[] = [
 <h2>En résumé</h2>
 <p>Le bon logiciel de cabinet récupère le temps non facturable, s'intègre au RPVA et respecte le secret professionnel. Pour un cabinet aux process spécifiques, un outil sur-mesure qu'il possède, interfacé au RPVA, hébergé en UE, bat un LGC standard auquel on s'adapte.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -3723,7 +3724,7 @@ export const blogPosts: BlogPost[] = [
 <h2>En résumé</h2>
 <p>Gardez le cœur comptable certifié (FEC, TVA, liasse). Construisez sur-mesure la surcouche où vous travaillez vraiment (portail, missions, relances), avec l'OCR/IA pour absorber la saisie. NateSystem complète votre logiciel certifié, il ne le remplace pas.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -3801,7 +3802,7 @@ export const blogPosts: BlogPost[] = [
 <h2>En résumé</h2>
 <p>Un CRM immobilier doit couvrir le registre Hoguet, eIDAS, la diffusion et le rapprochement. Pour une agence seule, le SaaS suffit ; pour un réseau, un outil sur-mesure qui intègre votre vrai pipeline et la conformité, et que vous possédez, l'emporte.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -3882,7 +3883,7 @@ export const blogPosts: BlogPost[] = [
 <h2>En résumé</h2>
 <p>Un PMS pilote l'hôtel et conditionne votre dépendance aux OTA. Au-delà des fonctions de base, ce sont la conformité (fiche de police, taxe de séjour, NF525) et la propriété qui départagent. Pour un indépendant, un outil sur-mesure peut automatiser le légal et réduire les coûts récurrents.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -3952,7 +3953,7 @@ export const blogPosts: BlogPost[] = [
 <h2>En résumé</h2>
 <p>Un logiciel de propreté efficace relie planning multi-sites, pointage géolocalisé (encadré CNIL), facturation récurrente et contrôle qualité. À l'échelle, posséder cet outil, au lieu de payer par agent, et maîtriser la conformité géoloc fait la différence.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -4026,7 +4027,7 @@ export const blogPosts: BlogPost[] = [
 <h2>En résumé</h2>
 <p>Le traiteur a un workflow unique (vente ≠ production, food cost, allergènes) que les généralistes modélisent mal. Un logiciel métier, idéalement sur-mesure et possédé, qui intègre devis, food cost, HACCP et conformité 2026 (INCO, NF525, e-facture) fait gagner du temps et sécurise.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
   {
@@ -4100,7 +4101,10 @@ export const blogPosts: BlogPost[] = [
 <h2>En résumé</h2>
 <p>Dans un marché PV qui se concentre, l'efficacité opérationnelle fait la différence. Un logiciel qui relie calepinage, devis conformes aux aides (RGE QualiPV) et démarches Enedis/Consuel sans ressaisie, idéalement sur-mesure et possédé, accélère l'encaissement et protège vos données prospects.</p>
 
-<p><strong><a href="/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
+<p><strong><a href="/fr/#rendez-vous">Recevoir votre audit gratuit &rarr;</a></strong></p>
 `,
   },
 ]
+
+/** Les articles encore servis (07/12/2026) : les autres sont redirigés vers /fr/blog/ (lib/seo-pruned.ts). */
+export const publishedPosts = blogPosts.filter((p) => !isBlogRedirected(p.slug))

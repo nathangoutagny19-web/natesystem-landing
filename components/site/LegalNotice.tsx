@@ -1,6 +1,7 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import type { Lang } from '@/lib/i18n'
 import { makeD } from '@/lib/lang'
+import { localizedHref } from '@/lib/routes'
 
 /**
  * LES MENTIONS LÉGALES, DANS LES DEUX LANGUES.
@@ -14,7 +15,7 @@ import { makeD } from '@/lib/lang'
  */
 export default function LegalNotice({ lang }: { lang: Lang }) {
   const d = makeD(lang)
-  const home = lang === 'fr' ? '/' : `/${lang}`
+  const home = localizedHref('/', lang)
   const back = d('← Retour au site', '← Back to the site', '← Vissza az oldalra')
 
   return (
@@ -34,7 +35,7 @@ export default function LegalNotice({ lang }: { lang: Lang }) {
         {lang !== 'fr' && (
           <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.7, fontWeight: 300, marginBottom: '24px' }}>
             {d('', 'Courtesy translation.', 'Udvariassági fordítás.')}{' '}
-            <Link href="/mentions-legales" style={{ color: 'var(--accent)', textDecoration: 'none' }}>
+            <Link href="/fr/mentions-legales/" style={{ color: 'var(--accent)', textDecoration: 'none' }}>
               {d('', 'The French version', 'A francia változat')}
             </Link>{' '}
             {d('', 'is the one that applies.', 'az irányadó.')}

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import MobileCta from '@/components/layout/MobileCta'
@@ -10,6 +10,7 @@ import AuditFinal from '@/components/home/AuditFinal'
 import { SITE_URL } from '@/lib/constants'
 import type { Guide } from '@/lib/guides'
 import { updatedLabel } from '@/lib/dates'
+import { absoluteUrl } from '@/lib/routes'
 
 /**
  * LE GABARIT DES GUIDES « PROBLÈMES » (stratégie SEO du 19/11/2026).
@@ -33,14 +34,14 @@ export default function GuidePage({ guide }: { guide: Guide }) {
       datePublished: guide.date,
       dateModified: modified,
       mainEntityOfPage: url,
-      author: { '@type': 'Person', '@id': `${SITE_URL}/a-propos#nathan`, name: 'Nathan Goutagny', url: `${SITE_URL}/a-propos/` },
+      author: { '@type': 'Person', '@id': `${SITE_URL}/a-propos#nathan`, name: 'Nathan Goutagny', url: absoluteUrl('/a-propos', guide.lang) },
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: fr ? 'Accueil' : 'Home', item: fr ? `${SITE_URL}/` : `${SITE_URL}/en/` },
+        { '@type': 'ListItem', position: 1, name: fr ? 'Accueil' : 'Home', item: absoluteUrl('/', guide.lang) },
         { '@type': 'ListItem', position: 2, name: guide.pillar.label, item: `${SITE_URL}${guide.pillar.href}/` },
         { '@type': 'ListItem', position: 3, name: guide.h1.join(''), item: url },
       ],

@@ -10,11 +10,12 @@ import CookieConsent from '@/components/site/CookieConsent'
 import { Analytics } from '@vercel/analytics/next'
 import type { Lang } from '@/lib/i18n'
 import { FOUNDER_PROFILES } from '@/lib/constants'
+import { absoluteUrl } from '@/lib/routes'
 
 /**
  * LE SOCLE COMMUN DES TROIS LAYOUTS RACINES (19/11/2026).
  *
- * Le site a trois layouts racines, un par langue : `app/(fr)/layout.tsx`,
+ * Le site a trois layouts racines, un par langue : `app/fr/layout.tsx`,
  * `app/en/layout.tsx`, `app/hu/layout.tsx`. C'est la seule façon, en
  * Next 14, de servir `<html lang="en">` dès le HTML sous /en : le layout
  * racine est statique et ne connaît pas l'URL. Avant, toutes les pages
@@ -96,7 +97,7 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
                 '@id': 'https://www.natesystem.com/a-propos#nathan',
                 name: 'Nathan Goutagny',
                 jobTitle: text.jobTitle,
-                url: 'https://www.natesystem.com/a-propos/',
+                url: absoluteUrl('/a-propos', lang),
                 sameAs: FOUNDER_PROFILES,
               },
               /* Les pays de la carte de la page À propos (Nathan, 14/11/2026). */

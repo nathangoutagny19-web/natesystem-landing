@@ -3,7 +3,7 @@
 import { createContext, useContext, useCallback } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { translations, type TranslationKey, type Lang } from '@/lib/i18n'
-import { hasTranslation, isEnglishOnly, PILLAR_ROUTE_PAIRS } from '@/lib/routes'
+import { hasTranslation, isEnglishOnly, parseUrl, PILLAR_ROUTE_PAIRS, urlFor } from '@/lib/routes'
 
 export type { Lang }
 
@@ -64,20 +64,18 @@ export function useLang() {
  * `/services/` ↔ `/en/services/`, `/` ↔ `/en`.
  */
 export function mirrorPath(pathname: string, target: Lang): string {
-  const withoutPrefix = pathname.replace(/^\/(en|hu)(?=\/|$)/, '') || '/'
-  /* Pages piliers : la version française et l'anglaise ont chacune leur adresse. */
-  const cleanPath = withoutPrefix.replace(/\/+$/, '') || '/'
-  const pair = PILLAR_ROUTE_PAIRS.find((p) => p.fr === cleanPath || p.en === cleanPath)
-  if (pair) return target === 'fr' ? pair.fr : `/en${pair.en}`
-  if (isEnglishOnly(withoutPrefix)) return target === 'fr' ? '/' : target === 'en' ? `/en${withoutPrefix.replace(/\/+$/, '')}` : `/${target}`
-  if (target === 'fr') return withoutPrefix
-  /* Toutes les pages françaises n'ont pas d'équivalent traduit : les villes,
-     les pages sectorielles et le blog restent français. Le drapeau renvoyait
-     vers /<langue>/<slug français>, donc vers une 404. Il ramène à l'accueil
-     de la langue visée, qui existe toujours. */
-  if (!hasTranslation(withoutPrefix)) return `/${target}`
-  const trimmed = withoutPrefix.replace(/\/+$/, '')
-  return trimmed === '' ? `/${target}` : `/${target}${trimmed}`
+  /* Migration du 07/12/2026 : anglais à la racine, français sous /fr/, hongrois
+     sous /hu/. Les paires à slugs différents (pages piliers, guides, lexique)
+     passent de l'une à l'autre ; une page absente dans la langue visée ramène
+     à l'accueil de cette langue, qui existe toujours. */
+  const here = (pathname.split('#')[0].split('?')[0].replace(/\/+$/, '') || '/')
+  const pair = PILLAR_ROUTE_PAIRS.find((p) => p.fr === here || p.en === here)
+  if (pair) return target === 'fr' ? `${pair.fr}/` : target === 'en' ? `${pair.en}/` : '/hu/'
+  if (isEnglishOnly(here)) return target === 'en' ? `${here}/` : target === 'fr' ? '/fr/' : '/hu/'
+  const { path } = parseUrl(here)
+  if (!hasTranslation(path, target)) return target === 'en' ? '/' : `/${target}/`
+  const url = urlFor(path, target)
+  return url === '/' ? '/' : `${url}/`
 }
 
 export function LangProvider({
