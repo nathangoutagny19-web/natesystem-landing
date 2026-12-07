@@ -49,7 +49,8 @@ for (const [p, d] of Object.entries(pages).sort()) {
   if (d.canon !== p) add('canonique ≠ page', `${p} -> ${d.canon || '(aucune)'}`)
   if (d.ogUrl && d.ogUrl !== p) add('og:url ≠ page', `${p} -> ${d.ogUrl}`)
   if (/noindex/.test(d.robots)) add('noindex dans le sitemap', p)
-  const want = p.startsWith('/en/') ? 'en' : p.startsWith('/hu/') ? 'hu' : p.startsWith('/me/') ? 'sr' : 'fr'
+  /* Depuis le 07/12/2026 : l'anglais à la racine, le français sous /fr/. */
+  const want = p.startsWith('/fr/') ? 'fr' : p.startsWith('/hu/') ? 'hu' : p.startsWith('/me/') ? 'sr' : 'en'
   if (!d.lang.startsWith(want)) add('html lang', `${p} (${d.lang})`)
   if (d.title.length > 60) add('titre > 60', `${p} (${d.title.length})`)
   if (d.desc.length > 160 || d.desc.length < 70) add('description hors 70-160', `${p} (${d.desc.length})`)
