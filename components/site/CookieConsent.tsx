@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { langFromPathname, localizedHref } from '@/lib/routes'
 import { makeD } from '@/lib/lang'
 

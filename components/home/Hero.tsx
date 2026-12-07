@@ -3,7 +3,7 @@
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { useLang } from '@/components/providers/LangProvider'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { Sparkles } from 'lucide-react'
 
 /* Bouton principal : l'audit gratuit, sans appel (Nathan, 8 novembre 2026).

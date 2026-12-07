@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import SectorGlyph from '@/components/home/SectorGlyph'
 import { makeD } from '@/lib/lang'
 import type { Lang } from '@/lib/i18n'

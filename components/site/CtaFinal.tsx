@@ -2,7 +2,7 @@
 
 import FadeUp from '@/components/ui/FadeUp'
 import { motion } from 'framer-motion'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 
 const CAL_LINK = 'https://cal.com/natesystem/session-strategique'
 

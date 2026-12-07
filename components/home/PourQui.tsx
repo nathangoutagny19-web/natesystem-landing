@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import FadeUp from '@/components/ui/FadeUp'
 import SectorGlyph from '@/components/home/SectorGlyph'
 import { useLang } from '@/components/providers/LangProvider'

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { useLang } from '@/components/providers/LangProvider'
 import { AUDIT_LINK } from '@/lib/constants'
 import { localizedHref } from '@/lib/routes'

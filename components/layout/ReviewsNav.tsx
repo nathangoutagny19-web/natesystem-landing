@@ -18,7 +18,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { localizedHref } from '@/lib/routes'
 import { useLang, type Lang } from '@/components/providers/LangProvider'
 import { useTheme } from '@/components/providers/ThemeProvider'

@@ -1,7 +1,7 @@
 'use client'
 
 import FadeUp from '@/components/ui/FadeUp'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { useLang } from '@/components/providers/LangProvider'
 
 export default function Quantification() {

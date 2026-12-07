@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import Image from 'next/image'
 import { Map, Boxes, Cpu, FileText, Clock, TrendingUp, Smile, Database, type LucideIcon } from 'lucide-react'
 import Nav from '@/components/layout/Nav'
