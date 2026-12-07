@@ -30,54 +30,52 @@ NateSystem was founded and is run by Nathan Goutagny, who designs and codes ever
 
 ## Getting started
 
-- Free audit: we look together at how the business works today, and it leaves with its audit. Book: https://www.natesystem.com/en#rendez-vous
+- Free audit: we look together at how the business works today, and it leaves with its audit. Book: https://www.natesystem.com/#rendez-vous
 - Contact: nathan@natesystem.com
 
 ## Main pages (English)
 
-- Home: https://www.natesystem.com/en/
-- Custom app development: https://www.natesystem.com/en/app-development/
-- Custom platform development: https://www.natesystem.com/en/platform-development/
-- Custom software development: https://www.natesystem.com/en/custom-software-development/
-- Web design and development: https://www.natesystem.com/en/web-design-development/
-- Interactive 3D apps and visualization: https://www.natesystem.com/en/interactive-3d-visualization/
-- 3D sales tools for real estate developers: https://www.natesystem.com/en/real-estate-developer-software/
-- Software, app and web development studio in Tivat: https://www.natesystem.com/en/montenegro/tivat/
-- Montenegro: https://www.natesystem.com/en/montenegro/
-- Kotor: https://www.natesystem.com/en/montenegro/kotor/
-- Yacht charter and management software for the Adriatic (Montenegro on site, Croatia remotely): https://www.natesystem.com/en/adriatic/
-- Yacht management software: https://www.natesystem.com/en/yacht-management-software/
-- Luxury concierge company software: https://www.natesystem.com/en/luxury-concierge-software/
-- Luxury villa and estate management software: https://www.natesystem.com/en/luxury-villa-management-software/
-- Luxury hotel software: https://www.natesystem.com/en/luxury-hotel-software/
-- Guide, yacht charter APA: https://www.natesystem.com/en/guides/yacht-charter-apa-tracking/
-- Guide, owner statements: https://www.natesystem.com/en/guides/owner-statement/
-- Guide, yacht management software, custom or off-the-shelf: https://www.natesystem.com/en/guides/yacht-management-software-custom-or-off-the-shelf/
-- Guide, luxury concierge software, custom or off-the-shelf: https://www.natesystem.com/en/guides/luxury-concierge-software-custom-or-off-the-shelf/
-- Glossary, yachting, concierge and villa management terms: https://www.natesystem.com/en/guides/yachting-concierge-villa-glossary/
-- Case studies: https://www.natesystem.com/en/case-studies/
-- Case study, Institut des Chartreux (Lyon, nine schools, time tracking): https://www.natesystem.com/en/case-studies/institut-des-chartreux/
-- Case study, Chromosome (Saint-Étienne): https://www.natesystem.com/en/case-studies/chromosome/
-- Case study, Vendéglátás Menedzsment (Budapest): https://www.natesystem.com/en/case-studies/conseil-b2b-budapest/
-- Case study, IUT de Saint-Étienne (CRM for a sales department): https://www.natesystem.com/en/case-studies/iut-saint-etienne/
-- Case study, a yacht charter and management company in Tivat (client not named): https://www.natesystem.com/en/case-studies/yacht-management-company-tivat/
-- Case study, a concierge and property care company in Switzerland (client not named): https://www.natesystem.com/en/case-studies/concierge-company-switzerland/
-- About: https://www.natesystem.com/en/a-propos/
+- Home: https://www.natesystem.com/
+- Custom app development: https://www.natesystem.com/app-development/
+- Custom platform development: https://www.natesystem.com/platform-development/
+- Custom software development: https://www.natesystem.com/custom-software-development/
+- Web design and development: https://www.natesystem.com/web-design-development/
+- Interactive 3D apps and visualization: https://www.natesystem.com/interactive-3d-visualization/
+- 3D sales tools for real estate developers: https://www.natesystem.com/real-estate-developer-software/
+- Software, app and web development studio in Tivat: https://www.natesystem.com/montenegro/tivat/
+- Montenegro: https://www.natesystem.com/montenegro/
+- Kotor: https://www.natesystem.com/montenegro/kotor/
+- Yacht charter and management software for the Adriatic (Montenegro on site, Croatia remotely): https://www.natesystem.com/adriatic/
+- Yacht management software: https://www.natesystem.com/yacht-management-software/
+- Luxury concierge company software: https://www.natesystem.com/luxury-concierge-software/
+- Luxury villa and estate management software: https://www.natesystem.com/luxury-villa-management-software/
+- Guides: https://www.natesystem.com/guides/
+- Guide, yacht charter APA: https://www.natesystem.com/guides/yacht-charter-apa-tracking/
+- Guide, owner statements: https://www.natesystem.com/guides/owner-statement/
+- Guide, yacht management software, custom or off-the-shelf: https://www.natesystem.com/guides/yacht-management-software-custom-or-off-the-shelf/
+- Guide, luxury concierge software, custom or off-the-shelf: https://www.natesystem.com/guides/luxury-concierge-software-custom-or-off-the-shelf/
+- Glossary, yachting, concierge and villa management terms: https://www.natesystem.com/glossary/
+- Case studies: https://www.natesystem.com/work/
+- Case study, Institut des Chartreux (Lyon, nine schools, time tracking): https://www.natesystem.com/work/institut-des-chartreux/
+- Case study, a yacht charter and management company in Tivat (client not named): https://www.natesystem.com/work/yacht-management-company-tivat/
+- Case study, a concierge and property care company in Switzerland (client not named): https://www.natesystem.com/work/concierge-company-switzerland/
+- About: https://www.natesystem.com/about/
 
 ## En français
 
-NateSystem est un studio de développement sur mesure basé à Tivat, au Monténégro : applications, plateformes, logiciels métier et sites internet, pour les maisons qui offrent une expérience unique à leurs clients. Le client possède 100 % du code et des données. Audit gratuit : https://www.natesystem.com/#rendez-vous
+NateSystem est un studio de développement sur mesure basé à Tivat, au Monténégro : applications, plateformes, logiciels métier et sites internet, pour les maisons qui offrent une expérience unique à leurs clients. Le client possède 100 % du code et des données. Audit gratuit : https://www.natesystem.com/fr/#rendez-vous
 
-- Accueil : https://www.natesystem.com/
-- Applications sur mesure : https://www.natesystem.com/application-web-sur-mesure/
-- Plateformes sur mesure : https://www.natesystem.com/plateforme-sur-mesure/
-- Logiciel métier sur mesure : https://www.natesystem.com/logiciel-gestion-sur-mesure/
-- Création de site internet sur mesure : https://www.natesystem.com/creation-site-internet-sur-mesure/
-- Visualisation 3D interactive : https://www.natesystem.com/visualisation-3d-interactive/
-- Maquette 3D interactive pour promoteurs immobiliers : https://www.natesystem.com/logiciel-promoteur-immobilier/
-- Guide, logiciel de gestion de yacht, sur mesure ou du marché : https://www.natesystem.com/guides/logiciel-gestion-yacht-sur-mesure-ou-du-marche/
-- Guide, logiciel de conciergerie, sur mesure ou du marché : https://www.natesystem.com/guides/logiciel-conciergerie-sur-mesure-ou-du-marche/
-- Lexique du yachting, de la conciergerie et des villas : https://www.natesystem.com/guides/lexique-yachting-conciergerie-villas/
-- Services : https://www.natesystem.com/services/
-- Réalisations : https://www.natesystem.com/case-studies/
-- À propos : https://www.natesystem.com/a-propos/
+- Accueil : https://www.natesystem.com/fr/
+- Applications sur mesure : https://www.natesystem.com/fr/application-web-sur-mesure/
+- Plateformes sur mesure : https://www.natesystem.com/fr/plateforme-sur-mesure/
+- Logiciel métier sur mesure : https://www.natesystem.com/fr/logiciel-gestion-sur-mesure/
+- Création de site internet sur mesure : https://www.natesystem.com/fr/creation-site-internet-sur-mesure/
+- Visualisation 3D interactive : https://www.natesystem.com/fr/visualisation-3d-interactive/
+- Maquette 3D interactive pour promoteurs immobiliers : https://www.natesystem.com/fr/logiciel-promoteur-immobilier/
+- Guides : https://www.natesystem.com/fr/guides/
+- Guide, logiciel de gestion de yacht, sur mesure ou du marché : https://www.natesystem.com/fr/guides/logiciel-gestion-yacht-sur-mesure-ou-du-marche/
+- Guide, logiciel de conciergerie, sur mesure ou du marché : https://www.natesystem.com/fr/guides/logiciel-conciergerie-sur-mesure-ou-du-marche/
+- Lexique du yachting, de la conciergerie et des villas : https://www.natesystem.com/fr/lexique/
+- Services : https://www.natesystem.com/fr/services/
+- Réalisations : https://www.natesystem.com/fr/realisations/
+- À propos : https://www.natesystem.com/fr/a-propos/
