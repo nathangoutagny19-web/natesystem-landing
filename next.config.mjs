@@ -56,11 +56,42 @@ const nextConfig = {
       'make-vs-zapier-vs-n8n-comparatif', 'rgpd-ia-ou-vont-les-donnees-entreprise', 'supabase-vs-airtable-pme',
       'logiciel-gestion-hotel-independant-pms',
     ]
+    /* Pages anglaises qui gardent leur slug en passant à la racine. Une liste
+       et pas « /en/:path+ → /:path+/ » : sur Vercel, le builder Next prend
+       toute 308 vers « /$1/ » pour la règle de barre finale et la remonte en
+       tête (@vercel/next, trailingSlashRedirects), avant les règles précises. */
+    const EN_SAME = [
+      'adriatic', 'app-development', 'book', 'custom-software-development', 'interactive-3d-visualization',
+      'luxury-concierge-software', 'luxury-villa-management-software', 'montenegro', 'montenegro/kotor',
+      'montenegro/tivat', 'platform-development', 'rdv-confirme', 'real-estate-developer-software', 'services',
+      'services/audit', 'services/logiciel-sur-mesure', 'web-design-development', 'yacht-management-software',
+    ]
     /* Slugs anglais qui changent (lib/routes.ts, EN_SLUGS). */
     const EN_RENAMED = [
       ['a-propos', 'about'], ['methode', 'method'], ['audit-gratuit', 'free-audit'],
       ['mentions-legales', 'legal-notice'], ['politique-anti-spam', 'anti-spam-policy'],
     ]
+
+    /* Toutes les adresses qui ont une redirection ci-dessous, en expressions
+       régulières sans barre initiale : la règle de barre finale les ignore.
+       Construite depuis les mêmes tableaux que les règles, pour rester à jour. */
+    const OLD_PATHS = [
+      'en(?:/.*)?', 'blog(?:/.*)?', 'case-studies(?:/.*)?', 'playbook(?:/.*)?',
+      `(?:${alt(OFF_NICHE_TREES)})(?:/.*)?`,
+      alt([
+        'schools', 'comment-choisir-prestataire-logiciel-ia', 'erp-vs-logiciel-sur-mesure',
+        'crm-agence-immobiliere-sur-mesure', 'glossaire', 'resources', 'services/ia', 'services/formation',
+        ...FR_MOVED, ...OFF_NICHE_FR,
+      ]),
+      `guides/(?:${alt([...FR_GUIDES, 'lexique-yachting-conciergerie-villas'])})`,
+      `fr/(?:${alt([...OFF_NICHE_FR, ...OFF_NICHE_TREES])})(?:/.*)?`,
+      `fr/(?:${alt(['services/ia', 'services/formation', 'glossaire', 'resources', 'guides/lexique-yachting-conciergerie-villas'])})`,
+      `fr/realisations/(?:${alt(OFF_NICHE_CASES)})`,
+      `fr/blog/(?:${alt(BLOG_GONE)})`,
+      `hu/(?:${alt(OFF_NICHE_TREES)})(?:/.*)?`,
+      'hu/services/(?:ia|formation)',
+      `hu/case-studies/(?:${alt(OFF_NICHE_CASES)})`,
+    ].join('|')
 
     return [
       /* ── Anciennes règles, repointées sur leur cible finale ── */
@@ -86,7 +117,9 @@ const nextConfig = {
       r(`/en/blog/:slug(${alt(BLOG_GONE)})`, '/fr/blog/'),
       r('/en/blog/:slug', '/fr/blog/:slug/'),
       r('/en/blog', '/fr/blog/'),
-      r('/en/:path+', '/:path+/'),
+      ...EN_SAME.map((p) => r(`/en/${p}`, `/${p}/`)),
+      r('/en/guides/:slug', '/guides/:slug/'),
+      r('/en/:path+', '/'), // le reste de /en/ n'a jamais existé : l'accueil
 
       /* ── Français : l'ancienne racine passe sous /fr/ ── */
       ...FR_MOVED.map((p) => r(`/${p}`, `/fr/${p}/`)),
@@ -134,11 +167,15 @@ const nextConfig = {
         permanent: true,
         missing: [{ type: 'header', key: 'x-nextjs-data' }],
       },
-      // La condition « ne finit pas par / » s'ajoute à la règle de Next : nos
-      // règles acceptent une barre finale optionnelle (redirect-status.js,
-      // modifyRouteRegex), celle-ci doit ignorer les adresses qui l'ont déjà,
-      // sinon elle boucle.
-      r('/:notfile((?!\\.well-known(?:/.*)?)(?!.*/$)(?:[^/]+/)*[^/\\.]+)', '/:notfile/'),
+      // Deux conditions s'ajoutent à la règle de Next :
+      // · « ne finit pas par / » : nos règles acceptent une barre finale
+      //   optionnelle (redirect-status.js, modifyRouteRegex), celle-ci doit
+      //   ignorer les adresses qui l'ont déjà, sinon elle boucle ;
+      // · « n'est pas une ancienne adresse » : sur Vercel, cette règle est
+      //   remontée en tête (voir EN_SAME). Sans l'exclusion, /a-propos ferait
+      //   308 vers /a-propos/ puis vers /fr/a-propos/. Avec, l'ordre ne compte
+      //   plus : une ancienne adresse sans barre tombe sur sa propre règle.
+      r(`/:notfile((?!\\.well-known(?:/.*)?)(?!.*/$)(?!(?:${OLD_PATHS})$)(?:[^/]+/)*[^/\\.]+)`, '/:notfile/'),
     ]
   },
 
