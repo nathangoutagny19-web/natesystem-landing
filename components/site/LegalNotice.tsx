@@ -63,7 +63,7 @@ export default function LegalNotice({ lang }: { lang: Lang }) {
           <ul style={{ paddingLeft: '20px', color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7 }}>
             <li>{d('Données de navigation anonymisées (cookies analytiques)', 'Anonymised browsing data (analytics cookies)', 'Anonimizált böngészési adatok (analitikai sütik)')}</li>
             <li>{d('Informations fournies volontairement lors des prises de contact', 'Information you provide yourself when getting in touch', 'Az Ön által önként megadott adatok kapcsolatfelvételkor')}</li>
-            <li>{d('Données de réservation via Cal.com (service tiers)', 'Booking data through Cal.com (a third-party service)', 'Foglalási adatok a Cal.comon keresztül (harmadik fél szolgáltatása)')}</li>
+            <li>{d('Données de réservation via Calendly (service tiers)', 'Booking data through Calendly (a third-party service)', 'Foglalási adatok a Calendlyn keresztül (harmadik fél szolgáltatása)')}</li>
           </ul>
         </Section>
 
