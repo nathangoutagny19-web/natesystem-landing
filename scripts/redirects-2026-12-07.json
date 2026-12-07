@@ -1,0 +1,676 @@
+[
+{
+"old": "/",
+"to": "/fr/",
+"same": true
+},
+{
+"old": "/a-propos/",
+"to": "/fr/a-propos/"
+},
+{
+"old": "/agence-logiciel-ia-lyon/",
+"to": "/fr/"
+},
+{
+"old": "/agence-logiciel-sur-mesure/",
+"to": "/fr/agence-logiciel-sur-mesure/"
+},
+{
+"old": "/application-web-sur-mesure/",
+"to": "/fr/application-web-sur-mesure/"
+},
+{
+"old": "/atelier/",
+"to": "/fr/"
+},
+{
+"old": "/audit-gratuit/",
+"to": "/fr/audit-gratuit/"
+},
+{
+"old": "/bibliotheque/",
+"to": "/fr/"
+},
+{
+"old": "/blog/",
+"to": "/fr/blog/"
+},
+{
+"old": "/book/",
+"to": "/fr/book/",
+"same": true
+},
+{
+"old": "/case-studies/",
+"to": "/fr/realisations/"
+},
+{
+"old": "/case-studies/chromosome/",
+"to": "/fr/realisations/"
+},
+{
+"old": "/case-studies/concierge-company-switzerland/",
+"to": "/fr/realisations/concierge-company-switzerland/"
+},
+{
+"old": "/case-studies/conseil-b2b-budapest/",
+"to": "/fr/realisations/"
+},
+{
+"old": "/case-studies/institut-des-chartreux/",
+"to": "/fr/realisations/institut-des-chartreux/"
+},
+{
+"old": "/case-studies/iut-saint-etienne/",
+"to": "/fr/realisations/"
+},
+{
+"old": "/case-studies/yacht-management-company-tivat/",
+"to": "/fr/realisations/yacht-management-company-tivat/"
+},
+{
+"old": "/creation-site-internet-sur-mesure/",
+"to": "/fr/creation-site-internet-sur-mesure/"
+},
+{
+"old": "/crm-sur-mesure/",
+"to": "/fr/crm-sur-mesure/"
+},
+{
+"old": "/glossaire/",
+"to": "/fr/lexique/"
+},
+{
+"old": "/guides/conciergerie-demandes-whatsapp/",
+"to": "/fr/guides/conciergerie-demandes-whatsapp/"
+},
+{
+"old": "/guides/lexique-yachting-conciergerie-villas/",
+"to": "/fr/lexique/"
+},
+{
+"old": "/guides/logiciel-conciergerie-sur-mesure-ou-du-marche/",
+"to": "/fr/guides/logiciel-conciergerie-sur-mesure-ou-du-marche/"
+},
+{
+"old": "/guides/logiciel-gestion-yacht-sur-mesure-ou-du-marche/",
+"to": "/fr/guides/logiciel-gestion-yacht-sur-mesure-ou-du-marche/"
+},
+{
+"old": "/guides/releve-proprietaire/",
+"to": "/fr/guides/releve-proprietaire/"
+},
+{
+"old": "/logiciel-conciergerie-de-luxe/",
+"to": "/fr/logiciel-conciergerie-de-luxe/"
+},
+{
+"old": "/logiciel-gestion-sur-mesure/",
+"to": "/fr/logiciel-gestion-sur-mesure/"
+},
+{
+"old": "/logiciel-gestion-villas-de-luxe/",
+"to": "/fr/logiciel-gestion-villas-de-luxe/"
+},
+{
+"old": "/logiciel-gestion-yacht-sur-mesure/",
+"to": "/fr/logiciel-gestion-yacht-sur-mesure/"
+},
+{
+"old": "/logiciel-hotel-de-luxe-sur-mesure/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-interne-annecy/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-interne-chambery/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-interne-clermont-ferrand/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-interne-grenoble/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-interne-lyon/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-interne-saint-etienne/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-interne-villeurbanne/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-promoteur-immobilier/",
+"to": "/fr/logiciel-promoteur-immobilier/"
+},
+{
+"old": "/logiciel-sur-mesure-club-sportif/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-sur-mesure-conseil/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-sur-mesure-enseignement-superieur/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-sur-mesure-restauration/",
+"to": "/fr/"
+},
+{
+"old": "/logiciel-sur-mesure-vs-saas/",
+"to": "/fr/logiciel-sur-mesure-vs-saas/"
+},
+{
+"old": "/mentions-legales/",
+"to": "/fr/mentions-legales/"
+},
+{
+"old": "/methode/",
+"to": "/fr/methode/"
+},
+{
+"old": "/outils/",
+"to": "/fr/"
+},
+{
+"old": "/outils/pret-pour-lia/",
+"to": "/fr/"
+},
+{
+"old": "/plateforme-sur-mesure/",
+"to": "/fr/plateforme-sur-mesure/"
+},
+{
+"old": "/politique-anti-spam/",
+"to": "/fr/politique-anti-spam/"
+},
+{
+"old": "/prix-logiciel-sur-mesure/",
+"to": "/fr/"
+},
+{
+"old": "/rdv-confirme/",
+"to": "/fr/rdv-confirme/",
+"same": true
+},
+{
+"old": "/resources/",
+"to": "/fr/guides/"
+},
+{
+"old": "/reviews/",
+"to": "/fr/"
+},
+{
+"old": "/services/",
+"to": "/fr/services/",
+"same": true
+},
+{
+"old": "/services/audit/",
+"to": "/fr/services/audit/",
+"same": true
+},
+{
+"old": "/services/formation/",
+"to": "/fr/methode/"
+},
+{
+"old": "/services/ia/",
+"to": "/fr/"
+},
+{
+"old": "/services/logiciel-sur-mesure/",
+"to": "/fr/services/logiciel-sur-mesure/",
+"same": true
+},
+{
+"old": "/tools/",
+"to": "/fr/"
+},
+{
+"old": "/tools/diagnostic-ia/",
+"to": "/fr/"
+},
+{
+"old": "/v2/",
+"to": "/fr/"
+},
+{
+"old": "/visualisation-3d-interactive/",
+"to": "/fr/visualisation-3d-interactive/"
+},
+{
+"old": "/blog/10-meilleurs-outils-ia-automatisation-operations-2026/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/7-signes-entreprise-prete-infrastructure-ia/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/agents-ia-vs-chatgpt-quelle-difference/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/alternative-saas-sur-mesure-remplacer-logiciel/",
+"to": "/fr/blog/alternative-saas-sur-mesure-remplacer-logiciel/"
+},
+{
+"old": "/blog/automatisation-pme-guide-2026/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/base-de-donnees-vs-excel-pourquoi-migrer/",
+"to": "/fr/blog/base-de-donnees-vs-excel-pourquoi-migrer/"
+},
+{
+"old": "/blog/cest-quoi-ia-agentique-guide-pme-cas-usage/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/cest-quoi-un-erp-pme/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/combien-coute-chatbot-agent-ia-entreprise/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/combien-coute-logiciel-sur-mesure-2026/",
+"to": "/fr/blog/combien-coute-logiciel-sur-mesure-2026/"
+},
+{
+"old": "/blog/combien-de-temps-developper-logiciel-metier/",
+"to": "/fr/blog/combien-de-temps-developper-logiciel-metier/"
+},
+{
+"old": "/blog/comment-automatiser-onboarding-client-ia/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/comment-choisir-prestataire-logiciel-ia/",
+"to": "/fr/blog/comment-choisir-prestataire-logiciel-ia/"
+},
+{
+"old": "/blog/construire-base-donnees-centralisee-pme-guide/",
+"to": "/fr/blog/construire-base-donnees-centralisee-pme-guide/"
+},
+{
+"old": "/blog/cout-reel-outils-non-connectes-pme/",
+"to": "/fr/blog/cout-reel-outils-non-connectes-pme/"
+},
+{
+"old": "/blog/crm-agence-immobiliere-sur-mesure/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/erp-vs-logiciel-sur-mesure/",
+"to": "/fr/blog/erp-vs-logiciel-sur-mesure/"
+},
+{
+"old": "/blog/ia-generative-vs-agents-ia-autonomes-guide-dirigeants/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/integrer-ia-entreprise-guide-pme/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/logiciel-gestion-entreprise-nettoyage-proprete/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/logiciel-gestion-hotel-independant-pms/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/logiciel-gestion-traiteur-evenementiel/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/logiciel-installateur-photovoltaique-crm/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/logiciel-interne-developper-ou-externaliser/",
+"to": "/fr/blog/logiciel-interne-developper-ou-externaliser/"
+},
+{
+"old": "/blog/logiciel-sur-mesure-cabinet-avocats/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/logiciel-sur-mesure-expertise-comptable/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/logiciel-sur-mesure-par-ou-commencer-audit/",
+"to": "/fr/blog/logiciel-sur-mesure-par-ou-commencer-audit/"
+},
+{
+"old": "/blog/make-vs-zapier-vs-n8n-comparatif/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/rgpd-ia-ou-vont-les-donnees-entreprise/",
+"to": "/fr/blog/"
+},
+{
+"old": "/blog/supabase-vs-airtable-pme/",
+"to": "/fr/blog/"
+},
+{
+"old": "/en/",
+"to": "/"
+},
+{
+"old": "/en/a-propos/",
+"to": "/about/"
+},
+{
+"old": "/en/adriatic/",
+"to": "/adriatic/"
+},
+{
+"old": "/en/app-development/",
+"to": "/app-development/"
+},
+{
+"old": "/en/atelier/",
+"to": "/"
+},
+{
+"old": "/en/audit-gratuit/",
+"to": "/free-audit/"
+},
+{
+"old": "/en/bibliotheque/",
+"to": "/"
+},
+{
+"old": "/en/book/",
+"to": "/book/"
+},
+{
+"old": "/en/case-studies/",
+"to": "/work/"
+},
+{
+"old": "/en/case-studies/chromosome/",
+"to": "/work/"
+},
+{
+"old": "/en/case-studies/concierge-company-switzerland/",
+"to": "/work/concierge-company-switzerland/"
+},
+{
+"old": "/en/case-studies/conseil-b2b-budapest/",
+"to": "/work/"
+},
+{
+"old": "/en/case-studies/institut-des-chartreux/",
+"to": "/work/institut-des-chartreux/"
+},
+{
+"old": "/en/case-studies/iut-saint-etienne/",
+"to": "/work/"
+},
+{
+"old": "/en/case-studies/yacht-management-company-tivat/",
+"to": "/work/yacht-management-company-tivat/"
+},
+{
+"old": "/en/custom-software-development/",
+"to": "/custom-software-development/"
+},
+{
+"old": "/en/glossaire/",
+"to": "/glossary/"
+},
+{
+"old": "/en/guides/luxury-concierge-software-custom-or-off-the-shelf/",
+"to": "/guides/luxury-concierge-software-custom-or-off-the-shelf/"
+},
+{
+"old": "/en/guides/owner-statement/",
+"to": "/guides/owner-statement/"
+},
+{
+"old": "/en/guides/yacht-charter-apa-tracking/",
+"to": "/guides/yacht-charter-apa-tracking/"
+},
+{
+"old": "/en/guides/yacht-management-software-custom-or-off-the-shelf/",
+"to": "/guides/yacht-management-software-custom-or-off-the-shelf/"
+},
+{
+"old": "/en/guides/yachting-concierge-villa-glossary/",
+"to": "/glossary/"
+},
+{
+"old": "/en/interactive-3d-visualization/",
+"to": "/interactive-3d-visualization/"
+},
+{
+"old": "/en/luxury-concierge-software/",
+"to": "/luxury-concierge-software/"
+},
+{
+"old": "/en/luxury-hotel-software/",
+"to": "/"
+},
+{
+"old": "/en/luxury-villa-management-software/",
+"to": "/luxury-villa-management-software/"
+},
+{
+"old": "/en/mentions-legales/",
+"to": "/legal-notice/"
+},
+{
+"old": "/en/methode/",
+"to": "/method/"
+},
+{
+"old": "/en/montenegro/",
+"to": "/montenegro/"
+},
+{
+"old": "/en/montenegro/kotor/",
+"to": "/montenegro/kotor/"
+},
+{
+"old": "/en/montenegro/tivat/",
+"to": "/montenegro/tivat/"
+},
+{
+"old": "/en/outils/",
+"to": "/"
+},
+{
+"old": "/en/outils/pret-pour-lia/",
+"to": "/"
+},
+{
+"old": "/en/platform-development/",
+"to": "/platform-development/"
+},
+{
+"old": "/en/politique-anti-spam/",
+"to": "/anti-spam-policy/"
+},
+{
+"old": "/en/rdv-confirme/",
+"to": "/rdv-confirme/"
+},
+{
+"old": "/en/real-estate-developer-software/",
+"to": "/real-estate-developer-software/"
+},
+{
+"old": "/en/resources/",
+"to": "/guides/"
+},
+{
+"old": "/en/reviews/",
+"to": "/"
+},
+{
+"old": "/en/services/",
+"to": "/services/"
+},
+{
+"old": "/en/services/audit/",
+"to": "/services/audit/"
+},
+{
+"old": "/en/services/formation/",
+"to": "/method/"
+},
+{
+"old": "/en/services/ia/",
+"to": "/"
+},
+{
+"old": "/en/services/logiciel-sur-mesure/",
+"to": "/services/logiciel-sur-mesure/"
+},
+{
+"old": "/en/tools/",
+"to": "/"
+},
+{
+"old": "/en/tools/diagnostic-ia/",
+"to": "/"
+},
+{
+"old": "/en/web-design-development/",
+"to": "/web-design-development/"
+},
+{
+"old": "/en/yacht-management-software/",
+"to": "/yacht-management-software/"
+},
+{
+"old": "/hu/",
+"to": "/hu/"
+},
+{
+"old": "/hu/a-propos/",
+"to": "/hu/a-propos/"
+},
+{
+"old": "/hu/atelier/",
+"to": "/hu/"
+},
+{
+"old": "/hu/audit-gratuit/",
+"to": "/hu/audit-gratuit/"
+},
+{
+"old": "/hu/book/",
+"to": "/hu/book/"
+},
+{
+"old": "/hu/case-studies/",
+"to": "/hu/case-studies/"
+},
+{
+"old": "/hu/case-studies/chromosome/",
+"to": "/hu/case-studies/"
+},
+{
+"old": "/hu/case-studies/concierge-company-switzerland/",
+"to": "/hu/case-studies/concierge-company-switzerland/"
+},
+{
+"old": "/hu/case-studies/conseil-b2b-budapest/",
+"to": "/hu/case-studies/"
+},
+{
+"old": "/hu/case-studies/institut-des-chartreux/",
+"to": "/hu/case-studies/institut-des-chartreux/"
+},
+{
+"old": "/hu/case-studies/iut-saint-etienne/",
+"to": "/hu/case-studies/"
+},
+{
+"old": "/hu/case-studies/yacht-management-company-tivat/",
+"to": "/hu/case-studies/yacht-management-company-tivat/"
+},
+{
+"old": "/hu/glossaire/",
+"to": "/hu/glossaire/"
+},
+{
+"old": "/hu/mentions-legales/",
+"to": "/hu/mentions-legales/"
+},
+{
+"old": "/hu/methode/",
+"to": "/hu/methode/"
+},
+{
+"old": "/hu/outils/",
+"to": "/hu/"
+},
+{
+"old": "/hu/outils/pret-pour-lia/",
+"to": "/hu/"
+},
+{
+"old": "/hu/politique-anti-spam/",
+"to": "/hu/politique-anti-spam/"
+},
+{
+"old": "/hu/resources/",
+"to": "/hu/resources/"
+},
+{
+"old": "/hu/reviews/",
+"to": "/hu/"
+},
+{
+"old": "/hu/services/",
+"to": "/hu/services/"
+},
+{
+"old": "/hu/services/audit/",
+"to": "/hu/services/audit/"
+},
+{
+"old": "/hu/services/formation/",
+"to": "/hu/methode/"
+},
+{
+"old": "/hu/services/ia/",
+"to": "/hu/"
+},
+{
+"old": "/hu/services/logiciel-sur-mesure/",
+"to": "/hu/services/logiciel-sur-mesure/"
+},
+{
+"old": "/hu/tools/",
+"to": "/hu/"
+},
+{
+"old": "/hu/tools/diagnostic-ia/",
+"to": "/hu/"
+}
+]

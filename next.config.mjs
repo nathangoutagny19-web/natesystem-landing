@@ -2,85 +2,143 @@
 const nextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
+  /* La barre finale est ajoutée par nos redirections, après les anciennes
+     adresses (voir la fin de redirects()) : sinon une chaîne de deux 308. */
+  skipTrailingSlashRedirect: true,
 
+  /* LES REDIRECTIONS (migration du 07/12/2026, plan validé par Nathan :
+     ~/Business/Commercial/seo/site-plan-2026-12-07.md).
+
+     Anglais à la racine, français sous /fr/, hongrois sous /hu/. Chaque
+     ancienne adresse a UNE redirection permanente vers sa nouvelle adresse,
+     jamais une chaîne : les destinations finissent par « / » (le site tourne
+     en trailingSlash), et les anciennes règles pointent directement sur la
+     cible finale. L'ordre compte : les règles précises passent avant les
+     règles génériques. Vérification : scripts/check-redirects.mjs. */
   async redirects() {
+    const r = (source, destination) => ({ source, destination, permanent: true })
+    const alt = (list) => list.join('|')
+
+    /* Pages françaises qui passent sous /fr/ avec le même slug. */
+    const FR_MOVED = [
+      'a-propos', 'agence-logiciel-sur-mesure', 'application-web-sur-mesure', 'audit-gratuit',
+      'creation-site-internet-sur-mesure', 'crm-sur-mesure', 'logiciel-conciergerie-de-luxe',
+      'logiciel-gestion-sur-mesure', 'logiciel-gestion-villas-de-luxe', 'logiciel-gestion-yacht-sur-mesure',
+      'logiciel-promoteur-immobilier', 'logiciel-sur-mesure-vs-saas', 'mentions-legales', 'methode',
+      'plateforme-sur-mesure', 'politique-anti-spam', 'visualisation-3d-interactive',
+    ]
+    const FR_GUIDES = [
+      'releve-proprietaire', 'conciergerie-demandes-whatsapp',
+      'logiciel-conciergerie-sur-mesure-ou-du-marche', 'logiciel-gestion-yacht-sur-mesure-ou-du-marche',
+    ]
+    /* Pages hors métier (point 8 et décisions C, D du 07/12) : vers l'accueil de la langue. */
+    const OFF_NICHE_FR = [
+      'agence-logiciel-ia-lyon', 'logiciel-hotel-de-luxe-sur-mesure', 'prix-logiciel-sur-mesure', 'v2',
+      'logiciel-interne-annecy', 'logiciel-interne-chambery', 'logiciel-interne-clermont-ferrand',
+      'logiciel-interne-grenoble', 'logiciel-interne-lyon', 'logiciel-interne-saint-etienne',
+      'logiciel-interne-villeurbanne', 'logiciel-sur-mesure-club-sportif', 'logiciel-sur-mesure-conseil',
+      'logiciel-sur-mesure-enseignement-superieur', 'logiciel-sur-mesure-restauration',
+    ]
+    /* Sections hors métier, avec leurs sous-pages, dans toutes les langues. */
+    const OFF_NICHE_TREES = ['atelier', 'bibliotheque', 'outils', 'tools', 'reviews']
+    const OFF_NICHE_CASES = ['chromosome', 'conseil-b2b-budapest', 'iut-saint-etienne']
+    /* Articles redirigés vers le blog : retirés de Google le 19/11 (lib/seo-pruned.ts)
+       et l'article hôtel (décision F). Même liste que REDIRECTED_BLOG_SLUGS. */
+    const BLOG_GONE = [
+      '10-meilleurs-outils-ia-automatisation-operations-2026', '7-signes-entreprise-prete-infrastructure-ia',
+      'agents-ia-vs-chatgpt-quelle-difference', 'automatisation-pme-guide-2026',
+      'cest-quoi-ia-agentique-guide-pme-cas-usage', 'cest-quoi-un-erp-pme',
+      'combien-coute-chatbot-agent-ia-entreprise', 'comment-automatiser-onboarding-client-ia',
+      'crm-agence-immobiliere-sur-mesure', 'ia-generative-vs-agents-ia-autonomes-guide-dirigeants',
+      'integrer-ia-entreprise-guide-pme', 'logiciel-gestion-entreprise-nettoyage-proprete',
+      'logiciel-gestion-traiteur-evenementiel', 'logiciel-installateur-photovoltaique-crm',
+      'logiciel-sur-mesure-cabinet-avocats', 'logiciel-sur-mesure-expertise-comptable',
+      'make-vs-zapier-vs-n8n-comparatif', 'rgpd-ia-ou-vont-les-donnees-entreprise', 'supabase-vs-airtable-pme',
+      'logiciel-gestion-hotel-independant-pms',
+    ]
+    /* Slugs anglais qui changent (lib/routes.ts, EN_SLUGS). */
+    const EN_RENAMED = [
+      ['a-propos', 'about'], ['methode', 'method'], ['audit-gratuit', 'free-audit'],
+      ['mentions-legales', 'legal-notice'], ['politique-anti-spam', 'anti-spam-policy'],
+    ]
+
     return [
-      /* /schools est repliée sur /en le 30 septembre 2026. Elle avait été
-         créée la veille, quand la home parlait encore aux PME : il fallait une
-         destination anglaise qui parle d'écoles. Maintenant que tout le site
-         leur parle, elle faisait doublon avec /en et il y avait deux textes à
-         tenir à jour.
+      /* ── Anciennes règles, repointées sur leur cible finale ── */
+      r('/schools', '/'), // lien posté sur LinkedIn (30/09/2026)
+      r('/playbook/:path*', '/fr/guides/'), // playbooks retirés le 29/09/2026
+      r('/comment-choisir-prestataire-logiciel-ia', '/fr/blog/comment-choisir-prestataire-logiciel-ia/'),
+      r('/erp-vs-logiciel-sur-mesure', '/fr/blog/erp-vs-logiciel-sur-mesure/'),
+      r('/crm-agence-immobiliere-sur-mesure', '/fr/blog/'),
 
-         La redirection reste parce que l'URL a été publiée : c'est le lien que
-         Nathan poste sur LinkedIn. Après déploiement, repasser natesystem.com/en
-         dans le Post Inspector, sinon l'ancienne carte ressort pendant des jours. */
-      {
-        source: '/schools',
-        destination: '/en',
-        permanent: true,
-      },
-      /* Les 14 pages de playbooks sont retirées du site (29 septembre 2026).
-         Elles étaient dans le sitemap depuis des mois, donc indexées : sans
-         ces deux lignes, chacune renverrait 404 à un visiteur venu de Google
-         ou d'un lien partagé. Elles atterrissent sur /resources, qui portait
-         la liste et garde les vidéos, les outils et le blog.
+      /* ── Anglais : /en/… passe à la racine ── */
+      r('/en', '/'),
+      ...EN_RENAMED.map(([fr, en]) => r(`/en/${fr}`, `/${en}/`)),
+      r(`/en/case-studies/:slug(${alt(OFF_NICHE_CASES)})`, '/work/'),
+      r('/en/case-studies/:slug', '/work/:slug/'),
+      r('/en/case-studies', '/work/'),
+      r('/en/guides/yachting-concierge-villa-glossary', '/glossary/'),
+      r('/en/glossaire', '/glossary/'),
+      r('/en/resources', '/guides/'),
+      r('/en/services/ia', '/'),
+      r('/en/services/formation', '/method/'),
+      r('/en/luxury-hotel-software', '/'),
+      ...OFF_NICHE_TREES.map((t) => r(`/en/${t}/:path*`, '/')),
+      r(`/en/blog/:slug(${alt(BLOG_GONE)})`, '/fr/blog/'),
+      r('/en/blog/:slug', '/fr/blog/:slug/'),
+      r('/en/blog', '/fr/blog/'),
+      r('/en/:path+', '/:path+/'),
 
-         La règle générique couvre aussi /playbook/<slug>/thank-you et
-         /playbook/unsubscribe, qui étaient en disallow et pointaient vers une
-         API supprimée avec le reste. */
+      /* ── Français : l'ancienne racine passe sous /fr/ ── */
+      ...FR_MOVED.map((p) => r(`/${p}`, `/fr/${p}/`)),
+      ...FR_GUIDES.map((g) => r(`/guides/${g}`, `/fr/guides/${g}/`)),
+      r('/guides/lexique-yachting-conciergerie-villas', '/fr/lexique/'),
+      r('/glossaire', '/fr/lexique/'),
+      r('/resources', '/fr/guides/'),
+      r(`/case-studies/:slug(${alt(OFF_NICHE_CASES)})`, '/fr/realisations/'),
+      r('/case-studies/:slug', '/fr/realisations/:slug/'),
+      r('/case-studies', '/fr/realisations/'),
+      r('/services/ia', '/fr/'),
+      r('/services/formation', '/fr/methode/'),
+      ...OFF_NICHE_FR.map((p) => r(`/${p}`, '/fr/')),
+      ...OFF_NICHE_TREES.map((t) => r(`/${t}/:path*`, '/fr/')),
+      r(`/blog/:slug(${alt(BLOG_GONE)})`, '/fr/blog/'),
+      r('/blog/:slug', '/fr/blog/:slug/'),
+      r('/blog', '/fr/blog/'),
+
+      /* ── Sous /fr/ : ce qui n'existe plus en français ── */
+      r(`/fr/:p(${alt([...OFF_NICHE_FR, ...OFF_NICHE_TREES])})/:path*`, '/fr/'),
+      r('/fr/services/ia', '/fr/'),
+      r('/fr/services/formation', '/fr/methode/'),
+      r('/fr/glossaire', '/fr/lexique/'),
+      r('/fr/resources', '/fr/guides/'),
+      r('/fr/guides/lexique-yachting-conciergerie-villas', '/fr/lexique/'),
+      r(`/fr/realisations/:slug(${alt(OFF_NICHE_CASES)})`, '/fr/realisations/'),
+      r(`/fr/blog/:slug(${alt(BLOG_GONE)})`, '/fr/blog/'),
+
+      /* ── Hongrois : adresses inchangées, sauf le hors métier (décision D) ── */
+      ...OFF_NICHE_TREES.map((t) => r(`/hu/${t}/:path*`, '/hu/')),
+      r('/hu/services/ia', '/hu/'),
+      r('/hu/services/formation', '/hu/methode/'),
+      r(`/hu/case-studies/:slug(${alt(OFF_NICHE_CASES)})`, '/hu/case-studies/'),
+
+      /* ── La barre finale, EN DERNIER ──
+         Ce sont les deux règles que Next pose de lui-même avec trailingSlash,
+         mais il les pose AVANT les nôtres : /a-propos faisait 308 vers
+         /a-propos/, puis 308 vers /fr/a-propos/, une chaîne. Coupées
+         (skipTrailingSlashRedirect) et reposées ici, après les anciennes
+         adresses, elles ne servent plus qu'aux pages qui n'ont pas bougé.
+         Reprises de next/dist/lib/load-custom-routes.js (Next 14.2). */
       {
-        source: '/playbook',
-        destination: '/resources',
+        source: '/:file((?!\\.well-known(?:/.*)?)(?:[^/]+/)*[^/]+\\.\\w+)/',
+        destination: '/:file',
         permanent: true,
+        missing: [{ type: 'header', key: 'x-nextjs-data' }],
       },
-      {
-        source: '/playbook/:path*',
-        destination: '/resources',
-        permanent: true,
-      },
-      // Les 3 anciennes calculettes sont consolidées dans Le Diagnostic IA.
-      // Liens internes écrits sans /blog/ (404 relevées par Search Console, 19/11/2026).
-      { source: '/comment-choisir-prestataire-logiciel-ia', destination: '/blog/comment-choisir-prestataire-logiciel-ia/', permanent: true },
-      { source: '/crm-agence-immobiliere-sur-mesure', destination: '/blog/crm-agence-immobiliere-sur-mesure/', permanent: true },
-      { source: '/erp-vs-logiciel-sur-mesure', destination: '/blog/erp-vs-logiciel-sur-mesure/', permanent: true },
-      // Redirections 301 permanentes pour préserver le SEO et les liens partagés.
-      {
-        source: '/tools/saas-calculator',
-        destination: '/tools/diagnostic-ia',
-        permanent: true,
-      },
-      {
-        source: '/tools/calculateur-temps-perdu',
-        destination: '/tools/diagnostic-ia',
-        permanent: true,
-      },
-      {
-        source: '/tools/ai-readiness',
-        destination: '/tools/diagnostic-ia',
-        permanent: true,
-      },
-      // Restaurant audit retiré du catalogue (hors scope landing principal).
-      /* Le blog est resté français : trente articles de fond écrits pour des
-         requêtes françaises, sous des slugs français. Les routes /en/blog
-         existaient et servaient ce français avec une nav anglaise autour.
-         Elles redirigent, plutôt que de renvoyer 404 sur ce qui a pu être
-         indexé depuis le 8 septembre. */
-      {
-        source: '/en/blog',
-        destination: '/blog/',
-        permanent: true,
-      },
-      {
-        source: '/en/blog/:slug',
-        destination: '/blog/:slug/',
-        permanent: true,
-      },
-      // Préserve les liens externes existants en renvoyant vers l'index des outils.
-      {
-        source: '/tools/restaurant-audit',
-        destination: '/tools',
-        permanent: true,
-      },
+      // La condition « ne finit pas par / » s'ajoute à la règle de Next : nos
+      // règles acceptent une barre finale optionnelle (redirect-status.js,
+      // modifyRouteRegex), celle-ci doit ignorer les adresses qui l'ont déjà,
+      // sinon elle boucle.
+      r('/:notfile((?!\\.well-known(?:/.*)?)(?!.*/$)(?:[^/]+/)*[^/\\.]+)', '/:notfile/'),
     ]
   },
 
