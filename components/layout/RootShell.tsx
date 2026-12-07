@@ -7,6 +7,7 @@ import StyledJsxRegistry from '@/components/providers/StyledJsxRegistry'
 import { LangProvider } from '@/components/providers/LangProvider'
 import WhatsAppFloat from '@/components/layout/WhatsAppFloat'
 import CookieConsent from '@/components/site/CookieConsent'
+import DoorMemory from '@/components/providers/DoorMemory'
 import { Analytics } from '@vercel/analytics/next'
 import type { Lang } from '@/lib/i18n'
 import { FOUNDER_PROFILES } from '@/lib/constants'
@@ -157,6 +158,7 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
             <div className="content">{children}</div>
             <WhatsAppFloat />
             <CookieConsent />
+            <DoorMemory />
           </LangProvider>
         </ThemeProvider>
         </StyledJsxRegistry>

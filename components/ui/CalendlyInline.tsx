@@ -5,6 +5,7 @@ import { useTheme } from '@/components/providers/ThemeProvider'
 import { useLang } from '@/components/providers/LangProvider'
 import { CALENDLY_URL } from '@/lib/constants'
 import { localizedHref } from '@/lib/routes'
+import { doorOf, lastDoor } from '@/lib/doors'
 
 /**
  * L'agenda Calendly intégré à la page (remplace l'embed Cal.com, 24/10/2026).
@@ -15,6 +16,9 @@ import { localizedHref } from '@/lib/routes'
  *
  * ⚠︎ Les couleurs passées dans l'URL ne sont appliquées que sur les plans payants
  * de Calendly : sur un plan gratuit elles sont ignorées, sans erreur.
+ *
+ * Le lien porte les UTM de la porte d'où vient le visiteur (lib/doors.ts) :
+ * Calendly les garde sur le rendez-vous.
  */
 const SCRIPT_SRC = 'https://assets.calendly.com/assets/external/widget.js'
 
@@ -68,8 +72,15 @@ export default function CalendlyInline({ name, email, minHeight = 720 }: Props) 
     })
     if (name) p.set('name', name)
     if (email) p.set('email', email)
+    /* Le suivi par porte : la page de porte où l'on est, sinon la dernière vue. */
+    const here = typeof window !== 'undefined' ? window.location.pathname : ''
+    const door = doorOf(here) ? { door: doorOf(here)!, path: here } : lastDoor()
+    p.set('utm_source', 'natesystem.com')
+    p.set('utm_medium', `site-${lang}`)
+    p.set('utm_campaign', door?.door ?? 'general')
+    p.set('utm_content', door?.path ?? (here || '/'))
     return `${CALENDLY_URL}?${p.toString()}`
-  }, [theme, name, email])
+  }, [theme, name, email, lang])
 
   useEffect(() => {
     if (document.querySelector(`script[src="${SCRIPT_SRC}"]`)) {
