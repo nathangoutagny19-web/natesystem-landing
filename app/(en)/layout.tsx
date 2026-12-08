@@ -31,12 +31,10 @@ export const metadata: Metadata = {
     description: 'The way you serve your clients is unique. Your software should be too. A custom development studio in Tivat, Montenegro.',
     images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Software & App Development Studio in Tivat | NateSystem',
-    description: 'The way you serve your clients is unique. Your software should be too.',
-    images: ['/og-image-2026-11.png'],
-  },
+  /* Seulement le type de carte : sans titre ni description ici, X reprend
+     l'og:title, l'og:description et l'og:image de chaque page. Avec, chaque
+     page partagée sur X montrait le titre de l'accueil (vu le 08/12/2026). */
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function EnLayout({ children }: { children: React.ReactNode }) {

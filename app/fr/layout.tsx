@@ -44,12 +44,10 @@ export const metadata: Metadata = {
     locale: 'fr_FR',
     alternateLocale: ['en_US', 'hu_HU'],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Studio de développement sur mesure à Tivat | NateSystem',
-    description: 'Votre façon de servir vos clients est unique. Votre logiciel devrait l’être aussi.',
-    images: ['/og-image-2026-11.png'],
-  },
+  /* Seulement le type de carte : sans titre ni description ici, X reprend
+     l'og:title, l'og:description et l'og:image de chaque page. Avec, chaque
+     page partagée sur X montrait le titre de l'accueil (vu le 08/12/2026). */
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -30,12 +30,10 @@ export const metadata: Metadata = {
     description: 'Az Ön vendégfogadása egyedi. A szoftvere is legyen az. Egyedi fejlesztőstúdió Tivatban, Montenegróban.',
     images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Egyedi szoftver- és alkalmazásfejlesztés | NateSystem',
-    description: 'Az Ön vendégfogadása egyedi. A szoftvere is legyen az.',
-    images: ['/og-image-2026-11.png'],
-  },
+  /* Seulement le type de carte : sans titre ni description ici, X reprend
+     l'og:title, l'og:description et l'og:image de chaque page. Avec, chaque
+     page partagée sur X montrait le titre de l'accueil (vu le 08/12/2026). */
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function HuLayout({ children }: { children: React.ReactNode }) {
