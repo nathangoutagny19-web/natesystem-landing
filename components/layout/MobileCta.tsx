@@ -6,7 +6,8 @@ import { useLang } from '@/components/providers/LangProvider'
 import { AUDIT_LINK } from '@/lib/constants'
 import { localizedHref } from '@/lib/routes'
 
-export default function MobileCta() {
+/** `href` : sur une page qui porte déjà l'agenda (pages de niche, 08/12/2026), le bouton y descend au lieu de quitter la page. */
+export default function MobileCta({ href }: { href?: string } = {}) {
   const { lang, t } = useLang()
   const [visible, setVisible] = useState(false)
 
@@ -19,7 +20,7 @@ export default function MobileCta() {
   return (
     <div className={`mobile-cta ${visible ? 'visible' : ''}`}>
       <Link
-        href={localizedHref(AUDIT_LINK, lang)}
+        href={href ?? localizedHref(AUDIT_LINK, lang)}
         className="btn-primary justify-center"
         style={{ width: '100%', padding: '14px' }}
       >
