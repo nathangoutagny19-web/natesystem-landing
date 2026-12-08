@@ -5,7 +5,7 @@ import { useTheme } from '@/components/providers/ThemeProvider'
 import { useLang } from '@/components/providers/LangProvider'
 import { CALENDLY_URL } from '@/lib/constants'
 import { localizedHref } from '@/lib/routes'
-import { doorOf, lastDoor } from '@/lib/doors'
+import { doorOf, lastDoor, lastRef, rememberRef } from '@/lib/doors'
 
 /**
  * L'agenda Calendly intégré à la page (remplace l'embed Cal.com, 24/10/2026).
@@ -79,6 +79,10 @@ export default function CalendlyInline({ name, email, minHeight = 720 }: Props) 
     p.set('utm_medium', `site-${lang}`)
     p.set('utm_campaign', door?.door ?? 'general')
     p.set('utm_content', door?.path ?? (here || '/'))
+    /* L'accroche du message de prospection, si le lien en portait une (?ref=). */
+    if (typeof window !== 'undefined') rememberRef(window.location.search)
+    const hook = lastRef()
+    if (hook) p.set('utm_term', hook)
     return `${CALENDLY_URL}?${p.toString()}`
   }, [theme, name, email, lang])
 
