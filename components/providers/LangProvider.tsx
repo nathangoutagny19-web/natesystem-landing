@@ -3,7 +3,7 @@
 import { createContext, useContext, useCallback } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { translations, type TranslationKey, type Lang } from '@/lib/i18n'
-import { hasTranslation, isEnglishOnly, parseUrl, PILLAR_ROUTE_PAIRS, urlFor } from '@/lib/routes'
+import { hasTranslation, isEnglishOnly, NICHE_ROUTE_PAIRS, parseUrl, PILLAR_ROUTE_PAIRS, urlFor } from '@/lib/routes'
 
 export type { Lang }
 
@@ -69,7 +69,9 @@ export function mirrorPath(pathname: string, target: Lang): string {
      passent de l'une à l'autre ; une page absente dans la langue visée ramène
      à l'accueil de cette langue, qui existe toujours. */
   const here = (pathname.split('#')[0].split('?')[0].replace(/\/+$/, '') || '/')
-  const pair = PILLAR_ROUTE_PAIRS.find((p) => p.fr === here || p.en === here)
+  /* Les pages de niche (08/12/2026) se relient de la même façon ; elles
+     n'existent pas en hongrois, le drapeau HU ramène à l'accueil hongrois. */
+  const pair = [...PILLAR_ROUTE_PAIRS, ...NICHE_ROUTE_PAIRS].find((p) => p.fr === here || p.en === here)
   if (pair) return target === 'fr' ? `${pair.fr}/` : target === 'en' ? `${pair.en}/` : '/hu/'
   if (isEnglishOnly(here)) return target === 'en' ? `${here}/` : target === 'fr' ? '/fr/' : '/hu/'
   const { path } = parseUrl(here)

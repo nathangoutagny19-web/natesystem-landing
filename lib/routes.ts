@@ -124,6 +124,23 @@ export const PILLAR_ROUTE_PAIRS: { fr: string; en: string }[] = [
   { fr: '/fr/guides/logiciel-conciergerie-sur-mesure-ou-du-marche', en: '/guides/luxury-concierge-software-custom-or-off-the-shelf' },
 ]
 
+/**
+ * LES PAGES DE NICHE (08/12/2026, lib/niches.ts) : noindex, hors menu, hors
+ * sitemap. Anglais /for/<en>/, français /fr/pour/<fr>/. Les slugs vivent ici
+ * pour que le drapeau de langue relie les deux versions sans charger les textes.
+ */
+export const NICHE_SLUGS = {
+  yachting: { en: 'yachting', fr: 'yachting' },
+  lifestyle: { en: 'lifestyle-concierge', fr: 'conciergerie-privee' },
+  propertyCare: { en: 'property-care', fr: 'intendance' },
+  villas: { en: 'villa-management', fr: 'gestion-de-villas' },
+} as const
+
+export const NICHE_ROUTE_PAIRS: { fr: string; en: string }[] = Object.values(NICHE_SLUGS).map((s) => ({
+  fr: `/fr/pour/${s.fr}`,
+  en: `/for/${s.en}`,
+}))
+
 const clean = (p: string) => p.split('#')[0].split('?')[0].replace(/\/+$/, '') || '/'
 const swapPrefix = (path: string, table: [string, string][], dir: 0 | 1): string => {
   const hit = table
