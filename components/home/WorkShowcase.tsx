@@ -13,7 +13,7 @@ import type { Lang } from '@/lib/i18n'
 /**
  * RECENT WORK (13 December 2026), between Services and the case studies on
  * the home page. Modelled on kargul.studio's "recent work": one large card per
- * product, the screen centred in its panel on one side, the name, two short
+ * product, the bare screen inset in a dark panel on one side, the name, two short
  * paragraphs, tags and a full-width button on the other, sides alternating.
  *
  * Three cards, three facets: a website, a CRM, a client journey. Nathan,
@@ -40,9 +40,9 @@ type Item = {
   cta: L3
   href: L3
   caption: L3
-  /** The screen, in a browser window. `ratio` is the capture's width / height. */
-  browser: Shot & { host?: string; ratio: string }
-  /** An optional phone over the bottom right corner of the browser. */
+  /** The screen, shown bare in the panel. */
+  browser: Shot
+  /** An optional phone screen over the bottom right of the panel. */
   phone?: Shot
 }
 
@@ -90,7 +90,6 @@ const ITEMS: Item[] = [
     browser: {
       src: both('/realisations/sites/wandering-yacht-home.jpg'),
       alt: t('Le nouveau site de Wandering Yacht, page d’accueil', 'Wandering Yacht’s new website, home page', 'A Wandering Yacht új weboldala, nyitóoldal'),
-      ratio: '2160 / 1230',
     },
   },
   {
@@ -114,8 +113,6 @@ const ITEMS: Item[] = [
     browser: {
       src: { fr: '/showcase/software-fr.jpg', en: '/showcase/software-en.jpg' },
       alt: t('Logiciel métier : l’écran du matin, démo', 'Business software: the morning screen, demo', 'Üzleti szoftver: a reggeli képernyő, demó'),
-      host: 'app.demeures-cimes.demo',
-      ratio: '2160 / 1230',
     },
     phone: {
       src: { fr: '/showcase/hotel-fr.jpg', en: '/showcase/hotel-en.jpg' },
@@ -143,7 +140,6 @@ const ITEMS: Item[] = [
     browser: {
       src: both('/realisations/sites/dubrovnik-yachting-charter.jpg'),
       alt: t('Site de Dubrovnik Yachting : le choix du bateau, de la semaine et le total', 'Dubrovnik Yachting website: choosing the boat, the week and the total', 'A Dubrovnik Yachting oldala: hajó, hét és végösszeg kiválasztása'),
-      ratio: '1781 / 1230',
     },
   },
 ]
@@ -174,39 +170,29 @@ export default function WorkShowcase() {
             <FadeUp key={it.key}>
               <article className={`ws-card${i % 2 === 1 ? ' ws-flip' : ''}`}>
                 <div className={`ws-vis ws-vis-${it.key}`}>
-                  {/* The stage holds the browser, centred, and the phone over its corner. */}
-                  <div className={`ws-stage${it.phone ? ' ws-stage-phone' : ''}`}>
-                    <div className="ws-browser">
-                      <div className="ws-bar" aria-hidden="true">
-                        <span className="ws-dot" />
-                        <span className="ws-dot" />
-                        <span className="ws-dot" />
-                        {it.browser.host && <span className="ws-host">{it.browser.host}</span>}
-                      </div>
-                      <div className="ws-screen" style={{ aspectRatio: it.browser.ratio }}>
-                        <Image
-                          src={pick(it.browser.src)}
-                          alt={it.browser.alt[lang]}
-                          fill
-                          sizes="(max-width: 900px) 92vw, 620px"
-                          style={{ objectFit: 'cover', objectPosition: 'top center' }}
-                        />
-                      </div>
-                    </div>
-                    {it.phone && (
-                      <div className="ws-phone">
-                        <div className="ws-phone-screen">
-                          <Image
-                            src={pick(it.phone.src)}
-                            alt={it.phone.alt[lang]}
-                            fill
-                            sizes="180px"
-                            style={{ objectFit: 'cover', objectPosition: 'top' }}
-                          />
-                        </div>
-                      </div>
-                    )}
+                  {/* The bare screen, set in from the top left and running off
+                      the right and bottom edges, as kargul.studio does: no
+                      browser frame (Nathan, 13/12/2026: « ça fait cheap »). */}
+                  <div className="ws-shot">
+                    <Image
+                      src={pick(it.browser.src)}
+                      alt={it.browser.alt[lang]}
+                      fill
+                      sizes="(max-width: 900px) 120vw, 760px"
+                      style={{ objectFit: 'cover', objectPosition: 'top left' }}
+                    />
                   </div>
+                  {it.phone && (
+                    <div className="ws-phone">
+                      <Image
+                        src={pick(it.phone.src)}
+                        alt={it.phone.alt[lang]}
+                        fill
+                        sizes="200px"
+                        style={{ objectFit: 'cover', objectPosition: 'top' }}
+                      />
+                    </div>
+                  )}
                   <span className="ws-cap">{it.caption[lang]}</span>
                 </div>
 
@@ -258,43 +244,17 @@ export default function WorkShowcase() {
         .ws-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); }
         .ws-flip .ws-vis { order: 2; }
 
-        /* The panel: a slice of the brand gradient, the screen centred in it,
-           whole, with the same margin all around. */
-        .ws-vis {
-          position: relative; display: flex; align-items: center; justify-content: center;
-          padding: clamp(36px, 4.5vw, 56px) clamp(28px, 4vw, 48px);
-          background: linear-gradient(155deg, #3D616D 0%, #5E8189 48%, #8DA9AD 100%);
-        }
-        .ws-vis-wy { background: linear-gradient(155deg, #162329 0%, #27414b 50%, #5E8189 100%); }
-        .ws-vis-dy { background: linear-gradient(155deg, #27414b 0%, #3D616D 55%, #6F9097 100%); }
-
-        .ws-stage { position: relative; width: 100%; }
-        /* With a phone, the browser leaves room on the right for it. */
-        .ws-stage-phone { padding-right: 9%; }
-
-        .ws-browser {
-          position: relative; width: 100%;
-          border-radius: 10px; overflow: hidden; background: #131F24;
-          box-shadow: 0 0 0 1px rgba(1, 1, 1, 0.18), 0 40px 80px -30px rgba(1, 1, 1, 0.7);
-          transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-        }
-        .ws-card:hover .ws-browser { transform: translateY(-6px); }
-        .ws-bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: #131F24; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-        .ws-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
-        .ws-host {
-          margin-left: 14px; padding: 2px 12px; border-radius: 4px; background: rgba(255, 255, 255, 0.06);
-          font-family: var(--font-sans); font-size: 10.5px; letter-spacing: 0.2px; color: rgba(246, 247, 247, 0.6);
-        }
-        .ws-screen { position: relative; width: 100%; background: #EDF2F1; }
-
+        /* The panel: flat and darker than the card. The screen starts at an
+           even inset from the top left and is cut by the right and bottom
+           edges. Square corners, no frame, no shadow. */
+        .ws-vis { position: relative; overflow: hidden; min-height: 440px; background: #0C1215; }
+        .ws-shot { position: absolute; top: 28px; left: 28px; right: 0; bottom: 0; background: #EDF2F1; }
+        /* The team's phone: the bare screen, standing over the office screen. */
         .ws-phone {
-          position: absolute; right: 0; bottom: -8%; width: 24%;
-          padding: 5px; border-radius: 26px; background: #010101;
-          box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 70px -24px rgba(1, 1, 1, 0.8);
-          transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+          position: absolute; right: 9%; bottom: -14%; width: 23%; aspect-ratio: 1170 / 2280;
+          border-radius: 18px; overflow: hidden; background: #EDF2F1;
+          box-shadow: 0 0 0 1px rgba(1, 1, 1, 0.25), 0 30px 60px -20px rgba(1, 1, 1, 0.6);
         }
-        .ws-card:hover .ws-phone { transform: translateY(-10px); }
-        .ws-phone-screen { position: relative; width: 100%; aspect-ratio: 1170 / 2280; border-radius: 21px; overflow: hidden; background: #EDF2F1; }
 
         /* Every visual says what it is, on the visual itself. */
         .ws-cap {
@@ -337,9 +297,9 @@ export default function WorkShowcase() {
         @media (max-width: 900px) {
           .ws-card, .ws-flip { grid-template-columns: minmax(0, 1fr); padding: 10px; }
           .ws-flip .ws-vis { order: 0; }
-          .ws-vis { padding: 26px 18px 56px; }
-          .ws-phone { border-radius: 18px; padding: 3px; }
-          .ws-phone-screen { border-radius: 15px; }
+          .ws-vis { min-height: 0; aspect-ratio: 4 / 3; }
+          .ws-shot { top: 18px; left: 18px; }
+          .ws-phone { width: 24%; border-radius: 12px; }
           .ws-body { padding: 22px 14px 14px; }
           .ws-tags { margin-bottom: 22px; }
           .ws-cap { left: 8px; bottom: 8px; padding: 5px 8px; font-size: 9.5px; }
@@ -348,10 +308,6 @@ export default function WorkShowcase() {
           .ws { padding-left: 16px; padding-right: 16px; }
           .ws-lead { font-size: 15px; }
           .ws-text { font-size: 14.5px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .ws-browser, .ws-phone { transition: none; }
-          .ws-card:hover .ws-browser, .ws-card:hover .ws-phone { transform: none; }
         }
       `}</style>
     </section>
