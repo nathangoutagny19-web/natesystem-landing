@@ -16,9 +16,12 @@ import type { Lang } from '@/lib/i18n'
  * product, the bare screen inset in a dark panel on one side, the name, two short
  * paragraphs, tags and a full-width button on the other, sides alternating.
  *
- * Three cards, three facets: a website, a CRM, a client journey. Nathan,
- * 13/12/2026: « trop de photos », so no more than that, and products only
- * (no portrait photo).
+ * Five cards, five facets: business software (Chartreux), a website (WY),
+ * an audit platform (Zoltán), a client journey (DY), a CRM (demo). Products
+ * only, no portrait photo (Nathan, 13/12/2026: « trop de photos », then
+ * « un screenshot de la plateforme pour Chartreux et un pour Zoltán »).
+ * Chartreux is shown from its demo copy (invented employees); Zoltán's
+ * screen is a real audit with the establishment's name blurred.
  * - Real client work is named with Nathan's go (13/12/2026): public websites
  *   only, never an internal screen or client data.
  * - The CRM is the studio's demo (invented brand, sample data), labelled as a
@@ -70,6 +73,29 @@ const NEW_SITE = t('Nouveau site · mise en ligne en cours', 'New website · lau
 
 const ITEMS: Item[] = [
   {
+    key: 'chartreux',
+    kicker: t('Logiciel métier · Institut des Chartreux', 'Business software · Institut des Chartreux', 'Üzleti szoftver · Institut des Chartreux'),
+    name: t('Les heures de neuf établissements, contrôlées avant la paie', 'Hours across nine schools, checked before payroll', 'Kilenc intézmény munkaórái, bérszámfejtés előtt ellenőrizve'),
+    pain: t(
+      'Les heures des équipes vivaient dans neuf tableurs, un par établissement. Entre le badge et la fiche de paie, il y avait quinze étapes.',
+      'The teams’ hours lived in nine spreadsheets, one per school. Between the badge and the payslip, there were fifteen steps.',
+      'A csapatok munkaórái kilenc táblázatban éltek, intézményenként egyben. A belépőkártya és a bérpapír között tizenöt lépés volt.'
+    ),
+    does: t(
+      'Chacun pointe sur une tablette avec son code. La direction voit le planning et les heures de la semaine, avec une alerte au-delà de 48 heures, et exporte la paie prête pour le comptable : 40 h par mois rendues à l’équipe.',
+      'Everyone clocks in on a tablet with their code. Management sees the week’s rota and hours, with an alert past 48 hours, and exports payroll ready for the accountant: 40 hours a month given back to the team.',
+      'Mindenki a saját kódjával jelentkezik be egy tableten. A vezetés látja a heti beosztást és az órákat, 48 óra felett figyelmeztetéssel, és a könyvelőnek kész bérexportot küld: havi 40 óra visszaadva a csapatnak.'
+    ),
+    tags: [t('Heures et paie', 'Hours and payroll', 'Munkaidő és bér'), t('Tablette', 'Tablet', 'Tablet'), same('Next.js')],
+    cta: t('Voir l’étude de cas', 'See the case study', 'Az esettanulmány'),
+    href: caseStudy('institut-des-chartreux'),
+    caption: t('Copie de démo · données fictives', 'Demo copy · sample data', 'Demó másolat · fiktív adatok'),
+    browser: {
+      src: both('/realisations/plateformes/chartreux-controle-heures.jpg'),
+      alt: t('Logiciel des Chartreux : le contrôle des heures de la semaine, copie de démo', 'Chartreux software: the weekly hours check, demo copy', 'A Chartreux szoftvere: heti óraellenőrzés, demó másolat'),
+    },
+  },
+  {
     key: 'wy',
     kicker: t('Site internet · Wandering Yacht', 'Website · Wandering Yacht', 'Weboldal · Wandering Yacht'),
     name: t('Un site en huit langues pour une société de yachting', 'An eight-language website for a yachting company', 'Nyolcnyelvű weboldal egy jachtcégnek'),
@@ -90,6 +116,52 @@ const ITEMS: Item[] = [
     browser: {
       src: both('/realisations/sites/wandering-yacht-home.jpg'),
       alt: t('Le nouveau site de Wandering Yacht, page d’accueil', 'Wandering Yacht’s new website, home page', 'A Wandering Yacht új weboldala, nyitóoldal'),
+    },
+  },
+  {
+    key: 'zoltan',
+    kicker: t('Plateforme d’audit · Vendéglátás Menedzsment', 'Audit platform · Vendéglátás Menedzsment', 'Auditplatform · Vendéglátás Menedzsment'),
+    name: t('Des audits qui prenaient des mois, dans un seul système', 'Audits that took months, in one system', 'Hónapokig tartó auditok, egyetlen rendszerben'),
+    pain: t(
+      'Kis Zoltán audite des établissements à Budapest. Chaque rapport passait par des tableurs Excel complexes et des mois de travail.',
+      'Kis Zoltán audits establishments in Budapest. Every report went through complex Excel spreadsheets and months of work.',
+      'Kis Zoltán budapesti vendéglátóhelyeket auditál. Minden riport bonyolult Excel-táblázatokon és hónapokig tartó munkán ment át.'
+    ),
+    does: t(
+      'Le système évalue environ 280 indicateurs et plus de 700 points d’audit, et une IA rédige un premier jet des commentaires. Zoltán relit le rapport, puis le reprend avec chaque client.',
+      'The system scores about 280 indicators and over 700 audit points, and an AI drafts the comments. Zoltán reviews the report, then goes through it with each client.',
+      'A rendszer mintegy 280 mutatót és több mint 700 auditpontot értékel, a megjegyzések első változatát pedig egy MI írja meg. Zoltán átnézi a riportot, majd minden ügyféllel végigveszi.'
+    ),
+    tags: [t('Audit', 'Audit', 'Audit'), t('IA intégrée', 'Built-in AI', 'Beépített MI'), same('Next.js'), same('Supabase')],
+    cta: t('Voir l’étude de cas', 'See the case study', 'Az esettanulmány'),
+    href: caseStudy('conseil-b2b-budapest'),
+    caption: t('Écran réel · établissement anonymisé', 'Real screen · establishment anonymised', 'Valódi képernyő · anonimizált egység'),
+    browser: {
+      src: both('/realisations/plateformes/vendeglatas-audit.jpg'),
+      alt: t('Plateforme d’audit de Vendéglátás Menedzsment : le score d’un établissement anonymisé', 'Vendéglátás Menedzsment audit platform: the score of an anonymised establishment', 'A Vendéglátás Menedzsment auditplatformja: egy anonimizált egység pontszáma'),
+    },
+  },
+  {
+    key: 'dy',
+    kicker: t('Parcours client · Dubrovnik Yachting', 'Client journey · Dubrovnik Yachting', 'Ügyfélút · Dubrovnik Yachting'),
+    name: t('Une semaine de charter, chiffrée en direct', 'A charter week, priced live', 'Egy charterhét, élőben kiárazva'),
+    pain: t(
+      'En charter, le client découvre souvent le vrai prix après coup : transit log, taxe de séjour, skipper, extras.',
+      'In charter, clients often find out the real price afterwards: transit log, tourist tax, skipper, extras.',
+      'Charternél az ügyfél gyakran csak utólag tudja meg a valódi árat: transit log, idegenforgalmi adó, skipper, extrák.'
+    ),
+    does: t(
+      'Sur le site, il choisit le bateau, la semaine, le nombre d’invités et ses extras, et voit le total tout de suite, caution à part. L’équipe vérifie le bateau dans Booking Manager et confirme par e-mail.',
+      'On the site, they pick the boat, the week, the number of guests and the extras, and see the total straight away, deposit apart. The team checks the boat in Booking Manager and confirms by email.',
+      'Az oldalon kiválasztja a hajót, a hetet, a vendégek számát és az extrákat, és azonnal látja a végösszeget, a kaució külön. A csapat a Booking Managerben ellenőrzi a hajót, és e-mailben visszaigazol.'
+    ),
+    tags: [t('Réservation', 'Booking', 'Foglalás'), same('Booking Manager'), same('Next.js')],
+    cta: t('Voir le logiciel de charter', 'See charter software', 'Tovább a charterszoftverhez'),
+    href: pillar('charter'),
+    caption: NEW_SITE,
+    browser: {
+      src: both('/realisations/sites/dubrovnik-yachting-charter.jpg'),
+      alt: t('Site de Dubrovnik Yachting : le choix du bateau, de la semaine et le total', 'Dubrovnik Yachting website: choosing the boat, the week and the total', 'A Dubrovnik Yachting oldala: hajó, hét és végösszeg kiválasztása'),
     },
   },
   {
@@ -119,29 +191,6 @@ const ITEMS: Item[] = [
       alt: t('Application de l’équipe : la journée d’une gouvernante, démo', 'Team app: a housekeeper’s day, demo', 'Csapat-app: egy gondnok napja, demó'),
     },
   },
-  {
-    key: 'dy',
-    kicker: t('Parcours client · Dubrovnik Yachting', 'Client journey · Dubrovnik Yachting', 'Ügyfélút · Dubrovnik Yachting'),
-    name: t('Une semaine de charter, chiffrée en direct', 'A charter week, priced live', 'Egy charterhét, élőben kiárazva'),
-    pain: t(
-      'En charter, le client découvre souvent le vrai prix après coup : transit log, taxe de séjour, skipper, extras.',
-      'In charter, clients often find out the real price afterwards: transit log, tourist tax, skipper, extras.',
-      'Charternél az ügyfél gyakran csak utólag tudja meg a valódi árat: transit log, idegenforgalmi adó, skipper, extrák.'
-    ),
-    does: t(
-      'Sur le site, il choisit le bateau, la semaine, le nombre d’invités et ses extras, et voit le total tout de suite, caution à part. L’équipe vérifie le bateau dans Booking Manager et confirme par e-mail.',
-      'On the site, they pick the boat, the week, the number of guests and the extras, and see the total straight away, deposit apart. The team checks the boat in Booking Manager and confirms by email.',
-      'Az oldalon kiválasztja a hajót, a hetet, a vendégek számát és az extrákat, és azonnal látja a végösszeget, a kaució külön. A csapat a Booking Managerben ellenőrzi a hajót, és e-mailben visszaigazol.'
-    ),
-    tags: [t('Réservation', 'Booking', 'Foglalás'), same('Booking Manager'), same('Next.js')],
-    cta: t('Voir le logiciel de charter', 'See charter software', 'Tovább a charterszoftverhez'),
-    href: pillar('charter'),
-    caption: NEW_SITE,
-    browser: {
-      src: both('/realisations/sites/dubrovnik-yachting-charter.jpg'),
-      alt: t('Site de Dubrovnik Yachting : le choix du bateau, de la semaine et le total', 'Dubrovnik Yachting website: choosing the boat, the week and the total', 'A Dubrovnik Yachting oldala: hajó, hét és végösszeg kiválasztása'),
-    },
-  },
 ]
 
 export default function WorkShowcase() {
@@ -157,9 +206,9 @@ export default function WorkShowcase() {
             <h2 className="lx-title ws-title">{d('Travaux récents', 'Recent work', 'Legutóbbi munkáink')}</h2>
             <p className="lx-lead ws-lead">
               {d(
-                'Un site, un CRM, un parcours client : des projets clients, et une démo à données fictives, signalée comme telle.',
-                'A website, a CRM, a client journey: client projects, and a demo with sample data, labelled as such.',
-                'Egy weboldal, egy CRM, egy ügyfélút: ügyfélprojektek és egy fiktív adatokkal készült demó, így is jelölve.'
+                'Logiciels, sites, plateformes, parcours clients : nos projets, et ce que chaque écran montre, écrit dessus.',
+                'Software, websites, platforms, client journeys: our projects, and what each screen shows, written on it.',
+                'Szoftverek, weboldalak, platformok, ügyfélutak: projektjeink, és minden képernyőn ott áll, mit mutat.'
               )}
             </p>
           </div>
