@@ -457,7 +457,7 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
      nom, comme en anglais. */
   '/fr/agence-site-web-tivat': {
     path: '/fr/agence-site-web-tivat',
-    title: 'Agence de création de site web à Tivat, Monténégro | NateSystem',
+    title: 'Création de site web à Tivat, Monténégro | Agence NateSystem',
     description:
       'Agence installée à Tivat : sites web sur mesure, rapides et multilingues, reliés à vos demandes et à votre équipe. Le site et le code sont à vous.',
     eyebrow: 'Basés à Tivat · Porto Montenegro',
