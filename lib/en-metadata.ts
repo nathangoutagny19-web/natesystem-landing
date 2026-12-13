@@ -33,12 +33,13 @@ export function localeAlternates(lang: Lang, path: string): NonNullable<Metadata
      pages hongroises (glossaire, ressources) n'ont plus de sœur française, et
      un hreflang vers une redirection est ignoré par Google. */
   const languages: Record<string, string> = {}
-  if (hasTranslation(path, 'fr')) languages['fr-FR'] = abs(urlFor(path, 'fr'))
+  /* « fr » sans région : tous les francophones, pas seulement la France (13/12/2026). */
+  if (hasTranslation(path, 'fr')) languages.fr = abs(urlFor(path, 'fr'))
   if (hasTranslation(path, 'en')) languages.en = abs(urlFor(path, 'en'))
   if (hasTranslation(path, 'hu')) languages.hu = abs(urlFor(path, 'hu'))
   if (Object.keys(languages).length < 2) return { canonical }
   /* x-default : l'anglais quand il existe (Nathan, 01/12/2026 : anglophone d'abord). */
-  languages['x-default'] = languages.en ?? languages['fr-FR'] ?? canonical
+  languages['x-default'] = languages.en ?? languages.fr ?? canonical
   return { canonical, languages }
 }
 

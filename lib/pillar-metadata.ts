@@ -13,7 +13,7 @@ export function pillarMetadata(pillar: Pillar, lang: 'fr' | 'en'): Metadata {
   return {
     title: pillar.meta.title[lang],
     description: pillar.meta.description[lang],
-    alternates: { canonical: url, languages: { 'fr-FR': fr, en, 'x-default': en } },
+    alternates: { canonical: url, languages: { fr, en, 'x-default': en } },
     openGraph: {
       title: pillar.meta.title[lang],
       description: pillar.meta.description[lang],

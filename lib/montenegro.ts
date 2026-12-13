@@ -578,7 +578,7 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
 /** Métadonnées d'une page Monténégro. Canonique toujours sur elle-même.
  *  Une page avec jumelle (LOCAL_ROUTE_PAIRS, aujourd'hui Tivat EN ↔ FR)
  *  déclare les deux langues des deux côtés, x-default sur l'anglais, avec le
- *  code fr-FR du reste du site ; les autres déclarent seulement l'anglais. */
+ *  code fr sans région du reste du site ; les autres déclarent seulement l'anglais. */
 export function montenegroMetadata(path: MontenegroPageData['path']) {
   const d = MONTENEGRO_PAGES[path]
   const abs = (p: string) => `https://www.natesystem.com${p}/`
@@ -586,7 +586,7 @@ export function montenegroMetadata(path: MontenegroPageData['path']) {
   const pair = LOCAL_ROUTE_PAIRS.find((p) => p.en === path || p.fr === path)
   const fr = path.startsWith('/fr/')
   const languages = pair
-    ? { en: abs(pair.en), 'fr-FR': abs(pair.fr), 'x-default': abs(pair.en) }
+    ? { en: abs(pair.en), fr: abs(pair.fr), 'x-default': abs(pair.en) }
     : { en: url, 'x-default': url }
   return {
     title: d.title,

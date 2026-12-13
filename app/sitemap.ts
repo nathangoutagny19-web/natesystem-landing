@@ -25,7 +25,9 @@ import type { Lang } from '@/lib/i18n'
 
 const SITE = 'https://www.natesystem.com'
 const LANGS: Lang[] = ['en', 'fr', 'hu']
-const HREFLANG: Record<Lang, string> = { en: 'en', fr: 'fr-FR', hu: 'hu' }
+/* Codes de langue sans région (13/12/2026) : « fr » vise tous les francophones
+   (France, Suisse, Belgique, Monaco, Monténégro), « fr-FR » ne visait que la France. */
+const HREFLANG: Record<Lang, string> = { en: 'en', fr: 'fr', hu: 'hu' }
 const slash = (p: string) => `${SITE}${p === '/' ? '/' : `${p}/`}`
 
 /** Pages en noindex : jamais dans un sitemap. */
@@ -61,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   /* 2. Pages piliers et « Ce qu'on construit » : paires français / anglais. */
   const pairRoutes: MetadataRoute.Sitemap = [...CAPABILITIES, ...PILLARS].flatMap((p) => {
-    const languages = { 'fr-FR': slash(p.path.fr), en: slash(p.path.en) }
+    const languages = { fr: slash(p.path.fr), en: slash(p.path.en) }
     return [
       { url: slash(p.path.en), lastModified: p.updated, changeFrequency: 'monthly' as const, priority: 0.95, alternates: { languages } },
       { url: slash(p.path.fr), lastModified: p.updated, changeFrequency: 'monthly' as const, priority: 0.95, alternates: { languages } },
@@ -77,15 +79,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       ...(g.alternate
         ? { alternates: { languages: g.lang === 'fr'
-            ? { 'fr-FR': slash(g.path), en: slash(g.alternate) }
-            : { 'fr-FR': slash(g.alternate), en: slash(g.path) } } }
+            ? { fr: slash(g.path), en: slash(g.alternate) }
+            : { fr: slash(g.alternate), en: slash(g.path) } } }
         : {}),
     })),
     ...(['/guides', '/fr/guides'] as const).map((u) => ({
       url: slash(u),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
-      alternates: { languages: { 'fr-FR': slash('/fr/guides'), en: slash('/guides') } },
+      alternates: { languages: { fr: slash('/fr/guides'), en: slash('/guides') } },
     })),
   ]
 
@@ -97,7 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .flatMap((p) => {
       const pair = LOCAL_ROUTE_PAIRS.find((x) => x.en === p)
       if (!pair) return [{ url: slash(p), changeFrequency: 'monthly' as const, priority: 0.9 }]
-      const languages = { 'fr-FR': slash(pair.fr), en: slash(pair.en) }
+      const languages = { fr: slash(pair.fr), en: slash(pair.en) }
       return [pair.en, pair.fr].map((u) => ({
         url: slash(u), changeFrequency: 'monthly' as const, priority: 0.9, alternates: { languages },
       }))

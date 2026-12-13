@@ -8,8 +8,8 @@ export function guideMetadata(guide: Guide): Metadata {
   const languages: Record<string, string> = {}
   if (guide.alternate) {
     const alt = `${SITE_URL}${guide.alternate}/`
-    if (guide.lang === 'fr') { languages['fr-FR'] = url; languages.en = alt; languages['x-default'] = alt }
-    else { languages['fr-FR'] = alt; languages.en = url; languages['x-default'] = url }
+    if (guide.lang === 'fr') { languages.fr = url; languages.en = alt; languages['x-default'] = alt }
+    else { languages.fr = alt; languages.en = url; languages['x-default'] = url }
   }
   return {
     title: guide.title,
@@ -44,7 +44,7 @@ export function guidesIndexMetadata(lang: 'fr' | 'en'): Metadata {
   return {
     title: INDEX[lang].title,
     description: INDEX[lang].description,
-    alternates: { canonical: url, languages: { 'fr-FR': fr, en, 'x-default': en } },
+    alternates: { canonical: url, languages: { fr, en, 'x-default': en } },
     openGraph: {
       title: INDEX[lang].title, description: INDEX[lang].description, url, siteName: 'NateSystem', type: 'website',
       locale: lang === 'fr' ? 'fr_FR' : 'en_GB', images: [{ url: '/og-image-2026-11.png' }],
