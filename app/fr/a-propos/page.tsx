@@ -21,8 +21,9 @@ import { makeD } from '@/lib/lang'
  *     sur la tuile Institut des Chartreux de l'accueil.
  *   - Budapest : la poignée de main déjà publiée sur la tuile Vendéglátás
  *     Menedzsment.
- *   - Baie de Kotor : une image du tournage du 8 novembre 2026
- *     (Business/Media/Videos/0-RUSHES/2026-11-08-kotor, IMG_7460).
+ *   - Budapest, au travail : la photo du 12 décembre 2026 envoyée par
+ *     Nathan le 13/12 (« remplace cette photo par celle-ci »). Elle remplace
+ *     l'image du tournage de Kotor du 8 novembre 2026.
  *   Nommés : seulement les clients déjà publics sur le site. Jamais la
  *   conciergerie sous NDA, Wandering Yacht ni Services Exclusifs.
  *
@@ -60,11 +61,11 @@ export default function AProposPage() {
       alt: d('Nathan serre la main d’un client à Budapest', 'Nathan shaking hands with a client in Budapest', 'Nathan kezet fog egy ügyféllel Budapesten'),
     },
     {
-      src: '/a-propos/baie-de-kotor.jpg',
-      pos: 'center',
-      place: d('Baie de Kotor · Monténégro', 'Bay of Kotor · Montenegro', 'Kotori-öböl · Montenegró'),
-      who: d('Là où nous sommes basés', 'Where we are based', 'Ahol a bázisunk van'),
-      alt: d('Nathan devant la baie de Kotor, au Monténégro', 'Nathan in front of the Bay of Kotor, Montenegro', 'Nathan a Kotori-öböl előtt, Montenegróban'),
+      src: '/a-propos/nathan-budapest.webp',
+      pos: 'center 60%',
+      place: d('Budapest · Hongrie', 'Budapest · Hungary', 'Budapest · Magyarország'),
+      who: d('Au travail', 'At work', 'Munka közben'),
+      alt: d('Nathan au travail sur son ordinateur, à Budapest', 'Nathan working on his laptop in Budapest', 'Nathan a laptopján dolgozik Budapesten'),
     },
   ]
 
