@@ -101,10 +101,13 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
         <div className="hc-trust ns-in" style={{ animationDelay: '0.32s', '--ns-y': '10px' } as React.CSSProperties}>
           <p className="hc-trust-t">
             <span className="hc-trust-n">{d('+13', '13+', '13+')}</span>{' '}
+            {/* « établissements et organisations », jamais « organisations »
+                seules : neuf des établissements comptés sont ceux d'un même
+                client. Formule et nombre arrêtés par Nathan le 01/10/2026. */}
             {d(
-              'organisations nous ont confié un projet',
-              'organisations have trusted us with a project',
-              'szervezet bízott ránk projektet'
+              'établissements et organisations nous ont fait confiance',
+              'establishments and organisations have trusted us',
+              'intézmény és szervezet bízott meg minket'
             )}
           </p>
           <ul className="hc-logos" aria-label={d('Quelques clients', 'Some of our clients', 'Néhány ügyfelünk')}>
