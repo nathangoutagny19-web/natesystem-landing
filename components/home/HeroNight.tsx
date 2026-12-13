@@ -156,7 +156,10 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
             title={t('hero.vslTitle')}
           />
         </div>
-        {/* LA PROMESSE, OPTION A (validée par Nathan le 02/12/2026). */}
+        {/* LA PROMESSE, OPTION A (validée par Nathan le 02/12/2026). Depuis le
+            13/12 au soir (« les 3 lignes comme ça en dessous de la vidéo ça fait
+            bizarre ») : une seule rangée centrée, un petit carré devant chaque
+            promesse, plus de filets ni de colonnes. */}
         <ul className="hc-proof">
           {[
             d('40 h par mois rendues à l’équipe', '40 hours a month given back to the team', 'Havi 40 óra visszaadva a csapatnak'),
@@ -268,13 +271,14 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
           box-shadow: 0 40px 90px -30px rgba(1, 1, 1, 0.55);
         }
         .hc-proof {
-          list-style: none; margin: 44px 0 0; padding: 0;
-          display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px;
+          list-style: none; margin: 30px 0 0; padding: 0;
+          display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 40px;
         }
         .hc-proof li {
-          padding-top: 16px; border-top: 1px solid rgba(1, 1, 1, 0.22);
+          display: inline-flex; align-items: center; gap: 11px;
           font-family: var(--font-sans); font-weight: 400; font-size: 15px; line-height: 1.5; color: #010101;
         }
+        .hc-proof li::before { content: ''; flex: none; width: 6px; height: 6px; background: #3D616D; }
 
         @media (max-width: 767px) {
           .hc { padding: 116px 20px 96px; }
@@ -289,9 +293,8 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
           .hc-logos li { height: 52px; }
           .hc-logos img { height: calc(var(--h) * 0.8); max-width: 104px; }
           .hc-media { margin-top: 48px; }
-          .hc-proof { grid-template-columns: 1fr; row-gap: 12px; margin-top: 32px; }
-          .hc-proof li { border: 0; padding: 0 0 0 26px; position: relative; font-size: 14.5px; }
-          .hc-proof li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 14px; height: 1px; background: #162329; }
+          .hc-proof { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 26px; }
+          .hc-proof li { font-size: 14.5px; }
         }
         @media (prefers-reduced-motion: reduce) {
           .hc-dot { animation: none; }
