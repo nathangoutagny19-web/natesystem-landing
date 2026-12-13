@@ -20,7 +20,7 @@ import type { Lang } from '@/lib/i18n'
  * an audit platform (Zoltán), a client journey (DY), a CRM (demo). Products
  * only, no portrait photo (Nathan, 13/12/2026: « trop de photos », then
  * « un screenshot de la plateforme pour Chartreux et un pour Zoltán »).
- * Chartreux is shown from its demo copy (invented employees); Zoltán's
+ * Chartreux is shown from its demo copy (invented employees and figures), group view; Zoltán's
  * screen is a real audit with the establishment's name blurred.
  * - Real client work is named with Nathan's go (13/12/2026): public websites
  *   only, never an internal screen or client data.
@@ -75,7 +75,7 @@ const ITEMS: Item[] = [
   {
     key: 'chartreux',
     kicker: t('Logiciel métier · Institut des Chartreux', 'Business software · Institut des Chartreux', 'Üzleti szoftver · Institut des Chartreux'),
-    name: t('Les heures de neuf établissements, contrôlées avant la paie', 'Hours across nine schools, checked before payroll', 'Kilenc intézmény munkaórái, bérszámfejtés előtt ellenőrizve'),
+    name: t('Les heures de tout le groupe, contrôlées avant la paie', 'Hours across the whole group, checked before payroll', 'Az egész csoport munkaórái, bérszámfejtés előtt ellenőrizve'),
     pain: t(
       'Les heures des équipes vivaient dans neuf tableurs, un par établissement. Entre le badge et la fiche de paie, il y avait quinze étapes.',
       'The teams’ hours lived in nine spreadsheets, one per school. Between the badge and the payslip, there were fifteen steps.',
@@ -91,8 +91,8 @@ const ITEMS: Item[] = [
     href: caseStudy('institut-des-chartreux'),
     caption: t('Copie de démo · données fictives', 'Demo copy · sample data', 'Demó másolat · fiktív adatok'),
     browser: {
-      src: both('/realisations/plateformes/chartreux-controle-heures.jpg'),
-      alt: t('Logiciel des Chartreux : le contrôle des heures de la semaine, copie de démo', 'Chartreux software: the weekly hours check, demo copy', 'A Chartreux szoftvere: heti óraellenőrzés, demó másolat'),
+      src: both('/realisations/plateformes/chartreux-vue-groupe.jpg'),
+      alt: t('Logiciel des Chartreux : la vue de la direction du groupe, heures de la semaine par établissement, copie de démo', 'Chartreux software: the group management view, the week’s hours by school, demo copy', 'A Chartreux szoftvere: a csoportvezetés nézete, heti órák intézményenként, demó másolat'),
     },
   },
   {
