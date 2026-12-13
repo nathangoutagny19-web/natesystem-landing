@@ -66,6 +66,13 @@ export default function Home() {
           (Nathan, 13/12/2026 au soir : « services remonte-le ici »). */}
       <ServiceCards />
 
+      {/* 2 bis, les réalisations juste après les services (Nathan, 13/12/2026
+          au soir : « remonte-le après services »), puis les avis qui défilent */}
+      <WorkTiles variant="home" />
+      <section id="avis" style={{ padding: '0 0 clamp(96px, 12vw, 150px)' }}>
+        <BandQuotes tone="light" />
+      </section>
+
       {/* 3, ce qu'on entend au premier appel, et ce que l'outil fait en face */}
       <PainsAnswers />
 
@@ -74,12 +81,6 @@ export default function Home() {
 
       {/* 4, les quatre secteurs, photo des Chartreux */}
       <SectorsSplit />
-
-      {/* 5, les réalisations, puis les avis qui défilent */}
-      <WorkTiles variant="home" />
-      <section id="avis" style={{ padding: '0 0 clamp(96px, 12vw, 150px)' }}>
-        <BandQuotes tone="light" />
-      </section>
 
       {/* 6, le fondateur */}
       <div style={{ paddingTop: 'clamp(112px, 14vw, 176px)', paddingBottom: 'clamp(96px, 12vw, 150px)' }}>
