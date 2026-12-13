@@ -112,9 +112,9 @@ const ITEMS: Item[] = [
     tags: [t('Site internet', 'Website', 'Weboldal'), t('8 langues', '8 languages', '8 nyelv'), same('Next.js')],
     cta: t('Voir l’étude de cas', 'See the case study', 'Az esettanulmány'),
     href: caseStudy('yacht-management-company-tivat'),
-    caption: NEW_SITE,
+    caption: t('Site en ligne · wanderingyacht.com', 'Live website · wanderingyacht.com', 'Élő weboldal · wanderingyacht.com'),
     browser: {
-      src: both('/realisations/sites/wandering-yacht-hero.jpg'),
+      src: both('/realisations/sites/wandering-yacht-hero-yacht.jpg'),
       alt: t('Le nouveau site de Wandering Yacht, page d’accueil', 'Wandering Yacht’s new website, home page', 'A Wandering Yacht új weboldala, nyitóoldal'),
     },
   },
