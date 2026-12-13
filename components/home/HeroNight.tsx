@@ -5,7 +5,8 @@ import Link from '@/components/ui/Link'
 import { useLang } from '@/components/providers/LangProvider'
 import { makeD } from '@/lib/lang'
 import { localizedHref } from '@/lib/routes'
-import { AUDIT_LINK } from '@/lib/constants'
+import { AUDIT_LINK, CALENDLY_URL } from '@/lib/constants'
+import { doorOf, lastDoor, rememberRef, lastRef } from '@/lib/doors'
 import VslPlayer from '@/components/ui/VslPlayer'
 
 /**
@@ -47,14 +48,12 @@ const TRUST_LOGOS = [
    afficher un trimestre passé : la date du build sert au rendu serveur et à
    l'hydratation (même texte des deux côtés), puis le navigateur la remplace
    par la sienne.
-   Le point (Nathan, 13/12/2026 : « vert ou orange en fonction de la fomo ») :
-   vert les deux premiers mois du trimestre, orange le dernier mois, quand le
-   trimestre annoncé commence dans quelques semaines. Une couleur, jamais un
-   nombre de places : on n'affiche pas une rareté qu'on ne peut pas prouver. */
+   Le voyant est vert, tout le temps (Nathan, 13/12/2026 au soir, après un
+   essai vert ou orange selon le mois du trimestre). Un clic sur l'étiquette
+   ouvre Calendly, avec le même suivi que les autres boutons (lib/doors.ts). */
 function nextQuarter(date: Date) {
   const q = Math.floor(date.getMonth() / 3) + 2
-  const soon = date.getMonth() % 3 === 2
-  return q > 4 ? { q: 1, y: date.getFullYear() + 1, soon } : { q, y: date.getFullYear(), soon }
+  return q > 4 ? { q: 1, y: date.getFullYear() + 1 } : { q, y: date.getFullYear() }
 }
 const BUILD_DATE = new Date(process.env.NS_BUILD_DATE ?? '2026-12-13T00:00:00Z')
 
@@ -71,8 +70,25 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
   const [nq, setNq] = useState(() => nextQuarter(BUILD_DATE))
   useEffect(() => {
     const now = nextQuarter(new Date())
-    setNq((cur) => (cur.q === now.q && cur.y === now.y && cur.soon === now.soon ? cur : now))
+    setNq((cur) => (cur.q === now.q && cur.y === now.y ? cur : now))
   }, [])
+  /* Le lien Calendly : les UTM de base au rendu serveur, puis la porte et
+     l'accroche de prospection une fois dans le navigateur. */
+  const [bookHref, setBookHref] = useState(`${CALENDLY_URL}?utm_source=natesystem.com&utm_medium=site-${lang}&utm_campaign=general&utm_content=%2F`)
+  useEffect(() => {
+    const here = window.location.pathname
+    const door = doorOf(here) ? { door: doorOf(here)!, path: here } : lastDoor()
+    rememberRef(window.location.search)
+    const p = new URLSearchParams({
+      utm_source: 'natesystem.com',
+      utm_medium: `site-${lang}`,
+      utm_campaign: door?.door ?? 'general',
+      utm_content: door?.path ?? here,
+    })
+    const hook = lastRef()
+    if (hook) p.set('utm_term', hook)
+    setBookHref(`${CALENDLY_URL}?${p.toString()}`)
+  }, [lang])
   const ordFr = nq.q === 1 ? '1er' : `${nq.q}e`
   const badge = d(
     `Réservations ouvertes : ${ordFr} trimestre ${nq.y}`,
@@ -83,10 +99,11 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
   return (
     <section className="hc" aria-labelledby="hn-title">
       <div className="hc-top">
-        <p className="hc-badge ns-in" style={{ animationDelay: '0.05s', '--ns-y': '8px' } as React.CSSProperties}>
-          <span className={`hc-dot${nq.soon ? ' hc-dot-soon' : ''}`} aria-hidden="true" />
+        <a href={bookHref} target="_blank" rel="noopener" className="hc-badge ns-in" style={{ animationDelay: '0.05s', '--ns-y': '8px' } as React.CSSProperties}>
+          <span className="hc-dot" aria-hidden="true" />
           {badge}
-        </p>
+          <span className="hc-badge-go" aria-hidden="true">→</span>
+        </a>
         {label && <p className="hc-label">{label}</p>}
 
         <Title id="hn-title" className="hc-title ns-in" style={{ animationDelay: '0.1s', '--ns-y': '14px' } as React.CSSProperties}>
@@ -179,15 +196,18 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
           padding: 8px 14px 8px 12px;
           background: rgba(219, 234, 229, 0.07); border: 1px solid rgba(219, 234, 229, 0.18);
           font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.3;
-          color: rgba(246, 247, 247, 0.88);
+          color: rgba(246, 247, 247, 0.88); text-decoration: none;
+          transition: border-color 0.2s, background 0.2s, color 0.2s;
         }
-        /* Le seul vert et le seul orange du site : un voyant, pas une couleur de marque. */
+        .hc-badge:hover, .hc-badge:focus-visible { border-color: rgba(219, 234, 229, 0.45); background: rgba(219, 234, 229, 0.11); color: #F6F7F7; }
+        .hc-badge-go { margin-left: -2px; opacity: 0.6; transition: transform 0.2s, opacity 0.2s; }
+        .hc-badge:hover .hc-badge-go { opacity: 1; transform: translateX(3px); }
+        /* Le seul vert du site : un voyant, pas une couleur de marque. */
         .hc-dot {
           position: relative; flex: none; width: 8px; height: 8px; background: #3DDC84;
           --hc-glow: rgba(61, 220, 132, 0.55);
           animation: hcPulse 2s ease-out infinite;
         }
-        .hc-dot-soon { background: #FF9F43; --hc-glow: rgba(255, 159, 67, 0.55); }
         @keyframes hcPulse {
           0% { box-shadow: 0 0 0 0 var(--hc-glow); }
           70% { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
