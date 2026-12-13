@@ -107,7 +107,7 @@ export default function SplitList({
           border-top: 1px solid var(--sl-line);
         }
         .sl { --sl-line: var(--border); --sl-muted: var(--text-muted); --sl-text: var(--text); --sl-soft: var(--text-secondary); }
-        .v3-night.sl { --sl-line: rgba(255, 255, 255, 0.1); --sl-muted: rgba(240, 240, 242, 0.45); --sl-text: #f0f0f2; --sl-soft: rgba(240, 240, 242, 0.66); }
+        .v3-night.sl { --sl-line: rgba(255, 255, 255, 0.1); --sl-muted: rgba(246,247,247,0.45); --sl-text: #F6F7F7; --sl-soft: rgba(246,247,247,0.66); }
         .sl-grid > :global(.sl-media-col) { padding: 40px clamp(28px, 4vw, 56px) 0 0; border-right: 1px solid var(--sl-line); }
         .sl-grid > :global(.sl-list-col) { padding: 40px 0 0 clamp(28px, 4vw, 56px); }
         .sl-rev > :global(.sl-media-col) { order: 2; padding: 40px 0 0 clamp(28px, 4vw, 56px); border-right: 0; border-left: 1px solid var(--sl-line); }
@@ -115,19 +115,19 @@ export default function SplitList({
 
         :global(.sl-media) {
           position: relative; display: block; aspect-ratio: 5 / 4; border-radius: 4px; overflow: hidden;
-          background: #17171c; text-decoration: none;
+          background: #10191D; text-decoration: none;
         }
         :global(.sl-media) :global(img) { transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
         :global(.sl-media:hover) :global(img) { transform: scale(1.035); }
-        .sl-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 10, 14, 0.78) 0%, rgba(10, 10, 14, 0.1) 52%, transparent 75%); }
+        .sl-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(1,1,1,0.78) 0%, rgba(1,1,1,0.1) 52%, transparent 75%); }
         .sl-tag {
           position: absolute; left: 16px; top: 16px;
-          font-size: 9.5px; letter-spacing: 1.8px; text-transform: uppercase; color: #f0f0f2;
-          padding: 7px 12px; border-radius: 999px; background: rgba(14, 14, 18, 0.55); border: 1px solid rgba(255, 255, 255, 0.18);
+          font-size: 9.5px; letter-spacing: 1.8px; text-transform: uppercase; color: #F6F7F7;
+          padding: 7px 12px; border-radius: 999px; background: rgba(1,1,1,0.55); border: 1px solid rgba(255, 255, 255, 0.18);
           backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
         }
         .sl-kpi { position: absolute; right: 22px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-end; text-align: right; max-width: 60%; }
-        .sl-kpi-value { font-size: clamp(46px, 5vw, 68px); line-height: 1; color: #fff; font-weight: 400; }
+        .sl-kpi-value { font-size: clamp(46px, 5vw, 68px); line-height: 1; color: #fff; font-weight: 300; }
         .sl-kpi-text { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.82); }
 
         .sl-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sl-line); }
@@ -137,9 +137,9 @@ export default function SplitList({
           padding: 22px 0; background: none; border: 0; cursor: pointer; text-align: left; color: inherit;
           -webkit-tap-highlight-color: transparent;
         }
-        .sl-num { font-family: var(--font-serif); font-style: italic; font-size: 17px; letter-spacing: 0; color: var(--sl-muted); transition: color 0.3s ease; }
+        .sl-num { font-family: var(--font-serif); font-style: normal; font-size: 17px; letter-spacing: 0; color: var(--sl-muted); transition: color 0.3s ease; }
         .sl-open .sl-num, .sl-head:hover .sl-num { color: var(--accent); }
-        .sl-name { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; color: var(--sl-text); font-weight: 400; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .sl-name { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; color: var(--sl-text); font-weight: 300; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .sl-head:hover .sl-name { transform: translateX(6px); }
         .sl-plus { position: relative; align-self: center; width: 14px; height: 14px; }
         .sl-plus::before, .sl-plus::after {

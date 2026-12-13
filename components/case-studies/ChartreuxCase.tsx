@@ -86,7 +86,7 @@ export default function ChartreuxCase() {
             <p className="font-mono chx-eyebrow">
               {d('Groupe scolaire · Lyon', 'School group · Lyon', 'Iskolacsoport · Lyon')}
             </p>
-            <h2 className="font-serif italic chx-title">
+            <h2 className="font-serif chx-title">
               {d(
                 'Neuf établissements, une seule pointeuse.',
                 'Nine schools, one time clock.',
@@ -146,7 +146,7 @@ export default function ChartreuxCase() {
             <ul className="chx-metrics">
               {metrics.map((m) => (
                 <li key={m.value} className="chx-metric">
-                  <span className="font-serif italic chx-metric-value">{m.value}</span>
+                  <span className="font-serif chx-metric-value">{m.value}</span>
                   <span className="font-sans chx-metric-label">{m.label}</span>
                 </li>
               ))}
@@ -188,7 +188,7 @@ export default function ChartreuxCase() {
         }
         .chx-title {
           font-size: clamp(26px, 4vw, 40px);
-          font-weight: 400;
+          font-weight: 300;
           color: var(--text);
           line-height: 1.1;
           margin: 0 0 14px;
@@ -208,7 +208,7 @@ export default function ChartreuxCase() {
           overflow: hidden;
           border: 1px solid var(--border);
           background: var(--bg-elevated);
-          box-shadow: 0 18px 48px -28px rgba(15, 23, 42, 0.3);
+          box-shadow: 0 18px 48px -28px rgba(22,35,41,0.3);
         }
         .chx-grid {
           display: grid;

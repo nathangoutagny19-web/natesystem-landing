@@ -78,7 +78,7 @@ export default function Problem() {
               <motion.div
                 className="flex items-start gap-6 py-7 px-8 transition-all duration-300 cursor-default"
                 style={{
-                  borderLeft: '2px solid rgba(201,168,76,0.2)',
+                  borderLeft: '2px solid rgba(141,169,173,0.2)',
                   borderBottom: i < PAIN_POINTS.length - 1
                     ? '1px solid rgba(0,0,0,0.06)'
                     : 'none',
@@ -86,7 +86,7 @@ export default function Problem() {
                 }}
                 whileHover={{
                   borderLeftColor: 'var(--color-gold)',
-                  backgroundColor: 'rgba(201,168,76,0.04)',
+                  backgroundColor: 'rgba(141,169,173,0.04)',
                   x: 4,
                 }}
                 transition={{ duration: 0.25 }}
@@ -95,7 +95,7 @@ export default function Problem() {
                 <span
                   className="flex-shrink-0 text-xl font-light mt-0.5 select-none"
                   style={{
-                    color: '#c0392b',
+                    color: 'var(--accent)',
                     fontFamily: 'var(--font-body)',
                     lineHeight: 1,
                     fontSize: '20px',

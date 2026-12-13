@@ -21,7 +21,7 @@ export default function Testimonial() {
         {/* Pull quote */}
         <FadeUp className="text-center mb-16">
           <div
-            className="font-display italic mb-6"
+            className="font-display mb-6"
             style={{
               fontSize: 'clamp(28px, 4vw, 48px)',
               fontWeight: 400,
@@ -96,11 +96,11 @@ function VideoPlaceholder({ onPlay }: { onPlay: () => void }) {
     <motion.div
       className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer group"
       style={{
-        background: 'linear-gradient(135deg, rgba(201,168,76,0.06) 0%, rgba(10,10,10,0.95) 100%)',
-        border: '1px solid rgba(201,168,76,0.15)',
+        background: 'linear-gradient(135deg, rgba(141,169,173,0.06) 0%, rgba(1,1,1,0.95) 100%)',
+        border: '1px solid rgba(141,169,173,0.15)',
       }}
       onClick={onPlay}
-      whileHover={{ borderColor: 'rgba(201,168,76,0.35)' }}
+      whileHover={{ borderColor: 'rgba(141,169,173,0.35)' }}
       transition={{ duration: 0.3 }}
     >
       {/* Subtle grid inside */}
@@ -118,9 +118,9 @@ function VideoPlaceholder({ onPlay }: { onPlay: () => void }) {
         className="relative flex items-center justify-center w-20 h-20 rounded-full mb-5"
         style={{
           border: '1px solid var(--color-gold)',
-          background: 'rgba(201,168,76,0.08)',
+          background: 'rgba(141,169,173,0.08)',
         }}
-        whileHover={{ scale: 1.08, background: 'rgba(201,168,76,0.15)' }}
+        whileHover={{ scale: 1.08, background: 'rgba(141,169,173,0.15)' }}
         transition={{ duration: 0.25 }}
       >
         <svg
@@ -150,29 +150,29 @@ function VideoPlaceholder({ onPlay }: { onPlay: () => void }) {
       <div
         className="absolute top-4 left-4 w-6 h-6"
         style={{
-          borderTop: '1px solid rgba(201,168,76,0.3)',
-          borderLeft: '1px solid rgba(201,168,76,0.3)',
+          borderTop: '1px solid rgba(141,169,173,0.3)',
+          borderLeft: '1px solid rgba(141,169,173,0.3)',
         }}
       />
       <div
         className="absolute top-4 right-4 w-6 h-6"
         style={{
-          borderTop: '1px solid rgba(201,168,76,0.3)',
-          borderRight: '1px solid rgba(201,168,76,0.3)',
+          borderTop: '1px solid rgba(141,169,173,0.3)',
+          borderRight: '1px solid rgba(141,169,173,0.3)',
         }}
       />
       <div
         className="absolute bottom-4 left-4 w-6 h-6"
         style={{
-          borderBottom: '1px solid rgba(201,168,76,0.3)',
-          borderLeft: '1px solid rgba(201,168,76,0.3)',
+          borderBottom: '1px solid rgba(141,169,173,0.3)',
+          borderLeft: '1px solid rgba(141,169,173,0.3)',
         }}
       />
       <div
         className="absolute bottom-4 right-4 w-6 h-6"
         style={{
-          borderBottom: '1px solid rgba(201,168,76,0.3)',
-          borderRight: '1px solid rgba(201,168,76,0.3)',
+          borderBottom: '1px solid rgba(141,169,173,0.3)',
+          borderRight: '1px solid rgba(141,169,173,0.3)',
         }}
       />
     </motion.div>

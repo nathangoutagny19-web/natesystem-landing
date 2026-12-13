@@ -98,7 +98,7 @@ export default function Twist() {
                   <span className="twist-ico" aria-hidden="true">
                     <Icon className="twist-ico-svg" />
                   </span>
-                  <h3 className="font-serif italic twist-card-title">{b.title}</h3>
+                  <h3 className="font-serif twist-card-title">{b.title}</h3>
                   <p className="font-sans twist-card-desc">{b.desc}</p>
                 </article>
               </FadeUp>
@@ -120,13 +120,13 @@ export default function Twist() {
           border-radius: 12px;
           padding: 28px 26px;
           height: 100%;
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 8px 24px -16px rgba(22,35,41,0.12);
           transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease, box-shadow 280ms ease;
         }
         .twist-card:hover {
           transform: translateY(-3px);
-          border-color: rgba(230, 57, 70, 0.28);
-          box-shadow: 0 14px 34px -18px rgba(230, 57, 70, 0.28), 0 1px 2px rgba(15, 23, 42, 0.04);
+          border-color: rgba(var(--accent-rgb),0.28);
+          box-shadow: 0 14px 34px -18px rgba(var(--accent-rgb),0.28), 0 1px 2px rgba(22,35,41,0.04);
         }
 
         /* hand-drawn icon, no template square, just the sketch in accent red */
@@ -154,7 +154,7 @@ export default function Twist() {
           100% { stroke-dashoffset: 0; }
         }
 
-        .twist-card-title { font-size: 21px; font-weight: 400; line-height: 1.2; color: var(--text); margin: 0 0 10px; }
+        .twist-card-title { font-size: 21px; font-weight: 300; line-height: 1.2; color: var(--text); margin: 0 0 10px; }
         .twist-card-desc { font-size: 14px; line-height: 1.6; font-weight: 300; color: var(--text-secondary); margin: 0; }
 
         @media (max-width: 900px) {

@@ -108,7 +108,7 @@ export default function Solutions() {
         <FadeUp>
           <div className="infra-band">
             <span className="infra-eyebrow font-mono">{t('sols.infra.label')}</span>
-            <h3 className="infra-title font-serif italic">{t('sols.infra.title')}</h3>
+            <h3 className="infra-title font-serif">{t('sols.infra.title')}</h3>
             <p className="infra-desc font-sans">{t('sols.infra.desc')}</p>
             <ol className="infra-steps">
               {infraSteps.map((k, i) => (
@@ -154,7 +154,7 @@ export default function Solutions() {
                     height: 48,
                     borderRadius: 12,
                     background: 'var(--accent-subtle)',
-                    border: '1px solid rgba(230,57,70,0.18)',
+                    border: '1px solid rgba(var(--accent-rgb),0.18)',
                     color: 'var(--accent)',
                     flexShrink: 0,
                   }}
@@ -163,10 +163,10 @@ export default function Solutions() {
                 </span>
 
                 <h3
-                  className="font-serif italic"
+                  className="font-serif"
                   style={{
                     fontSize: 26,
-                    fontWeight: 400,
+                    fontWeight: 300,
                     lineHeight: 1.15,
                     color: 'var(--text)',
                     margin: 0,
@@ -297,7 +297,7 @@ export default function Solutions() {
             <span className="form-icon" aria-hidden="true"><GraduationCap size={22} strokeWidth={1.8} /></span>
             <div className="form-body">
               <div className="form-top">
-                <h3 className="form-title font-serif italic">{t('sols.form.title')}</h3>
+                <h3 className="form-title font-serif">{t('sols.form.title')}</h3>
                 <span className="form-badge font-mono">{t('sols.form.badge')}</span>
               </div>
               <p className="form-desc font-sans">{t('sols.form.desc')}</p>
@@ -323,7 +323,7 @@ export default function Solutions() {
         /* Card hover : lift léger + accent border + glow subtil */
         .sols-card {
           /* App-style resting shadow so white cards lift off the cold-grey surface */
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -8px rgba(15, 23, 42, 0.08);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 4px 12px -8px rgba(22,35,41,0.08);
           transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
                       border-color 280ms ease,
                       box-shadow 280ms ease;
@@ -341,9 +341,9 @@ export default function Solutions() {
           transition: transform 220ms ease;
         }
         .sols-cta:hover {
-          background: var(--accent) !important;
-          color: #fff !important;
-          border-color: var(--accent) !important;
+          background: var(--btn-bg) !important;
+          color: var(--btn-fg) !important;
+          border-color: var(--btn-bg) !important;
         }
         .sols-cta:hover :global(svg) {
           transform: translateX(3px);
@@ -373,18 +373,18 @@ export default function Solutions() {
 
         /* ── Offre phare : Infrastructure digitale ── */
         .infra-band {
-          border: 1px solid rgba(230, 57, 70, 0.28);
+          border: 1px solid rgba(var(--accent-rgb),0.28);
           background: linear-gradient(180deg, var(--accent-subtle), var(--bg-card) 62%);
           border-radius: 16px;
           padding: 32px 32px 28px;
           margin-bottom: 22px;
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 20px 48px -32px var(--accent-glow);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 20px 48px -32px var(--accent-glow);
         }
         .infra-eyebrow {
           display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
           color: var(--accent); font-weight: 600; margin-bottom: 10px;
         }
-        .infra-title { font-size: 30px; font-weight: 400; line-height: 1.1; color: var(--text); margin: 0 0 10px; }
+        .infra-title { font-size: 30px; font-weight: 300; line-height: 1.1; color: var(--text); margin: 0 0 10px; }
         .infra-desc {
           font-size: 14.5px; line-height: 1.6; color: var(--text-secondary);
           font-weight: 300; max-width: 720px; margin: 0 0 24px;
@@ -396,14 +396,14 @@ export default function Solutions() {
         .infra-step { display: flex; align-items: flex-start; gap: 10px; }
         .infra-step-num {
           flex: none; width: 22px; height: 22px; border-radius: 7px;
-          background: var(--accent-subtle); border: 1px solid rgba(230, 57, 70, 0.22);
+          background: var(--accent-subtle); border: 1px solid rgba(var(--accent-rgb),0.22);
           color: var(--accent); font-size: 11px; font-weight: 600;
           display: flex; align-items: center; justify-content: center;
         }
         .infra-step-txt { font-size: 13px; line-height: 1.45; color: var(--text-secondary); font-weight: 300; }
         .infra-cta {
           display: inline-flex; align-items: center; gap: 8px;
-          background: var(--accent); color: #fff; border: 1px solid var(--accent);
+          background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-bg);
           padding: 13px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none;
           transition: filter .2s ease, transform .2s cubic-bezier(0.34,1.56,0.64,1), box-shadow .25s ease;
         }
@@ -416,21 +416,21 @@ export default function Solutions() {
           margin-top: 22px; display: flex; align-items: center; gap: 22px;
           border: 1px solid var(--border); border-radius: 14px; background: var(--bg-card);
           padding: 22px 26px;
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04);
           transition: border-color .25s ease, box-shadow .25s ease;
         }
         .form-band:hover { border-color: var(--border-hover); box-shadow: 0 14px 32px -22px var(--accent-glow); }
         .form-icon {
           flex: none; width: 48px; height: 48px; border-radius: 12px;
-          background: var(--accent-subtle); border: 1px solid rgba(230, 57, 70, 0.18);
+          background: var(--accent-subtle); border: 1px solid rgba(var(--accent-rgb),0.18);
           color: var(--accent); display: flex; align-items: center; justify-content: center;
         }
         .form-body { flex: 1; min-width: 0; }
         .form-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-        .form-title { font-size: 22px; font-weight: 400; line-height: 1.15; color: var(--text); margin: 0; }
+        .form-title { font-size: 22px; font-weight: 300; line-height: 1.15; color: var(--text); margin: 0; }
         .form-badge {
           font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600;
-          color: var(--accent); background: var(--accent-subtle); border: 1px solid rgba(230, 57, 70, 0.22);
+          color: var(--accent); background: var(--accent-subtle); border: 1px solid rgba(var(--accent-rgb),0.22);
           padding: 2px 8px; border-radius: 999px;
         }
         .form-desc { font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); font-weight: 300; margin: 0; max-width: 640px; }
@@ -442,7 +442,7 @@ export default function Solutions() {
           transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .25s ease, transform .2s cubic-bezier(0.34,1.56,0.64,1);
         }
         .form-cta :global(svg) { transition: transform .2s ease; }
-        .form-cta:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .form-cta:hover { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
         .form-cta:hover :global(svg) { transform: translateX(3px); }
         .form-ctasub { font-size: 10px; color: var(--text-muted); letter-spacing: 0.5px; }
 

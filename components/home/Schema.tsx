@@ -146,7 +146,7 @@ export default function Schema() {
         @keyframes schemaNodePulse {
           0%, 100% { box-shadow: 0 0 0 1px var(--border); }
           /* The 'active' moment for each node staggers via animation-delay */
-          50%      { box-shadow: 0 0 0 1px rgba(230,57,70,0.4), 0 0 24px rgba(230,57,70,0.15); }
+          50%      { box-shadow: 0 0 0 1px rgba(var(--accent-rgb),0.4), 0 0 24px rgba(var(--accent-rgb),0.15); }
         }
         @media (max-width: 768px) {
           .schema-row {

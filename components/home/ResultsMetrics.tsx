@@ -74,10 +74,10 @@ export default function ResultsMetrics() {
                 }}
               >
                 <div
-                  className="font-serif italic"
+                  className="font-serif"
                   style={{
                     fontSize: 'clamp(56px, 6vw, 76px)',
-                    fontWeight: 400,
+                    fontWeight: 300,
                     color: r.coming ? 'var(--text-muted)' : 'var(--accent)',
                     lineHeight: 1,
                     margin: 0,

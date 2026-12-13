@@ -53,7 +53,7 @@ function CaseStudyCard() {
       className="overflow-hidden max-w-[800px] mx-auto"
       style={{
         background: 'var(--bg-card)',
-        border: '1px solid rgba(230,57,70,0.15)',
+        border: '1px solid rgba(var(--accent-rgb),0.15)',
         padding: '48px 40px',
         position: 'relative',
         borderRadius: '16px',
@@ -67,7 +67,7 @@ function CaseStudyCard() {
       </p>
 
       {/* Company name */}
-      <h3 className="font-serif italic mb-6" style={{ fontSize: '28px', fontWeight: 400, color: 'var(--accent)', lineHeight: 1.2 }}>
+      <h3 className="font-serif mb-6" style={{ fontSize: '28px', fontWeight: 300, color: 'var(--accent)', lineHeight: 1.2 }}>
         Chromosome
       </h3>
 
@@ -83,7 +83,7 @@ function CaseStudyCard() {
       >
         {metrics.map(m => (
           <div key={m.value}>
-            <p className="font-serif italic" style={{ fontSize: '24px', color: 'var(--accent)', lineHeight: 1.2, marginBottom: '4px' }}>
+            <p className="font-serif" style={{ fontSize: '24px', color: 'var(--accent)', lineHeight: 1.2, marginBottom: '4px' }}>
               {m.value}
             </p>
             <p className="font-sans" style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 300, lineHeight: 1.4 }}>
@@ -95,7 +95,7 @@ function CaseStudyCard() {
 
       {/* Quote */}
       <div className="mb-6">
-        <p className="font-serif italic mb-3" style={{ fontSize: '17px', fontWeight: 400, color: 'var(--text)', lineHeight: 1.5 }}>
+        <p className="font-serif mb-3" style={{ fontSize: '17px', fontWeight: 300, color: 'var(--text)', lineHeight: 1.5 }}>
           {lang === 'en' ? '"It changed the way we run everything."' : '"Ça a changé notre façon de tout gérer."'}
         </p>
         <p className="font-sans" style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text)' }}>Catherine F.</p>
@@ -103,7 +103,7 @@ function CaseStudyCard() {
       </div>
 
       {/* Footnote */}
-      <p className="font-sans italic" style={{ fontSize: '13px', fontWeight: 300, color: 'var(--text-muted)' }}>
+      <p className="font-sans" style={{ fontSize: '13px', fontWeight: 300, color: 'var(--text-muted)' }}>
         {footnote}
       </p>
     </motion.div>

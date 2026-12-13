@@ -65,10 +65,10 @@ export default function ForWho() {
               <div className="flex items-center gap-3 mb-8">
                 <CheckIcon />
                 <h3
-                  className="font-serif italic"
+                  className="font-serif"
                   style={{
                     fontSize: 22,
-                    fontWeight: 400,
+                    fontWeight: 300,
                     color: 'var(--text)',
                     lineHeight: 1.3,
                   }}
@@ -111,10 +111,10 @@ export default function ForWho() {
               <div className="flex items-center gap-3 mb-8">
                 <XIcon />
                 <h3
-                  className="font-serif italic"
+                  className="font-serif"
                   style={{
                     fontSize: 22,
-                    fontWeight: 400,
+                    fontWeight: 300,
                     color: 'var(--text)',
                     lineHeight: 1.3,
                   }}
@@ -170,7 +170,7 @@ export default function ForWho() {
               gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
               gap: 14,
               background: 'var(--accent-subtle)',
-              border: '1px solid rgba(230,57,70,0.18)',
+              border: '1px solid rgba(var(--accent-rgb),0.18)',
               borderRadius: 14,
               padding: '28px 24px',
             }}

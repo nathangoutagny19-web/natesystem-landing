@@ -53,7 +53,7 @@ export default function Process({ home = false }: { home?: boolean }) {
           className="flex flex-col gap-[2px] overflow-hidden"
           style={{
             borderRadius: 12,
-            boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12)',
+            boxShadow: '0 1px 2px rgba(22,35,41,0.04), 0 8px 24px -16px rgba(22,35,41,0.12)',
           }}
         >
           {steps.map((step, i) => (
@@ -67,7 +67,7 @@ export default function Process({ home = false }: { home?: boolean }) {
                 }}
               >
                 <span
-                  className="font-serif italic"
+                  className="font-serif"
                   aria-hidden="true"
                   style={{
                     fontSize: '34px',
@@ -79,14 +79,14 @@ export default function Process({ home = false }: { home?: boolean }) {
                     height: 56,
                     borderRadius: 12,
                     background: 'var(--accent-subtle)',
-                    border: '1px solid rgba(230,57,70,0.18)',
+                    border: '1px solid rgba(var(--accent-rgb),0.18)',
                     flexShrink: 0,
                   }}
                 >
                   {step.number}
                 </span>
                 <div>
-                  <h3 className="font-serif italic mb-3" style={{ fontSize: '26px', fontWeight: 400, color: 'var(--text)', lineHeight: 1.2 }}>
+                  <h3 className="font-serif mb-3" style={{ fontSize: '26px', fontWeight: 300, color: 'var(--text)', lineHeight: 1.2 }}>
                     {step.title}
                   </h3>
                   <p className="font-sans mb-4" style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.7, fontWeight: 300 }}>

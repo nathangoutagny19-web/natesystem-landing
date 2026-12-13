@@ -155,7 +155,7 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
                   )}
                 </div>
                 <span className="font-mono wt-label">{t.label[lang]}</span>
-                <p className="font-serif italic wt-line">{t.line[lang]}</p>
+                <p className="font-serif wt-line">{t.line[lang]}</p>
               </Link>
             </FadeUp>
           ))}
@@ -188,16 +188,16 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
         :global(.wt-tile:hover) .wt-media img { transform: scale(1.03); }
         .wt-media-plain {
           display: flex; align-items: center; justify-content: center;
-          background: #0e0e12; color: #f0f0f2;
+          background: #010101; color: #F6F7F7;
         }
-        .wt-glyph { transform: scale(3.2); color: #f0f0f2; }
-        .wt-glyph :global(.glyph) { color: #f0f0f2; margin-bottom: 0; }
+        .wt-glyph { transform: scale(3.2); color: #F6F7F7; }
+        .wt-glyph :global(.glyph) { color: #F6F7F7; margin-bottom: 0; }
         .wt-label {
           margin-top: 20px; font-size: 10.5px; letter-spacing: 1.8px; text-transform: uppercase;
           color: var(--text-muted);
         }
         .wt-line {
-          margin: 10px 0 0; font-size: clamp(19px, 1.8vw, 22px); font-weight: 400; line-height: 1.3; color: var(--text);
+          margin: 10px 0 0; font-size: clamp(19px, 1.8vw, 22px); font-weight: 300; line-height: 1.3; color: var(--text);
         }
         @media (max-width: 860px) {
           .wt-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }

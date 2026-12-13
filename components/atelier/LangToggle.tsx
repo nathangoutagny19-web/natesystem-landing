@@ -94,7 +94,7 @@ export default function LangToggle() {
         .at-lang-opt.is-on {
           background: var(--bg-card);
           color: var(--text);
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.08);
         }
         .at-lang-opt:focus-visible {
           outline: 2px solid var(--accent);

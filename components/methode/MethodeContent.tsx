@@ -54,7 +54,7 @@ export default function MethodeContent() {
         <div className="mx-auto text-center" style={{ maxWidth: 880 }}>
           <FadeUp>
             <span className="section-label">{t('methode.hero.eyebrow')}</span>
-            <h1 className="font-serif italic" style={{ fontSize: 'clamp(32px, 5.4vw, 54px)', fontWeight: 400, lineHeight: 1.1, color: 'var(--text)', maxWidth: 820, margin: '14px auto 22px' }}>
+            <h1 className="font-serif" style={{ fontSize: 'clamp(32px, 5.4vw, 54px)', fontWeight: 300, lineHeight: 1.1, color: 'var(--text)', maxWidth: 820, margin: '14px auto 22px' }}>
               {t('methode.hero.title')}{' '}
               <span className="accent" style={{ color: 'var(--accent)' }}>{t('methode.hero.titleAccent')}</span>
             </h1>
@@ -67,7 +67,7 @@ export default function MethodeContent() {
             <div className="methode-stats">
               {stats.map((s) => (
                 <div key={s.v} className="methode-stat">
-                  <span className="font-serif italic methode-stat-v">{s.v}</span>
+                  <span className="font-serif methode-stat-v">{s.v}</span>
                   <span className="font-mono methode-stat-l">{s.l}</span>
                 </div>
               ))}
@@ -113,7 +113,7 @@ export default function MethodeContent() {
                       <span className="methode-deliv-ico" aria-hidden="true">
                         <Icon size={20} strokeWidth={1.8} />
                       </span>
-                      <p className="font-serif italic" style={{ fontSize: 22, fontWeight: 400, color: 'var(--text)', margin: '2px 0 8px' }}>
+                      <p className="font-serif" style={{ fontSize: 22, fontWeight: 300, color: 'var(--text)', margin: '2px 0 8px' }}>
                         {del.name}
                       </p>
                       <p className="font-sans" style={{ fontSize: 14, lineHeight: 1.6, fontWeight: 300, color: 'var(--text-secondary)', margin: 0 }}>
@@ -167,7 +167,7 @@ export default function MethodeContent() {
                 <FadeUp key={r.title}>
                   <div className="methode-result">
                     <span className="methode-result-ico" aria-hidden="true"><Icon size={20} strokeWidth={1.7} /></span>
-                    <span className="font-serif italic methode-result-title">{r.title}</span>
+                    <span className="font-serif methode-result-title">{r.title}</span>
                     <span className="font-sans methode-result-sub">{r.sub}</span>
                   </div>
                 </FadeUp>
@@ -193,8 +193,8 @@ export default function MethodeContent() {
       <section style={{ padding: '80px 24px' }}>
         <div className="mx-auto" style={{ maxWidth: 760 }}>
           <FadeUp>
-            <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(230,57,70,0.15)', borderRadius: 12, padding: '48px 40px', textAlign: 'center' }}>
-              <h2 className="font-serif italic" style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 400, marginBottom: 16, color: 'var(--text)' }}>
+            <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(var(--accent-rgb),0.15)', borderRadius: 12, padding: '48px 40px', textAlign: 'center' }}>
+              <h2 className="font-serif" style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 300, marginBottom: 16, color: 'var(--text)' }}>
                 {t('methode.cta.title')}
               </h2>
               <p className="font-sans" style={{ fontSize: 15, fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: 520, margin: '0 auto 32px' }}>
@@ -216,7 +216,7 @@ export default function MethodeContent() {
         /* Hero stats */
         .methode-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 40px; }
         .methode-stat { display: flex; flex-direction: column; gap: 3px; }
-        .methode-stat-v { font-size: clamp(22px, 3vw, 30px); font-weight: 400; color: var(--accent); line-height: 1; }
+        .methode-stat-v { font-size: clamp(22px, 3vw, 30px); font-weight: 300; color: var(--accent); line-height: 1; }
         .methode-stat-l { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
 
         /* 3 piliers */
@@ -231,7 +231,7 @@ export default function MethodeContent() {
         .methode-pillar-ico {
           display: inline-flex; align-items: center; justify-content: center;
           width: 44px; height: 44px; border-radius: 11px; margin-bottom: 16px;
-          background: var(--accent-subtle); border: 1px solid rgba(230,57,70,0.18); color: var(--accent);
+          background: var(--accent-subtle); border: 1px solid rgba(var(--accent-rgb),0.18); color: var(--accent);
         }
         .methode-pillar-title { font-size: 22px; font-weight: 400; color: var(--text); margin: 0 0 10px; }
         .methode-pillar-desc { font-size: 14px; line-height: 1.6; font-weight: 300; color: var(--text-secondary); margin: 0; }
@@ -241,14 +241,14 @@ export default function MethodeContent() {
         .methode-deliv-card {
           display: flex; flex-direction: column; height: 100%; overflow: hidden;
           background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-          box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -16px rgba(15,23,42,0.12);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 8px 24px -16px rgba(22,35,41,0.12);
           transition: transform 280ms cubic-bezier(0.22,1,0.36,1), border-color 280ms ease;
         }
-        .methode-deliv-card:hover { transform: translateY(-3px); border-color: rgba(230,57,70,0.28); }
+        .methode-deliv-card:hover { transform: translateY(-3px); border-color: rgba(var(--accent-rgb),0.28); }
         .methode-deliv-ico {
           display: inline-flex; align-items: center; justify-content: center;
           width: 44px; height: 44px; border-radius: 11px; margin-bottom: 16px;
-          background: var(--accent-subtle); border: 1px solid rgba(230,57,70,0.18); color: var(--accent);
+          background: var(--accent-subtle); border: 1px solid rgba(var(--accent-rgb),0.18); color: var(--accent);
         }
         /* Le vrai résultat */
         .methode-results {
@@ -260,13 +260,13 @@ export default function MethodeContent() {
           background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
           transition: transform 260ms ease, border-color 260ms ease;
         }
-        .methode-result:hover { transform: translateY(-3px); border-color: rgba(230,57,70,0.28); }
+        .methode-result:hover { transform: translateY(-3px); border-color: rgba(var(--accent-rgb),0.28); }
         .methode-result-ico {
           display: inline-flex; align-items: center; justify-content: center;
           width: 42px; height: 42px; border-radius: 11px; margin-bottom: 6px;
-          background: var(--accent-subtle); border: 1px solid rgba(230,57,70,0.18); color: var(--accent);
+          background: var(--accent-subtle); border: 1px solid rgba(var(--accent-rgb),0.18); color: var(--accent);
         }
-        .methode-result-title { font-size: 19px; font-weight: 400; color: var(--text); line-height: 1.2; }
+        .methode-result-title { font-size: 19px; font-weight: 300; color: var(--text); line-height: 1.2; }
         .methode-result-sub { font-size: 13px; font-weight: 300; color: var(--text-secondary); line-height: 1.45; }
 
         @media (max-width: 900px) {

@@ -77,8 +77,8 @@ export default function Solution() {
                   padding: '48px 36px 44px',
                 }}
                 whileHover={{
-                  backgroundColor: 'rgba(201,168,76,0.04)',
-                  borderColor: 'rgba(201,168,76,0.2)',
+                  backgroundColor: 'rgba(141,169,173,0.04)',
+                  borderColor: 'rgba(141,169,173,0.2)',
                 }}
                 transition={{ duration: 0.3 }}
               >
@@ -92,7 +92,7 @@ export default function Solution() {
 
                 {/* Number */}
                 <span
-                  className="font-display italic block mb-6"
+                  className="font-display block mb-6"
                   style={{
                     fontSize: '52px',
                     color: 'var(--color-gold)',
@@ -106,7 +106,7 @@ export default function Solution() {
 
                 {/* Title */}
                 <h3
-                  className="font-display italic mb-4"
+                  className="font-display mb-4"
                   style={{
                     fontSize: '28px',
                     fontWeight: 400,

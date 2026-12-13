@@ -41,7 +41,7 @@ export default function AboutNathan() {
               background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: 12,
-              boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12)',
+              boxShadow: '0 1px 2px rgba(22,35,41,0.04), 0 8px 24px -16px rgba(22,35,41,0.12)',
               padding: '36px',
               display: 'grid',
               gridTemplateColumns: '120px 1fr',
@@ -72,8 +72,8 @@ export default function AboutNathan() {
 
             <div>
               <h3
-                className="font-serif italic"
-                style={{ fontSize: 26, fontWeight: 400, color: 'var(--text)', margin: 0, lineHeight: 1.1 }}
+                className="font-serif"
+                style={{ fontSize: 26, fontWeight: 300, color: 'var(--text)', margin: 0, lineHeight: 1.1 }}
               >
                 {t('about.name')}
               </h3>
@@ -108,7 +108,7 @@ export default function AboutNathan() {
                   fontSize: 13.5,
                   color: 'var(--text)',
                   fontWeight: 500,
-                  fontStyle: 'italic',
+                  fontStyle: 'normal',
                   borderLeft: '2px solid var(--accent)',
                   paddingLeft: 14,
                   margin: '0 0 20px',

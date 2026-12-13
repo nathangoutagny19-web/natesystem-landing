@@ -41,7 +41,7 @@ const config: Config = {
         },
         navPulse: {
           '0%, 100%': { boxShadow: '0 0 6px var(--accent-glow)' },
-          '50%': { boxShadow: '0 0 12px var(--accent-glow), 0 0 20px rgba(230,57,70,0.15)' },
+          '50%': { boxShadow: '0 0 12px var(--accent-glow), 0 0 20px rgba(var(--accent-rgb),0.15)' },
         },
         scrollPulse: {
           '0%, 100%': { opacity: '0.3' },

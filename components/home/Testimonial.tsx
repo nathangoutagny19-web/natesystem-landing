@@ -10,8 +10,8 @@ export default function Testimonial() {
     <section style={{ padding: '120px 24px' }}>
       <div className="mx-auto" style={{ maxWidth: '880px' }}>
         <FadeUp className="text-center mb-16">
-          <div className="font-serif italic mb-6" style={{
-            fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: 400, color: 'var(--accent)',
+          <div className="font-serif mb-6" style={{
+            fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: 300, color: 'var(--accent)',
             lineHeight: 1.25, maxWidth: '760px', margin: '0 auto 24px',
           }}>
             &ldquo;It changed the way we run everything.&rdquo;

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import Link from '@/components/ui/Link'
+import Logo from '@/components/brand/Logo'
 import { useLang } from '@/components/providers/LangProvider'
 import { useTheme } from '@/components/providers/ThemeProvider'
 import { AUDIT_LINK } from '@/lib/constants'
@@ -170,14 +171,11 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
       {/* ——— Full-width nav bar ——— */}
       <header className={`nav-bar ${scrolled ? 'nav-scrolled' : ''}${anyOpen ? ' nav-menu-open' : ''}${tone === 'dark' ? ' nav-dark' : ''}`}>
         <div className="nav-inner">
-          {/* Logo */}
-          {/* Le logo écrit en entier, « NateSystem » et le point rouge (Nathan,
-              14 novembre 2026 : « mon autre logo, avec toute l'écriture »). Sur
-              les écrans moyens, le monogramme N. prend le relais. */}
+          {/* Le logo de la charte (13/12/2026) : symbole et nom côte à côte ;
+              sur les écrans moyens, le symbole seul prend le relais. */}
           <Link href={l('/')} className="nav-logo nav-wordmark" aria-label="NateSystem">
-            <span className="nav-wm-full">NateSystem</span>
-            <span className="nav-wm-short" aria-hidden="true">N</span>
-            <span className="nav-logo-dot" />
+            <Logo className="nav-brand-full" title="" />
+            <Logo variant="symbol" className="nav-brand-short" title="" />
           </Link>
 
           {/* Center links, desktop. Menu cible : Notre approche · Services ·
@@ -284,8 +282,7 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
           sur le contenu qui défilait dessous. ——— */}
       <div className={`nav-mbar${tone === 'dark' ? ' nav-mbar-dark' : ''}`}>
       <Link href={l('/')} className="flex items-center gap-[6px]" style={{ textDecoration: 'none' }} onClick={() => setMenuOpen(false)}>
-        <span className="nav-wm-full">NateSystem</span>
-        <span className="nav-logo-dot" />
+        <Logo className="nav-brand-mobile" />
       </Link>
 
       <div className="flex items-center gap-1">
@@ -318,7 +315,7 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
         initial={false}
         animate={{ opacity: menuOpen ? 1 : 0, pointerEvents: menuOpen ? 'auto' : 'none' }}
         transition={{ duration: 0.3 }}
-        style={{ backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)', background: 'var(--mobile-menu-bg, rgba(14,14,18,0.95))' }}
+        style={{ backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)', background: 'var(--mobile-menu-bg, rgba(1,1,1,0.95))' }}
       >
         <div className="pt-20 px-6 flex flex-col gap-1">
           <span className="font-mono nav-msec-label">{d('Services', 'Services', 'Szolgáltatások')}</span>

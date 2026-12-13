@@ -150,7 +150,7 @@ export default function WhatWeDo() {
 
                   <span className="wwx-main">
                     <span className="wwx-title-wrap">
-                      <span className="font-serif italic wwx-title">{d(it.titleFr, it.titleEn, it.titleHu)}</span>
+                      <span className="font-serif wwx-title">{d(it.titleFr, it.titleEn, it.titleHu)}</span>
                       <svg className="wwx-underline" viewBox="0 0 300 12" preserveAspectRatio="none" fill="none" aria-hidden="true">
                         <path d="M2 8 C 60 2, 110 2, 156 6 S 250 12, 298 5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
                       </svg>
@@ -201,7 +201,7 @@ export default function WhatWeDo() {
         .wwx-title {
           display: block;
           font-size: clamp(24px, 3.2vw, 35px);
-          font-weight: 400;
+          font-weight: 300;
           color: var(--text);
           line-height: 1.15;
           transition: transform 0.35s ease;

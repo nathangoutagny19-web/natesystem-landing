@@ -98,7 +98,7 @@ export default function ResourcesPage() {
         <div className="mx-auto" style={{ maxWidth: '1120px' }}>
           <FadeUp>
             <span className="section-label">{d('Vidéos', 'Videos', 'Videók')}</span>
-            <h2 className="font-serif italic" style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.15, margin: '4px 0 10px' }}>
+            <h2 className="font-serif" style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.15, margin: '4px 0 10px' }}>
               {d('Discussions sans filtres avec nos clients', 'Unfiltered conversations with our clients', 'Szűretlen beszélgetések az ügyfeleinkkel')}
             </h2>
             <p className="font-sans" style={{ fontSize: '14px', fontWeight: 300, color: 'var(--text-muted)', lineHeight: 1.6, maxWidth: '620px' }}>
@@ -110,7 +110,7 @@ export default function ResourcesPage() {
               en anglais : ce qui bloque la croissance d'une conciergerie de luxe
               alors que la demande est là. Liens des relances du 23/10/2026. */}
           <FadeUp delay={0.08}>
-            <h3 className="font-serif italic" style={{ fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.25, margin: '40px 0 22px', maxWidth: 760 }}>
+            <h3 className="font-serif" style={{ fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.25, margin: '40px 0 22px', maxWidth: 760 }}>
               {d('Pourquoi votre conciergerie de luxe ne grandit plus alors que la demande est là', 'Why your luxury concierge business stops growing while the demand is there', 'Miért nem nő tovább a luxus concierge-vállalkozása, miközben a kereslet megvan')}
             </h3>
             <div className="res-value-videos">
@@ -131,7 +131,7 @@ export default function ResourcesPage() {
                 <span className="font-mono" style={{ fontSize: '10px', letterSpacing: '2.5px', textTransform: 'uppercase', color: 'var(--accent)' }}>
                   {d('Témoignage · Chromosome', 'Testimonial · Chromosome', 'Ajánlás · Chromosome')}
                 </span>
-                <h3 className="font-serif italic" style={{ fontSize: 'clamp(21px, 2.4vw, 27px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.3, margin: '14px 0 14px' }}>
+                <h3 className="font-serif" style={{ fontSize: 'clamp(21px, 2.4vw, 27px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.3, margin: '14px 0 14px' }}>
                   {d('« On a tellement gagné en temps et en fiabilité qu’on ne pourrait plus s’en passer. »', '“We’ve gained so much time and reliability that we couldn’t do without it now.”', '„Annyi időt és megbízhatóságot nyertünk, hogy ma már nem tudnánk nélküle meglenni.”')}
                 </h3>
                 <p className="font-sans" style={{ fontSize: '14.5px', fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: 6 }}>
@@ -164,7 +164,7 @@ export default function ResourcesPage() {
                   {d('Voir tous les articles', 'View all articles', 'Összes cikk megtekintése')}
                 </Link>
               </div>
-              <h2 className="font-serif italic" style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.15, margin: '4px 0 28px' }}>
+              <h2 className="font-serif" style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.15, margin: '4px 0 28px' }}>
                 {d('À lire pour décider juste.', 'Reading to decide well.', 'Olvasnivaló a jó döntéshez.')}
               </h2>
             </FadeUp>
@@ -175,7 +175,7 @@ export default function ResourcesPage() {
                   <Link href={`/fr/blog/${post.slug}/`} style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
                     <motion.div className="res-card" whileHover={{ borderColor: 'var(--border-hover)' }}>
                       <span className="font-mono res-badge" style={{ marginBottom: 10 }}>{post.category}</span>
-                      <h3 className="font-serif italic" style={{ fontSize: '19px', fontWeight: 400, color: 'var(--text)', lineHeight: 1.3, margin: '0 0 10px' }}>
+                      <h3 className="font-serif" style={{ fontSize: '19px', fontWeight: 300, color: 'var(--text)', lineHeight: 1.3, margin: '0 0 10px' }}>
                         {post.title}
                       </h3>
                       <p className="font-sans" style={{ fontSize: '13px', fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.6, flex: 1, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
@@ -201,7 +201,7 @@ export default function ResourcesPage() {
         <div className="mx-auto" style={{ maxWidth: '1120px' }}>
           <FadeUp>
             <span className="section-label">{d('Outils', 'Tools', 'Eszközök')}</span>
-            <h2 className="font-serif italic" style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.15, margin: '4px 0 10px' }}>
+            <h2 className="font-serif" style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.15, margin: '4px 0 10px' }}>
               {d('Essayez le produit réel.', 'Try the real product.', 'Próbálja ki a valódi terméket.')}
             </h2>
             <p className="font-sans" style={{ fontSize: '14px', fontWeight: 300, color: 'var(--text-muted)', lineHeight: 1.6, maxWidth: '620px' }}>
@@ -222,7 +222,7 @@ export default function ResourcesPage() {
                       {demo.badge === 'gated' ? d('Sur demande', 'On request', 'Kérésre') : d('Nouveau', 'New', 'Új')}
                     </span>
                   </div>
-                  <h3 className="font-serif italic" style={{ fontSize: '21px', fontWeight: 400, color: 'var(--text)', lineHeight: 1.25, margin: '2px 0 10px' }}>
+                  <h3 className="font-serif" style={{ fontSize: '21px', fontWeight: 300, color: 'var(--text)', lineHeight: 1.25, margin: '2px 0 10px' }}>
                     {d(demo.titleFr, demo.titleEn, demo.titleHu)}
                   </h3>
                   <p className="font-sans" style={{ fontSize: '13.5px', fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 14 }}>

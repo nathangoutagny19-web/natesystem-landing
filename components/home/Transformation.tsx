@@ -289,8 +289,8 @@ export default function Transformation() {
         }
         .baf-visual-before { background: var(--bg-elevated); }
         .baf-visual-after {
-          background: var(--bg-card); border-color: rgba(230, 57, 70, 0.18);
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+          background: var(--bg-card); border-color: rgba(var(--accent-rgb),0.18);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 8px 24px -16px rgba(22,35,41,0.12);
           display: flex; flex-direction: column; gap: 14px;
         }
 
@@ -304,7 +304,7 @@ export default function Transformation() {
         .baf-eyebrow-before { color: var(--text-muted); }
         .baf-eyebrow-after { color: var(--accent); }
         .baf-copy-title {
-          font-size: clamp(22px, 2.6vw, 30px); font-style: italic; font-weight: 400;
+          font-size: clamp(22px, 2.6vw, 30px); font-style: normal; font-weight: 300;
           color: var(--text); line-height: 1.25; margin: 0;
         }
         .baf-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 13px; }
@@ -321,7 +321,7 @@ export default function Transformation() {
         .baf-cost-item { display: flex; align-items: baseline; gap: 15px; }
         .baf-cost-stat {
           flex: none; width: 112px;
-          font-style: italic; font-weight: 400; line-height: 1.15;
+          font-style: normal; font-weight: 300; line-height: 1.15;
           font-size: clamp(18px, 1.9vw, 23px); color: var(--accent);
         }
         .baf-cost-desc {
@@ -352,7 +352,7 @@ export default function Transformation() {
           transform: translate(-58%, -54%) rotate(2deg);
           z-index: 12; pointer-events: none;
         }
-        .baf-arrow svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 6px rgba(230,57,70,0.18)); }
+        .baf-arrow svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 6px rgba(var(--accent-rgb),0.18)); }
         @media (min-width: 900px) { .baf-arrow { display: block; } }
 
         .baf-stage { position: absolute; inset: 20px 12px 16px 12px; }
@@ -376,7 +376,7 @@ export default function Transformation() {
         .baf-speech-inner { display: block; animation: baf-float var(--dur, 9.5s) ease-in-out infinite; animation-delay: var(--d, 0s); }
         .baf-speech-card {
           display: block; position: relative; background: var(--bg-card); border: 1px solid var(--border);
-          border-radius: 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -16px rgba(15,23,42,0.12); padding: 12px 14px;
+          border-radius: 16px; box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 8px 24px -16px rgba(22,35,41,0.12); padding: 12px 14px;
         }
         .baf-speech-tail {
           position: absolute; left: 30px; bottom: -7px; width: 14px; height: 14px;
@@ -394,10 +394,10 @@ export default function Transformation() {
           font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em;
           color: var(--text-secondary); background: var(--bg-card);
           border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px;
-          box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 6px 18px -12px rgba(15,23,42,0.18);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 6px 18px -12px rgba(22,35,41,0.18);
         }
         .baf-note-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); opacity: 0.6; flex: none; }
-        .baf-note-alert { color: var(--accent); border-color: rgba(230,57,70,0.22); }
+        .baf-note-alert { color: var(--accent); border-color: rgba(var(--accent-rgb),0.22); }
         .baf-note-alert .baf-note-dot { background: var(--accent); opacity: 1; }
 
         /* brand */
@@ -413,7 +413,7 @@ export default function Transformation() {
         /* dashboard */
         .baf-dash {
           background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-          box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -16px rgba(15,23,42,0.12);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 8px 24px -16px rgba(22,35,41,0.12);
           padding: 16px; display: flex; flex-direction: column; gap: 13px;
           transition: box-shadow .5s ease, border-color .5s ease;
         }
@@ -425,7 +425,7 @@ export default function Transformation() {
         .baf-kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
         .baf-kpi-top { display: flex; align-items: center; justify-content: space-between; }
         .baf-kpi-ico { width: 22px; height: 22px; border-radius: 7px; }
-        .baf-kpi-ico-accent { background: var(--accent-subtle); border: 1px solid rgba(230,57,70,0.22); }
+        .baf-kpi-ico-accent { background: var(--accent-subtle); border: 1px solid rgba(var(--accent-rgb),0.22); }
         .baf-kpi-ico-muted { background: color-mix(in srgb, var(--text-secondary) 14%, transparent); border: 1px solid color-mix(in srgb, var(--text-secondary) 22%, transparent); }
         .baf-kpi-trend { display: inline-flex; align-items: center; color: var(--accent); background: var(--accent-subtle); padding: 2px 5px; border-radius: 6px; }
         .baf-kpi-trend :global(svg) { width: 11px; height: 11px; }
@@ -439,7 +439,7 @@ export default function Transformation() {
 
         .baf-tasks { display: flex; flex-direction: column; gap: 9px; }
         .baf-task { display: flex; align-items: center; gap: 10px; }
-        .baf-task-check { flex: none; width: 18px; height: 18px; border-radius: 6px; background: var(--accent-subtle); border: 1px solid rgba(230,57,70,0.22); display: flex; align-items: center; justify-content: center; color: var(--accent); }
+        .baf-task-check { flex: none; width: 18px; height: 18px; border-radius: 6px; background: var(--accent-subtle); border: 1px solid rgba(var(--accent-rgb),0.22); display: flex; align-items: center; justify-content: center; color: var(--accent); }
         .baf-task-check :global(svg) { width: 11px; height: 11px; }
         .baf-task-line { height: 9px; border-radius: 5px; background: color-mix(in srgb, var(--text-secondary) 18%, transparent); }
 
@@ -457,7 +457,7 @@ export default function Transformation() {
         .baf-xls {
           display: block; width: 100%; border-radius: 6px; overflow: hidden;
           border: 1px solid var(--border); background: var(--bg-card);
-          box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 6px 18px -12px rgba(15,23,42,0.2);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 6px 18px -12px rgba(22,35,41,0.2);
           filter: grayscale(1); opacity: 0.5; transition: filter .5s ease, opacity .5s ease;
         }
         .baf-visual-before:hover .baf-xls { filter: grayscale(0.4); opacity: 0.72; }

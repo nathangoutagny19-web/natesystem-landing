@@ -57,7 +57,7 @@ export default function BuildThree() {
             <FadeUp key={it.title} delay={0.08 * i}>
               <li className="b3-item">
                 <span className="font-mono b3-num">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="font-serif italic b3-title">{it.title}</h3>
+                <h3 className="font-serif b3-title">{it.title}</h3>
                 <p className="font-sans b3-text">{it.text}</p>
               </li>
             </FadeUp>
@@ -78,7 +78,7 @@ export default function BuildThree() {
         }
         .b3-item { display: flex; flex-direction: column; }
         .b3-num { font-size: 11px; letter-spacing: 2px; color: var(--accent); }
-        .b3-title { font-size: clamp(22px, 2.2vw, 27px); font-weight: 400; line-height: 1.2; color: var(--text); margin: 18px 0 12px; }
+        .b3-title { font-size: clamp(22px, 2.2vw, 27px); font-weight: 300; line-height: 1.2; color: var(--text); margin: 18px 0 12px; }
         .b3-text { font-size: 15.5px; font-weight: 300; line-height: 1.7; color: var(--text-secondary); margin: 0; }
         @media (max-width: 860px) {
           .b3-list { grid-template-columns: 1fr; gap: 36px; margin-top: 44px; }

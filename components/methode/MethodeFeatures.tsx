@@ -111,7 +111,7 @@ export default function MethodeFeatures() {
                     <span className="font-mono mf-num">{b.n}</span>
                   </div>
                   <span className="font-mono mf-eyebrow">{d(b.eyebrowFr, b.eyebrowEn, b.eyebrowHu)}</span>
-                  <h3 className="font-serif italic mf-title">{d(b.titleFr, b.titleEn, b.titleHu)}</h3>
+                  <h3 className="font-serif mf-title">{d(b.titleFr, b.titleEn, b.titleHu)}</h3>
                   <p className="font-sans mf-para">{d(b.paraFr, b.paraEn, b.paraHu)}</p>
                   <ul className="mf-bullets">
                     {pick(lang, { fr: b.bulletsFr, en: b.bulletsEn, hu: b.bulletsHu }).map((bl) => (
@@ -165,14 +165,14 @@ export default function MethodeFeatures() {
           width: 44px; height: 44px; border-radius: 12px;
           display: flex; align-items: center; justify-content: center;
           background: var(--accent-subtle); color: var(--accent);
-          border: 1px solid rgba(230, 57, 70, 0.18);
+          border: 1px solid rgba(var(--accent-rgb),0.18);
         }
         .mf-num { font-size: 20px; color: var(--text-muted); letter-spacing: 1px; }
         .mf-eyebrow {
           display: block; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
           color: var(--accent); font-weight: 600; margin-bottom: 10px;
         }
-        .mf-title { font-size: clamp(28px, 3.6vw, 40px); font-weight: 400; color: var(--text); line-height: 1.1; margin: 0 0 18px; }
+        .mf-title { font-size: clamp(28px, 3.6vw, 40px); font-weight: 300; color: var(--text); line-height: 1.1; margin: 0 0 18px; }
         .mf-para { font-size: 15.5px; line-height: 1.75; font-weight: 300; color: var(--text-secondary); margin: 0 0 22px; }
         .mf-bullets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
         .mf-bullet { display: flex; align-items: flex-start; gap: 12px; font-size: 14.5px; font-weight: 300; color: var(--text); line-height: 1.5; }

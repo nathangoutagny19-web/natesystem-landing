@@ -53,7 +53,7 @@ export function SectorsPanel({
 
   return (
     <div
-      className={`smp${open ? ' smp-open' : ''}`}
+      className={`smp ns-dark${open ? ' smp-open' : ''}`}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
       onFocus={onEnter}
@@ -123,9 +123,9 @@ export function SectorsPanel({
       <style jsx>{`
         .smp {
           position: absolute; top: 100%; left: 0; right: 0; z-index: 2;
-          background: #0e0e12; color: #f0f0f2;
+          background: #010101; color: #F6F7F7;
           border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-          box-shadow: 0 48px 80px -40px rgba(10, 10, 14, 0.35);
+          box-shadow: 0 48px 80px -40px rgba(1,1,1,0.35);
           clip-path: inset(0 0 100% 0); opacity: 0; visibility: hidden;
           transition: clip-path 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease, visibility 0s linear 0.55s;
         }
@@ -140,11 +140,11 @@ export function SectorsPanel({
 
         .smp-intro { display: flex; flex-direction: column; }
         .smp-eyebrow { font-size: 10.5px; letter-spacing: 2.6px; text-transform: uppercase; color: var(--accent); }
-        .smp-title { margin: 20px 0 0; font-size: 31px; font-weight: 400; line-height: 1.14; color: #f0f0f2; }
-        .smp-title .accent { color: var(--accent); font-style: italic; }
+        .smp-title { margin: 20px 0 0; font-size: 31px; font-weight: 300; line-height: 1.14; color: #F6F7F7; }
+        .smp-title .accent { color: var(--accent); font-style: normal; }
         .smp-intro :global(.smp-all) {
           margin-top: auto; align-self: flex-start;
-          font-size: 13.5px; color: rgba(240, 240, 242, 0.7); text-decoration: none;
+          font-size: 13.5px; color: rgba(246,247,247,0.7); text-decoration: none;
           border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 3px;
           transition: color 0.2s ease, border-color 0.2s ease;
         }
@@ -165,12 +165,12 @@ export function SectorsPanel({
           transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
         .smp-list :global(.smp-on)::after { transform: scaleX(1); }
-        .smp-num { font-family: var(--font-serif); font-style: italic; font-size: 17px; letter-spacing: 0; color: rgba(240, 240, 242, 0.45); transition: color 0.3s ease; }
+        .smp-num { font-family: var(--font-serif); font-style: normal; font-size: 17px; letter-spacing: 0; color: rgba(246,247,247,0.45); transition: color 0.3s ease; }
         .smp-list :global(.smp-on) .smp-num { color: var(--accent); }
         .smp-text { display: block; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
         .smp-list :global(.smp-on) .smp-text { transform: translateX(8px); }
-        .smp-name { display: block; font-size: 29px; font-weight: 400; line-height: 1.1; color: #f0f0f2; }
-        .smp-line { display: block; margin-top: 7px; font-size: 13.5px; font-weight: 300; line-height: 1.5; color: rgba(240, 240, 242, 0.6); }
+        .smp-name { display: block; font-size: 29px; font-weight: 300; line-height: 1.1; color: #F6F7F7; }
+        .smp-line { display: block; margin-top: 7px; font-size: 13.5px; font-weight: 300; line-height: 1.5; color: rgba(246,247,247,0.6); }
         .smp-arrow {
           align-self: center; justify-self: end; font-size: 18px; color: var(--accent);
           opacity: 0; transform: translateX(-10px);
@@ -181,14 +181,14 @@ export function SectorsPanel({
         .smp-card {
           position: relative; display: flex; flex-direction: column; justify-content: space-between;
           min-height: 320px; padding: 22px 24px; border-radius: 4px; overflow: hidden;
-          background: radial-gradient(120% 90% at 75% 15%, rgba(230, 57, 70, 0.14), transparent 60%), #17171c;
+          background: radial-gradient(120% 90% at 75% 15%, rgba(var(--accent-rgb),0.14), transparent 60%), #10191D;
           box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-          color: #f0f0f2;
+          color: #F6F7F7;
         }
-        .smp-card-idx, .smp-card-label { font-size: 10.5px; letter-spacing: 2.2px; text-transform: uppercase; color: rgba(240, 240, 242, 0.55); }
-        .smp-card-label { color: rgba(240, 240, 242, 0.85); }
+        .smp-card-idx, .smp-card-label { font-size: 10.5px; letter-spacing: 2.2px; text-transform: uppercase; color: rgba(246,247,247,0.55); }
+        .smp-card-label { color: rgba(246,247,247,0.85); }
         .smp-card-art { flex: 1; display: flex; align-items: center; justify-content: center; animation: smpArt 0.6s ease both; }
-        .smp-card-art :global(.glyph) { color: #f0f0f2; margin-bottom: 0; }
+        .smp-card-art :global(.glyph) { color: #F6F7F7; margin-bottom: 0; }
         @keyframes smpArt { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
 
         @media (max-width: 1180px) {
@@ -215,7 +215,7 @@ export function SectorsVeil({ open, onClose }: { open: boolean; onClose: () => v
       <style jsx>{`
         .smv {
           position: fixed; left: 0; right: 0; top: 64px; bottom: 0; z-index: 99;
-          background: rgba(10, 10, 14, 0.22);
+          background: rgba(1,1,1,0.22);
           backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
           opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
         }

@@ -75,10 +75,10 @@ export default function Expertise() {
                     <Icon size={24} strokeWidth={1.6} />
                   </div>
                   <h3
-                    className="font-serif italic"
+                    className="font-serif"
                     style={{
                       fontSize: 24,
-                      fontWeight: 400,
+                      fontWeight: 300,
                       lineHeight: 1.2,
                       color: 'var(--text)',
                       margin: 0,

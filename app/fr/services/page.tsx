@@ -199,7 +199,7 @@ export default function ServicesPage() {
               <article className="sv-row">
                 <span className="font-mono sv-num">{String(i + 1).padStart(2, '0')}</span>
                 <div>
-                  <h2 className="font-serif italic sv-title">{s.title}</h2>
+                  <h2 className="font-serif sv-title">{s.title}</h2>
                   <p className="font-sans sv-line">{s.line}</p>
                   {s.example && <p className="font-sans sv-example">{s.example}</p>}
                   {s.href && (
@@ -220,11 +220,11 @@ export default function ServicesPage() {
       </section>
 
       {/* La méthode, l'ancienne page /methode en une section : le 10-80-10 */}
-      <section id="methode" className="lx-section" style={{ background: '#0e0e12' }}>
+      <section id="methode" className="lx-section ns-dark" style={{ background: '#010101' }}>
         <div className="lx-wrap">
           <FadeUp>
-            <span className="lx-eyebrow" style={{ color: 'rgba(240,240,242,0.5)' }}>{d('La méthode', 'The method', 'A módszer')}</span>
-            <h2 className="lx-title" style={{ color: '#f0f0f2' }}>
+            <span className="lx-eyebrow" style={{ color: 'rgba(246,247,247,0.5)' }}>{d('La méthode', 'The method', 'A módszer')}</span>
+            <h2 className="lx-title" style={{ color: '#F6F7F7' }}>
               {d('Vous décidez, ', 'You decide, ', 'Ön dönt, ')}
               <span className="accent">{d('l’outil fait le reste.', 'the tool does the rest.', 'az eszköz elvégzi a többit.')}</span>
             </h2>
@@ -233,7 +233,7 @@ export default function ServicesPage() {
             {method.map((m, i) => (
               <FadeUp key={m.title} delay={0.08 * i}>
                 <div className="mt-col">
-                  <span className="font-serif italic mt-pct">{m.pct}</span>
+                  <span className="font-serif mt-pct">{m.pct}</span>
                   <h3 className="font-sans mt-title">{m.title}</h3>
                   <p className="font-sans mt-text">{m.text}</p>
                 </div>
@@ -267,7 +267,7 @@ export default function ServicesPage() {
           padding: 56px 0; border-top: 1px solid var(--border);
         }
         .sv-num { font-size: 12px; letter-spacing: 2px; color: var(--accent); padding-top: 12px; }
-        .sv-title { font-size: clamp(28px, 3vw, 38px); font-weight: 400; line-height: 1.12; color: var(--text); margin: 0; }
+        .sv-title { font-size: clamp(28px, 3vw, 38px); font-weight: 300; line-height: 1.12; color: var(--text); margin: 0; }
         .sv-line { font-size: 16.5px; font-weight: 300; line-height: 1.7; color: var(--text-secondary); margin: 16px 0 0; max-width: 460px; }
         .sv-example { font-size: 14px; font-weight: 400; color: var(--text); margin: 18px 0 0; max-width: 460px; }
         :global(.sv-more) {
@@ -282,10 +282,10 @@ export default function ServicesPage() {
         }
         .sv-points li:first-child { padding-top: 0; }
         .mt-grid { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
-        .mt-pct { font-size: clamp(44px, 5vw, 64px); line-height: 1; color: #f0f0f2; }
+        .mt-pct { font-size: clamp(44px, 5vw, 64px); line-height: 1; color: #F6F7F7; }
         .mt-col:nth-child(2) .mt-pct, :global(.mt-grid > div:nth-child(2)) .mt-pct { color: var(--accent); }
-        .mt-title { font-size: 16px; font-weight: 500; color: #f0f0f2; margin: 20px 0 8px; }
-        .mt-text { font-size: 15px; font-weight: 300; line-height: 1.65; color: rgba(240, 240, 242, 0.65); margin: 0; }
+        .mt-title { font-size: 16px; font-weight: 500; color: #F6F7F7; margin: 20px 0 8px; }
+        .mt-text { font-size: 15px; font-weight: 300; line-height: 1.65; color: rgba(246,247,247,0.65); margin: 0; }
         @media (max-width: 860px) {
           .sv-row { grid-template-columns: 1fr; gap: 14px; padding: 40px 0; }
           .sv-num { padding-top: 0; }

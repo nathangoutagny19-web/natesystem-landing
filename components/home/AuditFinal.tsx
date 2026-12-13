@@ -79,13 +79,13 @@ export function AuditBand() {
         </FadeUp>
       </div>
       <style jsx>{`
-        .ab { background: var(--accent); color: #fff; padding: clamp(72px, 9vw, 120px) 24px; }
+        .ab { background: var(--accent); color: var(--on-accent); padding: clamp(72px, 9vw, 120px) 24px; }
         .ab-inner {
           max-width: 1240px; margin: 0 auto;
           display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(32px, 6vw, 96px); align-items: end;
         }
-        .ab-title { margin: 0; font-weight: 400; font-size: clamp(44px, 6.4vw, 96px); line-height: 0.98; letter-spacing: -0.02em; color: #fff; }
-        .ab-title em { font-style: italic; }
+        .ab-title { margin: 0; font-weight: 300; font-size: clamp(44px, 6.4vw, 96px); line-height: 0.98; letter-spacing: -0.02em; color: #fff; }
+        .ab-title em { font-style: normal; }
         .ab-lead { margin: 0; font-size: clamp(16px, 1.5vw, 18px); font-weight: 300; line-height: 1.7; color: rgba(255, 255, 255, 0.9); }
         .ab-hint { display: block; margin-top: 22px; font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); }
         @media (max-width: 860px) { .ab-inner { grid-template-columns: 1fr; } }

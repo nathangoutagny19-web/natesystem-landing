@@ -63,10 +63,10 @@ export default function ServiceFit({ forYou, notForYou }: { forYou: string[]; no
       <style jsx>{`
         .fit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
         .fit-col { height: 100%; padding: 30px 28px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg-card); }
-        .fit-yes { border-color: rgba(230,57,70,0.28); background: linear-gradient(160deg, var(--accent-subtle), transparent 60%); }
+        .fit-yes { border-color: rgba(var(--accent-rgb),0.28); background: linear-gradient(160deg, var(--accent-subtle), transparent 60%); }
         .fit-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
         .fit-head-ico { width: 34px; height: 34px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
-        .fit-head-yes { background: var(--accent); color: #fff; }
+        .fit-head-yes { background: var(--accent); color: var(--on-accent); }
         .fit-head-no { background: var(--bg-elevated); color: var(--text-muted); border: 1px solid var(--border); }
         .fit-head-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: var(--text); }
         .fit-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 15px; }

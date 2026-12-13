@@ -73,9 +73,9 @@ export default function BlogPage() {
                     <h2
                       style={{
                         fontFamily: 'var(--font-serif)',
-                        fontStyle: 'italic',
+                        fontStyle: 'normal',
                         fontSize: '20px',
-                        fontWeight: 400,
+                        fontWeight: 300,
                         lineHeight: 1.3,
                         marginBottom: '12px',
                         color: 'var(--text)',

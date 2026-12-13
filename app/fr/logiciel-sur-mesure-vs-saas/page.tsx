@@ -40,7 +40,7 @@ export default function VsPage() {
         <div className="mx-auto text-center" style={{ maxWidth: 820 }}>
           <FadeUp>
             <span className="section-label">Comparatif</span>
-            <h1 className="font-serif italic" style={{ fontSize: 'clamp(32px, 5.4vw, 54px)', fontWeight: 400, lineHeight: 1.1, color: 'var(--text)', maxWidth: 760, margin: '14px auto 24px' }}>
+            <h1 className="font-serif" style={{ fontSize: 'clamp(32px, 5.4vw, 54px)', fontWeight: 300, lineHeight: 1.1, color: 'var(--text)', maxWidth: 760, margin: '14px auto 24px' }}>
               Logiciel sur-mesure <span className="accent" style={{ color: 'var(--accent)' }}>vs SaaS</span> : lequel choisir ?
             </h1>
             <p className="font-sans" style={{ fontSize: 'clamp(15px, 3vw, 18px)', fontWeight: 300, color: 'var(--text-secondary)', maxWidth: 640, margin: '0 auto', lineHeight: 1.65 }}>
@@ -89,13 +89,13 @@ export default function VsPage() {
           <div className="vs-cols">
             <FadeUp>
               <div style={cardBox}>
-                <h2 className="font-serif italic" style={cardH}>Quand le SaaS suffit</h2>
+                <h2 className="font-serif" style={cardH}>Quand le SaaS suffit</h2>
                 <ul style={ul}>{saasWins.map((s) => <li key={s} style={li}>{s}</li>)}</ul>
               </div>
             </FadeUp>
             <FadeUp delay={0.1}>
-              <div style={{ ...cardBox, borderColor: 'rgba(230,57,70,0.25)' }}>
-                <h2 className="font-serif italic" style={{ ...cardH, color: 'var(--accent)' }}>Quand le sur-mesure gagne</h2>
+              <div style={{ ...cardBox, borderColor: 'rgba(var(--accent-rgb),0.25)' }}>
+                <h2 className="font-serif" style={{ ...cardH, color: 'var(--accent)' }}>Quand le sur-mesure gagne</h2>
                 <ul style={ul}>{customWins.map((s) => <li key={s} style={li}>{s}</li>)}</ul>
               </div>
             </FadeUp>
@@ -117,8 +117,8 @@ export default function VsPage() {
       <section style={{ padding: '80px 24px' }}>
         <div className="mx-auto" style={{ maxWidth: 760 }}>
           <FadeUp>
-            <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(230,57,70,0.15)', borderRadius: 12, padding: '48px 40px', textAlign: 'center' }}>
-              <h2 className="font-serif italic" style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 400, marginBottom: 16, color: 'var(--text)' }}>
+            <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(var(--accent-rgb),0.15)', borderRadius: 12, padding: '48px 40px', textAlign: 'center' }}>
+              <h2 className="font-serif" style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 300, marginBottom: 16, color: 'var(--text)' }}>
                 Le verdict dépend de vos chiffres.
               </h2>
               <p className="font-sans" style={{ fontSize: 15, fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: 520, margin: '0 auto 32px' }}>

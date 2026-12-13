@@ -81,19 +81,19 @@ export default function Ecosystem() {
   const progress = active < 0 ? 0 : active / (N - 1)
 
   return (
-    <section id="prestations" style={{ background: '#0e0e12', padding: 'clamp(96px, 11vw, 150px) 24px' }}>
+    <section id="prestations" className="ns-dark" style={{ background: '#010101', padding: 'clamp(96px, 11vw, 150px) 24px' }}>
       <div ref={railRef} style={{ maxWidth: 1200, margin: '0 auto' }}>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-10 items-end">
           <div>
-            <p className="font-mono" style={{ fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(240,240,242,0.5)' }}>
+            <p className="font-mono" style={{ fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(246,247,247,0.5)' }}>
               {d('Écosystème digital', 'Digital ecosystem', 'Digitális ökoszisztéma')}
             </p>
-            <h2 className="font-serif font-normal" style={{ fontSize: 'clamp(36px, 4.4vw, 60px)', lineHeight: 1.04, marginTop: 20, color: '#f0f0f2' }}>
+            <h2 className="font-serif font-normal" style={{ fontSize: 'clamp(36px, 4.4vw, 60px)', lineHeight: 1.04, marginTop: 20, color: '#F6F7F7' }}>
               {d('Une demande arrive. ', 'A request comes in. ', 'Beérkezik egy kérés. ')}
-              <span className="italic" style={{ color: 'rgba(240,240,242,0.7)' }}>{d('Tout le reste suit.', 'Everything else follows.', 'Minden más követi.')}</span>
+              <span style={{ color: 'rgba(246,247,247,0.7)' }}>{d('Tout le reste suit.', 'Everything else follows.', 'Minden más követi.')}</span>
             </h2>
           </div>
-          <p className="font-sans" style={{ fontSize: 16, fontWeight: 300, lineHeight: 1.7, color: 'rgba(240,240,242,0.6)' }}>
+          <p className="font-sans" style={{ fontSize: 16, fontWeight: 300, lineHeight: 1.7, color: 'rgba(246,247,247,0.6)' }}>
             {t('hero.sub')}
           </p>
         </div>
@@ -103,13 +103,13 @@ export default function Ecosystem() {
           <div className="absolute" style={{ left: '10%', right: '10%', top: 7, height: 1, background: 'rgba(255,255,255,0.12)' }} />
           <motion.div
             className="absolute"
-            style={{ left: '10%', top: 7, height: 1, background: '#E63946', transformOrigin: 'left' }}
+            style={{ left: '10%', top: 7, height: 1, background: 'var(--accent)', transformOrigin: 'left' }}
             animate={{ width: `${progress * 80}%` }}
             transition={{ duration: active < 0 ? 0.4 : 1.1, ease: [0.65, 0, 0.35, 1] }}
           />
           <motion.span
             className="absolute"
-            style={{ top: 2, width: 11, height: 11, borderRadius: 999, background: '#E63946', boxShadow: '0 0 0 6px rgba(230,57,70,0.15)', marginLeft: -5 }}
+            style={{ top: 2, width: 11, height: 11, borderRadius: 999, background: 'var(--accent)', boxShadow: '0 0 0 6px rgba(var(--accent-rgb),0.15)', marginLeft: -5 }}
             animate={{ left: `${10 + progress * 80}%`, opacity: active < 0 ? 0 : 1 }}
             transition={{ duration: active < 0 ? 0.4 : 1.1, ease: [0.65, 0, 0.35, 1] }}
           />
@@ -130,7 +130,7 @@ export default function Ecosystem() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-6" style={{ marginTop: 80, paddingTop: 32, borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          <p className="font-serif" style={{ fontSize: 'clamp(20px, 2.2vw, 26px)', color: '#f0f0f2', maxWidth: 680 }}>
+          <p className="font-serif" style={{ fontSize: 'clamp(20px, 2.2vw, 26px)', color: '#F6F7F7', maxWidth: 680 }}>
             {d(
               'Vous gardez la main, le logiciel fait le reste. Un module ou tout l’écosystème : on commence là où ça vous coûte le plus.',
               'You stay in charge, the software does the rest. One module or the whole ecosystem: we start where it costs you the most.',
@@ -152,16 +152,16 @@ function Step({ step, state, compact = false }: { step: StepData; state: 'past' 
   const lit = state !== 'next'
   return (
     <div style={{ paddingTop: compact ? 0 : 36, paddingRight: compact ? 0 : 20, textAlign: compact ? 'left' : 'center' }}>
-      <p className="font-mono" style={{ fontSize: 10.5, letterSpacing: '0.18em', textTransform: 'uppercase', color: lit ? 'rgba(240,240,242,0.7)' : 'rgba(240,240,242,0.3)', transition: 'color .6s ease' }}>
+      <p className="font-mono" style={{ fontSize: 10.5, letterSpacing: '0.18em', textTransform: 'uppercase', color: lit ? 'rgba(246,247,247,0.7)' : 'rgba(246,247,247,0.3)', transition: 'color .6s ease' }}>
         {step.label}
       </p>
       <motion.div
-        animate={{ borderColor: state === 'now' ? 'rgba(240,240,242,0.55)' : 'rgba(255,255,255,0.1)', backgroundColor: state === 'now' ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0)' }}
+        animate={{ borderColor: state === 'now' ? 'rgba(246,247,247,0.55)' : 'rgba(255,255,255,0.1)', backgroundColor: state === 'now' ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0)' }}
         transition={{ duration: 0.6 }}
         style={{ marginTop: 14, border: '1px solid', borderRadius: 2, padding: '18px 16px', textAlign: 'left', minHeight: compact ? 0 : 132 }}
       >
-        <p className="font-sans" style={{ fontSize: 15, color: lit ? '#f0f0f2' : 'rgba(240,240,242,0.35)', transition: 'color .6s ease' }}>{step.title}</p>
-        <p className="font-sans" style={{ fontSize: 13, fontWeight: 300, marginTop: 4, color: lit ? 'rgba(240,240,242,0.55)' : 'rgba(240,240,242,0.22)', transition: 'color .6s ease' }}>{step.detail}</p>
+        <p className="font-sans" style={{ fontSize: 15, color: lit ? '#F6F7F7' : 'rgba(246,247,247,0.35)', transition: 'color .6s ease' }}>{step.title}</p>
+        <p className="font-sans" style={{ fontSize: 13, fontWeight: 300, marginTop: 4, color: lit ? 'rgba(246,247,247,0.55)' : 'rgba(246,247,247,0.22)', transition: 'color .6s ease' }}>{step.detail}</p>
         <div style={{ height: 22, marginTop: 14 }}>
           <AnimatePresence>
             {lit && (
@@ -172,9 +172,9 @@ function Step({ step, state, compact = false }: { step: StepData; state: 'past' 
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5, ease: 'easeOut' }}
                 className="font-sans flex items-center gap-2"
-                style={{ fontSize: 12.5, color: '#f0f0f2' }}
+                style={{ fontSize: 12.5, color: '#F6F7F7' }}
               >
-                <span style={{ width: 6, height: 6, borderRadius: 999, background: '#E63946', flexShrink: 0 }} />
+                <span style={{ width: 6, height: 6, borderRadius: 999, background: 'var(--accent)', flexShrink: 0 }} />
                 {step.done}
               </motion.p>
             )}

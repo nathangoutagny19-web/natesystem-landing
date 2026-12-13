@@ -96,7 +96,7 @@ export default function Hero({ label, titleAs = 'h1' }: { label?: string; titleA
 
       {/* Title, NateSystem signature: serif italic, scaled up for the new outcome-first H1 */}
       <TitleTag
-        className="font-serif italic font-normal hero-title ns-in"
+        className="font-serif font-normal hero-title ns-in"
         style={{ animationDelay: '0.2s', animationDuration: '0.8s', ...({ '--ns-y': '30px' } as React.CSSProperties), fontSize: 'clamp(38px, 5.2vw, 64px)', lineHeight: 1.08, marginBottom: '28px', maxWidth: '820px', color: 'var(--text)' }}
       >
         {t('hero.titlePrefix')}{' '}
@@ -113,7 +113,7 @@ export default function Hero({ label, titleAs = 'h1' }: { label?: string; titleA
           padding: '7px 14px',
           borderRadius: '999px',
           background: 'var(--accent-subtle)',
-          border: '1px solid rgba(230,57,70,0.18)',
+          border: '1px solid rgba(var(--accent-rgb),0.18)',
         }}
       >
         <Sparkles size={13} strokeWidth={2} style={{ color: 'var(--accent)', flexShrink: 0 }} />

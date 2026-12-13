@@ -149,7 +149,7 @@ export default function BandQuotes({ tone = 'dark' }: { tone?: 'dark' | 'light' 
         <ul className="bq-track">
           {[...TESTIMONIALS, ...TESTIMONIALS].map((tm, i) => (
             <li key={i} className="bq-item" aria-hidden={i >= N ? true : undefined}>
-              <blockquote className="bq-quote font-serif italic">
+              <blockquote className="bq-quote font-serif">
                 {open}{tm.quote[lang]}{close}
               </blockquote>
             </li>
@@ -185,10 +185,10 @@ export default function BandQuotes({ tone = 'dark' }: { tone?: 'dark' | 'light' 
         .bq-item { flex: 0 0 auto; width: 480px; padding-right: 80px; }
         .bq-quote {
           margin: 0;
-          font-weight: 400;
+          font-weight: 300;
           font-size: clamp(21px, 2vw, 25px);
           line-height: 1.3;
-          color: #f0f0f2;
+          color: #F6F7F7;
         }
         .bq-light .bq-quote { color: var(--text); }
         .bq-light .bq-marquee { padding: 0; }

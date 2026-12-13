@@ -39,12 +39,12 @@ export default function CostPain() {
                 }}
               >
                 <span
-                  className="font-serif italic flex-shrink-0"
+                  className="font-serif flex-shrink-0"
                   style={{
                     fontSize: 'clamp(24px, 3vw, 32px)',
                     color: 'var(--accent)',
                     textAlign: 'center',
-                    fontWeight: 400,
+                    fontWeight: 300,
                   }}
                 >
                   {item.stat}

@@ -5,11 +5,11 @@
  */
 
 const C = {
-  line: 'rgba(140,140,150,0.35)',
-  soft: 'rgba(140,140,150,0.18)',
-  fill: 'rgba(140,140,150,0.10)',
+  line: 'rgba(141,169,173,0.35)',
+  soft: 'rgba(141,169,173,0.18)',
+  fill: 'rgba(141,169,173,0.10)',
   accent: 'var(--accent)',
-  accentSoft: 'rgba(230,57,70,0.14)',
+  accentSoft: 'rgba(var(--accent-rgb),0.14)',
 }
 
 function Frame({ children }: { children: React.ReactNode }) {

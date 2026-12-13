@@ -17,7 +17,7 @@ export default function FunnyGuarantee() {
       <FadeUp className="mx-auto">
         <div className="funguar mx-auto">
           <span className="font-mono funguar-label">{d('Notre pari (à moitié sérieux)', 'Our bet (half-serious)', 'A fogadásunk (félig komolyan)')}</span>
-          <h2 className="font-serif italic funguar-title">
+          <h2 className="font-serif funguar-title">
             {d('La Garantie ', 'The ', 'A ')}<span className="accent">{d('Voisine', 'Next-Door', 'Szomszéd')}</span>{d('', ' Guarantee', '-garancia')}
           </h2>
           <p className="font-sans funguar-text">
@@ -36,13 +36,13 @@ export default function FunnyGuarantee() {
           max-width: 640px;
           text-align: center;
           background: var(--bg-card);
-          border: 1px solid rgba(230, 57, 70, 0.15);
+          border: 1px solid rgba(var(--accent-rgb),0.15);
           border-radius: 16px;
           padding: clamp(36px, 5vw, 56px) clamp(28px, 4vw, 48px);
           display: flex;
           flex-direction: column;
           gap: 14px;
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -20px rgba(15, 23, 42, 0.2);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 12px 32px -20px rgba(22,35,41,0.2);
         }
         .funguar-label {
           font-size: 11px;
@@ -53,7 +53,7 @@ export default function FunnyGuarantee() {
         }
         .funguar-title {
           font-size: clamp(26px, 4vw, 38px);
-          font-weight: 400;
+          font-weight: 300;
           color: var(--text);
           line-height: 1.15;
           margin: 0;

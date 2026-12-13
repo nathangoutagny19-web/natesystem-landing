@@ -57,7 +57,7 @@ export default function CrmSurMesurePage() {
         <div className="mx-auto text-center" style={{ maxWidth: 820 }}>
           <FadeUp>
             <span className="section-label">CRM sur-mesure</span>
-            <h1 className="font-serif italic" style={{ fontSize: 'clamp(30px, 5.2vw, 52px)', fontWeight: 400, lineHeight: 1.1, color: 'var(--text)', maxWidth: 800, margin: '14px auto 24px' }}>
+            <h1 className="font-serif" style={{ fontSize: 'clamp(30px, 5.2vw, 52px)', fontWeight: 300, lineHeight: 1.1, color: 'var(--text)', maxWidth: 800, margin: '14px auto 24px' }}>
               CRM sur-mesure : le logiciel calé sur <span className="accent" style={{ color: 'var(--accent)' }}>votre cycle de vente réel.</span>
             </h1>
             <p className="font-sans" style={{ fontSize: 'clamp(15px, 3vw, 18px)', fontWeight: 300, color: 'var(--text-secondary)', maxWidth: 660, margin: '0 auto 36px', lineHeight: 1.65 }}>
@@ -129,8 +129,8 @@ export default function CrmSurMesurePage() {
           </FadeUp>
           <div className="svc-grid">
             {solutions.map((s) => (
-              <div key={s.title} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, padding: '28px 26px', height: '100%', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: '0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -16px rgba(15,23,42,0.12)' }}>
-                <h3 className="font-serif italic" style={{ fontSize: 22, fontWeight: 400, lineHeight: 1.15, color: 'var(--text)', margin: 0 }}>{s.title}</h3>
+              <div key={s.title} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, padding: '28px 26px', height: '100%', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: '0 1px 2px rgba(22,35,41,0.04), 0 8px 24px -16px rgba(22,35,41,0.12)' }}>
+                <h3 className="font-serif" style={{ fontSize: 22, fontWeight: 300, lineHeight: 1.15, color: 'var(--text)', margin: 0 }}>{s.title}</h3>
                 <p className="font-sans" style={{ fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.6, fontWeight: 300, margin: 0, flex: 1 }}>{s.desc}</p>
                 <div style={{ borderLeft: '2px solid var(--accent)', paddingLeft: 12, marginTop: 4 }}>
                   <p className="font-mono" style={{ fontSize: 11, fontWeight: 500, color: 'var(--accent)', lineHeight: 1.4, margin: 0 }}>{s.metric}</p>
@@ -209,7 +209,7 @@ export default function CrmSurMesurePage() {
               },
             ].map((item) => (
               <div key={item.q}>
-                <h3 className="font-serif italic" style={{ fontSize: 18, fontWeight: 400, color: 'var(--text)', margin: '0 0 8px' }}>{item.q}</h3>
+                <h3 className="font-serif" style={{ fontSize: 18, fontWeight: 300, color: 'var(--text)', margin: '0 0 8px' }}>{item.q}</h3>
                 <p className="font-sans" style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7, fontWeight: 300, margin: 0 }}>{item.a}</p>
               </div>
             ))}
@@ -232,8 +232,8 @@ export default function CrmSurMesurePage() {
       <section style={{ padding: '80px 24px' }}>
         <div className="mx-auto" style={{ maxWidth: 760 }}>
           <FadeUp>
-            <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(230,57,70,0.15)', borderRadius: 12, padding: '48px 40px', textAlign: 'center' }}>
-              <h2 className="font-serif italic" style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 400, marginBottom: 16, color: 'var(--text)' }}>
+            <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(var(--accent-rgb),0.15)', borderRadius: 12, padding: '48px 40px', textAlign: 'center' }}>
+              <h2 className="font-serif" style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 300, marginBottom: 16, color: 'var(--text)' }}>
                 Votre CRM sur-mesure.
               </h2>
               <p className="font-sans" style={{ fontSize: 15, fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: 520, margin: '0 auto 32px' }}>

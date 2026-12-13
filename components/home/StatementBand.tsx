@@ -17,11 +17,11 @@ export default function StatementBand() {
   const d = makeD(lang)
 
   return (
-    <section className="stmt-band" style={{ background: '#0e0e12' }}>
+    <section className="stmt-band" style={{ background: '#010101' }}>
       <FadeUp>
         <p className="font-serif text-center stmt-text">
           {d('L’agence digitale de référence des métiers du service, dans ', 'The go-to digital agency for service businesses in ', 'A szolgáltató vállalkozások meghatározó digitális ügynöksége a ')}
-          <span className="italic">{d('l’hospitalité de luxe', 'luxury hospitality', 'luxusvendéglátásban')}</span>
+          <span>{d('l’hospitalité de luxe', 'luxury hospitality', 'luxusvendéglátásban')}</span>
           {d('.', '.', '.')}
         </p>
       </FadeUp>
@@ -35,7 +35,7 @@ export default function StatementBand() {
         .stmt-text {
           font-size: clamp(34px, 5vw, 66px);
           line-height: 1.1;
-          color: #f0f0f2;
+          color: #F6F7F7;
           max-width: 980px;
           margin: 0 auto;
         }

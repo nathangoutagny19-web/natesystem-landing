@@ -127,7 +127,7 @@ export default function DemoRequestModal({
     setForm(prev => ({ ...prev, [field]: value }))
   }
 
-  const inputClass = 'w-full px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[color:var(--accent)]/30 focus:border-[color:var(--accent)] transition'
+  const inputClass = 'w-full px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.3)] focus:border-[color:var(--accent)] transition'
 
   return (
     <div
@@ -158,7 +158,7 @@ export default function DemoRequestModal({
                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
               </svg>
             </div>
-            <h3 className="font-serif italic" style={{ fontSize: 22, color: 'var(--text)', fontWeight: 400, marginBottom: 10 }}>
+            <h3 className="font-serif" style={{ fontSize: 22, color: 'var(--text)', fontWeight: 300, marginBottom: 10 }}>
               {t('demoRequest.success.title')}
             </h3>
             <p className="font-sans" style={{ fontSize: 14, fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.65 }}>
@@ -173,7 +173,7 @@ export default function DemoRequestModal({
             >
               {t('demoRequest.kicker')}
             </p>
-            <h2 className="font-serif italic pr-8" style={{ fontSize: 24, color: 'var(--text)', fontWeight: 400, lineHeight: 1.25 }}>
+            <h2 className="font-serif pr-8" style={{ fontSize: 24, color: 'var(--text)', fontWeight: 300, lineHeight: 1.25 }}>
               {demo.title}
             </h2>
             <p className="mt-2 font-sans" style={{ fontSize: 13, fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.6 }}>
@@ -253,8 +253,8 @@ export default function DemoRequestModal({
                 disabled={!canSubmit}
                 className="w-full font-sans"
                 style={{
-                  background: 'var(--accent)',
-                  color: '#fff',
+                  background: 'var(--btn-bg)',
+                  color: 'var(--btn-fg)',
                   fontSize: 14,
                   fontWeight: 600,
                   padding: '14px 18px',

@@ -64,10 +64,10 @@ export default function Radiographie() {
                   className={`radio-step ${isActive ? 'is-active' : ''}`}
                   aria-pressed={isActive}
                 >
-                  <span className="radio-step-num font-serif italic">{`0${i + 1}`}</span>
+                  <span className="radio-step-num font-serif">{`0${i + 1}`}</span>
                   <span className="radio-step-body">
                     <span className="radio-step-head">
-                      <span className="radio-step-name font-serif italic">{s.name}</span>
+                      <span className="radio-step-name font-serif">{s.name}</span>
                       <span className="radio-step-tag font-mono">{s.tag}</span>
                     </span>
                     <span
@@ -195,7 +195,7 @@ export default function Radiographie() {
         .radio-step.is-active .radio-step-num { opacity: 1; }
         .radio-step-body { display: flex; flex-direction: column; gap: 4px; flex: 1; }
         .radio-step-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-        .radio-step-name { font-size: 21px; font-weight: 400; color: var(--text); }
+        .radio-step-name { font-size: 21px; font-weight: 300; color: var(--text); }
         .radio-step-tag {
           font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
           color: var(--accent); font-weight: 500;
@@ -214,7 +214,7 @@ export default function Radiographie() {
           border: 1px solid var(--border);
           border-radius: 16px;
           padding: 18px;
-          box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -16px rgba(15,23,42,0.12);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 8px 24px -16px rgba(22,35,41,0.12);
         }
         @media (max-width: 900px) {
           .radio-grid { grid-template-columns: 1fr; gap: 32px; }

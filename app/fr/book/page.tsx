@@ -568,7 +568,7 @@ export default function BookPage() {
     return lines.join('\n')
   }
 
-  const inputClass = 'w-full px-4 py-3 rounded-xl text-sm transition focus:outline-none focus:ring-2 focus:ring-[#E63946]/30 focus:border-[#E63946]'
+  const inputClass = 'w-full px-4 py-3 rounded-xl text-sm transition focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.3)] focus:border-[color:var(--accent)]'
 
   const stepIndex = ['form', 'audit-1', 'audit-2', 'audit-3', 'audit-4', 'calendar'].indexOf(step)
   const progress = ((stepIndex + 1) / 6) * 100
@@ -804,11 +804,11 @@ function MultiPillField({ label, required, options, selected, onToggle }: { labe
 function SubmitButton({ disabled, label }: { disabled: boolean; label: string }) {
   return (
     <button type="submit" disabled={disabled} className="w-full mt-6 flex items-center justify-center gap-2" style={{
-      padding: '16px 32px', background: 'var(--accent)', color: '#fff',
+      padding: '16px 32px', background: 'var(--btn-bg)', color: 'var(--btn-fg)',
       fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 600,
       borderRadius: 12, border: 'none', cursor: disabled ? 'not-allowed' : 'pointer',
       opacity: disabled ? 0.5 : 1, transition: 'all 0.3s',
-      boxShadow: '0 4px 16px rgba(230,57,70,0.25)',
+      boxShadow: '0 4px 16px rgba(var(--accent-rgb),0.25)',
     }}>
       {label}
     </button>
@@ -844,11 +844,11 @@ function AuditStep({ stepLabel, title, titleAccent, subtitle, children, onNext, 
             {backLabel}
           </button>
           <button type="button" onClick={onNext} disabled={!canNext || disabled} className="flex-1 flex items-center justify-center gap-2" style={{
-            padding: '14px 32px', background: 'var(--accent)', color: '#fff',
+            padding: '14px 32px', background: 'var(--btn-bg)', color: 'var(--btn-fg)',
             fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 600,
             borderRadius: 12, border: 'none', cursor: canNext && !disabled ? 'pointer' : 'not-allowed',
             opacity: canNext && !disabled ? 1 : 0.5, transition: 'all 0.3s',
-            boxShadow: '0 4px 16px rgba(230,57,70,0.25)',
+            boxShadow: '0 4px 16px rgba(var(--accent-rgb),0.25)',
           }}>
             {nextLabel}
           </button>

@@ -137,7 +137,7 @@ export default function BrandFilm() {
           overflow: hidden;
           border: 1px solid var(--border);
           background: var(--bg-elevated);
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 48px -28px rgba(15, 23, 42, 0.3);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 18px 48px -28px rgba(22,35,41,0.3);
         }
         .film-media {
           position: absolute;
@@ -155,7 +155,7 @@ export default function BrandFilm() {
           height: 34px;
           border-radius: 999px;
           border: 1px solid rgba(255, 255, 255, 0.28);
-          background: rgba(14, 14, 18, 0.55);
+          background: rgba(1,1,1,0.55);
           backdrop-filter: blur(6px);
           color: #fff;
           display: inline-flex;

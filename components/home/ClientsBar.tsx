@@ -258,7 +258,7 @@ export default function ClientsBar({ hideLabel = false, split = false }: { hideL
           align-items: center;
           justify-content: center;
           height: 46px;
-          color: #9CA3AF;
+          color: #51737D;
           opacity: 0.78;
           transition: color 200ms ease-out, opacity 200ms ease-out, transform 200ms ease-out;
         }
@@ -341,7 +341,7 @@ export default function ClientsBar({ hideLabel = false, split = false }: { hideL
         .clients-wordmark {
           font-size: 19px;
           line-height: 1.2;
-          font-weight: 400;
+          font-weight: 300;
           color: inherit;
           white-space: nowrap;
           text-align: center;
@@ -447,7 +447,7 @@ function ClientItem({ c, lang }: { c: ClientRef; lang: Lang }) {
         /* eslint-disable-next-line @next/next/no-img-element */
         <img src={c.src} alt={c.name} className={`clients-logo clients-logo--white${c.compact ? ' clients-logo--sm' : ''}`} />
       ) : (
-        <span className="clients-wordmark font-serif italic">{c.name}</span>
+        <span className="clients-wordmark font-serif">{c.name}</span>
       )}
     </a>
   )

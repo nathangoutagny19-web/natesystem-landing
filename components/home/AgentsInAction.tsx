@@ -46,10 +46,10 @@ export default function AgentsInAction() {
               >
                 <div className="absolute top-0 left-0 right-0 h-px bg-ns-accent scale-x-0 hover:scale-x-100 transition-transform duration-400 origin-left" />
 
-                <span className="font-serif italic block mb-6" style={{ fontSize: '48px', color: 'var(--accent)', opacity: 0.6, lineHeight: 1 }}>
+                <span className="font-serif block mb-6" style={{ fontSize: '48px', color: 'var(--accent)', opacity: 0.6, lineHeight: 1 }}>
                   {a.number}
                 </span>
-                <h3 className="font-serif italic mb-4" style={{ fontSize: '24px', fontWeight: 400, color: 'var(--text)', lineHeight: 1.3 }}>
+                <h3 className="font-serif mb-4" style={{ fontSize: '24px', fontWeight: 300, color: 'var(--text)', lineHeight: 1.3 }}>
                   {a.title}
                 </h3>
                 <p className="font-sans mb-6" style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.7, fontWeight: 300 }}>

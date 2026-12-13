@@ -33,8 +33,8 @@ export default function SectorPain() {
             {t('v2.sector.eyebrow')}
           </span>
           <h2
-            className="font-serif italic"
-            style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 400, lineHeight: 1.12, color: 'var(--text)', margin: '14px 0 8px', maxWidth: 620 }}
+            className="font-serif"
+            style={{ fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 300, lineHeight: 1.12, color: 'var(--text)', margin: '14px 0 8px', maxWidth: 620 }}
           >
             {t('v2.sector.title')}{' '}
             <span style={{ color: 'var(--accent)' }}>{t('v2.sector.titleAccent')}</span>
@@ -54,7 +54,7 @@ export default function SectorPain() {
                   height: '100%',
                 }}
               >
-                <h3 className="font-serif italic" style={{ fontSize: 22, fontWeight: 400, color: 'var(--text)', margin: '0 0 10px' }}>
+                <h3 className="font-serif" style={{ fontSize: 22, fontWeight: 300, color: 'var(--text)', margin: '0 0 10px' }}>
                   {s.title}
                 </h3>
                 <p className="font-sans" style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--text-secondary)', fontWeight: 300, margin: 0 }}>

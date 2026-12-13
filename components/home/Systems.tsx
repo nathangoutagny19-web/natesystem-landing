@@ -128,8 +128,8 @@ export default function Systems() {
       <div className="mx-auto" style={{ maxWidth: '1100px', padding: '0 24px' }}>
         <FadeUp className="text-center mb-12">
           <h2
-            className="font-serif italic"
-            style={{ fontSize: 'clamp(26px, 3.6vw, 40px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.2, margin: '0 0 14px' }}
+            className="font-serif"
+            style={{ fontSize: 'clamp(26px, 3.6vw, 40px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.2, margin: '0 0 14px' }}
           >
             {t('systems.deployed')} {t('systems.measured')} <span className="accent">{t('systems.profitable')}</span>
           </h2>
@@ -284,10 +284,10 @@ function SystemCard({ card, tagLabel }: { card: Card; tagLabel: string }) {
 
       <div style={{ height: 62, overflow: 'hidden' }}>
         <h4
-          className="font-serif italic"
+          className="font-serif"
           style={{
             fontSize: 19,
-            fontWeight: 400,
+            fontWeight: 300,
             lineHeight: 1.2,
             color: 'var(--text)',
             margin: 0,

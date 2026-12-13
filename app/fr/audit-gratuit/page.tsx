@@ -68,7 +68,7 @@ export default function AuditGratuitPage() {
   }
 
   const inputClass =
-    'w-full px-4 py-3 rounded-xl text-sm transition focus:outline-none focus:ring-2 focus:ring-[#E63946]/30 focus:border-[#E63946]'
+    'w-full px-4 py-3 rounded-xl text-sm transition focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.3)] focus:border-[color:var(--accent)]'
   const inputStyle = { background: 'var(--bg-elevated)', border: '1px solid var(--border)', color: 'var(--text)' }
   const labelClass = 'block font-sans text-xs mb-2'
 
@@ -82,7 +82,7 @@ export default function AuditGratuitPage() {
 
         {sent ? (
           <div style={{ maxWidth: 620, marginTop: 28 }}>
-            <h1 className="font-serif italic font-normal" style={{ fontSize: 'clamp(32px, 4.4vw, 52px)', lineHeight: 1.1, color: 'var(--text)' }}>
+            <h1 className="font-serif font-normal" style={{ fontSize: 'clamp(32px, 4.4vw, 52px)', lineHeight: 1.1, color: 'var(--text)' }}>
               {d('C’est bien reçu.', 'Got it.', 'Megkaptuk.')}
             </h1>
             <p className="font-sans" style={{ fontSize: 17, fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.6, marginTop: 20 }}>
@@ -97,7 +97,7 @@ export default function AuditGratuitPage() {
         ) : (
           <>
             <h1
-              className="font-serif italic font-normal"
+              className="font-serif font-normal"
               style={{ fontSize: 'clamp(34px, 4.8vw, 56px)', lineHeight: 1.08, maxWidth: 780, marginTop: 28, color: 'var(--text)' }}
             >
               {d(

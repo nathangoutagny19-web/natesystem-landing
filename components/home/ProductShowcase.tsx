@@ -111,7 +111,7 @@ export default function ProductShowcase() {
           inset: -8% 4% -16% 4%;
           background: radial-gradient(
             ellipse at center bottom,
-            var(--accent-glow, rgba(230, 57, 70, 0.18)) 0%,
+            var(--accent-glow, rgba(var(--accent-rgb),0.18)) 0%,
             transparent 60%
           );
           filter: blur(40px);
@@ -126,11 +126,11 @@ export default function ProductShowcase() {
           align-items: center;
           gap: 8px;
           padding: 12px 16px;
-          background: rgba(26, 26, 29, 0.04);
+          background: rgba(22,35,41,0.04);
           border-bottom: 1px solid var(--border);
         }
         :global(html.light) .showcase-chrome {
-          background: #f0f0ea;
+          background: #EDF2F1;
         }
         .showcase-dot {
           width: 12px;

@@ -46,7 +46,7 @@ export default function WhatWeBuild() {
     <section aria-label={d('Déjà en production', 'Already in production', 'Már élesben')} style={{ padding: '96px 0 56px' }}>
       <div className="mx-auto" style={{ maxWidth: 1100, padding: '0 24px', textAlign: 'center' }}>
         <span className="section-label">{d('Déjà en production', 'Already in production', 'Már élesben')}</span>
-        <h2 className="font-serif italic" style={{ fontSize: 'clamp(26px, 3.6vw, 40px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.15, margin: '4px auto 14px', maxWidth: 760 }}>
+        <h2 className="font-serif" style={{ fontSize: 'clamp(26px, 3.6vw, 40px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.15, margin: '4px auto 14px', maxWidth: 760 }}>
           {d('Des systèmes qui font passer un cap. ', 'Systems that take you to the next level. ', 'Rendszerek, amelyek szintet lépnek Önnel. ')}
           <span className="accent">{d('Déjà déployés.', 'Already shipped.', 'Már bevezetve.')}</span>
         </h2>

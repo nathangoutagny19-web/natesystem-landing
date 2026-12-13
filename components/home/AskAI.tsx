@@ -72,17 +72,17 @@ export default function AskAI() {
           color: var(--text);
           font-family: var(--font-sans); font-size: 14px; font-weight: 500;
           text-decoration: none; white-space: nowrap; cursor: pointer;
-          box-shadow: 0 1px 2px rgba(15,23,42,0.05), 0 8px 22px -16px rgba(15,23,42,0.18);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.05), 0 8px 22px -16px rgba(22,35,41,0.18);
           transition: transform 0.16s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease, border-color 0.2s ease;
         }
         .askai-btn:hover {
           transform: translateY(-2px);
-          border-color: rgba(230,57,70,0.3);
-          box-shadow: 0 12px 28px -14px rgba(230,57,70,0.3), 0 1px 2px rgba(15,23,42,0.05);
+          border-color: rgba(var(--accent-rgb),0.3);
+          box-shadow: 0 12px 28px -14px rgba(var(--accent-rgb),0.3), 0 1px 2px rgba(22,35,41,0.05);
         }
         .askai-btn:active {
           transform: translateY(0) scale(0.97);
-          box-shadow: 0 1px 3px rgba(15,23,42,0.12), inset 0 2px 6px rgba(15,23,42,0.1);
+          box-shadow: 0 1px 3px rgba(22,35,41,0.12), inset 0 2px 6px rgba(22,35,41,0.1);
           transition-duration: 0.06s;
         }
         .askai-glyph {

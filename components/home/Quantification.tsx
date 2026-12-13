@@ -68,11 +68,11 @@ export default function Quantification() {
               }}
             >
               <p
-                className="font-serif italic text-center"
+                className="font-serif text-center"
                 style={{
                   fontSize: 'clamp(22px, 3vw, 28px)',
                   color: 'var(--accent)',
-                  fontWeight: 400,
+                  fontWeight: 300,
                   lineHeight: 1.3,
                 }}
               >

@@ -37,7 +37,7 @@ export default function HeroV2() {
         initial={{ opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.15, ease }}
-        className="font-serif italic font-normal"
+        className="font-serif font-normal"
         style={{ fontSize: 'clamp(34px, 5vw, 60px)', lineHeight: 1.1, marginBottom: 28, maxWidth: 900, color: 'var(--text)' }}
       >
         {t('v2.hero.title')}

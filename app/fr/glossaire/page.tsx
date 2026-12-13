@@ -102,8 +102,8 @@ export default function GlossairePage() {
         <div className="mx-auto text-center" style={{ maxWidth: 760 }}>
           <span className="section-label">{d('Glossaire', 'Glossary', 'Szójegyzék')}</span>
           <h1
-            className="font-serif italic"
-            style={{ fontSize: 'clamp(32px, 5.4vw, 50px)', fontWeight: 400, lineHeight: 1.1, color: 'var(--text)', maxWidth: 680, margin: '14px auto 20px' }}
+            className="font-serif"
+            style={{ fontSize: 'clamp(32px, 5.4vw, 50px)', fontWeight: 300, lineHeight: 1.1, color: 'var(--text)', maxWidth: 680, margin: '14px auto 20px' }}
           >
             {d('Le vocabulaire du logiciel sur-mesure et de l\u2019', 'The vocabulary of custom software and ', 'Az egyedi szoftver és az ')}<span className="accent" style={{ color: 'var(--accent)' }}>{d('IA, en clair.', 'AI, in plain words.', 'MI szókincse, érthetően.')}</span>
           </h1>
@@ -128,8 +128,8 @@ export default function GlossairePage() {
                 style={{ borderLeft: '2px solid var(--border)', paddingLeft: 20 }}
               >
                 <dt
-                  className="font-serif italic"
-                  style={{ fontSize: 21, fontWeight: 400, color: 'var(--text)', marginBottom: 8 }}
+                  className="font-serif"
+                  style={{ fontSize: 21, fontWeight: 300, color: 'var(--text)', marginBottom: 8 }}
                 >
                   {d(t.term, t.termEn, t.termHu)}
                 </dt>
@@ -155,7 +155,7 @@ export default function GlossairePage() {
       {/* CTA */}
       <section style={{ padding: '70px 24px 90px' }}>
         <div className="mx-auto text-center" style={{ maxWidth: 640 }}>
-          <h2 className="font-serif italic" style={{ fontSize: 'clamp(22px, 3.6vw, 30px)', fontWeight: 400, marginBottom: 14, color: 'var(--text)' }}>
+          <h2 className="font-serif" style={{ fontSize: 'clamp(22px, 3.6vw, 30px)', fontWeight: 300, marginBottom: 14, color: 'var(--text)' }}>
             {d('Un terme à clarifier pour votre projet ?', 'A term you need cleared up for your project?', 'Van fogalom, amit tisztázni kell a projektjéhez?')}
           </h2>
           <p className="font-sans" style={{ fontSize: 14.5, fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.7, maxWidth: 520, margin: '0 auto 28px' }}>

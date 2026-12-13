@@ -33,8 +33,8 @@ export default function SprintDiagnostic() {
             {t('v2.sprint.eyebrow')}
           </span>
           <h2
-            className="font-serif italic"
-            style={{ fontSize: 'clamp(30px, 4vw, 46px)', fontWeight: 400, lineHeight: 1.1, color: 'var(--text)', margin: '12px 0 16px' }}
+            className="font-serif"
+            style={{ fontSize: 'clamp(30px, 4vw, 46px)', fontWeight: 300, lineHeight: 1.1, color: 'var(--text)', margin: '12px 0 16px' }}
           >
             {t('v2.sprint.title')}
           </h2>
@@ -46,7 +46,7 @@ export default function SprintDiagnostic() {
               letterSpacing: 0.5,
               color: 'var(--text)',
               background: 'var(--accent-subtle)',
-              border: '1px solid rgba(230,57,70,0.22)',
+              border: '1px solid rgba(var(--accent-rgb),0.22)',
               borderRadius: 999,
               padding: '6px 14px',
               marginBottom: 20,
@@ -55,7 +55,7 @@ export default function SprintDiagnostic() {
             {t('v2.sprint.format')}
           </span>
           <p
-            className="font-serif italic"
+            className="font-serif"
             style={{ fontSize: 18, lineHeight: 1.5, color: 'var(--text-secondary)', maxWidth: 560, margin: '0 auto' }}
           >
             {t('v2.sprint.promise')}
@@ -85,7 +85,7 @@ export default function SprintDiagnostic() {
                       <Icon size={13} strokeWidth={2} />
                       {String(i + 1).padStart(2, '0')} / 03
                     </span>
-                    <h3 className="dg-name font-serif italic">{d.name}</h3>
+                    <h3 className="dg-name font-serif">{d.name}</h3>
                     <p className="dg-desc font-sans">{d.desc}</p>
                   </div>
                 </div>
@@ -184,7 +184,7 @@ export default function SprintDiagnostic() {
           color: var(--accent);
           font-weight: 600;
         }
-        .dg-name { display: block; font-size: 20px; font-weight: 400; color: var(--text); margin: 8px 0 6px; line-height: 1.2; }
+        .dg-name { display: block; font-size: 20px; font-weight: 300; color: var(--text); margin: 8px 0 6px; line-height: 1.2; }
         .dg-desc { font-size: 13px; line-height: 1.55; font-weight: 300; color: var(--text-secondary); margin: 0; }
 
         @media (max-width: 820px) {

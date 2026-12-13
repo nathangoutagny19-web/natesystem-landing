@@ -97,8 +97,8 @@ export default function RdvConfirmePage() {
             )}
             <span className="section-label">{d('Appel confirmé', 'Call confirmed', 'Hívás visszaigazolva')}</span>
             <h1
-              className="font-serif italic"
-              style={{ fontSize: 'clamp(32px, 5.5vw, 52px)', fontWeight: 400, lineHeight: 1.1, color: 'var(--text)', margin: '14px auto 0', maxWidth: 680 }}
+              className="font-serif"
+              style={{ fontSize: 'clamp(32px, 5.5vw, 52px)', fontWeight: 300, lineHeight: 1.1, color: 'var(--text)', margin: '14px auto 0', maxWidth: 680 }}
             >
               {firstName
                 ? d(`Merci ${firstName}, c’est noté.`, `Thank you ${firstName}, you’re booked.`)
@@ -211,7 +211,7 @@ export default function RdvConfirmePage() {
             {steps.map((s) => (
               <div key={s.n} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, padding: '24px 24px 26px' }}>
                 <p className="font-mono" style={{ fontSize: 11, letterSpacing: 1.8, color: 'var(--accent)', fontWeight: 600, margin: '0 0 10px' }}>{s.n}</p>
-                <p className="font-serif italic" style={{ fontSize: 22, color: 'var(--text)', margin: '0 0 8px', lineHeight: 1.2 }}>{s.t}</p>
+                <p className="font-serif" style={{ fontSize: 22, color: 'var(--text)', margin: '0 0 8px', lineHeight: 1.2 }}>{s.t}</p>
                 <p className="font-sans" style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.65, fontWeight: 300, margin: 0 }}>{s.s}</p>
               </div>
             ))}
@@ -219,7 +219,7 @@ export default function RdvConfirmePage() {
 
           {/* La seule chose à préparer */}
           <FadeUp delay={0.1}>
-            <div style={{ marginTop: 28, background: 'var(--bg-card)', border: '1px solid rgba(230,57,70,0.18)', borderRadius: 12, padding: '26px 28px' }}>
+            <div style={{ marginTop: 28, background: 'var(--bg-card)', border: '1px solid rgba(var(--accent-rgb),0.18)', borderRadius: 12, padding: '26px 28px' }}>
               <p className="font-mono" style={{ fontSize: 11, letterSpacing: 1.8, textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 600, margin: '0 0 10px' }}>
                 {d('La seule chose à préparer', 'The one thing to prepare')}
               </p>
@@ -247,7 +247,7 @@ export default function RdvConfirmePage() {
           </FadeUp>
           <FadeUp>
             <p
-              className="font-serif italic text-center"
+              className="font-serif text-center"
               style={{ fontSize: 'clamp(20px, 3vw, 26px)', color: 'var(--text)', lineHeight: 1.45, maxWidth: 760, margin: '0 auto' }}
             >
               {d(
@@ -268,7 +268,7 @@ export default function RdvConfirmePage() {
       <section style={{ padding: '64px 24px 96px' }}>
         <div className="mx-auto text-center" style={{ maxWidth: 620 }}>
           <FadeUp>
-            <p className="font-serif italic" style={{ fontSize: 'clamp(22px, 3.4vw, 28px)', color: 'var(--text)', margin: '0 0 12px' }}>
+            <p className="font-serif" style={{ fontSize: 'clamp(22px, 3.4vw, 28px)', color: 'var(--text)', margin: '0 0 12px' }}>
               {d('Une question avant l’appel ?', 'A question before the call?')}
             </p>
             <p className="font-sans" style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.7, fontWeight: 300, margin: '0 0 24px' }}>

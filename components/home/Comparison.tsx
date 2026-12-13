@@ -39,7 +39,7 @@ export default function Comparison() {
                 <span className="font-mono">{t('cmp.colOther')}</span>
               </div>
               <div className="cmp-cell cmp-us-head">
-                <span className="font-serif italic">{t('cmp.colUs')}</span>
+                <span className="font-serif">{t('cmp.colUs')}</span>
               </div>
             </div>
 
@@ -66,7 +66,7 @@ export default function Comparison() {
           border-radius: 12px;
           overflow: hidden;
           background: var(--bg-card);
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 8px 24px -16px rgba(22,35,41,0.12);
         }
         .cmp-row {
           display: grid;
@@ -110,7 +110,7 @@ export default function Comparison() {
         .cmp-us-head {
           justify-content: center;
           background: var(--accent-subtle);
-          border-left: 1px solid rgba(230, 57, 70, 0.18);
+          border-left: 1px solid rgba(var(--accent-rgb),0.18);
         }
         .cmp-us-head :global(span) {
           font-size: 22px;
@@ -126,7 +126,7 @@ export default function Comparison() {
           color: var(--text);
           font-weight: 400;
           background: var(--accent-subtle);
-          border-left: 1px solid rgba(230, 57, 70, 0.18);
+          border-left: 1px solid rgba(var(--accent-rgb),0.18);
         }
         .cmp-ico {
           flex-shrink: 0;

@@ -31,11 +31,11 @@ export default function Problem() {
                 style={{
                   padding: '24px 32px',
                   background: 'var(--accent-subtle)',
-                  borderLeft: '2px solid rgba(230,57,70,0.3)',
+                  borderLeft: '2px solid rgba(var(--accent-rgb),0.3)',
                   borderBottom: i < items.length - 1 ? '1px solid var(--border)' : 'none',
                   borderTop: i === 0 ? '1px solid var(--border)' : 'none',
                 }}
-                whileHover={{ borderLeftColor: 'var(--accent)', backgroundColor: 'rgba(230,57,70,0.06)', x: 4 }}
+                whileHover={{ borderLeftColor: 'var(--accent)', backgroundColor: 'rgba(var(--accent-rgb),0.06)', x: 4 }}
                 transition={{ duration: 0.25 }}
               >
                 <span className="flex-shrink-0 font-mono text-sm mt-0.5" style={{ color: 'var(--accent)' }}>→</span>
@@ -49,10 +49,10 @@ export default function Problem() {
 
         <FadeUp delay={0.4}>
           <p
-            className="font-serif italic text-center"
+            className="font-serif text-center"
             style={{
               fontSize: 'clamp(18px, 2.4vw, 22px)',
-              fontWeight: 400,
+              fontWeight: 300,
               color: 'var(--text)',
               lineHeight: 1.5,
               maxWidth: '680px',

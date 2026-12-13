@@ -59,10 +59,10 @@ function PricingCard({ title, price, subtitle, features, cta, ctaVariant, badge,
       )}
 
       <h3
-        className="font-serif italic"
+        className="font-serif"
         style={{
           fontSize: 28,
-          fontWeight: 400,
+          fontWeight: 300,
           color: 'var(--text)',
           lineHeight: 1.2,
           marginBottom: 12,
@@ -72,7 +72,7 @@ function PricingCard({ title, price, subtitle, features, cta, ctaVariant, badge,
       </h3>
 
       <p
-        className="font-serif italic"
+        className="font-serif"
         style={{
           fontSize: 24,
           color: 'var(--accent)',

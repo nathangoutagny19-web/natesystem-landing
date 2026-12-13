@@ -33,7 +33,7 @@ export default function EmailGateModal({ templateName, onClose }: EmailGateModal
         {submitted ? (
           <div className="text-center">
             <span className="text-4xl mb-4 block">✓</span>
-            <h3 className="font-serif italic mb-2" style={{ fontSize: '24px', color: 'var(--text)' }}>
+            <h3 className="font-serif mb-2" style={{ fontSize: '24px', color: 'var(--text)' }}>
               {t('email.title')}
             </h3>
             <p className="font-sans" style={{ fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>
@@ -42,7 +42,7 @@ export default function EmailGateModal({ templateName, onClose }: EmailGateModal
           </div>
         ) : (
           <>
-            <h3 className="font-serif italic mb-2" style={{ fontSize: '24px', color: 'var(--text)' }}>
+            <h3 className="font-serif mb-2" style={{ fontSize: '24px', color: 'var(--text)' }}>
               {t('email.title')}
             </h3>
             <p className="font-sans mb-6" style={{ fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>

@@ -65,10 +65,10 @@ export default function AuditOffer() {
 
             {/* Title */}
             <h2
-              className="font-serif italic"
+              className="font-serif"
               style={{
                 fontSize: 'clamp(32px, 4vw, 48px)',
-                fontWeight: 400,
+                fontWeight: 300,
                 color: 'var(--text)',
                 lineHeight: 1.15,
                 marginBottom: 16,
@@ -79,7 +79,7 @@ export default function AuditOffer() {
 
             {/* Price */}
             <p
-              className="font-serif italic"
+              className="font-serif"
               style={{
                 fontSize: 'clamp(32px, 4vw, 48px)',
                 color: 'var(--accent)',

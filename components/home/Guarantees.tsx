@@ -170,8 +170,8 @@ export default function Guarantees() {
           border-color: var(--border-hover);
         }
         .guarantee-absurd {
-          background: rgba(230,57,70,0.04);
-          border: 1px solid rgba(230,57,70,0.15);
+          background: rgba(var(--accent-rgb),0.04);
+          border: 1px solid rgba(var(--accent-rgb),0.15);
           border-radius: 16px; padding: 24px; height: 100%;
           transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
                       border-color 0.3s, box-shadow 0.3s;
@@ -179,8 +179,8 @@ export default function Guarantees() {
         }
         .guarantee-absurd:hover {
           transform: translateY(-2px);
-          border-color: rgba(230,57,70,0.35);
-          box-shadow: 0 0 0 3px rgba(230,57,70,0.15);
+          border-color: rgba(var(--accent-rgb),0.35);
+          box-shadow: 0 0 0 3px rgba(var(--accent-rgb),0.15);
         }
         .guarantee-grid > div { height: 100%; }
         .guarantee-full { grid-column: 1 / -1; }

@@ -24,12 +24,12 @@ export default function ToolCard({ icon, title, description, badge, href, onClic
         <span className="text-2xl">{icon}</span>
         <span
           className="font-mono px-2 py-1 rounded-md"
-          style={{ fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--accent)', background: 'var(--accent-subtle)', border: '1px solid rgba(230,57,70,0.2)' }}
+          style={{ fontSize: '10px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--accent)', background: 'var(--accent-subtle)', border: '1px solid rgba(var(--accent-rgb),0.2)' }}
         >
           {badge}
         </span>
       </div>
-      <h3 className="font-serif italic mb-2" style={{ fontSize: '22px', fontWeight: 400, color: 'var(--text)', lineHeight: 1.3 }}>
+      <h3 className="font-serif mb-2" style={{ fontSize: '22px', fontWeight: 300, color: 'var(--text)', lineHeight: 1.3 }}>
         {title}
       </h3>
       <p className="font-sans mb-6 flex-1" style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, fontWeight: 300 }}>

@@ -82,14 +82,14 @@ export default function LiteYouTube({
           width: 68,
           height: 48,
           borderRadius: 12,
-          background: 'var(--accent)',
+          background: '#F6F7F7',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           transition: 'transform 0.2s ease',
         }}
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#010101" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
       </span>
     </button>
   )

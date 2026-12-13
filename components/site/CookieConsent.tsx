@@ -157,7 +157,7 @@ export default function CookieConsent() {
           color: var(--text-secondary, #555);
         }
         .ns-cookie-link {
-          color: var(--accent, #e63946);
+          color: var(--accent,#3D616D);
           text-decoration: underline;
           text-underline-offset: 2px;
         }
@@ -178,15 +178,15 @@ export default function CookieConsent() {
         }
         .ns-cookie-btn--ghost {
           background: transparent;
-          color: var(--text, #1a1a1d);
+          color: var(--text, #010101);
         }
         .ns-cookie-btn--ghost:hover {
           background: var(--bg-elevated, rgba(0, 0, 0, 0.04));
         }
         .ns-cookie-btn--accept {
-          background: var(--accent, #e63946);
+          background: var(--accent,#3D616D);
           color: #fff;
-          border-color: var(--accent, #e63946);
+          border-color: var(--accent,#3D616D);
         }
         .ns-cookie-btn--accept:hover {
           opacity: 0.9;

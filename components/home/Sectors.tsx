@@ -120,7 +120,7 @@ export default function Sectors() {
       <div className="mx-auto" style={{ maxWidth: '1100px' }}>
         <FadeUp className="text-center mb-16">
           <span className="section-label">{d('Pour qui on construit', 'Who we build for', 'Kiknek építünk')}</span>
-          <h2 className="font-serif italic" style={{ fontSize: 'clamp(26px, 3.6vw, 38px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.2, margin: '4px 0 16px' }}>
+          <h2 className="font-serif" style={{ fontSize: 'clamp(26px, 3.6vw, 38px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.2, margin: '4px 0 16px' }}>
             {d('Le métier change. ', 'The job changes. ', 'A munkakör változik. ')}
             <span className="accent">{d('La méthode, non.', 'The method doesn’t.', 'A módszer nem.')}</span>
           </h2>
@@ -163,7 +163,7 @@ export default function Sectors() {
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <SectorGlyph index={infoOf(cur).glyph} />
-                  <h3 className="font-serif italic sec-panel-title">{nameOf(cur)}</h3>
+                  <h3 className="font-serif sec-panel-title">{nameOf(cur)}</h3>
                   <p className="font-sans sec-panel-pain">{d(cur.painFr, cur.painEn, cur.painHu)}</p>
 
                   {/* Personnalisation secteur */}

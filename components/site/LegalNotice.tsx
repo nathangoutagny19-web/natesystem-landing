@@ -28,7 +28,7 @@ export default function LegalNotice({ lang }: { lang: Lang }) {
           {back}
         </Link>
 
-        <h1 className="font-serif italic" style={{ fontSize: 'clamp(32px, 5vw, 44px)', fontWeight: 400, color: 'var(--text)', marginBottom: lang === 'fr' ? '40px' : '16px', lineHeight: 1.15 }}>
+        <h1 className="font-serif" style={{ fontSize: 'clamp(32px, 5vw, 44px)', fontWeight: 300, color: 'var(--text)', marginBottom: lang === 'fr' ? '40px' : '16px', lineHeight: 1.15 }}>
           {d('Mentions légales', 'Legal notice', 'Jogi nyilatkozat')}
         </h1>
 
@@ -105,7 +105,7 @@ export default function LegalNotice({ lang }: { lang: Lang }) {
 
       <footer className="mx-auto" style={{ maxWidth: '720px', padding: '40px 24px', marginTop: '60px', borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: 'var(--text-muted)', flexWrap: 'wrap', gap: '12px' }}>
         <div className="flex items-center gap-1">
-          <span className="font-serif italic" style={{ fontSize: '20px', color: 'var(--text)' }}>N</span>
+          <span className="font-serif" style={{ fontSize: '20px', color: 'var(--text)' }}>N</span>
           <span style={{ width: '4px', height: '4px', borderRadius: '50%', backgroundColor: 'var(--accent)', display: 'inline-block', marginLeft: '-2px', marginBottom: '2px' }} />
           <span style={{ marginLeft: '8px', fontFamily: 'var(--font-sans)' }}>NateSystem, Nathan Goutagny</span>
         </div>
@@ -120,7 +120,7 @@ export default function LegalNotice({ lang }: { lang: Lang }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{ marginTop: '48px' }}>
-      <h2 className="font-serif italic" style={{ fontSize: '22px', fontWeight: 400, color: 'var(--accent)', marginBottom: '16px' }}>
+      <h2 className="font-serif" style={{ fontSize: '22px', fontWeight: 300, color: 'var(--accent)', marginBottom: '16px' }}>
         {title}
       </h2>
       <div style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.75, fontFamily: 'var(--font-sans)', fontWeight: 300, display: 'flex', flexDirection: 'column', gap: '12px' }}>

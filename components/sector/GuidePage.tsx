@@ -155,12 +155,12 @@ export default function GuidePage({ guide }: { guide: Guide }) {
       <style jsx>{`
         .gp-col { max-width: 760px; margin: 0 auto; }
         .gp-hero { padding: clamp(140px, 16vw, 180px) 24px clamp(64px, 8vw, 96px); }
-        .gp-h1 { margin: 24px 0 0; font-weight: 400; color: #f0f0f2; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.015em; }
-        .gp-h1 em { font-style: italic; color: var(--accent); }
-        .gp-answer { margin: 30px 0 0; font-size: clamp(16px, 1.5vw, 18.5px); font-weight: 300; line-height: 1.75; color: rgba(240, 240, 242, 0.78); }
-        .gp-by { margin: 22px 0 0; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(240, 240, 242, 0.45); }
+        .gp-h1 { margin: 24px 0 0; font-weight: 300; color: #F6F7F7; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.015em; }
+        .gp-h1 em { font-style: normal; color: var(--accent); }
+        .gp-answer { margin: 30px 0 0; font-size: clamp(16px, 1.5vw, 18.5px); font-weight: 300; line-height: 1.75; color: rgba(246,247,247,0.78); }
+        .gp-by { margin: 22px 0 0; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(246,247,247,0.45); }
         .gp-sec { margin-bottom: clamp(44px, 5vw, 64px); }
-        .gp-h2 { margin: 0 0 16px; font-size: clamp(26px, 2.8vw, 36px); font-weight: 400; line-height: 1.15; color: var(--text); }
+        .gp-h2 { margin: 0 0 16px; font-size: clamp(26px, 2.8vw, 36px); font-weight: 300; line-height: 1.15; color: var(--text); }
         .gp-p { margin: 0 0 16px; font-size: 17px; font-weight: 300; line-height: 1.8; color: var(--text-secondary); }
         .gp-list { list-style: none; margin: 8px 0 0; padding: 0; }
         .gp-list li { position: relative; padding-left: 22px; margin: 10px 0; font-size: 16.5px; line-height: 1.6; color: var(--text); }
@@ -168,14 +168,14 @@ export default function GuidePage({ guide }: { guide: Guide }) {
         .gp-col :global(.gp-pillar) {
           display: flex; flex-direction: column; gap: 10px; margin: 8px 0 clamp(56px, 7vw, 80px);
           padding: 28px 30px; border-radius: 4px; text-decoration: none;
-          background: radial-gradient(120% 90% at 85% 10%, rgba(230, 57, 70, 0.14), transparent 60%), #0e0e12;
+          background: radial-gradient(120% 90% at 85% 10%, rgba(var(--accent-rgb),0.14), transparent 60%), #010101;
         }
-        .gp-pillar-title { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; color: #f0f0f2; }
-        .gp-pillar-more { font-size: 14px; color: rgba(240, 240, 242, 0.75); }
+        .gp-pillar-title { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; color: #F6F7F7; }
+        .gp-pillar-more { font-size: 14px; color: rgba(246,247,247,0.75); }
         .gp-faq-list { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--border); }
         .gp-faq-item { border-bottom: 1px solid var(--border); }
         .gp-faq-head { width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr) 18px; align-items: baseline; padding: 20px 0; background: none; border: 0; cursor: pointer; text-align: left; color: inherit; }
-        .gp-num { font-style: italic; font-size: 17px; color: var(--text-muted); }
+        .gp-num { font-style: normal; font-size: 17px; color: var(--text-muted); }
         .gp-faq-open .gp-num, .gp-faq-head:hover .gp-num { color: var(--accent); }
         .gp-faq-q { font-size: 16.5px; line-height: 1.45; color: var(--text); padding-right: 16px; }
         .gp-plus { position: relative; align-self: center; width: 14px; height: 14px; }

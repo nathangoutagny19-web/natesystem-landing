@@ -74,7 +74,7 @@ export default function Process() {
           {/* Connecting line (desktop only) */}
           <div
             className="hidden md:block absolute top-[52px] left-[calc(16.67%+24px)] right-[calc(16.67%+24px)] h-[1px]"
-            style={{ background: 'linear-gradient(to right, transparent, rgba(201,168,76,0.25), transparent)' }}
+            style={{ background: 'linear-gradient(to right, transparent, rgba(141,169,173,0.25), transparent)' }}
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -90,12 +90,12 @@ export default function Process() {
                     <div
                       className="w-[52px] h-[52px] rounded-full flex items-center justify-center mx-auto md:mx-0"
                       style={{
-                        border: '1px solid rgba(201,168,76,0.4)',
-                        background: 'rgba(201,168,76,0.06)',
+                        border: '1px solid rgba(141,169,173,0.4)',
+                        background: 'rgba(141,169,173,0.06)',
                       }}
                     >
                       <span
-                        className="font-display italic"
+                        className="font-display"
                         style={{
                           fontSize: '18px',
                           fontWeight: 400,
@@ -119,8 +119,8 @@ export default function Process() {
                         letterSpacing: '1.5px',
                         textTransform: 'uppercase',
                         color: 'var(--color-gold)',
-                        background: 'rgba(201,168,76,0.08)',
-                        border: '1px solid rgba(201,168,76,0.2)',
+                        background: 'rgba(141,169,173,0.08)',
+                        border: '1px solid rgba(141,169,173,0.2)',
                       }}
                     >
                       {step.duration}
@@ -128,7 +128,7 @@ export default function Process() {
 
                     {/* Title */}
                     <h3
-                      className="font-display italic mb-3"
+                      className="font-display mb-3"
                       style={{
                         fontSize: '32px',
                         fontWeight: 400,
@@ -177,8 +177,8 @@ export default function Process() {
           <div
             className="flex flex-col md:flex-row items-center justify-between gap-4 rounded-sm px-8 py-6"
             style={{
-              background: 'rgba(201,168,76,0.06)',
-              border: '1px solid rgba(201,168,76,0.2)',
+              background: 'rgba(141,169,173,0.06)',
+              border: '1px solid rgba(141,169,173,0.2)',
             }}
           >
             {[

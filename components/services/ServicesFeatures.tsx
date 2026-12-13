@@ -87,7 +87,7 @@ export default function ServicesFeatures() {
                     <span className="font-mono sf-num">{b.n}</span>
                   </div>
                   <span className="font-mono sf-eyebrow">{d(b.eyebrowFr, b.eyebrowEn, b.eyebrowHu)}</span>
-                  <h3 className="font-serif italic sf-title">{d(b.titleFr, b.titleEn, b.titleHu)}</h3>
+                  <h3 className="font-serif sf-title">{d(b.titleFr, b.titleEn, b.titleHu)}</h3>
                   <p className="font-sans sf-para">{d(b.paraFr, b.paraEn, b.paraHu)}</p>
                   <ul className="sf-bullets">
                     {pick(lang, { fr: b.bulletsFr, en: b.bulletsEn, hu: b.bulletsHu }).map((bl) => (
@@ -126,15 +126,15 @@ export default function ServicesFeatures() {
         .sf-block-rev .sf-text { order: 2; }
         .sf-block-rev .sf-viz { order: 1; }
         .sf-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-        .sf-ico { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--accent-subtle); color: var(--accent); border: 1px solid rgba(230,57,70,0.18); }
+        .sf-ico { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--accent-subtle); color: var(--accent); border: 1px solid rgba(var(--accent-rgb),0.18); }
         .sf-num { font-size: 20px; color: var(--text-muted); letter-spacing: 1px; }
         .sf-eyebrow { display: block; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
-        .sf-title { font-size: clamp(28px, 3.6vw, 40px); font-weight: 400; color: var(--text); line-height: 1.1; margin: 0 0 18px; }
+        .sf-title { font-size: clamp(28px, 3.6vw, 40px); font-weight: 300; color: var(--text); line-height: 1.1; margin: 0 0 18px; }
         .sf-para { font-size: 15.5px; line-height: 1.75; font-weight: 300; color: var(--text-secondary); margin: 0 0 22px; }
         .sf-bullets { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
         .sf-bullet { display: flex; align-items: flex-start; gap: 12px; font-size: 14.5px; font-weight: 300; color: var(--text); line-height: 1.5; }
         .sf-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 8px; }
-        .sf-link { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 12.5px; letter-spacing: 0.4px; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(230,57,70,0.3); padding-bottom: 3px; transition: gap 0.2s ease, border-color 0.2s ease; }
+        .sf-link { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 12.5px; letter-spacing: 0.4px; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(var(--accent-rgb),0.3); padding-bottom: 3px; transition: gap 0.2s ease, border-color 0.2s ease; }
         .sf-link:hover { gap: 11px; border-color: var(--accent); }
 
         .sf-mock { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-elevated); box-shadow: 0 24px 60px -30px rgba(0,0,0,0.5); }

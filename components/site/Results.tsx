@@ -104,7 +104,7 @@ export default function Results() {
 
                   {/* Company */}
                   <h3
-                    className="font-display italic mb-6"
+                    className="font-display mb-6"
                     style={{
                       fontSize: '28px',
                       fontWeight: 400,
@@ -122,7 +122,7 @@ export default function Results() {
                   >
                     <div className="text-center">
                       <p
-                        className="font-display italic"
+                        className="font-display"
                         style={{
                           fontSize: '32px',
                           fontWeight: 400,
@@ -145,7 +145,7 @@ export default function Results() {
                     </span>
                     <div className="text-center">
                       <p
-                        className="font-display italic"
+                        className="font-display"
                         style={{
                           fontSize: '32px',
                           fontWeight: 400,
@@ -179,7 +179,7 @@ export default function Results() {
                           fontWeight: 500,
                           letterSpacing: '2px',
                           textTransform: 'uppercase',
-                          color: '#c0392b',
+                          color: 'var(--accent)',
                           opacity: 0.7,
                         }}
                       >
@@ -229,7 +229,7 @@ export default function Results() {
                     style={{ borderTop: '1px solid rgba(0,0,0,0.06)' }}
                   >
                     <p
-                      className="font-display italic mb-3"
+                      className="font-display mb-3"
                       style={{
                         fontSize: '17px',
                         fontWeight: 400,

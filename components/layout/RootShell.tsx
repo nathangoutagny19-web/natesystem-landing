@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-head-element --
    Ce fichier est le <html> des layouts racines de l'App Router, pas un
    _document du Pages Router : ces deux règles ne s'y appliquent pas. */
-import { DM_Sans, Instrument_Serif } from 'next/font/google'
+import { Inter, Public_Sans } from 'next/font/google'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import StyledJsxRegistry from '@/components/providers/StyledJsxRegistry'
 import { LangProvider } from '@/components/providers/LangProvider'
@@ -27,30 +27,24 @@ import { absoluteUrl } from '@/lib/routes'
  * Changer une ligne ici la change dans les trois langues.
  */
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-sans',
-  display: 'swap',
-})
-
-/* La police des titres, hébergée sur le site (19/11/2026). Elle venait d'une
-   feuille de style Google Fonts qui bloquait l'affichage (deux domaines de plus
-   à joindre sur mobile), et sa police de secours, plus large, faisait sauter
-   toute la page à son arrivée : CLS de 0,35 mesuré sur la page yachting.
-   next/font la sert depuis le domaine du site, la précharge, et cale la police
-   de secours sur ses dimensions. latin-ext : les ő et ű du hongrois. */
-const instrumentSerif = Instrument_Serif({
-  weight: '400',
-  style: ['normal', 'italic'],
+/* Les polices de la charte (13/12/2026) : Public Sans pour les titres, Inter
+   pour le texte, toutes deux en Light (300) dans la charte. Ce sont des
+   polices variables : un seul fichier par alphabet couvre toutes les graisses
+   utilisées (300 à 600). Hébergées sur le site par next/font, préchargées, et
+   la police de secours calée sur leurs dimensions (pas de saut de page à leur
+   arrivée, CLS mesuré à 0,35 avant next/font le 19/11/2026). latin-ext : les
+   ő et ű du hongrois. Plus d'italique : la charte n'en a pas. */
+const publicSans = Public_Sans({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-instrument',
+  variable: '--font-public',
   display: 'swap',
 })
 
-/* JetBrains Mono n'est plus chargée (14 novembre 2026, Nathan : « cette typo
-   fait IA, fais un truc plus élégant »). Les étiquettes passent en DM Sans,
-   en petites capitales espacées : --font-mono pointe sur DM Sans (globals.css). */
+const inter = Inter({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-inter',
+  display: 'swap',
+})
 
 const ORG_TEXT = {
   fr: {
@@ -72,7 +66,7 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
   const text = lang === 'fr' ? ORG_TEXT.fr : ORG_TEXT.en
 
   return (
-    <html lang={lang} className={`${dmSans.variable} ${instrumentSerif.variable} light`} suppressHydrationWarning>
+    <html lang={lang} className={`${publicSans.variable} ${inter.variable} light`} suppressHydrationWarning>
       <head>
         {/* Organization + LocalBusiness schema (JSON-LD), invisible to users,
             powers Google rich results and AI citability (ChatGPT / Perplexity /

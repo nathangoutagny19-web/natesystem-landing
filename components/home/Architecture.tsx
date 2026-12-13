@@ -175,7 +175,7 @@ function CodeBlock() {
       return <span style={{ color: 'var(--text-secondary)' }}>{line.text}</span>
     }
     if (line.type === 'comment') {
-      return <span style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{line.text}</span>
+      return <span style={{ color: 'var(--text-muted)', fontStyle: 'normal' }}>{line.text}</span>
     }
     // mixed: key: value  # comment
     const commentIdx = line.text.indexOf('#')
@@ -201,7 +201,7 @@ function CodeBlock() {
             )
           )}
           {commentPart && (
-            <span style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>{commentPart}</span>
+            <span style={{ color: 'var(--text-muted)', fontStyle: 'normal' }}>{commentPart}</span>
           )}
         </>
       )
@@ -231,7 +231,7 @@ function CodeBlock() {
           borderBottom: '1px solid var(--border)',
         }}
       >
-        <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#E63946', display: 'inline-block' }} />
+        <span style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--accent)', display: 'inline-block' }} />
         <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#EAB308', display: 'inline-block' }} />
         <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#22C55E', display: 'inline-block' }} />
         <span
@@ -598,7 +598,7 @@ export default function Architecture() {
                 }}
               >
                 <span
-                  className="font-serif italic"
+                  className="font-serif"
                   style={{
                     fontSize: '30px',
                     color: 'var(--accent)',

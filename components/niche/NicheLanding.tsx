@@ -256,18 +256,18 @@ export default function NicheLanding({ niche }: { niche: Niche }) {
           max-width: 1240px; margin: 0 auto;
           display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(40px, 6vw, 88px); align-items: center;
         }
-        .nl-h1 { margin: 24px 0 0; font-weight: 400; color: #f0f0f2; font-size: clamp(38px, 4.6vw, 66px); line-height: 1.03; letter-spacing: -0.015em; }
-        .nl-h1 em { font-style: italic; color: var(--accent); }
-        .nl-sub { margin: 26px 0 0; max-width: 580px; font-size: clamp(16px, 1.45vw, 18px); font-weight: 300; line-height: 1.7; color: rgba(240, 240, 242, 0.74); }
+        .nl-h1 { margin: 24px 0 0; font-weight: 300; color: #F6F7F7; font-size: clamp(38px, 4.6vw, 66px); line-height: 1.03; letter-spacing: -0.015em; }
+        .nl-h1 em { font-style: normal; color: var(--accent); }
+        .nl-sub { margin: 26px 0 0; max-width: 580px; font-size: clamp(16px, 1.45vw, 18px); font-weight: 300; line-height: 1.7; color: rgba(246,247,247,0.74); }
         .nl-proofs { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 12px; }
-        .nl-proofs li { display: flex; align-items: baseline; gap: 14px; font-size: 16px; line-height: 1.5; color: #f0f0f2; }
+        .nl-proofs li { display: flex; align-items: baseline; gap: 14px; font-size: 16px; line-height: 1.5; color: #F6F7F7; }
         .nl-diamond { flex: none; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); }
         .nl-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 36px; }
-        .nl-ctas :global(.nl-link) { color: #f0f0f2; }
+        .nl-ctas :global(.nl-link) { color: #F6F7F7; }
         .nl-phone { max-width: 300px; margin: 0 auto; }
 
         .nl-tight { padding-top: clamp(80px, 10vw, 128px); padding-bottom: clamp(80px, 10vw, 128px); }
-        .nl-num { font-style: italic; font-size: 17px; color: var(--accent); }
+        .nl-num { font-style: normal; font-size: 17px; color: var(--accent); }
 
         .nl-pains {
           margin-top: clamp(44px, 5vw, 64px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -276,7 +276,7 @@ export default function NicheLanding({ niche }: { niche: Niche }) {
         .nl-pain { padding: 26px 24px 28px 0; border-right: 1px solid var(--border); height: 100%; }
         .nl-pains > :global(*:not(:first-child)) .nl-pain { padding-left: 24px; }
         .nl-pains > :global(*:last-child) .nl-pain { border-right: 0; }
-        .nl-pain-title { margin: 14px 0 0; font-size: clamp(20px, 1.7vw, 24px); font-weight: 400; line-height: 1.2; color: var(--text); }
+        .nl-pain-title { margin: 14px 0 0; font-size: clamp(20px, 1.7vw, 24px); font-weight: 300; line-height: 1.2; color: var(--text); }
         .nl-pain-text { margin: 10px 0 0; font-size: 15px; font-weight: 300; line-height: 1.65; color: var(--text-secondary); }
 
         .nl-builds {
@@ -285,15 +285,15 @@ export default function NicheLanding({ niche }: { niche: Niche }) {
           border-top: 1px solid rgba(255, 255, 255, 0.12);
         }
         .nl-build { display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 22px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); height: 100%; }
-        .nl-build-title { margin: 0; font-size: clamp(19px, 1.7vw, 23px); font-weight: 400; line-height: 1.2; color: #f0f0f2; }
-        .nl-build-text { margin: 8px 0 0; font-size: 15px; font-weight: 300; line-height: 1.65; color: rgba(240, 240, 242, 0.66); }
+        .nl-build-title { margin: 0; font-size: clamp(19px, 1.7vw, 23px); font-weight: 300; line-height: 1.2; color: #F6F7F7; }
+        .nl-build-text { margin: 8px 0 0; font-size: 15px; font-weight: 300; line-height: 1.65; color: rgba(246,247,247,0.66); }
 
         .nl-case {
           margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: clamp(32px, 5vw, 72px);
           align-items: start; padding-top: clamp(28px, 3vw, 36px); border-top: 1px solid var(--border);
         }
         .nl-case-tag { margin: 0; font-size: 11.5px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-secondary); }
-        .nl-case-title { margin: 14px 0 0; font-size: clamp(26px, 2.8vw, 38px); font-weight: 400; line-height: 1.15; color: var(--text); }
+        .nl-case-title { margin: 14px 0 0; font-size: clamp(26px, 2.8vw, 38px); font-weight: 300; line-height: 1.15; color: var(--text); }
         .nl-case-story { margin: 18px 0 0; max-width: 640px; font-size: 16px; font-weight: 300; line-height: 1.75; color: var(--text-secondary); }
         .nl-case :global(.nl-case-link) { display: inline-block; margin-top: 22px; }
         .nl-facts { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--border); }
@@ -307,11 +307,11 @@ export default function NicheLanding({ niche }: { niche: Niche }) {
           display: grid; grid-template-columns: minmax(0, 0.8fr) repeat(3, minmax(0, 1fr)); gap: 20px;
           padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); align-items: baseline;
         }
-        .nl-row > span { font-size: 15px; font-weight: 300; line-height: 1.55; color: rgba(240, 240, 242, 0.6); }
-        .nl-row-head > span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(240, 240, 242, 0.45); }
-        .nl-row > .nl-us { color: #f0f0f2; }
+        .nl-row > span { font-size: 15px; font-weight: 300; line-height: 1.55; color: rgba(246,247,247,0.6); }
+        .nl-row-head > span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(246,247,247,0.45); }
+        .nl-row > .nl-us { color: #F6F7F7; }
         .nl-row-head > .nl-us { color: var(--accent); }
-        .nl-row > .nl-crit { font-size: clamp(17px, 1.5vw, 20px); color: #f0f0f2; font-weight: 400; }
+        .nl-row > .nl-crit { font-size: clamp(17px, 1.5vw, 20px); color: #F6F7F7; font-weight: 300; }
 
         .nl-founder { padding: clamp(80px, 10vw, 128px) 0; }
 
@@ -322,15 +322,15 @@ export default function NicheLanding({ niche }: { niche: Niche }) {
           width: 100%; display: grid; grid-template-columns: 44px minmax(0, 1fr) 18px; align-items: baseline;
           padding: 22px 0; background: none; border: 0; cursor: pointer; text-align: left; color: inherit;
         }
-        .nl-faq-head .nl-num { color: rgba(240, 240, 242, 0.42); }
+        .nl-faq-head .nl-num { color: rgba(246,247,247,0.42); }
         .nl-faq-open .nl-num, .nl-faq-head:hover .nl-num { color: var(--accent); }
-        .nl-faq-q { font-size: clamp(16px, 1.5vw, 18px); line-height: 1.45; color: #f0f0f2; padding-right: 16px; }
+        .nl-faq-q { font-size: clamp(16px, 1.5vw, 18px); line-height: 1.45; color: #F6F7F7; padding-right: 16px; }
         .nl-plus { position: relative; align-self: center; width: 14px; height: 14px; }
-        .nl-plus::before, .nl-plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.3px; margin-top: -0.65px; background: rgba(240, 240, 242, 0.6); transition: transform 0.35s ease; }
+        .nl-plus::before, .nl-plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.3px; margin-top: -0.65px; background: rgba(246,247,247,0.6); transition: transform 0.35s ease; }
         .nl-plus::after { transform: rotate(90deg); }
         .nl-faq-open .nl-plus::after { transform: rotate(0deg); }
         .nl-faq-a { padding: 0 34px 24px 44px; }
-        .nl-faq-a p { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.75; color: rgba(240, 240, 242, 0.66); }
+        .nl-faq-a p { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.75; color: rgba(246,247,247,0.66); }
 
         @media (max-width: 980px) {
           .nl-pains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -344,7 +344,7 @@ export default function NicheLanding({ niche }: { niche: Niche }) {
           .nl-case { grid-template-columns: 1fr; }
           .nl-row-head { display: none; }
           .nl-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
-          .nl-row > span[data-col]::before { content: attr(data-col) ' · '; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(240, 240, 242, 0.42); }
+          .nl-row > span[data-col]::before { content: attr(data-col) ' · '; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(246,247,247,0.42); }
           .nl-row > .nl-us[data-col]::before { color: var(--accent); }
         }
         @media (max-width: 560px) {

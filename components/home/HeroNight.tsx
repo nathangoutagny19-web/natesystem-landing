@@ -125,7 +125,7 @@ export default function HeroNight() {
           -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 40%, rgba(0, 0, 0, 0.55) 54%, #000 68%);
           mask-image: linear-gradient(to right, transparent 0%, transparent 40%, rgba(0, 0, 0, 0.55) 54%, #000 68%);
         }
-        .hn-land { fill: none; stroke: rgba(240, 240, 242, 0.5); stroke-width: 2; stroke-linecap: round; opacity: 0.32; }
+        .hn-land { fill: none; stroke: rgba(246,247,247,0.5); stroke-width: 2; stroke-linecap: round; opacity: 0.32; }
         .hn-arc {
           fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-linecap: round; opacity: 0.85;
           stroke-dasharray: 1; stroke-dashoffset: 1;
@@ -134,7 +134,7 @@ export default function HeroNight() {
         @keyframes hnDraw { to { stroke-dashoffset: 0; } }
         .hn-dot { fill: var(--accent); opacity: 0; animation: hnIn 0.6s ease forwards; }
         @keyframes hnIn { to { opacity: 1; } }
-        .hn-base { fill: #0e0e12; stroke: #f0f0f2; stroke-width: 2; }
+        .hn-base { fill: #010101; stroke: #F6F7F7; stroke-width: 2; }
         .hn-pulse { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: center; animation: hnPulse 3s ease-out 2.4s infinite; }
         @keyframes hnPulse { 0% { opacity: 0.4; transform: scale(0.5); } 100% { opacity: 0; transform: scale(2.8); } }
 
@@ -143,19 +143,19 @@ export default function HeroNight() {
           display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(40px, 6vw, 88px); align-items: center;
         }
         .hn :global(.hn-title) {
-          margin: 26px 0 0; font-weight: 400; color: #f0f0f2;
+          margin: 26px 0 0; font-weight: 300; color: #F6F7F7;
           font-size: clamp(40px, 5.1vw, 74px); line-height: 1.02; letter-spacing: -0.015em;
         }
-        .hn-accent { font-style: italic; color: var(--accent); }
+        .hn-accent { font-style: normal; color: var(--accent); }
         .hn :global(.hn-sub) {
           margin: 30px 0 0; max-width: 540px;
-          font-size: clamp(15.5px, 1.4vw, 17.5px); font-weight: 300; line-height: 1.7; color: rgba(240, 240, 242, 0.68);
+          font-size: clamp(15.5px, 1.4vw, 17.5px); font-weight: 300; line-height: 1.7; color: rgba(246,247,247,0.68);
         }
         .hn :global(.hn-ctas) { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 38px; }
-        .hn :global(.hn-ctas) :global(.hn-link) { color: #f0f0f2; }
+        .hn :global(.hn-ctas) :global(.hn-link) { color: #F6F7F7; }
         .hn :global(.hn-proof) {
           display: flex; flex-direction: column; gap: 10px; margin: 40px 0 0; padding: 0; list-style: none; max-width: 620px;
-          font-size: 11px; letter-spacing: 1.3px; text-transform: uppercase; line-height: 1.6; color: rgba(240, 240, 242, 0.72);
+          font-size: 11px; letter-spacing: 1.3px; text-transform: uppercase; line-height: 1.6; color: rgba(246,247,247,0.72);
         }
         .hn :global(.hn-proof-item) { display: flex; align-items: flex-start; gap: 10px; }
         .hn-proof-dot { flex: none; width: 6px; height: 6px; margin-top: 5px; border-radius: 50%; background: var(--accent); }

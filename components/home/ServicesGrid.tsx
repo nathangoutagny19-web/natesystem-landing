@@ -62,7 +62,7 @@ export default function ServicesGrid() {
       <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-14" style={{ maxWidth: 1120, margin: '0 auto' }}>
         <div>
           <span className="section-label">{d('Services', 'Services', 'Szolgáltatások')}</span>
-          <h2 className="font-serif italic font-normal" style={{ fontSize: 'clamp(32px, 4vw, 48px)', lineHeight: 1.1, marginTop: 18, marginBottom: 32, color: 'var(--text)' }}>
+          <h2 className="font-serif font-normal" style={{ fontSize: 'clamp(32px, 4vw, 48px)', lineHeight: 1.1, marginTop: 18, marginBottom: 32, color: 'var(--text)' }}>
             {d('Tout ce que vos clients voient, et tout ce qui tourne derrière.', 'Everything your clients see, and everything that runs behind it.', 'Minden, amit az ügyfelei látnak, és minden, ami mögötte működik.')}
           </h2>
           <EditorialAccordion items={items} />

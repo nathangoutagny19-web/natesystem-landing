@@ -46,7 +46,7 @@ export default function ComparisonV2() {
             <div key={r.crit} className="cmp-m-item">
               <p className="font-sans cmp-m-crit">{r.crit}</p>
               <div className="cmp-m-us">
-                <span className="font-serif italic cmp-m-us-name">{t('v2.cmp.colUs')}</span>
+                <span className="font-serif cmp-m-us-name">{t('v2.cmp.colUs')}</span>
                 <span className="font-sans cmp-m-us-val">{r.us}</span>
               </div>
               <dl className="cmp-m-alts">
@@ -70,7 +70,7 @@ export default function ComparisonV2() {
                 {cols.map((c) => (
                   <div key={c.key} className="cmp4-cell cmp4-colhead font-mono">{c.label}</div>
                 ))}
-                <div className="cmp4-cell cmp4-colhead cmp4-us font-serif italic">{t('v2.cmp.colUs')}</div>
+                <div className="cmp4-cell cmp4-colhead cmp4-us font-serif">{t('v2.cmp.colUs')}</div>
               </div>
 
               {rows.map((r) => (
@@ -100,7 +100,7 @@ export default function ComparisonV2() {
           .cmp-m-us {
             display: flex; flex-direction: column; gap: 2px;
             padding: 10px 12px; border-radius: 8px;
-            background: var(--accent-subtle); border: 1px solid rgba(230, 57, 70, 0.18);
+            background: var(--accent-subtle); border: 1px solid rgba(var(--accent-rgb),0.18);
           }
           .cmp-m-us-name { font-size: 15px; color: var(--accent); }
           .cmp-m-us-val { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.4; }
@@ -123,7 +123,7 @@ export default function ComparisonV2() {
           border-radius: 12px;
           overflow: hidden;
           background: var(--bg-card);
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 8px 24px -16px rgba(22,35,41,0.12);
         }
         .cmp4-row {
           display: grid;
@@ -161,12 +161,12 @@ export default function ComparisonV2() {
           color: var(--text);
           font-weight: 500;
           background: var(--accent-subtle);
-          border-left: 1px solid rgba(230, 57, 70, 0.18);
+          border-left: 1px solid rgba(var(--accent-rgb),0.18);
         }
         .cmp4-colhead.cmp4-us {
           color: var(--accent);
           font-size: 20px;
-          font-weight: 400;
+          font-weight: 300;
           letter-spacing: 0;
           text-transform: none;
         }

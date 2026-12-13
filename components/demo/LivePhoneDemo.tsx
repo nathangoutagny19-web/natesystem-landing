@@ -381,7 +381,7 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
                         const done = x.checks.filter((c) => c.done).length
                         return (
                           <button key={x.id} type="button" className={s.stay} onClick={() => setSheet({ kind: 'stay', id: x.id })}>
-                            <span className={s.stayThumb} style={{ background: `linear-gradient(140deg, ${x.tone}, color-mix(in srgb, ${x.tone} 55%, #f5f4f2))` }}>
+                            <span className={s.stayThumb} style={{ background: `linear-gradient(140deg, ${x.tone}, color-mix(in srgb, ${x.tone} 55%, #EDF2F1))` }}>
                               {x.villa.replace('Villa ', '').charAt(0)}
                             </span>
                             <span className={s.rowMain}>

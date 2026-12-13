@@ -133,13 +133,13 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
         {/* Le titre local et son introduction */}
         <section className="flex flex-col items-center text-center" style={{ padding: '72px 20px 0' }}>
           <span className="section-label" style={{ letterSpacing: 3 }}>{data.eyebrow}</span>
-          <h1 className="font-serif italic font-normal" style={{ ...h2, maxWidth: 820, marginTop: 18 }}>{data.h1}</h1>
+          <h1 className="font-serif font-normal" style={{ ...h2, maxWidth: 820, marginTop: 18 }}>{data.h1}</h1>
           <p className="font-sans" style={{ ...body, maxWidth: 680, marginTop: 18 }}>{data.intro}</p>
         </section>
 
         {/* What we build */}
         <section style={{ padding: '56px 20px 72px', maxWidth: 1080, margin: '0 auto' }}>
-          <h2 className="font-serif italic font-normal text-center" style={h2}>{data.servicesTitle}</h2>
+          <h2 className="font-serif font-normal text-center" style={h2}>{data.servicesTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5" style={{ marginTop: 40 }}>
             {data.services.map((s) => (
               <article key={s.title} style={{ padding: 28, borderRadius: 16, border: '1px solid var(--border)', background: 'var(--bg-card)' }}>
@@ -155,7 +155,7 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
 
         {/* The problems */}
         <section style={{ padding: '24px 20px 72px', maxWidth: 820, margin: '0 auto' }}>
-          <h2 className="font-serif italic font-normal text-center" style={h2}>{data.painsTitle}</h2>
+          <h2 className="font-serif font-normal text-center" style={h2}>{data.painsTitle}</h2>
           <ul className="font-sans" style={{ marginTop: 32, display: 'grid', gap: 14 }}>
             {data.pains.map((p) => (
               <li key={p} style={{ ...body, color: 'var(--text)', paddingLeft: 18, borderLeft: '2px solid var(--accent)' }}>{p}</li>
@@ -168,7 +168,7 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
 
         {/* Local */}
         <section style={{ padding: '24px 20px 72px', maxWidth: 820, margin: '0 auto' }}>
-          <h2 className="font-serif italic font-normal" style={h2}>{data.localTitle}</h2>
+          <h2 className="font-serif font-normal" style={h2}>{data.localTitle}</h2>
           {data.local.map((para) => (
             <p key={para} className="font-sans" style={{ ...body, marginTop: 18 }}>{para}</p>
           ))}
@@ -186,7 +186,7 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
 
         {/* Why */}
         <section style={{ padding: '24px 20px 72px', maxWidth: 1080, margin: '0 auto' }}>
-          <h2 className="font-serif italic font-normal text-center" style={h2}>{ui.why}</h2>
+          <h2 className="font-serif font-normal text-center" style={h2}>{ui.why}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5" style={{ marginTop: 36 }}>
             {data.why.map((w) => (
               <div key={w.title} style={{ padding: 24, borderRadius: 16, border: '1px solid var(--border)' }}>
@@ -200,7 +200,7 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
         {/* Par métier : les pages piliers et les guides (SEO local, 19/11/2026).
             Chaque page locale renvoie vers les métiers qu'elle sert. */}
         <section style={{ padding: '24px 20px 72px', maxWidth: 820, margin: '0 auto' }}>
-          <h2 className="font-serif italic font-normal text-center" style={h2}>{ui.byIndustry}</h2>
+          <h2 className="font-serif font-normal text-center" style={h2}>{ui.byIndustry}</h2>
           <ul style={{ listStyle: 'none', margin: '28px 0 0', padding: 0, borderTop: '1px solid var(--border)' }}>
             {LOCAL_LINKS[data.path].map((l) => (
               <li key={l.href} style={{ borderBottom: '1px solid var(--border)' }}>
@@ -215,7 +215,7 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
 
         {/* FAQ */}
         <section style={{ padding: '24px 20px 72px', maxWidth: 820, margin: '0 auto' }}>
-          <h2 className="font-serif italic font-normal text-center" style={h2}>{ui.questions}</h2>
+          <h2 className="font-serif font-normal text-center" style={h2}>{ui.questions}</h2>
           <div style={{ marginTop: 28 }}>
             {data.faq.map((f) => (
               <details key={f.q} style={{ borderBottom: '1px solid var(--border)', padding: '18px 0' }}>
@@ -228,7 +228,7 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
 
         {/* Final CTA */}
         <section className="flex flex-col items-center text-center" style={{ padding: '24px 20px 96px' }}>
-          <h2 className="font-serif italic font-normal" style={{ ...h2, maxWidth: 720 }}>{data.ctaTitle}</h2>
+          <h2 className="font-serif font-normal" style={{ ...h2, maxWidth: 720 }}>{data.ctaTitle}</h2>
           <p className="font-sans" style={{ ...body, maxWidth: 600, marginTop: 16 }}>{data.ctaText}</p>
           <Link href={localizedHref(AUDIT_LINK, lang)} className="btn-primary" style={{ fontSize: 14, marginTop: 28 }}>
             <span className="btn-primary-dot" />

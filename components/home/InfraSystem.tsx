@@ -188,7 +188,7 @@ export default function InfraSystem() {
                     <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 600, color: 'var(--text)' }}>
                       {layer.title}
                     </h3>
-                    <span style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: 14, color: 'var(--accent)' }}>
+                    <span style={{ fontFamily: 'var(--font-serif)', fontStyle: 'normal', fontSize: 14, color: 'var(--accent)' }}>
                       {layer.subtitle}
                     </span>
                   </div>
@@ -214,7 +214,7 @@ export default function InfraSystem() {
 
         {/* ——— Bottom note ——— */}
         <FadeUp className="text-center mb-16">
-          <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: 'clamp(20px, 3vw, 28px)', color: 'var(--text)', lineHeight: 1.4, maxWidth: 600, margin: '0 auto 8px' }}>
+          <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'normal', fontSize: 'clamp(20px, 3vw, 28px)', color: 'var(--text)', lineHeight: 1.4, maxWidth: 600, margin: '0 auto 8px' }}>
             Chaque agent est spécialisé. Comme un employé, mais 24/7.
           </p>
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: 13, color: 'var(--text-muted)', fontWeight: 300 }}>
@@ -234,7 +234,7 @@ export default function InfraSystem() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
                   <div style={{
                     width: 36, height: 36, borderRadius: 10,
-                    background: 'var(--accent-subtle)', border: '1px solid rgba(230,57,70,0.1)',
+                    background: 'var(--accent-subtle)', border: '1px solid rgba(var(--accent-rgb),0.1)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent)', flexShrink: 0,
                   }}>
                     {agent.icon}

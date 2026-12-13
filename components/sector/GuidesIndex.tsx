@@ -83,9 +83,9 @@ export default function GuidesIndex({ lang }: { lang: 'fr' | 'en' }) {
       <style jsx>{`
         .gi-col { max-width: 760px; margin: 0 auto; }
         .gi-hero { padding: clamp(140px, 16vw, 180px) 24px clamp(64px, 8vw, 96px); }
-        .gi-h1 { margin: 24px 0 0; font-weight: 400; color: #f0f0f2; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.015em; }
-        .gi-h1 em { font-style: italic; color: var(--accent); }
-        .gi-lead { margin: 30px 0 0; font-size: clamp(16px, 1.5vw, 18.5px); font-weight: 300; line-height: 1.75; color: rgba(240, 240, 242, 0.78); }
+        .gi-h1 { margin: 24px 0 0; font-weight: 300; color: #F6F7F7; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.015em; }
+        .gi-h1 em { font-style: normal; color: var(--accent); }
+        .gi-lead { margin: 30px 0 0; font-size: clamp(16px, 1.5vw, 18.5px); font-weight: 300; line-height: 1.75; color: rgba(246,247,247,0.78); }
         .gi-list { list-style: none; padding: 0; display: grid; gap: 18px; }
         .gi-list :global(.gi-card) {
           display: flex; flex-direction: column; gap: 12px; padding: 28px 30px; border-radius: 4px;

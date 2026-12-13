@@ -172,7 +172,7 @@ export default function AProposPage() {
               <FadeUp key={c.title} delay={0.08 * i}>
                 <li>
                   <span className="font-mono ap-num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="font-serif italic ap-commit-title">{c.title}</h3>
+                  <h3 className="font-serif ap-commit-title">{c.title}</h3>
                   <p className="font-sans ap-commit-text">{c.text}</p>
                 </li>
               </FadeUp>
@@ -211,7 +211,7 @@ export default function AProposPage() {
         .ap-link:hover { color: var(--accent); border-color: var(--accent); }
         .ap-commit { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
         .ap-num { font-size: 11px; letter-spacing: 2px; color: var(--accent); }
-        .ap-commit-title { font-size: clamp(21px, 2vw, 25px); font-weight: 400; line-height: 1.25; color: var(--text); margin: 16px 0 10px; }
+        .ap-commit-title { font-size: clamp(21px, 2vw, 25px); font-weight: 300; line-height: 1.25; color: var(--text); margin: 16px 0 10px; }
         .ap-commit-text { font-size: 15px; font-weight: 300; line-height: 1.65; color: var(--text-secondary); margin: 0; }
         @media (max-width: 860px) {
           .ap-team { grid-template-columns: 1fr; gap: 40px; }

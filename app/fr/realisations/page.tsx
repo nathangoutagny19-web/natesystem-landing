@@ -94,7 +94,7 @@ export default function CaseStudiesPage() {
                 <p className="font-mono" style={{ fontSize: 11, letterSpacing: 1.4, textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 500, margin: '0 0 12px' }}>
                   {d('Cabinet de conseil B2B · Budapest', 'B2B consulting firm · Budapest', 'B2B tanácsadó cég · Budapest')}
                 </p>
-                <h2 className="font-serif italic" style={{ fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.1, margin: '0 0 14px' }}>
+                <h2 className="font-serif" style={{ fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.1, margin: '0 0 14px' }}>
                   {d('25 ans d\u2019expertise, mis dans une IA.', '25 years of expertise, put into an AI.', '25 év szaktudás, MI-be téve.')}
                 </h2>
                 <p className="font-sans" style={{ fontSize: 15.5, fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: 640, margin: 0 }}>
@@ -115,7 +115,7 @@ export default function CaseStudiesPage() {
       <section style={{ padding: '72px 24px 96px' }}>
         <div className="mx-auto text-center" style={{ maxWidth: '620px' }}>
           <FadeUp>
-            <h2 className="font-serif italic" style={{ fontSize: 'clamp(24px, 3.4vw, 34px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.25, marginBottom: 24 }}>
+            <h2 className="font-serif" style={{ fontSize: 'clamp(24px, 3.4vw, 34px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.25, marginBottom: 24 }}>
               {d('Envie du même résultat chez vous ?', 'Want the same result at your company?', 'Szeretné ugyanezt az eredményt a cégénél?')}
             </h2>
             <Link href={localizedHref(AUDIT_LINK, lang)} className="btn-primary">

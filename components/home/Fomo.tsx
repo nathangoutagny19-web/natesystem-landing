@@ -44,10 +44,10 @@ export default function Fomo() {
                 }}
               >
                 <div
-                  className="font-serif italic"
+                  className="font-serif"
                   style={{
                     fontSize: 'clamp(42px, 5vw, 56px)',
-                    fontWeight: 400,
+                    fontWeight: 300,
                     color: 'var(--accent)',
                     lineHeight: 1,
                     margin: 0,

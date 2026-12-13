@@ -58,9 +58,9 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
             <h1
               style={{
                 fontFamily: 'var(--font-serif)',
-                fontStyle: 'italic',
+                fontStyle: 'normal',
                 fontSize: 'clamp(28px, 5vw, 42px)',
-                fontWeight: 400,
+                fontWeight: 300,
                 lineHeight: 1.2,
                 marginBottom: '24px',
                 color: 'var(--text)',
@@ -177,7 +177,7 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
             <div
               style={{
                 background: 'var(--bg-card)',
-                border: '1px solid rgba(230,57,70,0.15)',
+                border: '1px solid rgba(var(--accent-rgb),0.15)',
                 borderRadius: '12px',
                 padding: '48px 40px',
                 textAlign: 'center',
@@ -186,9 +186,9 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
               <h2
                 style={{
                   fontFamily: 'var(--font-serif)',
-                  fontStyle: 'italic',
+                  fontStyle: 'normal',
                   fontSize: 'clamp(24px, 4vw, 32px)',
-                  fontWeight: 400,
+                  fontWeight: 300,
                   marginBottom: '16px',
                   color: 'var(--text)',
                 }}

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from '@/components/ui/Link'
+import Logo from '@/components/brand/Logo'
 import { useLang } from '@/components/providers/LangProvider'
 import { makeD } from '@/lib/lang'
 import { AUDIT_LINK } from '@/lib/constants'
@@ -29,8 +30,7 @@ export default function Footer() {
         <div className="ft-top">
           <div className="ft-brand">
             <Link href={localizedHref('/', lang)} className="ft-logo" aria-label="NateSystem">
-              <span className="font-serif ft-logo-n">NateSystem</span>
-              <span className="ft-logo-dot" />
+              <Logo className="ft-logo-svg" title="" />
             </Link>
             <p className="font-serif ft-phrase">
               {/* Studio de développement sur mesure, à Tivat (Nathan, 01/12/2026). */}
@@ -100,47 +100,46 @@ export default function Footer() {
         </div>
       </div>
 
-      <span aria-hidden="true" className="font-serif ft-mark">NateSystem</span>
+      <span aria-hidden="true" className="font-serif ft-mark">Nate System</span>
 
       <style jsx>{`
-        .ft { position: relative; overflow: hidden; background: #0e0e12; color: #f0f0f2; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+        .ft { position: relative; overflow: hidden; background: #010101; color: #F6F7F7; border-top: 1px solid rgba(255, 255, 255, 0.06); }
         .ft-inner { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 112px) 24px 32px; }
         .ft-top { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: clamp(40px, 6vw, 96px); }
         .ft-brand { display: flex; flex-direction: column; align-items: flex-start; }
         .ft-brand :global(.ft-logo) { display: inline-flex; align-items: flex-start; text-decoration: none; }
-        .ft-logo-n { font-style: italic; font-size: 40px; line-height: 1; color: #f0f0f2; }
-        .ft-logo-dot { width: 7px; height: 7px; border-radius: 50%; margin: 27px 0 0 3px; background: var(--accent); }
-        .ft-phrase { margin: 26px 0 0; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.12; font-weight: 400; color: #f0f0f2; max-width: 14ch; }
-        .ft-phrase em { font-style: italic; color: var(--accent); }
+        .ft-brand :global(.ft-logo-svg) { display: block; height: 44px; width: auto; color: #F6F7F7; }
+        .ft-phrase { margin: 26px 0 0; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.12; font-weight: 300; color: #F6F7F7; max-width: 14ch; }
+        .ft-phrase em { font-style: normal; color: var(--accent); }
         .ft-brand :global(.ft-cta) { margin-top: 32px; }
 
         .ft-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
         .ft-col { display: flex; flex-direction: column; gap: 12px; }
-        .ft-col-label { font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase; color: rgba(240, 240, 242, 0.42); margin-bottom: 6px; }
+        .ft-col-label { font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase; color: rgba(246,247,247,0.42); margin-bottom: 6px; }
         .ft :global(.ft-link) {
-          font-size: 14px; font-weight: 300; line-height: 1.45; color: rgba(240, 240, 242, 0.78); text-decoration: none;
+          font-size: 14px; font-weight: 300; line-height: 1.45; color: rgba(246,247,247,0.78); text-decoration: none;
           transition: color 0.2s ease;
         }
         .ft :global(.ft-link:hover) { color: var(--accent); }
-        .ft :global(.ft-link-sm) { font-size: 12px; color: rgba(240, 240, 242, 0.5); }
+        .ft :global(.ft-link-sm) { font-size: 12px; color: rgba(246,247,247,0.5); }
 
         .ft-bottom {
           margin-top: clamp(64px, 8vw, 104px); padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.1);
           display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px;
         }
         .ft-bottom-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
-        .ft-langs { display: inline-flex; gap: 6px; font-size: 11px; color: rgba(240, 240, 242, 0.35); }
-        .ft-lang { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; letter-spacing: 1px; color: rgba(240, 240, 242, 0.45); }
-        .ft-lang[aria-pressed=true] { color: #f0f0f2; }
+        .ft-langs { display: inline-flex; gap: 6px; font-size: 11px; color: rgba(246,247,247,0.35); }
+        .ft-lang { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; letter-spacing: 1px; color: rgba(246,247,247,0.45); }
+        .ft-lang[aria-pressed=true] { color: #F6F7F7; }
         .ft-theme { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.12); }
-        .ft-theme-opt { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 24px; border-radius: 999px; border: 0; background: none; color: rgba(240, 240, 242, 0.45); cursor: pointer; }
-        .ft-theme-opt.on { background: rgba(255, 255, 255, 0.1); color: #f0f0f2; }
-        .ft-copy { margin: 0; font-size: 10.5px; letter-spacing: 1px; color: rgba(240, 240, 242, 0.4); }
+        .ft-theme-opt { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 24px; border-radius: 999px; border: 0; background: none; color: rgba(246,247,247,0.45); cursor: pointer; }
+        .ft-theme-opt.on { background: rgba(255, 255, 255, 0.1); color: #F6F7F7; }
+        .ft-copy { margin: 0; font-size: 10.5px; letter-spacing: 1px; color: rgba(246,247,247,0.4); }
 
         .ft-mark {
           position: absolute; left: 50%; bottom: -0.24em; transform: translateX(-50%);
-          font-size: clamp(90px, 19vw, 320px); line-height: 0.9; white-space: nowrap; font-weight: 400;
-          color: #f0f0f2; opacity: 0.035; pointer-events: none; user-select: none;
+          font-size: clamp(90px, 19vw, 320px); line-height: 0.9; white-space: nowrap; font-weight: 300;
+          color: #F6F7F7; opacity: 0.035; pointer-events: none; user-select: none;
         }
 
         @media (max-width: 960px) {

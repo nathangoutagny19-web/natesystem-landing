@@ -123,7 +123,7 @@ export default function VslPlayer({
           )}
           <span className="vsl-overlay" aria-hidden>
             <span className="vsl-play">
-              <Play size={22} strokeWidth={2.5} fill="#fff" style={{ marginLeft: 3 }} />
+              <Play size={22} strokeWidth={2.5} fill="currentColor" style={{ marginLeft: 3 }} />
             </span>
             <span className="vsl-caption">
               {label}
@@ -172,7 +172,7 @@ export default function VslPlayer({
           opacity: 1;
         }
         .vsl-frame :global(.vsl-poster--fallback) {
-          background: radial-gradient(120% 120% at 50% 0%, #1a1a1c 0%, #0a0a0b 70%);
+          background: radial-gradient(120% 120% at 50% 0%, #131F24 0%, #010101 70%);
         }
         .vsl-overlay {
           position: absolute;
@@ -188,11 +188,12 @@ export default function VslPlayer({
           width: 64px;
           height: 64px;
           border-radius: 999px;
-          background: var(--accent);
+          background: #F6F7F7;
+          color: #010101;
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 8px 30px -6px rgba(230, 57, 70, 0.7);
+          box-shadow: 0 8px 30px -6px rgba(1,1,1,0.6);
           transition: transform 0.2s ease;
         }
         .vsl-trigger:hover .vsl-play {

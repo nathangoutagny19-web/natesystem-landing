@@ -71,23 +71,23 @@ export default function VelaEmbed({ lang, caption }: { lang: 'fr' | 'en'; captio
       <style jsx>{`
         .ve { margin: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
         .ve-frame {
-          width: 100%; border-radius: 14px; overflow: hidden; background: #0e1220;
-          box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 60px 110px -50px rgba(0, 0, 0, 0.85), 0 0 140px -50px rgba(230, 57, 70, 0.25);
+          width: 100%; border-radius: 14px; overflow: hidden; background: #0C1215;
+          box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 60px 110px -50px rgba(0, 0, 0, 0.85), 0 0 140px -50px rgba(var(--accent-rgb),0.25);
         }
-        .ve-screen { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #0e1220; }
+        .ve-screen { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #0C1215; }
         .ve-screen :global(.ve-iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
         .ve-poster { position: absolute; inset: 0; display: block; }
         .ve-open {
           position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); white-space: nowrap;
-          padding: 13px 22px; background: #f6f1e8; color: #1c1a17; font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase;
+          padding: 13px 22px; background: #EDF2F1; color: #1c1a17; font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase;
           box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.6);
         }
         .ve-cap {
           margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px 14px;
-          font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(240, 240, 242, 0.6); text-align: center;
+          font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(246,247,247,0.6); text-align: center;
         }
-        .ve-cap-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent, #e63946); }
-        .ve-full { color: rgba(240, 240, 242, 0.85); border-bottom: 1px solid rgba(240, 240, 242, 0.35); padding-bottom: 1px; }
+        .ve-cap-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent,#3D616D); }
+        .ve-full { color: rgba(246,247,247,0.85); border-bottom: 1px solid rgba(246,247,247,0.35); padding-bottom: 1px; }
         .ve-full:hover { color: #fff; }
         @media (max-width: 899px) {
           .ve-screen { aspect-ratio: 4 / 5; }

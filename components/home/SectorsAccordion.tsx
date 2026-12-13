@@ -92,11 +92,11 @@ export default function SectorsAccordion() {
   }))
 
   return (
-    <section id="secteurs" style={{ padding: '120px 24px', background: '#0e0e12' }}>
+    <section id="secteurs" style={{ padding: '120px 24px', background: '#010101' }}>
       <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-14" style={{ maxWidth: 1120, margin: '0 auto' }}>
         <div>
-          <span className="font-mono" style={{ fontSize: 11, letterSpacing: 3, textTransform: 'uppercase', color: 'rgba(240,240,242,0.5)' }}>{d('Secteurs', 'Industries', 'Ágazatok')}</span>
-          <h2 className="font-serif font-normal" style={{ fontSize: 'clamp(34px, 4.2vw, 52px)', lineHeight: 1.08, marginTop: 18, color: '#f0f0f2' }}>
+          <span className="font-mono" style={{ fontSize: 11, letterSpacing: 3, textTransform: 'uppercase', color: 'rgba(246,247,247,0.5)' }}>{d('Secteurs', 'Industries', 'Ágazatok')}</span>
+          <h2 className="font-serif font-normal" style={{ fontSize: 'clamp(34px, 4.2vw, 52px)', lineHeight: 1.08, marginTop: 18, color: '#F6F7F7' }}>
             {d('Les métiers du service, dans l’hospitalité de luxe.', 'Service businesses in luxury hospitality.', 'Szolgáltató vállalkozások a luxusvendéglátásban.')}
           </h2>
           <div style={{ marginTop: 32, maxWidth: 400 }}>

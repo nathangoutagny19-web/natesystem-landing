@@ -36,10 +36,10 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
               {d('Réalisation', 'Case study', 'Esettanulmány')} · {study.sector} · {study.location}
             </span>
             <h1
-              className="font-serif italic"
+              className="font-serif"
               style={{
                 fontSize: 'clamp(38px, 6vw, 64px)',
-                fontWeight: 400,
+                fontWeight: 300,
                 lineHeight: 1.05,
                 color: 'var(--text)',
                 margin: '0 0 20px',
@@ -86,8 +86,8 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
                   }}
                 >
                   <div
-                    className="font-serif italic"
-                    style={{ fontSize: '34px', fontWeight: 400, color: 'var(--accent)', lineHeight: 1, marginBottom: 10 }}
+                    className="font-serif"
+                    style={{ fontSize: '34px', fontWeight: 300, color: 'var(--accent)', lineHeight: 1, marginBottom: 10 }}
                   >
                     {m.value}
                   </div>
@@ -236,8 +236,8 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
                 }}
               >
                 <p
-                  className="font-serif italic"
-                  style={{ fontSize: 'clamp(21px, 3vw, 27px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.4, margin: '0 0 18px' }}
+                  className="font-serif"
+                  style={{ fontSize: 'clamp(21px, 3vw, 27px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.4, margin: '0 0 18px' }}
                 >
                   « {study.quote} »
                 </p>
@@ -280,8 +280,8 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
         <div className="mx-auto text-center" style={{ maxWidth: '620px' }}>
           <FadeUp>
             <h2
-              className="font-serif italic"
-              style={{ fontSize: 'clamp(24px, 3.4vw, 34px)', fontWeight: 400, color: 'var(--text)', lineHeight: 1.25, marginBottom: 12 }}
+              className="font-serif"
+              style={{ fontSize: 'clamp(24px, 3.4vw, 34px)', fontWeight: 300, color: 'var(--text)', lineHeight: 1.25, marginBottom: 12 }}
             >
               {d('Envie du même résultat chez vous ?', 'Want the same result at your place?', 'Szeretné ugyanezt az eredményt a cégénél?')}
             </h2>

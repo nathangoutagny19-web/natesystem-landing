@@ -19,6 +19,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from '@/components/ui/Link'
+import Logo from '@/components/brand/Logo'
 import { localizedHref } from '@/lib/routes'
 import { useLang, type Lang } from '@/components/providers/LangProvider'
 import { useTheme } from '@/components/providers/ThemeProvider'
@@ -62,14 +63,13 @@ export default function ReviewsNav({ onRequestDemo }: { onRequestDemo?: () => vo
         <div className="nav-inner">
           {/* Brand lockup */}
           <Link href={localizedHref('/reviews', lang)} className="nav-logo" style={{ gap: 8 }}>
-            <span className="nav-logo-n">N</span>
-            <span className="nav-logo-dot" />
+            <Logo variant="symbol" className="nav-brand-short nav-brand-show" title="" />
             <span
               className={`nav-logo-text ${scrolled ? 'nav-logo-text-hidden' : ''}`}
               style={{ whiteSpace: 'nowrap' }}
             >
               NateSystem{' '}
-              <span style={{ color: 'var(--accent)', fontStyle: 'italic', fontFamily: 'var(--font-serif)', fontWeight: 400 }}>
+              <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-serif)', fontWeight: 300 }}>
                 · Reviews
               </span>
             </span>
@@ -158,8 +158,7 @@ export default function ReviewsNav({ onRequestDemo }: { onRequestDemo?: () => vo
         className="fixed top-5 left-6 z-[100] md:hidden flex items-center gap-[6px]"
         style={{ textDecoration: 'none' }}
       >
-        <span className="nav-logo-n">N</span>
-        <span className="nav-logo-dot" />
+        <Logo variant="symbol" className="nav-brand-short nav-brand-show" />
       </Link>
 
       <button
@@ -187,7 +186,7 @@ export default function ReviewsNav({ onRequestDemo }: { onRequestDemo?: () => vo
         style={{
           backdropFilter: 'blur(24px)',
           WebkitBackdropFilter: 'blur(24px)',
-          background: 'var(--mobile-menu-bg, rgba(14,14,18,0.95))',
+          background: 'var(--mobile-menu-bg, rgba(1,1,1,0.95))',
           opacity: menuOpen ? 1 : 0,
           pointerEvents: menuOpen ? 'auto' : 'none',
           transition: 'opacity 0.3s',
@@ -195,8 +194,8 @@ export default function ReviewsNav({ onRequestDemo }: { onRequestDemo?: () => vo
       >
         <div className="pt-24 px-6 flex flex-col gap-6">
           <div
-            className="font-serif italic"
-            style={{ fontSize: 22, color: 'var(--text)', fontWeight: 400 }}
+            className="font-serif"
+            style={{ fontSize: 22, color: 'var(--text)', fontWeight: 300 }}
           >
             NateSystem{' '}
             <span className="accent">· Reviews</span>

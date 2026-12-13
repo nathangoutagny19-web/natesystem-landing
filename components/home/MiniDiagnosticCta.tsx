@@ -20,8 +20,8 @@ export default function MiniDiagnosticCta() {
       <FadeUp className="mx-auto text-center" >
         <div className="mx-auto" style={{ maxWidth: 680 }}>
           <h3
-            className="font-serif italic"
-            style={{ fontSize: 'clamp(18px, 2.2vw, 25px)', fontWeight: 400, lineHeight: 1.3, color: 'var(--text)', margin: 0 }}
+            className="font-serif"
+            style={{ fontSize: 'clamp(18px, 2.2vw, 25px)', fontWeight: 300, lineHeight: 1.3, color: 'var(--text)', margin: 0 }}
           >
             {d('On vous offre un ', 'We give you a ', 'Adunk Önnek egy ')}
             <span className="accent">{d('diagnostic gratuit, sans e-mail', 'free diagnostic, no email', 'ingyenes diagnosztikát, e-mail nélkül')}</span>

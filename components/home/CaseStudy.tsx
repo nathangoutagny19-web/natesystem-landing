@@ -355,8 +355,8 @@ export default function CaseStudy() {
                     <span className="font-mono cs-brand-label">{pick(lang, current.sector)}</span>
                   </div>
                   <h3
-                    className="font-serif italic"
-                    style={{ fontSize: 'clamp(30px, 4.5vw, 46px)', fontWeight: 400, color: 'var(--accent)', lineHeight: 1.1, marginBottom: '18px' }}
+                    className="font-serif"
+                    style={{ fontSize: 'clamp(30px, 4.5vw, 46px)', fontWeight: 300, color: 'var(--accent)', lineHeight: 1.1, marginBottom: '18px' }}
                   >
                     {current.name}
                   </h3>
@@ -426,7 +426,7 @@ export default function CaseStudy() {
                   <div className="cs-metrics">
                     {current.metrics.map((m) => (
                       <div key={m.value} className="cs-metric">
-                        <p className="cs-metric-value font-serif italic">{m.value}</p>
+                        <p className="cs-metric-value font-serif">{m.value}</p>
                         <p className="cs-metric-label font-sans">{pick(lang, m.label)}</p>
                       </div>
                     ))}
@@ -508,7 +508,7 @@ export default function CaseStudy() {
           opacity: 0.5; margin-bottom: 4px; height: 40px;
         }
         .cs-quote {
-          font-style: italic; font-weight: 400; color: var(--text);
+          font-style: normal; font-weight: 300; color: var(--text);
           font-size: clamp(19px, 2.2vw, 27px); line-height: 1.4;
           margin: 0 0 22px;
         }
@@ -522,7 +522,7 @@ export default function CaseStudy() {
         .cs-photo-col img {
           width: 100%; max-width: 330px; height: auto; display: block;
           border-radius: 12px; border: 1px solid var(--border);
-          box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 18px 44px -26px rgba(15,23,42,0.3);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 18px 44px -26px rgba(22,35,41,0.3);
         }
         .cs-photo-caption {
           font-size: 10.5px; letter-spacing: 0.6px; color: var(--text-secondary);
@@ -534,7 +534,7 @@ export default function CaseStudy() {
           position: relative; width: 100%; aspect-ratio: 16 / 9;
           border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
           background: #000;
-          box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 18px 44px -22px rgba(15,23,42,0.32);
+          box-shadow: 0 1px 2px rgba(22,35,41,0.04), 0 18px 44px -22px rgba(22,35,41,0.32);
         }
 
         /* Chiffres, séparés par un filet en haut */
@@ -545,7 +545,7 @@ export default function CaseStudy() {
         @media (min-width: 720px) { .cs-metrics { grid-template-columns: repeat(3, 1fr); } }
         .cs-metric-value {
           font-size: clamp(22px, 3vw, 28px); color: var(--accent);
-          line-height: 1.15; margin: 0 0 6px; font-weight: 400;
+          line-height: 1.15; margin: 0 0 6px; font-weight: 300;
         }
         .cs-metric-label { font-size: 12px; color: var(--text-muted); font-weight: 300; line-height: 1.45; }
 

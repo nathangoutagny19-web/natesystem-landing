@@ -54,7 +54,7 @@ export default function StrategyCall() {
               width: 56, height: 56, borderRadius: '50%',
               background: 'var(--accent-subtle)', border: '2px solid var(--accent)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontFamily: 'var(--font-serif)', fontStyle: 'italic',
+              fontFamily: 'var(--font-serif)', fontStyle: 'normal',
               fontSize: 22, color: 'var(--accent)',
             }}>
               N
@@ -91,11 +91,11 @@ export default function StrategyCall() {
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 12,
                 padding: '16px 40px',
-                background: 'var(--accent)', color: '#fff',
+                background: 'var(--btn-bg)', color: 'var(--btn-fg)',
                 fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 600,
                 borderRadius: 12, textDecoration: 'none',
                 transition: 'all 0.3s', letterSpacing: 0.3,
-                boxShadow: '0 4px 16px rgba(230,57,70,0.25)',
+                boxShadow: '0 4px 16px rgba(var(--accent-rgb),0.25)',
               }}
               className="strategy-cta-hover"
             >
@@ -138,7 +138,7 @@ export default function StrategyCall() {
       <style>{`
         .strategy-cta-hover:hover {
           transform: translateY(-2px);
-          box-shadow: 0 8px 24px rgba(230,57,70,0.35);
+          box-shadow: 0 8px 24px rgba(var(--accent-rgb),0.35);
         }
       `}</style>
     </section>
