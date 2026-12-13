@@ -118,7 +118,8 @@ const TILES: Tile[] = [
 const byKey = (keys: string[]) =>
   keys.map((k) => TILES.find((t) => t.key === k)).filter((t): t is Tile => !!t && hasTranslation(t.href, 'fr'))
 const ALL_ORDER = ['chartreux', 'vendeglatas', 'chromosome', 'yachting-tivat', 'conciergerie-suisse', 'iut']
-const HOME_ORDER = ['chartreux', 'yachting-tivat', 'conciergerie-suisse']
+/* 13/12/2026 (Nathan) : sur l'accueil, les trois cas avec une vraie photo, en plus petit. */
+const HOME_ORDER = ['chartreux', 'vendeglatas', 'chromosome']
 
 export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'all' }) {
   const { lang } = useLang()
@@ -136,7 +137,7 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
           </FadeUp>
         )}
 
-        <div className={`wt-grid${variant === 'all' ? ' wt-grid-all' : ''}`}>
+        <div className={`wt-grid${variant === 'all' ? ' wt-grid-all' : ' wt-grid-home'}`}>
           {tiles.map((t, i) => (
             <FadeUp key={t.key} delay={0.06 * i}>
               <Link href={localizedHref(t.href, lang)} className="wt-tile">
@@ -208,8 +209,26 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
         .wt-line {
           margin: 10px 0 0; font-size: clamp(19px, 1.8vw, 22px); font-weight: 300; line-height: 1.3; color: var(--text);
         }
+        /* L'accueil : trois petites tuiles. */
+        .wt-grid-home { max-width: 920px; gap: 24px; margin-top: 48px; }
+        .wt-grid-home .wt-media { aspect-ratio: 4 / 3; }
+        .wt-grid-home .wt-label { margin-top: 14px; font-size: 9.5px; letter-spacing: 1.5px; }
+        .wt-grid-home .wt-line { margin-top: 8px; font-size: 16.5px; line-height: 1.35; }
         @media (max-width: 860px) {
           .wt-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
+          .wt-grid-home { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+          .wt-grid-home .wt-line { font-size: 15px; }
+        }
+        /* Téléphone : une ligne par cas, la photo en vignette à gauche. */
+        @media (max-width: 560px) {
+          .wt-grid-home { grid-template-columns: 1fr; gap: 18px; }
+          .wt-grid-home :global(.wt-tile) {
+            display: grid; grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 16px;
+          }
+          /* 3/2 et pas carré : la photo Chromosome garde les deux visages. */
+          .wt-grid-home .wt-media { grid-row: 1 / span 2; aspect-ratio: 3 / 2; }
+          .wt-grid-home .wt-label { margin-top: 4px; }
+          .wt-grid-home .wt-line { font-size: 15.5px; }
           .wt-grid-all { margin-top: 0; }
           .wt-line { font-size: 19px; }
         }
