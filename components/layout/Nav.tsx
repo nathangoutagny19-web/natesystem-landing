@@ -170,64 +170,52 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
     <>
       {/* ——— Full-width nav bar ——— */}
       <header className={`nav-bar ${scrolled ? 'nav-scrolled' : ''}${anyOpen ? ' nav-menu-open' : ''}${tone === 'dark' ? ' nav-dark' : ''}`}>
-        <div className="nav-inner">
-          {/* Le logo de la charte (13/12/2026) : symbole et nom côte à côte ;
-              sur les écrans moyens, le symbole seul prend le relais. */}
-          <Link href={l('/')} className="nav-logo nav-wordmark" aria-label="NateSystem">
-            <Logo className="nav-brand-full" title="" />
-            <Logo variant="symbol" className="nav-brand-short" title="" />
-          </Link>
-
-          {/* Center links, desktop. Menu cible : Notre approche · Services ·
-              Réalisations · Ressources. « Notre approche » = page /methode (Lot 2).
-              Ressources = lien direct (pas de méga). */}
-          {/* Refonte du 9 novembre 2026 : quatre entrées, pas de menu
-              déroulant, pas d'« Accueil » (le logo y mène). Les quatre pages
-              de service détaillées restent en ligne pour le référencement,
-              liées depuis la page Services seulement. /methode devient une
-              section de Services. */}
-          {/* 14 novembre 2026 : « Secteurs » entre Services et Réalisations, les
-              quatre secteurs de la cible de Nathan (lib/sectors.ts), chacun
-              ouvre son détail sur la page Services. */}
-          <nav className="nav-links">
+        {/* Le menu de la maquette de Louis Aimé (13/12/2026) : Services,
+            Secteurs, Réalisations à gauche ; le logo au centre ; la langue,
+            Guides, À propos et « Audit gratuit » à droite. Services et
+            Secteurs ouvrent toujours leur panneau au survol. */}
+        <div className="nav-inner nav-grid">
+          <nav className="nav-side nav-side-left" aria-label={d('Menu principal', 'Main menu', 'Főmenü')}>
             {/* 1er décembre 2026 : « Services » ouvre le panneau des quatre
                 types de développement (applications, plateformes, logiciels,
                 sites). Nathan a gardé le mot « Services » le même jour. */}
             <div className={`nav-sec-trigger${bld.open ? ' is-open' : ''}`} onMouseEnter={openBuilds} onMouseLeave={bld.closeSoon}>
               <Link
                 href={l('/services')}
-                className="nav-link nav-link-dropdown"
+                className="nav-link"
                 aria-expanded={bld.open}
                 onFocus={openBuilds}
                 onBlur={bld.closeSoon}
                 onClick={bld.closeNow}
               >
-                {d('Services', 'Services', 'Szolgáltatások')} <Chevron />
+                {d('Services', 'Services', 'Szolgáltatások')}
               </Link>
             </div>
+            {/* 14 novembre 2026 : « Secteurs », les quatre secteurs de la cible
+                (lib/sectors.ts), chacun ouvre son détail sur la page Services. */}
             <div className={`nav-sec-trigger${sec.open ? ' is-open' : ''}`} onMouseEnter={openSectors} onMouseLeave={sec.closeSoon}>
               <Link
                 href={l('/services') + '#secteurs'}
-                className="nav-link nav-link-dropdown"
+                className="nav-link"
                 aria-expanded={sec.open}
                 onFocus={openSectors}
                 onBlur={sec.closeSoon}
                 onClick={sec.closeNow}
               >
-                {d('Secteurs', 'Industries', 'Ágazatok')} <Chevron />
+                {d('Secteurs', 'Industries', 'Ágazatok')}
               </Link>
             </div>
             <Link href={l('/case-studies')} className="nav-link">{t('nav.realisations')}</Link>
-            <Link href={guidesHref} className="nav-link">{guidesLabel}</Link>
-            <Link href={l('/a-propos')} className="nav-link">{t('nav.about')}</Link>
           </nav>
 
-          {/* Right side, lang + CTA */}
-          <div className="nav-right">
-            {/* Lang */}
+          <Link href={l('/')} className="nav-logo nav-wordmark" aria-label="NateSystem">
+            <Logo className="nav-brand-full" title="" />
+            <Logo variant="symbol" className="nav-brand-short" title="" />
+          </Link>
+
+          <div className="nav-side nav-side-right">
             <div ref={langRef} className={`lang-dropdown ${langOpen ? 'open' : ''}`}>
-              <button className="lang-current" onClick={() => setLangOpen(!langOpen)}>
-                <span className={`lang-flag lang-flag-${lang}`} />
+              <button className="lang-current" onClick={() => setLangOpen(!langOpen)} aria-label={d('Langue', 'Language', 'Nyelv')}>
                 <span>{lang.toUpperCase()}</span>
                 <Chevron />
               </button>
@@ -245,12 +233,11 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
                 ))}
               </div>
             </div>
-
-            {/* CTA unique : l'audit gratuit, jamais « Réserver un appel »
+            <Link href={guidesHref} className="nav-link">{guidesLabel}</Link>
+            <Link href={l('/a-propos')} className="nav-link">{t('nav.about')}</Link>
+            {/* L'appel unique : l'audit gratuit, jamais « Réserver un appel »
                 (Nathan, 9 novembre 2026). */}
-            <Link href={l(AUDIT_LINK)} className="nav-cta-btn">
-              {t('nav.ctaCall')}
-            </Link>
+            <Link href={l(AUDIT_LINK)} className="nav-cta-text">{t('nav.ctaCall')}</Link>
           </div>
         </div>
         <SectorsPanel
@@ -287,7 +274,6 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
 
       <div className="flex items-center gap-1">
       <Link href={l(AUDIT_LINK)} className="nav-mcta" onClick={() => setMenuOpen(false)}>
-        <span className="nav-mcta-dot" />
         {t('nav.ctaCall')}
       </Link>
 
@@ -347,7 +333,7 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
 
           <div className="flex gap-2 mt-4 flex-wrap">
             {(['en', 'fr'] as const).map(l => (
-              <button key={l} className="px-4 py-2 rounded-lg text-sm font-medium transition-all" style={{
+              <button key={l} className="px-4 py-2 text-sm font-medium transition-all" style={{
                 background: lang === l ? 'var(--accent-subtle)' : 'transparent',
                 color: lang === l ? 'var(--accent)' : 'var(--text-muted)',
                 border: `1px solid ${lang === l ? 'var(--accent)' : 'var(--border)'}`,
@@ -378,7 +364,7 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
           </div>
 
           <Link href={l(AUDIT_LINK)} className="btn-primary mt-6 justify-center">
-            <span className="btn-primary-dot" />{t('hero.ctaAudit')}
+            {t('hero.ctaAudit')}
           </Link>
         </div>
       </motion.div>

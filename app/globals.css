@@ -596,7 +596,7 @@ html.light .mega-item-icon {
 .lang-dropdown { position: relative; }
 .lang-current {
   display: flex; align-items: center; gap: 6px; padding: 8px 12px;
-  background: transparent; border: 1px solid var(--border); border-radius: 10px;
+  background: transparent; border: 0; border-radius: 0;
   cursor: pointer; color: var(--text-secondary);
   font-family: var(--font-sans); font-size: 13px; font-weight: 400;
   transition: all 0.2s ease;
@@ -1288,12 +1288,11 @@ html:not(.light) .trust-logo {
 html:not(.light) .nav-mbar { background: rgba(1,1,1,0.9); }
 @media (min-width: 768px) { .nav-mbar { display: none; } }
 .nav-mcta {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 12px; border-radius: 9px;
+  display: inline-flex; align-items: center;
+  padding: 9px 14px; border-radius: 0;
   background: var(--btn-bg); color: var(--btn-fg); text-decoration: none;
-  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none;
 }
-.nav-mcta-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ns-acier); }
 
 @media (max-width: 768px) {
   /* La barre du haut porte déjà l'appel à l'action : plus de barre en bas. */
@@ -1374,20 +1373,46 @@ html:not(.light) .nav-mbar { background: rgba(1,1,1,0.9); }
 .lx-title { font-style: normal; letter-spacing: -0.012em; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; }
 .lx-title .accent { font-style: normal; }
 
-/* Le menu : petites capitales en mono, très espacées ; le bouton en pilule. */
-.nav-link { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.9px; text-transform: uppercase; }
-.nav-cta-btn {
-  border-radius: 999px; padding: 12px 22px;
-  font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase;
+/* Le menu de la maquette de Louis Aimé (13/12/2026) : trois liens à gauche,
+   le logo au centre, trois à droite, en minuscules et en Inter Light ;
+   « Audit gratuit » plus appuyé, sans bouton. Mesures de la maquette en
+   1440 px : marges 55 et 37 px, 38 px entre les liens, logo de 64 px. */
+.nav-bar { height: 84px; padding: 0; transition: height 0.3s ease, background 0.3s ease; }
+.nav-bar.nav-scrolled { height: 68px; }
+.nav-inner.nav-grid {
+  max-width: none; height: 100%;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+  column-gap: 24px; padding: 0;
 }
-.nav-mcta { border-radius: 999px; }
-@media (max-width: 1240px) { .nav-links .nav-link { padding: 8px 10px; letter-spacing: 1.4px; } }
-@media (max-width: 1080px) { .nav-links .nav-link { font-size: 10.5px; letter-spacing: 1.1px; padding: 8px 7px; } }
+.nav-side { display: flex; align-items: center; gap: 38px; min-width: 0; padding-left: 55px; }
+.nav-side-right { justify-content: flex-end; gap: 36px; padding-left: 0; padding-right: 37px; }
+.nav-link, .nav-cta-text {
+  padding: 8px 0; border-radius: 0;
+  font-family: var(--font-sans); font-size: 17.5px; font-weight: 300; letter-spacing: 0; text-transform: none;
+  white-space: nowrap; text-decoration: none; transition: color 0.2s ease;
+}
+.nav-cta-text { color: var(--text); font-weight: 500; }
+.nav-cta-text:hover { color: var(--accent); }
+.nav-grid .nav-wordmark { justify-self: center; }
+.nav-grid .lang-current { padding: 8px 0; gap: 5px; font-size: 14px; font-weight: 300; }
+@media (max-width: 1240px) {
+  .nav-side { gap: 26px; padding-left: 28px; }
+  .nav-side-right { padding-left: 0; padding-right: 28px; }
+  .nav-link, .nav-cta-text { font-size: 15.5px; }
+}
+@media (max-width: 1080px) {
+  .nav-inner.nav-grid { column-gap: 16px; }
+  .nav-side { gap: 18px; padding-left: 20px; }
+  .nav-side-right { padding-left: 0; padding-right: 20px; }
+  .nav-link, .nav-cta-text { font-size: 14px; }
+}
 
 /* Le menu sur fond nuit (accueil) : texte clair, fond nuit dès qu'on défile. */
-.nav-bar.nav-dark .nav-link { color: rgba(246,247,247,0.7); }
+.nav-bar.nav-dark .nav-link { color: rgba(246,247,247,0.72); }
 .nav-bar.nav-dark .nav-link:hover,
-.nav-bar.nav-dark .nav-sec-trigger.is-open .nav-link { color: #fff; }
+.nav-bar.nav-dark .nav-sec-trigger.is-open .nav-link { color: #F6F7F7; }
+.nav-bar.nav-dark .nav-cta-text { color: #F6F7F7; }
+.nav-bar.nav-dark .nav-cta-text:hover { color: #DBEAE5; }
 .nav-bar.nav-dark .nav-logo-text { color: rgba(246,247,247,0.55); }
 .nav-bar.nav-dark.nav-scrolled,
 .nav-bar.nav-dark.nav-menu-open,
@@ -1396,7 +1421,7 @@ html.light .nav-bar.nav-dark.nav-menu-open {
   background: #010101; border-bottom: 1px solid rgba(255, 255, 255, 0.08); box-shadow: none;
   backdrop-filter: none; -webkit-backdrop-filter: none;
 }
-.nav-bar.nav-dark .lang-current { color: rgba(246,247,247,0.8); border-color: rgba(255, 255, 255, 0.16); background: transparent; }
+.nav-bar.nav-dark .lang-current { color: rgba(246,247,247,0.72); background: transparent; }
 .nav-mbar.nav-mbar-dark { background: rgba(1,1,1,0.92); border-bottom-color: rgba(255, 255, 255, 0.08); }
 .nav-mbar.nav-mbar-dark .nav-mcta { background: var(--btn-bg); color: var(--btn-fg); }
 .nav-mbar.nav-mbar-dark .nav-burger span { background: #F6F7F7 !important; }
@@ -1431,8 +1456,9 @@ html.light .nav-bar.nav-dark.nav-menu-open {
    nom côte à côte, le symbole seul sur écran moyen. Il prend la couleur du
    texte. */
 .nav-wordmark { gap: 0; align-items: center; color: var(--text); }
-.nav-brand-full { display: block; height: 42px; width: auto; }
-.nav-brand-short { display: none; height: 34px; width: auto; color: var(--text); }
+.nav-brand-full { display: block; height: 66px; width: auto; transition: height 0.3s ease; }
+.nav-bar.nav-scrolled .nav-brand-full { height: 46px; }
+.nav-brand-short { display: none; height: 40px; width: auto; color: var(--text); }
 .nav-brand-show { display: block; }
 .nav-brand-mobile { display: block; height: 30px; width: auto; color: var(--text); }
 .nav-bar.nav-dark .nav-wordmark, .nav-bar.nav-dark .nav-brand-short,
