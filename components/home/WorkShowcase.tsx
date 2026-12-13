@@ -114,7 +114,7 @@ const ITEMS: Item[] = [
     href: caseStudy('yacht-management-company-tivat'),
     caption: NEW_SITE,
     browser: {
-      src: both('/realisations/sites/wandering-yacht-home.jpg'),
+      src: both('/realisations/sites/wandering-yacht-hero.jpg'),
       alt: t('Le nouveau site de Wandering Yacht, page d’accueil', 'Wandering Yacht’s new website, home page', 'A Wandering Yacht új weboldala, nyitóoldal'),
     },
   },
