@@ -34,9 +34,9 @@ export default function Fondateur() {
             </h2>
             <p className="lx-lead">
               {d(
-                'Je m’appelle Nathan Goutagny. Je construis moi-même chaque outil : pas de commercial, pas de développeur junior entre nous. Le code et les données vous appartiennent à 100 %, hébergés en Europe ou aux États-Unis selon où vous êtes.',
-                'My name is Nathan Goutagny. I build every tool myself: no sales rep, no junior developer between us. The code and the data are 100% yours, hosted in Europe or in the United States depending on where you are.',
-                'Nathan Goutagny vagyok. Minden eszközt magam építek: nincs köztünk értékesítő, sem junior fejlesztő. A kód és az adatok 100%-ban az Önéi, Európában vagy az Egyesült Államokban tárolva, attól függően, hol működik.'
+                'Je m’appelle Nathan Goutagny. Je construis moi-même chaque outil : pas de commercial, pas de développeur junior entre nous. Le code et les données vous appartiennent à 100 %, hébergés en Europe ou aux États-Unis selon où vous êtes. Et je ne pars pas avant que votre équipe s’en serve sans moi.',
+                'My name is Nathan Goutagny. I build every tool myself: no sales rep, no junior developer between us. The code and the data are 100% yours, hosted in Europe or in the United States depending on where you are. And I don’t leave until your team uses it without me.',
+                'Nathan Goutagny vagyok. Minden eszközt magam építek: nincs köztünk értékesítő, sem junior fejlesztő. A kód és az adatok 100%-ban az Önéi, Európában vagy az Egyesült Államokban tárolva, attól függően, hol működik. És addig nem megyek el, amíg a csapata nélkülem is használni nem tudja.'
               )}
             </p>
           </div>
