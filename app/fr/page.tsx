@@ -8,7 +8,7 @@ import ServiceCards from '@/components/home/ServiceCards'
 import { SectorsSplit } from '@/components/home/HomeSplits'
 import WorkTiles from '@/components/home/WorkTiles'
 import WorkShowcase from '@/components/home/WorkShowcase'
-import BandQuotes from '@/components/home/Testimonials'
+import ClientReviews from '@/components/home/ClientReviews'
 import Fondateur from '@/components/home/Fondateur'
 import FaqNight from '@/components/home/FaqNight'
 import { AuditBand } from '@/components/home/AuditFinal'
@@ -73,11 +73,11 @@ export default function Home() {
       <WorkShowcase />
 
       {/* 2 bis, les réalisations juste après les services (Nathan, 13/12/2026
-          au soir : « remonte-le après services »), puis les avis qui défilent */}
+          au soir : « remonte-le après services »), puis les avis */}
       <WorkTiles variant="home" />
-      <section id="avis" style={{ padding: '0 0 clamp(96px, 12vw, 150px)' }}>
-        <BandQuotes tone="light" />
-      </section>
+      {/* Les avis un par un avec des flèches, petite photo encadrée, façon
+          kargul.studio sans tout copier (Nathan, 13/12/2026) */}
+      <ClientReviews />
 
       {/* 3, ce qu'on entend au premier appel, et ce que l'outil fait en face */}
       <PainsAnswers />
