@@ -63,8 +63,8 @@ const clients: ClientRef[] = [
      pas couverts par cette réponse.
      Logo Wandering Yacht : leur monogramme officiel en 512 px, celui de leur
      site (favicon de wanderingyacht.com), récupéré le 08/11/2026. */
-  { name: 'Services Exclusifs', type: 'logo', src: '/logos/services-exclusifs.png', href: 'https://services-exclusifs.ch/' },
-  { name: 'Wandering Yacht', type: 'logo', src: '/logos/wandering-yacht.png', href: 'https://www.wanderingyacht.com/' },
+  { name: 'Services Exclusifs', type: 'logo', src: '/logos/services-exclusifs.webp', href: 'https://services-exclusifs.ch/' },
+  { name: 'Wandering Yacht', type: 'logo', src: '/logos/wandering-yacht.webp', href: 'https://www.wanderingyacht.com/' },
   /* The Chefs International : ajouté le 29/11/2026 sur ORDRE de Nathan
      (« ajoute le logo : ordre »). Même fondatrice que Wandering Yacht
      (Judith Freiha) ; le travail livré est la page « Chef's Experience » du
@@ -93,10 +93,10 @@ const clients: ClientRef[] = [
   {
     name: 'Les Chartreux',
     type: 'logo-white',
-    src: '/logos/chartreux-light.png', // transparent white artwork, tinted by CSS per theme
+    src: '/logos/chartreux-light.webp', // transparent white artwork, tinted by CSS per theme
     href: 'https://www.leschartreux.net/',
   },
-  { name: 'Université Jean Monnet', type: 'logo', src: '/logos/ujm.png', href: 'https://www.univ-st-etienne.fr/fr/index.html' },
+  { name: 'Université Jean Monnet', type: 'logo', src: '/logos/ujm.webp', href: 'https://www.univ-st-etienne.fr/fr/index.html' },
   {
     name: 'Institut des Chartreux, sur la terrasse à Lyon',
     type: 'photo',
@@ -104,8 +104,8 @@ const clients: ClientRef[] = [
     href: '/case-studies',
     internal: true,
   },
-  { name: 'Chromosome', type: 'logo', src: '/logos/chromosome.png', href: 'https://chromosome-saint-etienne.fr/' },
-  { name: 'Vendéglátás Menedzsment Kft.', type: 'logo', src: '/logos/vendeglatas.png', href: 'https://vendeglatasmenedzsment.hu/', compact: true },
+  { name: 'Chromosome', type: 'logo', src: '/logos/chromosome.webp', href: 'https://chromosome-saint-etienne.fr/' },
+  { name: 'Vendéglátás Menedzsment Kft.', type: 'logo', src: '/logos/vendeglatas.webp', href: 'https://vendeglatasmenedzsment.hu/', compact: true },
   {
     name: 'Kis Zoltán, à Budapest',
     type: 'photo',
@@ -117,7 +117,7 @@ const clients: ClientRef[] = [
   // artwork is flattened to a solid silhouette by CSS (brightness(0)) so it
   // reads neutral, then tinted per theme, black on light, white on dark,
   // never the raw blue, which would clash with the neutral row.
-  { name: 'SimpleTeam', type: 'logo-white', src: '/logos/simpleteam.png', href: 'https://simple-team.com/' },
+  { name: 'SimpleTeam', type: 'logo-white', src: '/logos/simpleteam.webp', href: 'https://simple-team.com/' },
   // Goutagny Élagage retiré de la rangée le 8 novembre 2026 (Nathan).
   {
     name: 'Catherine F., pendant le podcast',
@@ -128,7 +128,7 @@ const clients: ClientRef[] = [
   },
   // Association Aloess, wide horizontal logo (icon + "aloess" + baseline);
   // `compact` trims its height so it doesn't dominate the compact marks.
-  { name: 'Association Aloess', type: 'logo', src: '/logos/aloess.png', href: 'https://www.aloess.org/', compact: true },
+  { name: 'Association Aloess', type: 'logo', src: '/logos/aloess.webp', href: 'https://www.aloess.org/', compact: true },
 ]
 
 const logos = clients.filter((c) => c.type !== 'photo')
