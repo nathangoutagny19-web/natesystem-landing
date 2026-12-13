@@ -1,65 +1,43 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import Link from '@/components/ui/Link'
 import { useLang } from '@/components/providers/LangProvider'
 import { makeD } from '@/lib/lang'
 import { localizedHref } from '@/lib/routes'
 import { AUDIT_LINK } from '@/lib/constants'
+import VslPlayer from '@/components/ui/VslPlayer'
 
 /**
  * LE HERO DE LA CHARTE (13/12/2026), sur la maquette du site de Louis Aimé
- * (page 16 de sa charte) : la chaîne de tuiles sur le dégradé de la marque,
- * la carte du fondateur en verre en haut à gauche, le titre aligné à droite,
- * le grand « Nate System » en bas. Nathan : « suis tout au pixel près, laisse
- * quand même ma vidéo et mes headlines / social proof ».
+ * (page 16 de sa charte) : le dégradé de la marque, la carte du fondateur en
+ * verre en haut à gauche, le titre aligné à droite, le grand « Nate System »
+ * en bas. Nathan : « suis tout au pixel près, laisse quand même ma vidéo et
+ * mes headlines / social proof ».
  *
- * Ce qui vient de Nathan : la vidéo (dans la carte, elle s'ouvre en grand au
- * clic), le titre, le sous-titre, l'appel à l'audit et les trois preuves. Le
- * sous-titre, l'appel et les preuves vivent sous le grand nom, sur le bas
- * clair du dégradé : la maquette ne laisse pas de place dans l'écran.
+ * Au centre, à la place de la chaîne de tuiles de la maquette : la vidéo de
+ * Nathan (son choix du 13/12/2026, « remplace par ma vidéo, au milieu »). Elle
+ * se pose sur le haut du grand nom.
+ *
+ * Le sous-titre, l'appel à l'audit et les trois preuves vivent sous le grand
+ * nom, sur le bas clair du dégradé ; les logos clients suivent.
  *
  * Les mesures viennent de la maquette redressée en 1440 × 900. Sur ordinateur,
  * tout est exprimé dans cette unité (--u), qui suit la largeur ou la hauteur
  * de l'écran, la plus petite des deux. Sous 1024 px, la page s'empile.
  */
 
-const VIDEO = '/vsl-hospitality.mp4'
-
 export default function HeroNight() {
   const { lang, t } = useLang()
   const d = makeD(lang)
-  const [video, setVideo] = useState(false)
-  const videoLabel = `${t('hero.vslLabel')} · 51 s`
 
   return (
     <section className="hc" aria-labelledby="hn-title">
       <div className="hc-stage">
-        {/* Le rendu 3D de Louis. Sur téléphone, un recadrage sur le centre de
-            la chaîne (20 Ko au lieu de 54). */}
-        <picture className="hc-art">
-          <source media="(max-width: 1023px)" srcSet="/charte/tuiles-mobile.webp" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/charte/tuiles-1920.webp"
-            srcSet="/charte/tuiles-1280.webp 1280w, /charte/tuiles-1920.webp 1920w, /charte/tuiles-2560.webp 2560w"
-            sizes="179vw"
-            width={2560}
-            height={1440}
-            alt=""
-            fetchPriority="high"
-          />
-        </picture>
-
         <div className="hc-card ns-in" style={{ animationDelay: '0.25s', '--ns-y': '14px' } as React.CSSProperties}>
-          <button type="button" className="hc-photo" onClick={() => setVideo(true)} aria-label={videoLabel}>
+          <div className="hc-photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/charte/nathan-video.webp" alt="" width={400} height={384} />
-            <span className="hc-play" aria-hidden="true">
-              <svg width="9" height="10" viewBox="0 0 9 10"><path d="M0 0l9 5-9 5z" fill="currentColor" /></svg>
-              <span className="hc-play-l">{t('hero.vslLabel')} · </span>51 s
-            </span>
-          </button>
+            <img src="/charte/nathan-video.webp" alt="Nathan Goutagny" width={400} height={384} />
+          </div>
           <div className="hc-card-text">
             <p className="hc-quote">
               {d(
@@ -82,6 +60,18 @@ export default function HeroNight() {
           <span className="hc-nw">{d('Votre logiciel', 'Your software', 'A szoftvere')}</span>{' '}
           <span className="hc-nw">{d('devrait l’être aussi.', 'should be too.', 'is legyen az.')}</span>
         </h1>
+
+        {/* La vidéo de Nathan, au centre. Le fichier n'est demandé qu'au clic. */}
+        <div className="hc-video ns-in" style={{ animationDelay: '0.3s', animationDuration: '1s', '--ns-y': '20px' } as React.CSSProperties}>
+          <VslPlayer
+            src="/vsl-hospitality.mp4"
+            poster="/vsl-hospitality-poster.jpg"
+            priority
+            label={t('hero.vslLabel')}
+            duration="51 s"
+            title={t('hero.vslTitle')}
+          />
+        </div>
 
         <p className="hc-giant ns-in" aria-hidden="true" style={{ animationDelay: '0.35s', animationDuration: '1.1s', '--ns-y': '24px' } as React.CSSProperties}>
           Nate System
@@ -113,15 +103,13 @@ export default function HeroNight() {
         </ul>
       </div>
 
-      <VideoDialog open={video} onClose={() => setVideo(false)} label={videoLabel} closeLabel={d('Fermer', 'Close', 'Bezárás')} />
-
       <style jsx>{`
         /* ——— L'unité de la maquette : 1 px de la maquette 1440 × 900 ——— */
         .hc {
           --u: max(0.72px, min(calc(100vw / 1440), calc(100vh / 900), 1.6px));
           position: relative; overflow: hidden; color: #F6F7F7;
-          /* Le même dégradé que le rendu, calé sur lui : là où l'image
-             s'arrête, le fond continue sans raccord. */
+          /* Le dégradé de la marque, relevé sur le rendu de Louis : du Noir
+             profond en haut à la Brume en bas. */
           background-color: #c8dbd8;
           background-image: linear-gradient(180deg,
             #020202 0%, #080e0f 6.9%, #152227 18.9%, #20353e 27.8%, #365661 41.7%,
@@ -142,12 +130,6 @@ export default function HeroNight() {
 
         /* ——— L'écran de la maquette ——— */
         .hc-stage { position: relative; height: calc(900 * var(--u)); }
-        .hc-art :global(img) {
-          position: absolute; max-width: none;
-          width: calc(2570 * var(--u)); height: auto;
-          left: calc(47.4% - 1285 * var(--u)); top: calc(-272 * var(--u));
-          pointer-events: none; user-select: none;
-        }
 
         /* La carte du fondateur, en verre. */
         .hc-card {
@@ -162,24 +144,10 @@ export default function HeroNight() {
           backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
         }
         .hc-photo {
-          position: relative; display: block; padding: 0; border: 0; cursor: pointer;
-          width: 100%; height: calc(192 * var(--u)); margin-top: calc(2 * var(--u));
+          position: relative; width: 100%; height: calc(192 * var(--u)); margin-top: calc(2 * var(--u));
           border-radius: calc(8 * var(--u)); overflow: hidden; background: #0b1418;
         }
-        .hc-photo :global(img) {
-          position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-          transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .hc-photo:hover :global(img) { transform: scale(1.04); }
-        .hc-play {
-          position: absolute; left: 0; right: 0; bottom: 0;
-          display: flex; align-items: center; gap: 8px;
-          padding: calc(26 * var(--u)) calc(12 * var(--u)) calc(10 * var(--u));
-          background: linear-gradient(180deg, rgba(1, 1, 1, 0), rgba(1, 1, 1, 0.62));
-          color: #F6F7F7; font-family: var(--font-sans); font-weight: 400;
-          font-size: max(11px, calc(12.5 * var(--u))); letter-spacing: 0.01em; text-align: left;
-        }
-        .hc-photo:focus-visible { outline: 1px solid #F6F7F7; outline-offset: 3px; }
+        .hc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
         .hc-card-text { position: relative; min-width: 0; }
         .hc-quote {
           margin: calc(18 * var(--u)) 0 0; max-width: calc(300 * var(--u));
@@ -206,6 +174,18 @@ export default function HeroNight() {
           color: #F6F7F7;
         }
         .hc-title :global(.hc-nw) { white-space: nowrap; }
+
+        /* La vidéo, au centre, posée sur le haut du grand nom. */
+        .hc-video {
+          position: absolute; z-index: 3;
+          left: calc(50% - 330 * var(--u)); top: calc(358 * var(--u));
+          width: calc(660 * var(--u));
+        }
+        .hc-video :global(.vsl-frame) {
+          max-width: none; border-radius: calc(14 * var(--u));
+          border-color: rgba(219, 234, 229, 0.18);
+          box-shadow: 0 calc(30 * var(--u)) calc(80 * var(--u)) calc(-24 * var(--u)) rgba(1, 1, 1, 0.6);
+        }
 
         /* Le grand nom, en bas de l'écran. */
         .hc-giant {
@@ -252,18 +232,17 @@ export default function HeroNight() {
         }
 
         /* ——— Tablette et téléphone : la page s'empile ———
-           Le texte d'abord sur la nuit, puis la carte, puis la chaîne et le
-           grand nom qui fondent vers la page. */
+           Le titre, le sous-titre et l'audit sur la nuit, puis la vidéo, les
+           preuves, la carte, et le grand nom qui fond vers la page. */
         @media (max-width: 1023px) {
           .hc {
             display: flex; flex-direction: column;
             padding: 104px 20px 64px;
             background-size: auto; background-position: 0 0;
             background-image: linear-gradient(180deg,
-              #010101 0, #0c161a 40%,
-              #283f49 calc(100% - 64vw - 64px),
-              #84a2a6 calc(100% - 1vw - 64px),
-              #c8dbd8 calc(100% - 20px));
+              #010101 0, #0c161a 38%, #1f343c 70%,
+              #4b6c76 calc(100% - 17vw - 64px),
+              #9db7b8 calc(100% - 24px));
           }
           .hc::after { height: 56px; }
           .hc-stage, .hc-band, .hc-intro { display: contents; }
@@ -277,7 +256,9 @@ export default function HeroNight() {
           .hc-ctas { order: 4; justify-content: flex-start; margin-top: 28px; gap: 16px 24px; }
           .hc-band :global(.hc-cta) { --btn-bg: #F6F7F7; --btn-fg: #010101; --btn-bg-hover: #DBEAE5; }
           .hc-band :global(.hc-link) { color: #F6F7F7; border-color: rgba(246, 247, 247, 0.4); }
-          .hc-proof { order: 5; grid-template-columns: 1fr; row-gap: 10px; margin-top: 32px; max-width: 600px; }
+          .hc-video { order: 5; position: relative; left: auto; top: auto; width: 100%; max-width: 640px; margin-top: 36px; }
+          .hc-video :global(.vsl-frame) { border-radius: 12px; }
+          .hc-proof { order: 6; grid-template-columns: 1fr; row-gap: 10px; margin-top: 32px; max-width: 600px; }
           .hc-proof li {
             border: 0; padding: 0 0 0 26px; position: relative;
             font-size: 14.5px; color: rgba(246, 247, 247, 0.82);
@@ -286,75 +267,23 @@ export default function HeroNight() {
             content: ''; position: absolute; left: 0; top: 0.75em; width: 14px; height: 1px; background: #8DA9AD;
           }
           .hc-card {
-            order: 6; position: relative; left: auto; top: auto; width: 100%; max-width: 600px; height: auto;
-            margin-top: 40px; padding: 10px; gap: 18px; border-radius: 14px;
+            order: 7; position: relative; left: auto; top: auto; width: 100%; max-width: 600px; height: auto;
+            margin-top: 36px; padding: 10px; gap: 18px; border-radius: 14px;
             grid-template-columns: 116px minmax(0, 1fr);
           }
           .hc-photo { height: 112px; margin: 0; border-radius: 8px; }
-          .hc-play { padding: 18px 8px 7px; font-size: 11px; gap: 6px; }
-          .hc-play-l { display: none; }
-          .hc-quote { margin: 4px 0 0; font-size: 14.5px; line-height: 1.45; }
+          .hc-quote { margin: 4px 0 0; max-width: none; font-size: 14.5px; line-height: 1.45; }
           .hc-card-text :global(.hc-more) { position: static; display: inline-block; margin-top: 10px; font-size: 13px; }
-          .hc-art { order: 7; display: block; margin: 36px -20px 0; }
-          .hc-art :global(img) { position: static; display: block; width: 100%; height: auto; }
           .hc-giant {
             order: 8; position: relative; top: auto; left: auto; text-align: center;
-            margin: -16vw -20px 0; font-size: 17vw; letter-spacing: -0.02em;
+            margin: 40px -20px 0; font-size: 17vw; letter-spacing: -0.02em;
           }
         }
         @media (min-width: 640px) and (max-width: 1023px) {
           .hc { padding-left: 48px; padding-right: 48px; }
-          .hc-art { margin-left: -48px; margin-right: -48px; }
           .hc-giant { margin-left: -48px; margin-right: -48px; }
         }
       `}</style>
     </section>
-  )
-}
-
-/* La vidéo en grand, dans une fenêtre native (Échap ferme, le focus reste
-   dedans). Le fichier n'est demandé qu'à l'ouverture. */
-function VideoDialog({ open, onClose, label, closeLabel }: { open: boolean; onClose: () => void; label: string; closeLabel: string }) {
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const dlg = ref.current
-    if (!dlg) return
-    if (open && !dlg.open) dlg.showModal()
-    if (!open && dlg.open) dlg.close()
-  }, [open])
-
-  return (
-    <dialog
-      ref={ref}
-      className="hv"
-      aria-label={label}
-      onClose={onClose}
-      onClick={(e) => { if (e.target === ref.current) onClose() }}
-    >
-      <div className="hv-box">
-        <button type="button" className="hv-close" onClick={onClose} aria-label={closeLabel}>
-          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.2" /></svg>
-        </button>
-        {open && (
-          <video src={VIDEO} poster="/vsl-hospitality-poster.jpg" controls autoPlay playsInline preload="auto" />
-        )}
-      </div>
-      <style jsx>{`
-        .hv {
-          width: 100vw; height: 100vh; max-width: none; max-height: none;
-          margin: 0; padding: 0; border: 0; background: transparent;
-        }
-        .hv[open] { display: flex; align-items: center; justify-content: center; }
-        .hv::backdrop { background: rgba(1, 1, 1, 0.88); backdrop-filter: blur(6px); }
-        .hv-box { position: relative; width: min(1120px, 92vw); aspect-ratio: 16 / 9; background: #010101; }
-        .hv-box video { display: block; width: 100%; height: 100%; }
-        .hv-close {
-          position: absolute; right: 0; top: -44px; width: 36px; height: 36px;
-          display: grid; place-items: center; padding: 0; cursor: pointer;
-          background: transparent; color: #F6F7F7; border: 1px solid rgba(246, 247, 247, 0.3);
-        }
-        .hv-close:hover { border-color: #F6F7F7; }
-      `}</style>
-    </dialog>
   )
 }
