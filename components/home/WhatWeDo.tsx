@@ -29,8 +29,8 @@ const ITEMS: Item[] = [
   {
     titleFr: 'Votre équipe prend le relais, vous gardez la vue d’ensemble',
     titleEn: 'Your team takes over, you keep the overview', titleHu: 'A csapata átveszi, Ön megtartja az áttekintést',
-    descFr: 'Chacun voit ce qui le concerne et avance sans tout vous demander. Vous voyez où en est chaque demande, ce qui est en retard, ce qu’il reste à facturer et ce que rapporte chaque client. Les relances et les reconfirmations partent toutes seules.',
-    descEn: 'Everyone sees what concerns them and moves forward without asking you everything. You see where each request stands, what is late, what is left to invoice and what each client brings in. Follow-ups and reconfirmations go out on their own.', descHu: 'Mindenki azt látja, ami rá tartozik, és halad anélkül, hogy mindent Öntől kérdezne. Ön látja, hol tart minden kérés, mi késik, mit kell még kiszámlázni, és mennyit hoz egy-egy ügyfél. Az emlékeztetők és a visszaigazolások maguktól mennek ki.',
+    descFr: 'Chacun voit ce qui le concerne et avance sans tout vous demander. Vous voyez où en est chaque demande, ce qui est en retard, ce qu’il reste à facturer et ce que rapporte chaque client. Les relances et les reconfirmations se préparent toutes seules : il ne reste qu’à les relire.',
+    descEn: 'Everyone sees what concerns them and moves forward without asking you everything. You see where each request stands, what is late, what is left to invoice and what each client brings in. Follow-ups and reconfirmations are prepared for you: all that’s left is to read them over.', descHu: 'Mindenki azt látja, ami rá tartozik, és halad anélkül, hogy mindent Öntől kérdezne. Ön látja, hol tart minden kérés, mi késik, mit kell még kiszámlázni, és mennyit hoz egy-egy ügyfél. Az emlékeztetők és a visszaigazolások maguktól elkészülnek: csak át kell nézni őket.',
   },
   {
     titleFr: 'On forme, puis on fait évoluer avec vous',
