@@ -49,7 +49,7 @@ const TESTIMONIALS: Testimonial[] = [
     size: 'lg',
     original: 'en',
     quote: {
-      en: 'He didn’t just build what I had asked for — he actually went beyond my expectations.',
+      en: 'He didn’t just build what I had asked for, he actually went beyond my expectations.',
       fr: 'Il n’a pas seulement construit ce que je lui avais demandé, il est allé au-delà de mes attentes.',
       hu: 'Nem csak azt építette meg, amit kértem, hanem felül is múlta a várakozásaimat.',
     },
