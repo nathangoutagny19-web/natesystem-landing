@@ -32,6 +32,7 @@ import VslPlayer from '@/components/ui/VslPlayer'
 const TRUST_LOGOS = [
   { name: 'Services Exclusifs', src: '/logos/services-exclusifs.webp', w: 224, h: 150, size: 50 },
   { name: 'Wandering Yacht', src: '/logos/wandering-yacht.webp', w: 150, h: 150, size: 46 },
+  { name: 'Dubrovnik Yachting', src: '/logos/dubrovnik-yachting.webp', w: 492, h: 117, size: 30 },
   { name: 'The Chefs International', src: '/logos/the-chefs.png', w: 450, h: 330, size: 50 },
   { name: 'Les Chartreux', src: '/logos/chartreux-dark.png', w: 471, h: 346, size: 66 },
   { name: 'Université Jean Monnet', src: '/logos/ujm.webp', w: 268, h: 150, size: 42 },
@@ -209,7 +210,8 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
         .hc-ctas :global(.hc-ghost):hover { background: rgba(246, 247, 247, 0.08); border-color: rgba(246, 247, 247, 0.6); }
 
         /* La preuve : 13 organisations et quatre logos, en ligne. */
-        .hc-trust { margin-top: 68px; display: flex; flex-direction: column; align-items: center; }
+        /* La rangée de logos déborde la colonne du titre (1080 px) pour tenir sur une ligne. */
+        .hc-trust { margin-top: 68px; display: flex; flex-direction: column; align-items: center; width: min(1280px, calc(100vw - 48px)); }
         .hc-trust-t {
           margin: 0; font-family: var(--font-sans); font-size: 14.5px; font-weight: 300;
           color: rgba(246, 247, 247, 0.62);
@@ -217,8 +219,8 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
         .hc-trust-n { font-weight: 500; color: #F6F7F7; }
         .hc-logos {
           list-style: none; margin: 22px 0 0; padding: 0;
-          display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px 44px;
-          max-width: 1320px;
+          display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px 40px;
+          max-width: 1280px;
         }
         .hc-logos li { display: flex; align-items: center; height: 64px; }
         .hc-logos img {
@@ -250,7 +252,7 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
           .hc-sub { margin-top: 20px; font-size: 16px; }
           .hc-ctas { justify-content: flex-start; margin-top: 28px; }
           .hc-ctas :global(.hc-cta), .hc-ctas :global(.hc-ghost) { width: 100%; justify-content: center; }
-          .hc-trust { margin-top: 44px; align-items: flex-start; }
+          .hc-trust { margin-top: 44px; align-items: flex-start; width: auto; }
           .hc-logos { justify-content: flex-start; gap: 16px 28px; }
           .hc-logos li { height: 52px; }
           .hc-logos img { height: calc(var(--h) * 0.8); max-width: 104px; }
