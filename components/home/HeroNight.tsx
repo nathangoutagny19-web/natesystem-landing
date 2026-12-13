@@ -9,8 +9,8 @@ import VslPlayer from '@/components/ui/VslPlayer'
 
 /**
  * LE HERO DE LA CHARTE (13/12/2026), sur la maquette du site de Louis Aimé
- * (page 16 de sa charte) : le dégradé de la marque, la carte du fondateur en
- * verre en haut à gauche, le titre aligné à droite, le grand « Nate System »
+ * (page 16 de sa charte) : le dégradé de la marque, la carte en verre en haut
+ * à gauche (les clients, à la place du portrait de la maquette), le titre aligné à droite, le grand « Nate System »
  * en bas. Nathan : « suis tout au pixel près, laisse quand même ma vidéo et
  * mes headlines / social proof ».
  *
@@ -26,6 +26,19 @@ import VslPlayer from '@/components/ui/VslPlayer'
  * de l'écran, la plus petite des deux. Sous 1024 px, la page s'empile.
  */
 
+/* La carte en verre en haut à gauche montre la preuve sociale (choix de
+   Nathan, 13/12/2026) : le nombre d'organisations clientes et quatre de leurs
+   logos. Le chiffre vient de la liste qu'il a validée ; on le change ici s'il
+   bouge. Pas d'étoiles tant qu'aucune note publique n'existe. Les logos
+   viennent de la bande des clients (ClientsBar), passés en blanc par le CSS ;
+   celui des Chartreux est la version sans halo, plus nette en petit. */
+const CARD_LOGOS = [
+  { name: 'Wandering Yacht', src: '/logos/wandering-yacht.webp', w: 150, h: 150 },
+  { name: 'Les Chartreux', src: '/logos/chartreux-dark.png', w: 471, h: 346 },
+  { name: 'Université Jean Monnet', src: '/logos/ujm.webp', w: 268, h: 150 },
+  { name: 'The Chefs International', src: '/logos/the-chefs.png', w: 450, h: 330 },
+]
+
 export default function HeroNight() {
   const { lang, t } = useLang()
   const d = makeD(lang)
@@ -34,20 +47,27 @@ export default function HeroNight() {
     <section className="hc" aria-labelledby="hn-title">
       <div className="hc-stage">
         <div className="hc-card ns-in" style={{ animationDelay: '0.25s', '--ns-y': '14px' } as React.CSSProperties}>
-          <div className="hc-photo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/charte/nathan-video.webp" alt="Nathan Goutagny" width={400} height={384} />
-          </div>
+          <ul className="hc-logos" aria-label={d('Quelques clients', 'Some of our clients', 'Néhány ügyfelünk')}>
+            {CARD_LOGOS.map((l) => (
+              <li key={l.src}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={l.src} alt={l.name} width={l.w} height={l.h} loading="eager" decoding="async" />
+              </li>
+            ))}
+          </ul>
           <div className="hc-card-text">
-            <p className="hc-quote">
-              {d(
-                '“Je m’appelle Nathan Goutagny. Je conçois chaque outil moi‑même, de A à Z.”',
-                '“I’m Nathan Goutagny. I design every tool myself, from start to finish.”',
-                '„Nathan Goutagny vagyok. Minden eszközt magam tervezek, az elejétől a végéig.”'
-              )}
+            <p className="hc-count">
+              <span className="hc-count-n">13</span>{' '}
+              <span className="hc-count-t">
+                {d(
+                  'organisations nous ont confié un projet.',
+                  'organisations have trusted us with a project.',
+                  'szervezet bízott ránk projektet.'
+                )}
+              </span>
             </p>
-            <Link href={localizedHref('/a-propos', lang)} className="hc-more">
-              {d('Découvrir Nathan', 'Meet Nathan', 'Ismerje meg Nathant')} <span aria-hidden="true">→</span>
+            <Link href={localizedHref('/case-studies', lang)} className="hc-more">
+              {d('Voir leurs projets', 'See their projects', 'Projektjeik')} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -131,7 +151,7 @@ export default function HeroNight() {
         /* ——— L'écran de la maquette ——— */
         .hc-stage { position: relative; height: calc(900 * var(--u)); }
 
-        /* La carte du fondateur, en verre. */
+        /* La carte en verre : les clients. */
         .hc-card {
           position: absolute; z-index: 2;
           left: calc(52 * var(--u)); top: calc(116 * var(--u));
@@ -143,14 +163,32 @@ export default function HeroNight() {
           border: 1px solid rgba(219, 234, 229, 0.16);
           backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
         }
-        .hc-photo {
-          position: relative; width: 100%; height: calc(192 * var(--u)); margin-top: calc(2 * var(--u));
-          border-radius: calc(8 * var(--u)); overflow: hidden; background: #0b1418;
+        /* Les logos, deux par deux, à la place de la photo de la maquette. */
+        .hc-logos {
+          list-style: none; margin: calc(2 * var(--u)) 0 0; padding: 0;
+          height: calc(192 * var(--u));
+          display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: calc(8 * var(--u));
         }
-        .hc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .hc-logos li {
+          display: grid; place-items: center; min-width: 0; min-height: 0;
+          border-radius: calc(8 * var(--u));
+          background: rgba(1, 1, 1, 0.22);
+          border: 1px solid rgba(219, 234, 229, 0.1);
+        }
+        .hc-logos img {
+          display: block; width: auto; height: auto; max-width: 84%; max-height: 62%;
+          filter: brightness(0) invert(1); opacity: 0.86;
+        }
         .hc-card-text { position: relative; min-width: 0; }
-        .hc-quote {
-          margin: calc(18 * var(--u)) 0 0; max-width: calc(300 * var(--u));
+        .hc-count { margin: calc(8 * var(--u)) 0 0; max-width: calc(300 * var(--u)); }
+        .hc-count-n {
+          display: block;
+          font-family: var(--font-serif); font-weight: 300;
+          font-size: max(40px, calc(72 * var(--u))); line-height: 1; letter-spacing: -0.02em;
+          color: #F6F7F7;
+        }
+        .hc-count-t {
+          display: block; margin-top: calc(10 * var(--u));
           font-family: var(--font-sans); font-weight: 300;
           font-size: max(13px, calc(20 * var(--u))); line-height: 1.35;
           color: rgba(246, 247, 247, 0.94);
@@ -269,10 +307,13 @@ export default function HeroNight() {
           .hc-card {
             order: 7; position: relative; left: auto; top: auto; width: 100%; max-width: 600px; height: auto;
             margin-top: 36px; padding: 10px; gap: 18px; border-radius: 14px;
-            grid-template-columns: 116px minmax(0, 1fr);
+            grid-template-columns: 128px minmax(0, 1fr);
           }
-          .hc-photo { height: 112px; margin: 0; border-radius: 8px; }
-          .hc-quote { margin: 4px 0 0; max-width: none; font-size: 14.5px; line-height: 1.45; }
+          .hc-logos { height: 124px; margin: 0; gap: 6px; }
+          .hc-logos li { border-radius: 6px; }
+          .hc-count { margin: 2px 0 0; max-width: none; }
+          .hc-count-n { font-size: 40px; }
+          .hc-count-t { margin-top: 6px; font-size: 14.5px; line-height: 1.45; }
           .hc-card-text :global(.hc-more) { position: static; display: inline-block; margin-top: 10px; font-size: 13px; }
           .hc-giant {
             order: 8; position: relative; top: auto; left: auto; text-align: center;
