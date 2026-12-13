@@ -4,6 +4,7 @@ import MobileCta from '@/components/layout/MobileCta'
 import HeroNight from '@/components/home/HeroNight'
 import PainsAnswers from '@/components/home/PainsAnswers'
 import Destination from '@/components/home/Destination'
+import ServiceCards from '@/components/home/ServiceCards'
 import { SectorsSplit } from '@/components/home/HomeSplits'
 import WorkTiles from '@/components/home/WorkTiles'
 import BandQuotes from '@/components/home/Testimonials'
@@ -47,7 +48,8 @@ export const metadata: Metadata = {
  * Les douleurs et ce que l'outil fait en face (PainsAnswers), puis où l'on
  * en est après (Destination), les preuves, le fondateur, et une FAQ faite
  * des vraies objections. Quittent l'accueil : le constat, la bande noire de
- * positionnement et les quatre services en deux colonnes. Les composants
+ * positionnement et les quatre services en deux colonnes, remplacés par
+ * la grille « Ce que nous construisons » (ServiceCards). Les composants
  * restent dans le dépôt.
  */
 export default function Home() {
@@ -65,6 +67,9 @@ export default function Home() {
 
       {/* 3, nuit : où vous en êtes après */}
       <Destination />
+
+      {/* 3 bis, nuit, dans la continuité : ce que nous construisons, en cartes */}
+      <ServiceCards compactTop />
 
       {/* 4, les quatre secteurs, photo des Chartreux */}
       <SectorsSplit />
