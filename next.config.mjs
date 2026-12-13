@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  /* La date du build, lue par le hero (« projets du prochain trimestre ») :
+     la même valeur au rendu serveur et à l'hydratation, puis le navigateur
+     la remet à jour avec sa propre date. */
+  env: { NS_BUILD_DATE: new Date().toISOString() },
   trailingSlash: true,
   /* La barre finale est ajoutée par nos redirections, après les anciennes
      adresses (voir la fin de redirects()) : sinon une chaîne de deux 308. */

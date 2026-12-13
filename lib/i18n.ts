@@ -115,6 +115,16 @@ export const translations = {
     fr: 'Studio de développement sur mesure · Tivat, Monténégro',
     hu: 'Egyedi fejlesztőstúdió · Tivat, Montenegró',
   },
+  /* LE TITRE DU HERO CLAIR (13/12/2026, choix de Nathan, « niveau clarté,
+     inspire-toi de kargul.studio ») : qui on est et pour qui, en une phrase,
+     avec ses mots déjà validés (le sous-titre anglais du 05/12). Remplace
+     « Votre façon de servir vos clients est unique… » sur l'accueil ; les
+     clés titlePrefix/titleWords/titleSuffix restent pour l'ancien Hero. */
+  'hero.headline': {
+    en: 'A custom software studio for yachting, luxury concierge, villa and hotel businesses.',
+    fr: 'Le studio qui code le logiciel sur mesure du yachting, de la conciergerie, des villas et de l’hôtellerie de luxe.',
+    hu: 'Egyedi szoftverstúdió jacht-, luxus concierge-, villakezelő és szállodai vállalkozásoknak.',
+  },
   'hero.titlePrefix': {
     en: 'The way you',
     fr: 'Votre',
