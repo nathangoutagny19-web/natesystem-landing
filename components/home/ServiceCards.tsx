@@ -17,8 +17,11 @@ import { IsoSoftware, IsoApps, IsoAI, IsoWebsite, IsoBranding } from './iso'
  * 3D) est un lien. Sur l'accueil après « Après », et en tête de /services.
  *
  * Les visuels sont des illustrations isométriques calculées en SVG
- * (components/home/iso) : écrans éclatés en couches, guides, cotes,
- * micro-étiquettes. Données inventées pour la démonstration.
+ * (components/home/iso). Deuxième version du 13/12 au soir, après « eux ça
+ * fait joli et esthétique, moi ça fait robot » : trois ou quatre grands
+ * objets au trait, côtés hachurés, un seul aplat blanc, plus aucune
+ * micro-étiquette (style dans iso/line.tsx). Une seule rangée d'étiquettes
+ * par carte, catégories puis technologies, comme sur kargul.studio.
  *
  * L'IA : jamais vendue comme objet (garde-fou de publication), seulement le
  * geste qu'elle fait gagner, et une personne relit avant tout envoi. La
@@ -128,24 +131,15 @@ const FAMILIES: Family[] = [
   },
 ]
 
-/* Le cadrage de chaque dessin : sa vraie emprise (mesurée dans le navigateur),
-   plus une marge pour le soulèvement au survol. Le bandeau étant bas, le dessin
-   remplit ainsi la place au lieu de garder les marges de son cadre d'origine. */
-const CROP: Record<Key, string> = {
-  software: '43 20 318 289',
-  apps: '19 8 351 300',
-  ai: '54 17 315 288',
-  websites: '13 25 362 369',
-  branding: '39 30 323 362',
-}
-
+/* Chaque dessin porte son propre cadrage (son emprise, plus la marge du
+   soulèvement au survol) ; ses lignes de construction débordent jusqu'aux
+   bords du bandeau. */
 function Visual({ k, lang }: { k: Key; lang: Lang }) {
-  const viewBox = CROP[k]
-  if (k === 'software') return <IsoSoftware lang={lang} viewBox={viewBox} />
-  if (k === 'apps') return <IsoApps lang={lang} viewBox={viewBox} />
-  if (k === 'ai') return <IsoAI lang={lang} viewBox={viewBox} />
-  if (k === 'websites') return <IsoWebsite lang={lang} viewBox={viewBox} />
-  return <IsoBranding lang={lang} viewBox={viewBox} />
+  if (k === 'software') return <IsoSoftware lang={lang} />
+  if (k === 'apps') return <IsoApps lang={lang} />
+  if (k === 'ai') return <IsoAI lang={lang} />
+  if (k === 'websites') return <IsoWebsite lang={lang} />
+  return <IsoBranding lang={lang} />
 }
 
 /** Le lien d'une page du menu « Ce qu'on construit », par sa clé. */
@@ -186,16 +180,12 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
           {FAMILIES.map((f, i) => (
             <FadeUp key={f.key} delay={0.05 * (i % 3)} className={f.wide ? 'sc-cell sc-cell-wide' : 'sc-cell'}>
               <article className={`sc-card${f.wide ? ' sc-wide' : ''}`}>
-                {/* Le bandeau : le titre et son lien sur une ligne, le dessin dessous.
+                {/* Le bandeau : le titre en haut à gauche, le dessin dessous.
                     Tout le bandeau mène à la page (ou à l'audit pour l'IA). */}
                 <Link href={f.page ? pageHref(f.page, lang) : localizedHref('/services/audit', lang)} className="sc-band">
-                  <span className="sc-band-top">
-                    <h3 className="sc-name">{f.name[lang]}</h3>
-                    <span className="sc-go">
-                      {f.page ? d('Le détail', 'In detail', 'Részletek') : d('Où l’ajouter', 'Where it fits', 'Hol érdemes')}{' '}
-                      <span aria-hidden="true">→</span>
-                    </span>
-                  </span>
+                  <h3 className="sc-name">
+                    {f.name[lang]} <span className="sc-arrow" aria-hidden="true">→</span>
+                  </h3>
                   <span className={`sc-vis sc-vis-${f.key}`}><Visual k={f.key} lang={lang} /></span>
                 </Link>
                 <div className="sc-body">
@@ -212,15 +202,10 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
                         )}
                       </li>
                     ))}
+                    {f.stack.map((t) => (
+                      <li key={t}><span className="sc-tag">{t}</span></li>
+                    ))}
                   </ul>
-                  {f.stack.length > 0 && (
-                    <div className="sc-stack">
-                      <span className="sc-stack-label">{d('Construit avec', 'Built with', 'Amivel építjük')}</span>
-                      <ul>
-                        {f.stack.map((t) => <li key={t}>{t}</li>)}
-                      </ul>
-                    </div>
-                  )}
                 </div>
               </article>
             </FadeUp>
@@ -244,8 +229,8 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
         .sc-head :global(.sc-audit:hover) { color: #8DA9AD; border-color: #8DA9AD; }
         /* La grille (13/12/2026, gabarit Kargul, puis « plus petit, plus clair ») :
            trois cartes puis deux larges, sur 1100 px ; cartes gris-bleu plus
-           claires que le fond, bandeau = titre + dessin, puis le texte, les
-           catégories et, à part, les technologies. */
+           claires que le fond, bandeau = titre + dessin, puis le texte et une
+           rangée d'étiquettes. */
         .sc-grid {
           margin: clamp(56px, 7vw, 80px) auto 0; max-width: 1100px;
           display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px;
@@ -254,48 +239,30 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
         .sc-grid :global(.sc-cell-wide) { grid-column: span 3; }
         .sc-card { width: 100%; display: flex; flex-direction: column; background: #162329; }
         .sc-card :global(.sc-band) {
-          position: relative; display: block; height: 224px; overflow: hidden;
+          position: relative; display: block; height: 236px; overflow: hidden;
           text-decoration: none; color: inherit;
-          background:
-            radial-gradient(75% 70% at 50% 62%, rgba(61, 97, 109, 0.32) 0%, rgba(22, 35, 41, 0) 72%),
-            repeating-linear-gradient(30deg, rgba(219, 234, 229, 0.05) 0 1px, transparent 1px 26px),
-            repeating-linear-gradient(150deg, rgba(219, 234, 229, 0.05) 0 1px, transparent 1px 26px);
         }
         .sc-wide :global(.sc-band) { height: 250px; }
         .sc-card :global(.sc-band:focus-visible) { outline: 1px solid #DBEAE5; outline-offset: -1px; }
-        .sc-band-top {
-          position: absolute; z-index: 1; top: 20px; left: 22px; right: 22px;
-          display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+        .sc-name {
+          position: absolute; z-index: 1; top: 22px; left: 24px; right: 24px; margin: 0;
+          font-family: var(--font-serif); font-weight: 300; font-size: 22px; line-height: 1.2; color: #F6F7F7;
         }
-        .sc-name { margin: 0; font-family: var(--font-serif); font-weight: 300; font-size: 20px; line-height: 1.2; color: #F6F7F7; }
-        .sc-go {
-          flex: none; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 1.4px; text-transform: uppercase;
-          color: rgba(246, 247, 247, 0.62); transition: color 0.2s;
-        }
-        .sc-card :global(.sc-band:hover) .sc-go { color: #F6F7F7; }
-        .sc-vis { position: absolute; top: 50px; right: 12px; bottom: 6px; left: 12px; display: block; }
-        .sc-body { flex: 1; display: flex; flex-direction: column; padding: 16px 22px 20px; }
-        .sc-text { margin: 0; font-size: 14.5px; font-weight: 300; line-height: 1.6; color: rgba(246, 247, 247, 0.84); }
-        .sc-tags { list-style: none; margin: 14px 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+        /* Plus de « Le détail → » : la flèche n'apparaît qu'au survol du bandeau. */
+        .sc-arrow { display: inline-block; margin-left: 2px; opacity: 0; transform: translateX(-4px); transition: opacity 0.25s, transform 0.25s; }
+        .sc-card :global(.sc-band:hover) .sc-arrow, .sc-card :global(.sc-band:focus-visible) .sc-arrow { opacity: 0.8; transform: none; }
+        .sc-vis { position: absolute; top: 58px; right: 16px; bottom: 12px; left: 16px; display: block; }
+        .sc-vis :global(svg) { display: block; width: 100%; height: 100%; }
+        .sc-body { flex: 1; display: flex; flex-direction: column; padding: 6px 24px 24px; }
+        .sc-text { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.65; color: rgba(246, 247, 247, 0.72); }
+        /* Une seule rangée d'étiquettes, catégories puis technologies, en bas de la carte. */
+        .sc-tags { list-style: none; margin: auto 0 0; padding: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
         .sc-tags :global(.sc-tag), .sc-tags :global(.sc-tag-link) {
           display: inline-flex; gap: 6px; align-items: center;
-          font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; letter-spacing: 1.3px; text-transform: uppercase;
-          padding: 7px 9px; text-decoration: none; color: #F6F7F7; background: #0C1215;
+          font-family: var(--font-sans); font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+          padding: 8px 11px; text-decoration: none; color: #F6F7F7; background: #0C1215;
         }
-        .sc-tags :global(.sc-tag-link) { box-shadow: inset 0 0 0 1px rgba(219, 234, 229, 0.3); }
         .sc-tags :global(.sc-tag-link:hover) { background: #DBEAE5; color: #010101; }
-        .sc-stack { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 7px; }
-        .sc-tags + .sc-stack { border-top: 1px solid rgba(219, 234, 229, 0.12); }
-        .sc-stack-label {
-          font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 1.3px; text-transform: uppercase;
-          color: rgba(246, 247, 247, 0.5);
-        }
-        .sc-stack ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
-        .sc-stack li {
-          font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.1px; text-transform: uppercase;
-          color: rgba(246, 247, 247, 0.78); padding: 4px 7px;
-          box-shadow: inset 0 0 0 1px rgba(219, 234, 229, 0.24);
-        }
 
         /* Les illustrations */
         .sc-vis :global(.iso-l1), .sc-vis :global(.iso-l2), .sc-vis :global(.iso-l3) {
@@ -314,7 +281,7 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
           .sc-grid :global(.sc-cell), .sc-grid :global(.sc-cell-wide) { grid-column: span 1; }
           .sc-grid :global(.sc-cell:last-child) { grid-column: span 2; }
           /* Deux cartes côte à côte = deux bandeaux de même hauteur. */
-          .sc-wide :global(.sc-band) { height: 224px; }
+          .sc-wide :global(.sc-band) { height: 236px; }
           .sc-grid :global(.sc-cell:last-child .sc-band) { height: 250px; }
         }
         /* Téléphone : une colonne, un bandeau un peu plus haut pour garder le détail. */
@@ -322,8 +289,8 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
           .sc-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
           .sc-grid :global(.sc-cell:last-child) { grid-column: span 1; }
           .sc-card :global(.sc-band), .sc-wide :global(.sc-band), .sc-grid :global(.sc-cell:last-child .sc-band) { height: 264px; }
-          .sc-band-top { left: 20px; right: 20px; top: 18px; }
-          .sc-body { padding: 16px 20px 20px; }
+          .sc-name { left: 20px; right: 20px; top: 20px; }
+          .sc-body { padding: 6px 20px 22px; }
         }
       `}</style>
     </section>
