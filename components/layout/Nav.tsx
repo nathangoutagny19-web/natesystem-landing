@@ -295,15 +295,18 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
       </div>
       </div>
 
-      {/* ——— Mobile menu ——— */}
+      {/* ——— Mobile menu ———
+          Plus haut qu'un écran de téléphone (environ 1 000 px) : il défile
+          lui-même, sinon le bas (À propos, langues, audit) restait hors de
+          portée. Le bas garde une marge pour la barre du navigateur. */}
       <motion.div
-        className="fixed inset-0 z-[90] md:hidden"
+        className="fixed inset-0 z-[90] md:hidden overflow-y-auto overscroll-contain"
         initial={false}
         animate={{ opacity: menuOpen ? 1 : 0, pointerEvents: menuOpen ? 'auto' : 'none' }}
         transition={{ duration: 0.3 }}
         style={{ backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)', background: 'var(--mobile-menu-bg, rgba(1,1,1,0.95))' }}
       >
-        <div className="pt-20 px-6 flex flex-col gap-1">
+        <div className="pt-20 pb-16 px-6 flex flex-col gap-1">
           <span className="font-mono nav-msec-label">{d('Services', 'Services', 'Szolgáltatások')}</span>
           {BUILD_LIST.map((b, i) => (
             <Link key={b.key} href={buildHref(b, lang)} className="nav-msec-item" onClick={() => setMenuOpen(false)}>
