@@ -1489,3 +1489,10 @@ section.v3-night.ns-grad {
 @media (prefers-reduced-motion: reduce) {
   .ns-in { animation: none; }
 }
+
+/* Les illustrations isométriques (components/home/iso, 13/12/2026) :
+   cartes Services et haut de la page Branding. */
+.iso { display: block; width: 100%; height: 100%; overflow: visible; }
+.iso * { vector-effect: non-scaling-stroke; }
+.iso-mono { font-family: var(--font-sans); font-weight: 500; letter-spacing: 0.12em; }
+.iso-ui { font-family: var(--font-sans); font-weight: 400; }
