@@ -241,7 +241,16 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
                 >
                   « {study.quote} »
                 </p>
-                <div className="font-sans" style={{ fontSize: '14.5px', fontWeight: 500, color: 'var(--text)' }}>
+                {study.quoteMore?.map((q, i) => (
+                  <p
+                    key={i}
+                    className="font-serif"
+                    style={{ fontSize: 'clamp(17px, 2.2vw, 20px)', fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.45, margin: '0 0 12px' }}
+                  >
+                    « {q} »
+                  </p>
+                ))}
+                <div className="font-sans" style={{ fontSize: '14.5px', fontWeight: 500, color: 'var(--text)', marginTop: study.quoteMore?.length ? 18 : 0 }}>
                   {study.quoteAuthor}
                 </div>
                 <div className="font-sans" style={{ fontSize: '13px', fontWeight: 300, color: 'var(--text-secondary)', marginTop: 2 }}>

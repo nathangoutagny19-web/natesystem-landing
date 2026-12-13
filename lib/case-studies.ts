@@ -41,6 +41,8 @@ export type CaseStudy = {
   quote?: string
   quoteAuthor?: string
   quoteRole?: string
+  /** D'autres phrases du même témoin, mot pour mot (traduites s'il a écrit dans une autre langue). */
+  quoteMore?: string[]
   metaDescription: string
 }
 
@@ -89,12 +91,18 @@ const caseStudiesFr: CaseStudy[] = [
       'Deux logiciels sur-mesure, réservations et planning des bénévoles, pour un restaurant inclusif à Saint-Étienne. +50 % de réservations en ligne.',
   },
   {
+    /* 13/12/2026 : le cas revient sur /case-studies, à la demande de Nathan.
+       Réécrit depuis le témoignage écrit de Kis Zoltán (e-mail du 28/10/2026,
+       ~/Business/Clients/Vendeglatas-Management/temoignage-ecrit-zoltan-kis-2026-10-28.md).
+       Chaque fait vient de ce texte ; les citations reprennent les traductions
+       déjà publiées dans la bande des citations de l'accueil. Le slug garde
+       son ancien nom, pour les liens déjà indexés. */
     slug: 'conseil-b2b-budapest',
-    sector: 'Cabinet de conseil B2B',
+    sector: 'Cabinet de conseil',
     location: 'Budapest',
-    title: '25 ans d’expertise, mis dans une IA',
+    title: 'Vendéglátás Menedzsment',
     subtitle:
-      'Comment Kis Zoltán, consultant, écrivain, formateur et directeur d’établissement à Budapest, a capitalisé son savoir dans un système sur-mesure, automatisé ses rapports clients sur 280 KPIs, et l’a rendu à ses clients.',
+      'Kis Zoltán conseille et audite des établissements à Budapest. Ses audits passaient par des mois de tableurs Excel. Sa méthode tient aujourd’hui dans un seul système, construit sur sa façon de travailler.',
     videoId: 'VCqXWRz68_4',
     videoStart: 27,
     photo: {
@@ -103,31 +111,38 @@ const caseStudiesFr: CaseStudy[] = [
       caption: 'Avec Kis Zoltán, à Budapest.',
     },
     metrics: [
-      { value: '280 KPIs', label: 'transformés en rapports clients personnalisés, automatiquement' },
-      { value: '25 ans', label: 'de savoir et de parcours capitalisés dans un système sur-mesure' },
-      { value: 'Portail client', label: 'dédié, pour une expérience à la hauteur de son expertise' },
-      { value: 'Zéro reporting', label: 'manuel : le fondateur recentré sur les rendez-vous et la relation' },
+      { value: '280', label: 'indicateurs évalués pour chaque établissement' },
+      { value: '700+', label: 'points d’audit, croisés avec ces indicateurs' },
+      { value: '1', label: 'plateforme pour tous ses clients, une base séparée par établissement' },
     ],
-    problemTitle: 'Là où sa valeur restait bloquée',
+    problemTitle: 'Là où partait son temps',
     problem: [
-      'Un cabinet de conseil B2B à Budapest, porté par un fondateur avec 25 ans d’expérience. Son vrai actif, ce n’est pas un outil : c’est son savoir, sa méthode, sa façon de lire un dossier. Mais ce savoir vivait entièrement dans sa tête.',
-      'Chaque rapport client était produit à la main, à partir de son expertise, un par un. Un travail précieux mais chronophage, qui l’accaparait au détriment de ce qui compte le plus dans le conseil : le temps passé avec le client, la relation, les rendez-vous.',
-      'Résultat : un plafond. Sa croissance était limitée non par la demande, mais par le nombre d’heures qu’il pouvait consacrer à produire lui-même chaque livrable.',
+      'Kis Zoltán a fondé Vendéglátás Menedzsment en 2014, un cabinet de conseil et d’audit à Budapest. Il est aussi formateur et directeur d’établissement.',
+      'Ses audits suivent une logique qu’il a construite au fil des années. Mais pour chaque client, l’analyse passait par des tableurs Excel complexes, et un rapport d’audit détaillé demandait des mois de travail.',
+      'En relançant son activité de conseil, il voulait un vrai système derrière ses audits, plutôt que de nouveaux tableurs.',
     ],
     solutionTitle: 'Ce qu’on a construit',
     solution: [
-      'Un système sur-mesure qui capitalise ses 25 ans d’expertise : sa méthode, ses critères, sa façon d’analyser, encodés dans une IA qui travaille à sa manière.',
-      'À partir des données de chaque client, l’IA produit des rapports personnalisés sur 280 KPIs, automatiquement. Le fondateur passe de « je rédige chaque rapport » à « je valide et j’affine ».',
-      'Un portail client dédié, où chaque client retrouve ses rapports et son suivi. Une expérience à la hauteur de son niveau d’expertise, et l’image d’un cabinet qui a une longueur d’avance.',
+      'Tout a commencé par une conversation : comment il travaillait, quels tableurs il utilisait, la logique de sa grille d’audit. Le système est construit sur cette logique, pas sur un modèle standard.',
+      'Une seule plateforme pour tous ses clients, avec une base séparée par établissement. Le système évalue environ 280 indicateurs et plus de 700 points d’audit, et croise les deux pour poser un diagnostic détaillé.',
+      'Le rapport se prépare à partir de ces données, avec une IA qui rédige un premier jet des commentaires. Zoltán le relit, puis le reprend avec chaque client.',
     ],
     resultsTitle: 'Ce qui a changé',
     results: [
-      'Son savoir ne dort plus dans sa tête : il est capitalisé, réutilisable, et il travaille même quand lui ne travaille pas.',
-      'Les rapports clients, sur 280 KPIs, se génèrent automatiquement. Le temps repris est réinvesti là où il crée le plus de valeur : les rendez-vous et la relation client.',
-      'Le portail client renforce l’expérience et positionne le cabinet comme une référence, un vrai avantage concurrentiel dans un métier où tout le monde vend « de l’expertise ».',
+      'Les données d’audit de tous ses clients sont au même endroit. Quelques clics suffisent pour retrouver une information, sans rouvrir un tableur.',
+      'Il peut montrer tout de suite à un client où en est son établissement, domaine par domaine.',
+      'Ce qu’il retient lui-même : une analyse qui lui prenait un temps considérable est devenue plus rapide et plus claire.',
     ],
+    quote: 'Il n’a pas seulement construit ce que je lui avais demandé, il est allé au-delà de mes attentes.',
+    quoteMore: [
+      'Nathan a écouté très attentivement, et j’ai senti qu’il comprenait vraiment ce que je décrivais.',
+      'Je n’ai plus à fouiller dans des fichiers Excel interminables.',
+      'C’est un développeur très compétent, créatif et fiable, et c’est un vrai plaisir de travailler avec lui.',
+    ],
+    quoteAuthor: 'Kis Zoltán',
+    quoteRole: 'Vendéglátás Menedzsment, Budapest',
     metaDescription:
-      'Le cabinet de Kis Zoltán, à Budapest, a mis 25 ans d’expertise dans une IA sur-mesure : rapports clients automatisés sur 280 KPIs et portail client.',
+      'Kis Zoltán, Vendéglátás Menedzsment à Budapest : ses audits sur 280 indicateurs et plus de 700 points de contrôle, dans un seul système construit sur sa méthode.',
   },
   /* LES PAGES PAR RÉALISATION (02/12/2026, plan validé par Nathan : « oui »).
      Chartreux et IUT nommés, faits tirés de ce qui est déjà publié (vidéo de
@@ -312,12 +327,14 @@ const caseStudiesEn: CaseStudy[] = [
       'Two pieces of custom software, bookings and volunteer rota, for an inclusive restaurant in Saint-Étienne. +50 % of bookings now made online.',
   },
   {
+    /* 13/12/2026 : rewritten from Kis Zoltán's written testimonial (e-mail of
+       28/10/2026). The quotes are his own words, in the English he wrote. */
     slug: 'conseil-b2b-budapest',
-    sector: 'B2B consulting firm',
+    sector: 'Consulting firm',
     location: 'Budapest',
-    title: '25 years of expertise, put into an AI',
+    title: 'Vendéglátás Menedzsment',
     subtitle:
-      'How Kis Zoltán, a consultant, author, trainer and head of institution in Budapest, captured his own know-how in a custom system, automated his client reports across 280 KPIs, and handed it back to his clients.',
+      'Kis Zoltán advises and audits businesses in Budapest. His audits used to take months of Excel spreadsheets. Today his method lives in a single system, built on the way he works.',
     videoId: 'VCqXWRz68_4',
     videoStart: 27,
     photo: {
@@ -326,31 +343,38 @@ const caseStudiesEn: CaseStudy[] = [
       caption: 'With Kis Zoltán, in Budapest.',
     },
     metrics: [
-      { value: '280 KPIs', label: 'turned into personalised client reports, automatically' },
-      { value: '25 years', label: 'of know-how and experience captured in a custom system' },
-      { value: 'Client portal', label: 'of its own, for an experience that matches the expertise' },
-      { value: 'Zero manual', label: 'reporting: the founder back on meetings and relationships' },
+      { value: '280', label: 'indicators evaluated for each business' },
+      { value: '700+', label: 'audit points, combined with those indicators' },
+      { value: '1', label: 'platform for all his clients, with a separate database for each business' },
     ],
-    problemTitle: 'Where his value stayed stuck',
+    problemTitle: 'Where his time went',
     problem: [
-      'A B2B consulting firm in Budapest, carried by a founder with 25 years of experience. His real asset is not a tool: it is what he knows, his method, the way he reads a file. But all of that lived entirely in his head.',
-      'Every client report was produced by hand, from his expertise, one at a time. Precious work, and enormously time-consuming, which took him away from what matters most in consulting: time spent with the client, the relationship, the meetings.',
-      'The result was a ceiling. His growth was limited not by demand, but by the number of hours he could spend producing each deliverable himself.',
+      'Kis Zoltán founded Vendéglátás Menedzsment in 2014, a consulting and auditing firm in Budapest. He is also a trainer and the head of a school.',
+      'His audits follow a logic he built over the years. But for each client, the analysis went through complex Excel spreadsheets, and a detailed audit report took months of work.',
+      'When he relaunched his consulting work, he wanted a real system behind his audits, not more spreadsheets.',
     ],
     solutionTitle: 'What we built',
     solution: [
-      'A custom system that captures his 25 years of expertise: his method, his criteria, the way he analyses, encoded into an AI that works the way he does.',
-      'From each client’s data, the AI produces personalised reports across 280 KPIs, automatically. The founder moves from “I write every report” to “I review and refine”.',
-      'A client portal of its own, where each client finds their reports and their follow-up. An experience that matches his level of expertise, and the image of a firm that is a step ahead.',
+      'It started with a conversation: how he worked, which spreadsheets he relied on, the logic behind his audit grid. The system is built on that logic, not on a standard template.',
+      'A single platform for all his clients, with a separate database for each business. The system evaluates around 280 indicators and more than 700 audit points, and combines the two into a detailed diagnosis.',
+      'The report is prepared from that data, with AI drafting a first version of the comments. Zoltán reads it, then goes through it with each client.',
     ],
     resultsTitle: 'What changed',
     results: [
-      'What he knows no longer sleeps in his head: it is captured, reusable, and it works even when he is not working.',
-      'Client reports, across 280 KPIs, generate themselves. The time won back goes where it creates the most value: meetings and the client relationship.',
-      'The client portal strengthens the experience and positions the firm as a reference, a real edge in a trade where everyone sells “expertise”.',
+      'Every client’s audit data is in one place. A couple of clicks bring up what he needs, without reopening a spreadsheet.',
+      'He can show a client straight away how their business is doing, area by area.',
+      'What he says himself: an analysis that used to take a great deal of time is now faster and clearer.',
     ],
+    quote: 'He didn’t just build what I had asked for, he actually went beyond my expectations.',
+    quoteMore: [
+      'Nathan listened very carefully, and I could tell he genuinely understood what I was describing.',
+      'I no longer have to dig through endless Excel spreadsheets.',
+      'He is a highly skilled, creative, and reliable developer, and an absolute pleasure to work with.',
+    ],
+    quoteAuthor: 'Kis Zoltán',
+    quoteRole: 'Vendéglátás Menedzsment, Budapest',
     metaDescription:
-      'Kis Zoltán’s consulting firm in Budapest put 25 years of expertise into a custom AI: client reports automated across 280 KPIs, plus a client portal.',
+      'Kis Zoltán, Vendéglátás Menedzsment in Budapest: his audits across 280 indicators and 700+ audit points, in one system built on his method.',
   },
   {
     slug: "institut-des-chartreux",
@@ -521,12 +545,13 @@ const caseStudiesHu: CaseStudy[] = [
       'Chromosome esettanulmány (Saint-Étienne): két egyedi szoftver, foglalás és önkéntes-beosztás egy inkluzív étteremnek.',
   },
   {
+    /* 13/12/2026 : Kis Zoltán írásos ajánlásából (2026.10.28-i e-mail) újraírva. */
     slug: 'conseil-b2b-budapest',
-    sector: 'B2B tanácsadó cég',
+    sector: 'Tanácsadó cég',
     location: 'Budapest',
-    title: '25 év szaktudás, MI-be téve',
+    title: 'Vendéglátás Menedzsment',
     subtitle:
-      'Hogyan őrizte meg Kis Zoltán, budapesti tanácsadó, író, oktató és intézményvezető, a saját tudását egy egyedi rendszerben, automatizálta az ügyfélriportjait 280 KPI-n, és adta vissza mindezt az ügyfeleinek.',
+      'Kis Zoltán vállalkozásoknak ad tanácsot és végez auditot Budapesten. Az auditjai korábban hónapokig tartó Excel-munkát jelentettek. Ma a módszere egyetlen rendszerben él, amely az ő munkamódjára épül.',
     videoId: 'VCqXWRz68_4',
     videoStart: 27,
     photo: {
@@ -535,31 +560,38 @@ const caseStudiesHu: CaseStudy[] = [
       caption: 'Kis Zoltánnal, Budapesten.',
     },
     metrics: [
-      { value: '280 KPI', label: 'személyre szabott ügyfélriportokká alakítva, automatikusan' },
-      { value: '25 év', label: 'tudás és tapasztalat egyedi rendszerbe mentve' },
-      { value: 'Ügyfélportál', label: 'sajátja, a szaktudásához méltó élménnyel' },
-      { value: 'Nulla kézi', label: 'riportálás: az alapító újra a találkozókra és a kapcsolatokra figyel' },
+      { value: '280', label: 'mutató értékelve minden egységnél' },
+      { value: '700+', label: 'auditpont, ezekkel a mutatókkal összevetve' },
+      { value: '1', label: 'platform az összes ügyfelének, egységenként külön adatbázissal' },
     ],
-    problemTitle: 'Hol ragadt meg az értéke',
+    problemTitle: 'Hová ment el az ideje',
     problem: [
-      'Egy budapesti B2B tanácsadó cég, amelyet egy 25 éves tapasztalattal rendelkező alapító visz. A valódi vagyona nem egy eszköz: az, amit tud, a módszere, ahogyan elolvas egy dossziét. Csakhogy mindez teljes egészében a fejében élt.',
-      'Minden ügyfélriport kézzel készült, a szaktudásából, egyesével. Értékes munka, és rendkívül időigényes, amely elvonta attól, ami a tanácsadásban a legfontosabb: az ügyféllel töltött időtől, a kapcsolattól, a találkozóktól.',
-      'Az eredmény egy plafon volt. A növekedését nem a kereslet korlátozta, hanem az, hány órát tudott maga eltölteni az egyes anyagok elkészítésével.',
+      'Kis Zoltán 2014-ben alapította a Vendéglátás Menedzsmentet, egy budapesti tanácsadó és auditáló céget. Emellett oktató és intézményvezető.',
+      'Az auditjai egy évek alatt felépített logikát követnek. Ügyfelenként azonban az elemzés bonyolult Excel-táblázatokon ment keresztül, és egy részletes auditjelentés hónapokig tartott.',
+      'Amikor újraindította a tanácsadói munkáját, valódi rendszert akart az auditjai mögé, nem újabb táblázatokat.',
     ],
     solutionTitle: 'Amit megépítettünk',
     solution: [
-      'Egyedi rendszer, amely megőrzi a 25 év szaktudását: a módszerét, a szempontjait, az elemzési módját, egy MI-be kódolva, amely úgy dolgozik, ahogyan ő.',
-      'Az egyes ügyfelek adataiból az MI személyre szabott riportokat készít 280 KPI mentén, automatikusan. Az alapító onnan, hogy „minden riportot én írok”, eljutott oda, hogy „átnézem és finomítom”.',
-      'Saját ügyfélportál, ahol minden ügyfél megtalálja a riportjait és a nyomon követését. A szaktudása szintjéhez illő élmény, és egy olyan cég képe, amely egy lépéssel előrébb jár.',
+      'Egy beszélgetéssel kezdődött: hogyan dolgozott, milyen táblázatokat használt, mi az auditrendszere mögötti logika. A rendszer erre a logikára épül, nem egy általános sablonra.',
+      'Egyetlen platform az összes ügyfelének, egységenként külön adatbázissal. A rendszer nagyjából 280 mutatót és több mint 700 auditpontot értékel, és a kettőt részletes diagnózissá kapcsolja össze.',
+      'A jelentés ezekből az adatokból készül, egy MI írja meg a megjegyzések első változatát. Zoltán átolvassa, majd minden ügyféllel együtt átnézi.',
     ],
     resultsTitle: 'Mi változott',
     results: [
-      'Amit tud, többé nem a fejében alszik: megőrizve, újrahasznosíthatóan, és akkor is dolgozik, amikor ő nem.',
-      'Az ügyfélriportok, 280 KPI mentén, maguktól elkészülnek. A visszanyert idő oda kerül, ahol a legtöbb értéket teremti: a találkozókra és az ügyfélkapcsolatra.',
-      'Az ügyfélportál erősíti az élményt, és referenciává teszi a céget, ami valódi előny egy olyan szakmában, ahol mindenki „szaktudást” árul.',
+      'Az összes ügyfél auditadatai egy helyen vannak. Néhány kattintás, és megvan, amire szüksége van, táblázat megnyitása nélkül.',
+      'Azonnal meg tudja mutatni egy ügyfélnek, hol tart az egysége, területenként.',
+      'Ahogy ő maga mondja: egy elemzés, amely rengeteg időt vett el, gyorsabb és átláthatóbb lett.',
     ],
+    quote: 'Nem csak azt építette meg, amit kértem, hanem felül is múlta a várakozásaimat.',
+    quoteMore: [
+      'Nathan nagyon figyelmesen meghallgatott, és éreztem, hogy valóban érti, amit elmondok.',
+      'Már nem kell végtelen Excel-táblázatokban keresgélnem.',
+      'Rendkívül képzett, kreatív és megbízható fejlesztő, és igazi öröm vele dolgozni.',
+    ],
+    quoteAuthor: 'Kis Zoltán',
+    quoteRole: 'Vendéglátás Menedzsment, Budapest',
     metaDescription:
-      'Kis Zoltán budapesti tanácsadó cége 25 év szaktudását mentette egyedi MI-be, és automatizálta az ügyfélriportjait 280 KPI-n.',
+      'Kis Zoltán, Vendéglátás Menedzsment, Budapest: auditok 280 mutatón és több mint 700 auditponton, egyetlen, az ő módszerére épülő rendszerben.',
   },
   {
     slug: "institut-des-chartreux",
