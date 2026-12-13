@@ -33,6 +33,8 @@ type Family = {
   name: T3
   text: T3
   cats: Cat[]
+  /** Les technologies réellement utilisées dans les projets livrés (vérifié dans le code). */
+  stack: string[]
   /** La page du lien « Le détail » (clé de BUILD_LIST), ou l'audit. */
   page?: string
   wide?: boolean
@@ -55,6 +57,7 @@ const FAMILIES: Family[] = [
       { label: { fr: 'Planning', en: 'Schedule', hu: 'Beosztás' } },
       { label: { fr: 'Relevés propriétaires', en: 'Owner statements', hu: 'Tulajdonosi kimutatások' } },
     ],
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Prisma', 'Stripe'],
   },
   {
     key: 'apps',
@@ -71,6 +74,7 @@ const FAMILIES: Family[] = [
       { label: { fr: 'Photos', en: 'Photos', hu: 'Fotók' } },
       { label: { fr: 'Plusieurs langues', en: 'Multilingual', hu: 'Többnyelvű' } },
     ],
+    stack: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Supabase'],
   },
   {
     key: 'ai',
@@ -86,12 +90,13 @@ const FAMILIES: Family[] = [
       { label: { fr: 'Factures vérifiées', en: 'Invoices checked', hu: 'Ellenőrzött számlák' } },
       { label: { fr: 'Relecture humaine', en: 'A person reviews', hu: 'Emberi jóváhagyás' } },
     ],
+    stack: ['Claude', 'Anthropic API', 'TypeScript', 'Zod'],
   },
   {
     key: 'websites',
     page: 'websites',
     wide: true,
-    name: { fr: 'Sites internet', en: 'Websites', hu: 'Weboldalak' },
+    name: { fr: 'Sites complets', en: 'Full websites', hu: 'Teljes weboldalak' },
     text: {
       fr: 'Le site complet, du design à la mise en ligne, en plusieurs langues. Seul, ou relié à votre logiciel pour que chaque demande arrive dans l’outil.',
       en: 'The complete website, from design to launch, in several languages. On its own, or connected to your software so every request lands in the tool.',
@@ -104,6 +109,7 @@ const FAMILIES: Family[] = [
       { label: { fr: 'Relié au logiciel', en: 'Connected to your software', hu: 'Összekötve a szoftverrel' } },
       { label: { fr: 'Visualisation 3D', en: '3D visualization', hu: '3D vizualizáció' }, page: '3d' },
     ],
+    stack: ['Next.js', 'Tailwind', 'Framer Motion', 'Three.js', 'Vercel'],
   },
   {
     key: 'branding',
@@ -122,6 +128,7 @@ const FAMILIES: Family[] = [
       { label: { fr: 'Print', en: 'Print', hu: 'Nyomdai anyagok' } },
       { label: { fr: 'Photo et vidéo', en: 'Photo and video', hu: 'Fotó és videó' } },
     ],
+    stack: [],
   },
 ]
 
@@ -188,6 +195,14 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
                       </li>
                     ))}
                   </ul>
+                  {f.stack.length > 0 && (
+                    <div className="sc-stack">
+                      <span className="sc-stack-label">{d('Construit avec', 'Built with', 'Amivel építjük')}</span>
+                      <ul>
+                        {f.stack.map((t) => <li key={t}>{t}</li>)}
+                      </ul>
+                    </div>
+                  )}
                   {f.page ? (
                     <Link href={pageHref(f.page, lang)} className="sc-more">
                       {d('Le détail', 'In detail', 'Részletek')} <span aria-hidden="true">→</span>
@@ -262,6 +277,20 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
         }
         .sc-tags :global(.sc-tag-link) { background: rgba(219, 234, 229, 0.12); box-shadow: inset 0 0 0 1px rgba(219, 234, 229, 0.18); }
         .sc-tags :global(.sc-tag-link:hover) { background: #DBEAE5; color: #010101; }
+        .sc-stack {
+          margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(219, 234, 229, 0.1);
+          display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+        }
+        .sc-stack-label {
+          font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase;
+          color: rgba(246, 247, 247, 0.42);
+        }
+        .sc-stack ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+        .sc-stack li {
+          font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.3px; text-transform: uppercase;
+          color: rgba(246, 247, 247, 0.72); padding: 6px 9px;
+          box-shadow: inset 0 0 0 1px rgba(219, 234, 229, 0.16);
+        }
         .sc-body :global(.sc-more) {
           margin-top: auto; padding-top: 26px; align-self: flex-start;
           font-size: 14px; font-weight: 500; color: #F6F7F7; text-decoration: none;
