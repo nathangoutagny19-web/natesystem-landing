@@ -4,109 +4,139 @@ import Link from '@/components/ui/Link'
 import FadeUp from '@/components/ui/FadeUp'
 import { useLang } from '@/components/providers/LangProvider'
 import { makeD } from '@/lib/lang'
-import { BUILD_LIST, buildHref, type BuildItem } from '@/lib/capabilities'
+import { BUILD_LIST, buildHref } from '@/lib/capabilities'
 import { localizedHref } from '@/lib/routes'
 import type { Lang } from '@/lib/i18n'
-import { IsoSoftware, IsoApps, IsoPlatforms, IsoWebsite, Iso3D } from './iso'
+import { IsoSoftware, IsoApps, IsoAI, IsoWebsite, IsoBranding } from './iso'
 
 /**
- * CE QUE NOUS CONSTRUISONS, EN CARTES (13/12/2026). Une grille de cinq
- * cartes sur fond nuit : trois en haut, deux larges en bas. Ce sont les cinq
- * entrées du menu « Ce qu'on construit » (BUILD_LIST), chacune reliée à sa
- * page. Sur l'accueil après « Après », et en tête de /services.
+ * CE QUE NOUS CONSTRUISONS, EN CINQ FAMILLES (13/12/2026). Une grille sur fond
+ * nuit : trois cartes en haut, deux larges en bas. Sur la référence
+ * kargul.studio choisie par Nathan : peu de cartes, et sous chacune ses
+ * catégories. Une catégorie qui a sa propre page (Plateformes, Visualisation
+ * 3D) est un lien. Sur l'accueil après « Après », et en tête de /services.
  *
  * Les visuels sont des illustrations isométriques calculées en SVG
- * (components/home/iso), sur la référence kargul.studio choisie par Nathan
- * le 13/12 : écrans éclatés en couches, guides, cotes, micro-étiquettes.
- * Données inventées pour la démonstration : ni capture, ni client réel.
+ * (components/home/iso) : écrans éclatés en couches, guides, cotes,
+ * micro-étiquettes. Données inventées pour la démonstration.
+ *
+ * L'IA : jamais vendue comme objet (garde-fou de publication), seulement le
+ * geste qu'elle fait gagner, et une personne relit avant tout envoi. La
+ * position de Nathan du 16/11/2026 : « pas de l'IA pour l'IA ».
  */
 
-type Key = 'software' | 'apps' | 'platforms' | 'websites' | '3d'
-type Copy = { text: string; tags: string[] }
-
-const COPY: Record<Key, Record<Lang, Copy>> = {
-  software: {
-    fr: {
-      text: 'Le logiciel qui fait tourner votre maison : les demandes, les devis depuis vos tarifs, le planning, les prestataires, les factures et les relevés des propriétaires. Construit sur vos mots, pas sur ceux d’un logiciel générique.',
-      tags: ['Demandes', 'Devis', 'Planning', 'Prestataires', 'Factures', 'Relevés'],
-    },
-    en: {
-      text: 'The software that runs your business: requests, quotes from your rates, schedule, suppliers, invoices and owner statements. Built on your words, not a generic tool’s.',
-      tags: ['Requests', 'Quotes', 'Schedule', 'Suppliers', 'Invoices', 'Statements'],
-    },
-    hu: {
-      text: 'A szoftver, amely a vállalkozását működteti: kérések, árajánlatok az árai alapján, beosztás, beszállítók, számlák és tulajdonosi kimutatások. Az Ön szavaira építve, nem egy általános szoftverére.',
-      tags: ['Kérések', 'Árajánlatok', 'Beosztás', 'Beszállítók', 'Számlák', 'Kimutatások'],
-    },
-  },
-  apps: {
-    fr: {
-      text: 'Votre équipe voit sa journée sur son téléphone et coche ce qui est fait, avec une photo si besoin. Sur ordinateur comme sur téléphone, pour vos clients, vos équipes et vos partenaires.',
-      tags: ['App de l’équipe', 'Téléphone', 'Ordinateur', 'Photos', 'Plusieurs langues'],
-    },
-    en: {
-      text: 'Your team sees their day on their phone and ticks off what’s done, with a photo when needed. On desktop and on mobile, for your clients, your team and your partners.',
-      tags: ['Team app', 'Mobile', 'Desktop', 'Photos', 'Multilingual'],
-    },
-    hu: {
-      text: 'A csapata a telefonján látja a napját, és kipipálja, ami elkészült, szükség esetén fotóval. Számítógépen és telefonon, ügyfeleinek, csapatának és partnereinek.',
-      tags: ['Csapat app', 'Telefon', 'Számítógép', 'Fotók', 'Többnyelvű'],
-    },
-  },
-  platforms: {
-    fr: {
-      text: 'Un espace pour chacun. Le client accepte son devis et paie, le propriétaire répond oui ou non et retrouve son relevé, le partenaire voit sa mission sans le numéro de votre client.',
-      tags: ['Espace client', 'Espace propriétaire', 'Espace partenaire', 'Paiement en ligne'],
-    },
-    en: {
-      text: 'A space for each person. The client accepts the quote and pays, the owner answers yes or no and finds their statement, the partner sees the job without your client’s number.',
-      tags: ['Client space', 'Owner space', 'Partner space', 'Online payment'],
-    },
-    hu: {
-      text: 'Mindenkinek saját felület. Az ügyfél elfogadja az ajánlatot és fizet, a tulajdonos igennel vagy nemmel válaszol és megtalálja a kimutatását, a partner látja a feladatát az ügyfele telefonszáma nélkül.',
-      tags: ['Ügyfélfelület', 'Tulajdonosi felület', 'Partnerfelület', 'Online fizetés'],
-    },
-  },
-  websites: {
-    fr: {
-      text: 'Rapides, en plusieurs langues, et reliés à votre logiciel : chaque demande faite sur le site arrive directement dans l’outil, avec la personne qui s’en occupe.',
-      tags: ['Site sur mesure', 'Plusieurs langues', 'Formulaire de demande', 'Référencement', 'Relié au logiciel'],
-    },
-    en: {
-      text: 'Fast, multilingual and connected to your software: every request made on the site lands straight in the tool, with the person handling it.',
-      tags: ['Custom website', 'Multilingual', 'Request form', 'SEO', 'Connected to your software'],
-    },
-    hu: {
-      text: 'Gyorsak, többnyelvűek, és összekötve a szoftverével: minden, a weboldalon leadott kérés egyenesen az eszközbe érkezik, azzal együtt, aki foglalkozik vele.',
-      tags: ['Egyedi weboldal', 'Többnyelvű', 'Kérésűrlap', 'Keresőoptimalizálás', 'Összekötve a szoftverrel'],
-    },
-  },
-  '3d': {
-    fr: {
-      text: 'Vos rendus 3D, interactifs : on survole un étage, on entre, on choisit. Pour les promoteurs qui vendent sur plan, chaque lot affiche son prix et sa disponibilité.',
-      tags: ['Survol des étages', 'Visite des pièces', 'Disponibilités', 'Prix par lot'],
-    },
-    en: {
-      text: 'Your 3D renders, interactive: hover a floor, step in, choose. For developers selling off-plan, every unit shows its price and availability.',
-      tags: ['Floor hover', 'Room tour', 'Availability', 'Price per unit'],
-    },
-    hu: {
-      text: 'A 3D látványtervei interaktívan: rámutat egy emeletre, belép, választ. A terv alapján értékesítő fejlesztőknek minden lakás mutatja az árát és az elérhetőségét.',
-      tags: ['Emeletek', 'Szobabejárás', 'Elérhetőség', 'Ár lakásonként'],
-    },
-  },
+type Key = 'software' | 'apps' | 'ai' | 'websites' | 'branding'
+type T3 = Record<Lang, string>
+type Cat = { label: T3; page?: string }
+type Family = {
+  key: Key
+  name: T3
+  text: T3
+  cats: Cat[]
+  /** La page du lien « Le détail » (clé de BUILD_LIST), ou l'audit. */
+  page?: string
+  wide?: boolean
 }
 
-const ORDER: Key[] = ['software', 'apps', 'platforms', 'websites', '3d']
-
-/* ---------- Les illustrations isométriques (components/home/iso) ---------- */
+const FAMILIES: Family[] = [
+  {
+    key: 'software',
+    page: 'software',
+    name: { fr: 'Logiciels sur mesure', en: 'Custom software', hu: 'Egyedi szoftverek' },
+    text: {
+      fr: 'Le logiciel qui fait tourner votre maison, construit sur vos mots, avec un espace pour chacun : vos clients, vos propriétaires, vos partenaires.',
+      en: 'The software that runs your business, built on your words, with a space for each person: your clients, your owners, your partners.',
+      hu: 'A szoftver, amely a vállalkozását működteti, az Ön szavaira építve, mindenkinek saját felülettel: ügyfeleinek, tulajdonosainak, partnereinek.',
+    },
+    cats: [
+      { label: { fr: 'Logiciels métier', en: 'Business software', hu: 'Üzleti szoftverek' } },
+      { label: { fr: 'Plateformes', en: 'Platforms', hu: 'Platformok' }, page: 'platforms' },
+      { label: { fr: 'Devis et factures', en: 'Quotes and invoices', hu: 'Ajánlatok és számlák' } },
+      { label: { fr: 'Planning', en: 'Schedule', hu: 'Beosztás' } },
+      { label: { fr: 'Relevés propriétaires', en: 'Owner statements', hu: 'Tulajdonosi kimutatások' } },
+    ],
+  },
+  {
+    key: 'apps',
+    page: 'apps',
+    name: { fr: 'Applications', en: 'Apps', hu: 'Alkalmazások' },
+    text: {
+      fr: 'Votre équipe voit sa journée sur son téléphone et coche ce qui est fait, avec une photo si besoin. Sur ordinateur comme sur téléphone.',
+      en: 'Your team sees their day on their phone and ticks off what’s done, with a photo when needed. On desktop and on mobile.',
+      hu: 'A csapata a telefonján látja a napját, és kipipálja, ami elkészült, szükség esetén fotóval. Számítógépen és telefonon.',
+    },
+    cats: [
+      { label: { fr: 'App de l’équipe', en: 'Team app', hu: 'Csapat app' } },
+      { label: { fr: 'Téléphone et ordinateur', en: 'Mobile and desktop', hu: 'Telefon és számítógép' } },
+      { label: { fr: 'Photos', en: 'Photos', hu: 'Fotók' } },
+      { label: { fr: 'Plusieurs langues', en: 'Multilingual', hu: 'Többnyelvű' } },
+    ],
+  },
+  {
+    key: 'ai',
+    name: { fr: 'IA intégrée', en: 'Built-in AI', hu: 'Beépített MI' },
+    text: {
+      fr: 'Là où elle fait gagner un geste : les messages lus et rangés au bon endroit, le devis préparé depuis une phrase, la facture vérifiée. Une personne relit, rien ne part sans votre accord.',
+      en: 'Where it saves a gesture: messages read and filed in the right place, a quote prepared from one sentence, an invoice checked. A person reviews, nothing goes out without your OK.',
+      hu: 'Ott, ahol megspórol egy mozdulatot: az üzenetek elolvasva és a helyükre téve, az ajánlat egyetlen mondatból előkészítve, a számla ellenőrizve. Egy ember átnézi, semmi sem megy ki az Ön jóváhagyása nélkül.',
+    },
+    cats: [
+      { label: { fr: 'Messages lus et rangés', en: 'Messages read and filed', hu: 'Feldolgozott üzenetek' } },
+      { label: { fr: 'Devis préparés', en: 'Quotes prepared', hu: 'Előkészített ajánlatok' } },
+      { label: { fr: 'Factures vérifiées', en: 'Invoices checked', hu: 'Ellenőrzött számlák' } },
+      { label: { fr: 'Relecture humaine', en: 'A person reviews', hu: 'Emberi jóváhagyás' } },
+    ],
+  },
+  {
+    key: 'websites',
+    page: 'websites',
+    wide: true,
+    name: { fr: 'Sites internet', en: 'Websites', hu: 'Weboldalak' },
+    text: {
+      fr: 'Le site complet, du design à la mise en ligne, en plusieurs langues. Seul, ou relié à votre logiciel pour que chaque demande arrive dans l’outil.',
+      en: 'The complete website, from design to launch, in several languages. On its own, or connected to your software so every request lands in the tool.',
+      hu: 'A teljes weboldal a tervezéstől az indulásig, több nyelven. Önállóan, vagy a szoftveréhez kötve, hogy minden kérés az eszközbe érkezzen.',
+    },
+    cats: [
+      { label: { fr: 'Site complet', en: 'Complete website', hu: 'Teljes weboldal' } },
+      { label: { fr: 'Plusieurs langues', en: 'Multilingual', hu: 'Többnyelvű' } },
+      { label: { fr: 'Référencement', en: 'SEO', hu: 'Keresőoptimalizálás' } },
+      { label: { fr: 'Relié au logiciel', en: 'Connected to your software', hu: 'Összekötve a szoftverrel' } },
+      { label: { fr: 'Visualisation 3D', en: '3D visualization', hu: '3D vizualizáció' }, page: '3d' },
+    ],
+  },
+  {
+    key: 'branding',
+    page: 'branding',
+    wide: true,
+    name: { fr: 'Branding', en: 'Branding', hu: 'Arculattervezés' },
+    text: {
+      fr: 'Votre logo, votre direction artistique et votre charte graphique, dessinés par un designer de marque, puis appliqués par le studio à votre site et à vos outils.',
+      en: 'Your logo, art direction and brand guidelines, drawn by a brand designer, then applied by the studio to your website and your tools.',
+      hu: 'Logója, arculati iránya és arculati kézikönyve: egy márkatervező rajzolja meg őket, a stúdió pedig alkalmazza a weboldalán és az eszközeiben.',
+    },
+    cats: [
+      { label: { fr: 'Logo et direction artistique', en: 'Logo and art direction', hu: 'Logó és arculati irány' } },
+      { label: { fr: 'Charte graphique', en: 'Brand guidelines', hu: 'Arculati kézikönyv' } },
+      { label: { fr: 'Animation', en: 'Animation', hu: 'Animáció' } },
+      { label: { fr: 'Print', en: 'Print', hu: 'Nyomdai anyagok' } },
+      { label: { fr: 'Photo et vidéo', en: 'Photo and video', hu: 'Fotó és videó' } },
+    ],
+  },
+]
 
 function Visual({ k, lang }: { k: Key; lang: Lang }) {
   if (k === 'software') return <IsoSoftware lang={lang} />
   if (k === 'apps') return <IsoApps lang={lang} />
-  if (k === 'platforms') return <IsoPlatforms lang={lang} />
+  if (k === 'ai') return <IsoAI lang={lang} />
   if (k === 'websites') return <IsoWebsite lang={lang} />
-  return <Iso3D lang={lang} />
+  return <IsoBranding lang={lang} />
+}
+
+/** Le lien d'une page du menu « Ce qu'on construit », par sa clé. */
+function pageHref(key: string, lang: Lang) {
+  const item = BUILD_LIST.find((b) => b.key === key)
+  return item ? buildHref(item, lang) : localizedHref('/services', lang)
 }
 
 /* ---------- La grille ---------- */
@@ -115,7 +145,6 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
   const { lang } = useLang()
   const d = makeD(lang)
   const Title = heading
-  const items = ORDER.map((k) => ({ k, item: BUILD_LIST.find((b) => b.key === k) as BuildItem }))
 
   return (
     <section id="ce-que-nous-construisons" className={`sc v3-night${compactTop ? ' sc-compact' : ''}${heading === 'h1' ? ' sc-page' : ''}`}>
@@ -139,28 +168,39 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
         </FadeUp>
 
         <div className="sc-grid">
-          {items.map(({ k, item }, i) => {
-            const c = COPY[k][lang]
-            const wide = i >= 3
-            return (
-              <FadeUp key={k} delay={0.05 * (i % 3)} className={wide ? 'sc-cell sc-cell-wide' : 'sc-cell'}>
-                <article className={`sc-card${wide ? ' sc-wide' : ''}`}>
-                  <div className="sc-copy">
-                    <h3 className="sc-name">{item.name[lang]}</h3>
-                    {!wide && <div className={`sc-vis sc-vis-${k}`}><Visual k={k} lang={lang} /></div>}
-                    <p className="sc-text">{c.text}</p>
-                    <ul className="sc-tags">
-                      {c.tags.map((tg) => <li key={tg}>{tg}</li>)}
-                    </ul>
-                    <Link href={buildHref(item, lang)} className="sc-more">
+          {FAMILIES.map((f, i) => (
+            <FadeUp key={f.key} delay={0.05 * (i % 3)} className={f.wide ? 'sc-cell sc-cell-wide' : 'sc-cell'}>
+              <article className={`sc-card${f.wide ? ' sc-wide' : ''}`}>
+                <h3 className="sc-name">{f.name[lang]}</h3>
+                <div className={`sc-vis sc-vis-${f.key}`}><Visual k={f.key} lang={lang} /></div>
+                <div className="sc-body">
+                  <p className="sc-text">{f.text[lang]}</p>
+                  <ul className="sc-tags">
+                    {f.cats.map((c) => (
+                      <li key={c.label.en}>
+                        {c.page ? (
+                          <Link href={pageHref(c.page, lang)} className="sc-tag-link">
+                            {c.label[lang]} <span aria-hidden="true">→</span>
+                          </Link>
+                        ) : (
+                          <span className="sc-tag">{c.label[lang]}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  {f.page ? (
+                    <Link href={pageHref(f.page, lang)} className="sc-more">
                       {d('Le détail', 'In detail', 'Részletek')} <span aria-hidden="true">→</span>
                     </Link>
-                  </div>
-                  {wide && <div className={`sc-vis sc-vis-wide sc-vis-${k}`}><Visual k={k} lang={lang} /></div>}
-                </article>
-              </FadeUp>
-            )
-          })}
+                  ) : (
+                    <Link href={localizedHref('/services/audit', lang)} className="sc-more">
+                      {d('L’audit dit où l’ajouter', 'The audit shows where it fits', 'Az audit megmutatja, hol érdemes')} <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
+                </div>
+              </article>
+            </FadeUp>
+          ))}
         </div>
       </div>
 
@@ -184,15 +224,18 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
         }
         .sc-grid :global(.sc-cell) { grid-column: span 2; display: flex; }
         .sc-grid :global(.sc-cell-wide) { grid-column: span 3; }
+        /* Une carte = trois zones : le nom, l'illustration, le texte et ses catégories.
+           Empilées dans les cartes du haut ; en ligne (illustration à droite,
+           jusqu'aux bords) dans les cartes larges et sur tablette. */
         .sc-card {
-          width: 100%; display: flex; flex-direction: column;
-          background: #0C1215; padding: clamp(26px, 2.6vw, 36px);
+          --pad: clamp(26px, 2.6vw, 36px);
+          width: 100%; display: grid; grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto auto 1fr; grid-template-areas: 'name' 'vis' 'body';
+          background: #0C1215; padding: var(--pad);
         }
-        .sc-wide { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 28px; align-items: stretch; }
-        .sc-copy { display: flex; flex-direction: column; height: 100%; }
-        .sc-name { margin: 0; font-family: var(--font-serif); font-weight: 300; font-size: clamp(24px, 2.1vw, 28px); line-height: 1.15; color: #F6F7F7; }
+        .sc-name { grid-area: name; margin: 0; font-family: var(--font-serif); font-weight: 300; font-size: clamp(24px, 2.1vw, 28px); line-height: 1.15; color: #F6F7F7; }
         .sc-vis {
-          position: relative; aspect-ratio: 400 / 320; margin: 22px calc(-1 * clamp(26px, 2.6vw, 36px)) 24px;
+          grid-area: vis; position: relative; aspect-ratio: 400 / 320; margin: 22px calc(-1 * var(--pad)) 24px;
           display: flex; align-items: center; justify-content: center;
           background:
             radial-gradient(90% 80% at 50% 45%, rgba(61, 97, 109, 0.22) 0%, rgba(12, 18, 21, 0) 70%),
@@ -200,28 +243,32 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
             repeating-linear-gradient(150deg, rgba(219, 234, 229, 0.045) 0 1px, transparent 1px 28px);
           overflow: hidden;
         }
-        .sc-vis-wide {
-          margin: calc(-1 * clamp(26px, 2.6vw, 36px)) calc(-1 * clamp(26px, 2.6vw, 36px)) calc(-1 * clamp(26px, 2.6vw, 36px)) 0;
+        .sc-body { grid-area: body; display: flex; flex-direction: column; }
+        .sc-wide {
+          grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: 28px;
+          grid-template-rows: auto 1fr; grid-template-areas: 'name vis' 'body vis';
+        }
+        .sc-wide .sc-vis {
           aspect-ratio: auto; min-height: 420px;
+          margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
         }
+        .sc-wide .sc-body { margin-top: 18px; }
         .sc-text { margin: 0; font-size: 15.5px; font-weight: 300; line-height: 1.7; color: rgba(246, 247, 247, 0.68); }
-        .sc-wide .sc-text { margin-top: 18px; }
         .sc-tags { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-        .sc-tags li {
+        .sc-tags :global(.sc-tag), .sc-tags :global(.sc-tag-link) {
+          display: inline-flex; gap: 7px; align-items: center;
           font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase;
-          color: #DBEAE5; background: rgba(219, 234, 229, 0.07); padding: 8px 11px;
+          color: #DBEAE5; background: rgba(219, 234, 229, 0.07); padding: 8px 11px; text-decoration: none;
         }
-        .sc-copy :global(.sc-more) {
+        .sc-tags :global(.sc-tag-link) { background: rgba(219, 234, 229, 0.12); box-shadow: inset 0 0 0 1px rgba(219, 234, 229, 0.18); }
+        .sc-tags :global(.sc-tag-link:hover) { background: #DBEAE5; color: #010101; }
+        .sc-body :global(.sc-more) {
           margin-top: auto; padding-top: 26px; align-self: flex-start;
           font-size: 14px; font-weight: 500; color: #F6F7F7; text-decoration: none;
         }
-        .sc-copy :global(.sc-more:hover) { color: #8DA9AD; }
+        .sc-body :global(.sc-more:hover) { color: #8DA9AD; }
 
         /* Les illustrations */
-        .sc-vis :global(.iso) { display: block; width: 100%; height: 100%; overflow: visible; }
-        .sc-vis :global(.iso *) { vector-effect: non-scaling-stroke; }
-        .sc-vis :global(.iso-mono) { font-family: var(--font-sans); font-weight: 500; letter-spacing: 0.12em; }
-        .sc-vis :global(.iso-ui) { font-family: var(--font-sans); font-weight: 400; }
         .sc-vis :global(.iso-l1), .sc-vis :global(.iso-l2), .sc-vis :global(.iso-l3) {
           transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
         }
@@ -233,18 +280,27 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
         }
 
         @media (max-width: 1080px) {
-          .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .sc-grid { grid-template-columns: minmax(0, 1fr); }
           .sc-grid :global(.sc-cell), .sc-grid :global(.sc-cell-wide) { grid-column: span 1; }
-          .sc-grid :global(.sc-cell-wide) { grid-column: span 2; }
+          .sc-card, .sc-wide {
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: 28px;
+            grid-template-rows: auto 1fr; grid-template-areas: 'name vis' 'body vis';
+          }
+          .sc-card .sc-vis, .sc-wide .sc-vis {
+            aspect-ratio: auto; min-height: 360px;
+            margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
+          }
+          .sc-body { margin-top: 18px; }
         }
         @media (max-width: 760px) {
-          .sc-grid { grid-template-columns: 1fr; gap: 16px; }
-          .sc-grid :global(.sc-cell), .sc-grid :global(.sc-cell-wide) { grid-column: span 1; }
-          .sc-wide { grid-template-columns: 1fr; }
-          .sc-vis-wide {
-            min-height: 0; aspect-ratio: 400 / 360;
-            margin: 24px calc(-1 * clamp(26px, 2.6vw, 36px)) calc(-1 * clamp(26px, 2.6vw, 36px));
+          .sc-grid { gap: 16px; }
+          .sc-card, .sc-wide {
+            grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr;
+            grid-template-areas: 'name' 'vis' 'body';
           }
+          .sc-card .sc-vis { aspect-ratio: 400 / 320; min-height: 0; margin: 22px calc(-1 * var(--pad)) 4px; }
+          .sc-wide .sc-vis { aspect-ratio: 400 / 380; }
+          .sc-body, .sc-wide .sc-body { margin-top: 18px; }
         }
       `}</style>
     </section>
