@@ -39,9 +39,16 @@ const CARD_LOGOS = [
   { name: 'The Chefs International', src: '/logos/the-chefs.png', w: 450, h: 330 },
 ]
 
-export default function HeroNight() {
+/* Les pages locales (Tivat, Kotor, Monténégro, Adriatique) reprennent le hero
+   de l'accueil (Nathan, 8 novembre 2026 : « remets la même hero »), avec leur
+   propre étiquette. Leur H1 est le titre local plus bas : ici, le slogan garde
+   la même apparence mais n'est plus balisé H1 (titleAs="p"). */
+type HeroNightProps = { label?: string; titleAs?: 'h1' | 'p' }
+
+export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}) {
   const { lang, t } = useLang()
   const d = makeD(lang)
+  const Title = titleAs
 
   return (
     <section className="hc" aria-labelledby="hn-title">
@@ -72,14 +79,14 @@ export default function HeroNight() {
           </div>
         </div>
 
-        <h1 id="hn-title" className="hc-title ns-in" style={{ animationDelay: '0.1s', '--ns-y': '14px' } as React.CSSProperties}>
+        <Title id="hn-title" className="hc-title ns-in" style={{ animationDelay: '0.1s', '--ns-y': '14px' } as React.CSSProperties}>
           {/* Les groupes ne se coupent pas sur ordinateur : la phrase tombe
               en trois lignes qui se lisent, comme celle de la maquette. */}
           <span className="hc-nw">{t('hero.titlePrefix')} {t('hero.titleWords')}</span>{' '}
           <span className="hc-nw">{d('est unique.', 'is unique.', 'egyedi.')}</span>{' '}
           <span className="hc-nw">{d('Votre logiciel', 'Your software', 'A szoftvere')}</span>{' '}
           <span className="hc-nw">{d('devrait l’être aussi.', 'should be too.', 'is legyen az.')}</span>
-        </h1>
+        </Title>
 
         {/* La vidéo de Nathan, au centre. Le fichier n'est demandé qu'au clic. */}
         <div className="hc-video ns-in" style={{ animationDelay: '0.3s', animationDuration: '1s', '--ns-y': '20px' } as React.CSSProperties}>
@@ -100,7 +107,7 @@ export default function HeroNight() {
 
       <div className="hc-band">
         <div className="hc-intro">
-          <p className="hc-label">{t('hero.label')}</p>
+          <p className="hc-label">{label ?? t('hero.label')}</p>
           <p className="hc-sub">{t('hero.sub')}</p>
         </div>
         <div className="hc-ctas">

@@ -2,7 +2,7 @@ import Link from '@/components/ui/Link'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import ClientsBar from '@/components/home/ClientsBar'
-import Hero from '@/components/home/Hero'
+import HeroNight from '@/components/home/HeroNight'
 import { AUDIT_LINK, SITE_URL } from '@/lib/constants'
 import { localizedHref } from '@/lib/routes'
 import type { MontenegroPageData } from '@/lib/montenegro'
@@ -119,14 +119,14 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Nav />
+      <Nav tone="dark" />
       <main>
         {/* Le même hero que l'accueil (Nathan, 8 novembre 2026 : « remets la même
-            hero que ce matin »). Depuis le 19/11/2026, son slogan n'est plus
-            balisé H1 (même apparence) : le H1 est le titre local juste en
-            dessous, pour que Google lise Tivat, Kotor ou l'Adriatique comme
-            sujet principal de la page. */}
-        <Hero label={ui.heroLabel} titleAs="p" />
+            hero que ce matin »), donc celui de la charte depuis le 13/12/2026.
+            Depuis le 19/11/2026, son slogan n'est plus balisé H1 (même
+            apparence) : le H1 est le titre local juste en dessous, pour que
+            Google lise Tivat, Kotor ou l'Adriatique comme sujet principal. */}
+        <HeroNight label={ui.heroLabel} titleAs="p" />
 
         <ClientsBar />
 
@@ -142,8 +142,8 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
           <h2 className="font-serif font-normal text-center" style={h2}>{data.servicesTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5" style={{ marginTop: 40 }}>
             {data.services.map((s) => (
-              <article key={s.title} style={{ padding: 28, borderRadius: 16, border: '1px solid var(--border)', background: 'var(--bg-card)' }}>
-                <h3 className="font-sans" style={{ fontSize: 19, fontWeight: 600, color: 'var(--text)' }}>{s.title}</h3>
+              <article key={s.title} style={{ padding: 28, borderRadius: 14, border: '1px solid var(--border)', background: 'var(--bg-card)' }}>
+                <h3 className="font-serif" style={{ fontSize: 23, fontWeight: 300, lineHeight: 1.25, color: 'var(--text)' }}>{s.title}</h3>
                 <p className="font-sans" style={{ ...body, marginTop: 10 }}>{s.text}</p>
                 <ul className="font-sans" style={{ marginTop: 14, paddingLeft: 18, listStyle: 'disc', color: 'var(--text-secondary)', fontSize: 15, lineHeight: 1.7 }}>
                   {s.items.map((it) => <li key={it}>{it}</li>)}
@@ -189,8 +189,8 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
           <h2 className="font-serif font-normal text-center" style={h2}>{ui.why}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5" style={{ marginTop: 36 }}>
             {data.why.map((w) => (
-              <div key={w.title} style={{ padding: 24, borderRadius: 16, border: '1px solid var(--border)' }}>
-                <h3 className="font-sans" style={{ fontSize: 17, fontWeight: 600, color: 'var(--text)' }}>{w.title}</h3>
+              <div key={w.title} style={{ padding: 24, borderRadius: 14, border: '1px solid var(--border)' }}>
+                <h3 className="font-serif" style={{ fontSize: 20, fontWeight: 300, lineHeight: 1.3, color: 'var(--text)' }}>{w.title}</h3>
                 <p className="font-sans" style={{ ...body, fontSize: 15, marginTop: 8 }}>{w.text}</p>
               </div>
             ))}
@@ -219,7 +219,7 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
           <div style={{ marginTop: 28 }}>
             {data.faq.map((f) => (
               <details key={f.q} style={{ borderBottom: '1px solid var(--border)', padding: '18px 0' }}>
-                <summary className="font-sans" style={{ fontSize: 17, fontWeight: 500, color: 'var(--text)', cursor: 'pointer' }}>{f.q}</summary>
+                <summary className="font-sans" style={{ fontSize: 17, fontWeight: 400, color: 'var(--text)', cursor: 'pointer' }}>{f.q}</summary>
                 <p className="font-sans" style={{ ...body, marginTop: 10 }}>{f.a}</p>
               </details>
             ))}
