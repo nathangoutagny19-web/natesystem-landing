@@ -62,14 +62,15 @@ export default function Home() {
 
       {/* Les logos des clients sont dans le hero depuis le 13/12/2026. */}
 
-      {/* 2, ce qu'on entend au premier appel, et ce que l'outil fait en face */}
+      {/* 2, nuit : ce que nous construisons, en cartes, juste sous la vidéo
+          (Nathan, 13/12/2026 au soir : « services remonte-le ici »). */}
+      <ServiceCards />
+
+      {/* 3, ce qu'on entend au premier appel, et ce que l'outil fait en face */}
       <PainsAnswers />
 
-      {/* 3, nuit : où vous en êtes après */}
+      {/* 3 bis, nuit : où vous en êtes après */}
       <Destination />
-
-      {/* 3 bis, nuit, dans la continuité : ce que nous construisons, en cartes */}
-      <ServiceCards compactTop />
 
       {/* 4, les quatre secteurs, photo des Chartreux */}
       <SectorsSplit />
