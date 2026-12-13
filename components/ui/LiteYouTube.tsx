@@ -34,7 +34,7 @@ export default function LiteYouTube({
   const from = start ? `&start=${start}` : ''
   const thumb = vertical
     ? `https://i.ytimg.com/vi/${id}/oar2.jpg`
-    : `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+    : `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`
 
   if (loaded) {
     return (
@@ -66,7 +66,13 @@ export default function LiteYouTube({
         className="absolute inset-0 w-full h-full"
         style={{ objectFit: 'cover', transition: 'transform 0.5s ease', opacity: 0.9 }}
         onError={(e) => {
-          ;(e.target as HTMLImageElement).src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+          /* WebP en grand (deux fois plus léger que le JPEG), sinon le JPEG en
+             grand, sinon la petite image que YouTube a toujours. */
+          const img = e.target as HTMLImageElement
+          if (img.src.includes('hqdefault')) return
+          img.src = img.src.includes('/vi_webp/')
+            ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+            : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
         }}
       />
       <span

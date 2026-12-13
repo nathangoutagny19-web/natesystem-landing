@@ -49,6 +49,10 @@ export default function VelaEmbed({ lang, caption }: { lang: 'fr' | 'en'; captio
                 alt={fr ? 'Vela Residences, une tour fictive sur la baie de Tivat, au coucher du soleil' : 'Vela Residences, a fictional tower on the Bay of Tivat at sunset'}
                 fill
                 sizes="92vw"
+                /* Sur téléphone, cette affiche est la plus grande image du haut
+                   de page (LCP) : elle se charge tout de suite. */
+                loading="eager"
+                fetchPriority="high"
                 style={{ objectFit: 'cover', objectPosition: 'center' }}
               />
               <span className="font-sans ve-open">{fr ? 'Ouvrir la démo' : 'Open the demo'} →</span>

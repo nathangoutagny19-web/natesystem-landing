@@ -28,6 +28,8 @@ type Tile = {
   photo?: string
   /** Cadrage de la photo dans la tuile (object-position), pour garder les visages. */
   pos?: string
+  /** Version 800 px de la photo, servie aux téléphones (la tuile y fait ~360 px de large). */
+  photoSmall?: string
   glyph?: number
 }
 
@@ -56,6 +58,7 @@ const TILES: Tile[] = [
     },
     href: '/case-studies/institut-des-chartreux',
     photo: '/realisations/chartreux-terrasse.webp',
+    photoSmall: '/realisations/chartreux-terrasse-800.webp',
     pos: 'center 18%',
   },
   {
@@ -135,8 +138,18 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
               <Link href={localizedHref(t.href, lang)} className="wt-tile">
                 <div className={`wt-media${t.photo ? '' : ' wt-media-plain'}`}>
                   {t.photo ? (
+                    /* Sur /work/, la première tuile est en haut de l'écran : c'est
+                       l'image que Google mesure (LCP), elle part tout de suite. */
                     /* eslint-disable-next-line @next/next/no-img-element */
-                    <img src={t.photo} alt={t.label[lang]} loading="lazy" style={{ objectPosition: t.pos ?? 'center' }} />
+                    <img
+                      src={t.photo}
+                      srcSet={t.photoSmall ? `${t.photoSmall} 800w, ${t.photo} 1200w` : undefined}
+                      sizes={t.photoSmall ? '(max-width: 860px) 92vw, 600px' : undefined}
+                      alt={t.label[lang]}
+                      loading={variant === 'all' && i === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={variant === 'all' && i === 0 ? 'high' : undefined}
+                      style={{ objectPosition: t.pos ?? 'center' }}
+                    />
                   ) : (
                     <span className="wt-glyph"><SectorGlyph index={t.glyph ?? 2} /></span>
                   )}
