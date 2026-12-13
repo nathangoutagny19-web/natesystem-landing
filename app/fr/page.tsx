@@ -67,9 +67,9 @@ export default function Home() {
           (Nathan, 13/12/2026 au soir : « services remonte-le ici »). */}
       <ServiceCards />
 
-      {/* 2 ter, nos démos en grandes cartes façon kargul.studio, entre les
-          services et les réalisations (Nathan, 13/12/2026 au soir : « des
-          mockups qu'on a faits entre services et case study ») */}
+      {/* 2 ter, travaux récents en grandes cartes façon kargul.studio, entre
+          les services et les réalisations (Nathan, 13/12/2026 au soir) : une
+          facette par carte, vrais sites clients nommés et démos signalées */}
       <WorkShowcase />
 
       {/* 2 bis, les réalisations juste après les services (Nathan, 13/12/2026
