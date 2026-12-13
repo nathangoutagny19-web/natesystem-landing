@@ -118,11 +118,11 @@ export async function POST(req: NextRequest) {
       <td align="center">
         <table cellpadding="0" cellspacing="0" border="0" width="640" style="max-width:640px;background:#fff;border-radius:12px;border:1px solid rgba(0,0,0,0.08);overflow:hidden;">
           <tr>
-            <td style="padding:24px 28px;border-bottom:1px solid rgba(0,0,0,0.06);background:#0e0e12;">
-              <p style="margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:2px;color:#E63946;text-transform:uppercase;">${isAudit ? 'Audit gratuit · /audit-gratuit' : 'Nouveau lead · /book'}</p>
+            <td style="padding:24px 28px;border-bottom:1px solid rgba(0,0,0,0.06);background:#010101;">
+              <p style="margin:0;font-family:-apple-system,'Inter',sans-serif;font-size:11px;letter-spacing:2px;color:#8DA9AD;text-transform:uppercase;">${isAudit ? 'Audit gratuit · /audit-gratuit' : 'Nouveau lead · /book'}</p>
               <h1 style="margin:8px 0 0;font-size:22px;color:#fff;font-weight:600;line-height:1.3;">${esc(fullName)}${entreprise ? ` <span style="color:#888;font-weight:400;">— ${esc(entreprise)}</span>` : ''}</h1>
               <p style="margin:6px 0 0;font-size:13px;color:#aaa;">
-                <a href="mailto:${esc(email)}" style="color:#E63946;text-decoration:none;">${esc(email)}</a>
+                <a href="mailto:${esc(email)}" style="color:#8DA9AD;text-decoration:none;">${esc(email)}</a>
                 ${site ? ` · <a href="${esc(site)}" style="color:#aaa;text-decoration:none;">${esc(site)}</a>` : ''}
               </p>
             </td>
@@ -130,7 +130,7 @@ export async function POST(req: NextRequest) {
 
           <tr>
             <td style="padding:24px 28px;">
-              <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Identité</p>
+              <p style="margin:0 0 12px;font-family:-apple-system,'Inter',sans-serif;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Identité</p>
               <table cellpadding="0" cellspacing="0" border="0" width="100%">
                 ${row('Téléphone / WhatsApp', telephone)}
                 ${row('Rôle', role)}
@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
 
           <tr>
             <td style="padding:0 28px 24px;">
-              <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Stack actuelle</p>
+              <p style="margin:0 0 12px;font-family:-apple-system,'Inter',sans-serif;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Stack actuelle</p>
               <table cellpadding="0" cellspacing="0" border="0" width="100%">
                 ${row('Outils', audit.tools)}
                 ${row('Nb SaaS payés', audit.saasCount)}
@@ -156,7 +156,7 @@ export async function POST(req: NextRequest) {
 
           <tr>
             <td style="padding:0 28px 24px;">
-              <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Temps perdu</p>
+              <p style="margin:0 0 12px;font-family:-apple-system,'Inter',sans-serif;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Temps perdu</p>
               <table cellpadding="0" cellspacing="0" border="0" width="100%">
                 ${row('Tâches répétitives', audit.tasks)}
                 ${row('Heures/sem perdues', audit.hoursWasted)}
@@ -167,7 +167,7 @@ export async function POST(req: NextRequest) {
 
           <tr>
             <td style="padding:0 28px 24px;">
-              <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Process & données</p>
+              <p style="margin:0 0 12px;font-family:-apple-system,'Inter',sans-serif;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Process & données</p>
               <table cellpadding="0" cellspacing="0" border="0" width="100%">
                 ${row('Process documentés', audit.processDocs)}
                 ${row('Où vivent les données', audit.dataLocations)}
@@ -178,7 +178,7 @@ export async function POST(req: NextRequest) {
 
           <tr>
             <td style="padding:0 28px 24px;">
-              <p style="margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Objectifs & urgence</p>
+              <p style="margin:0 0 12px;font-family:-apple-system,'Inter',sans-serif;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Objectifs & urgence</p>
               <table cellpadding="0" cellspacing="0" border="0" width="100%">
                 ${row('Résultats voulus 90j', audit.desiredResults)}
                 ${row('Urgence', audit.urgency)}
@@ -190,14 +190,14 @@ export async function POST(req: NextRequest) {
           ${details?.trim() ? `
           <tr>
             <td style="padding:0 28px 24px;">
-              <p style="margin:0 0 8px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Précisions</p>
-              <p style="margin:0;font-size:13px;color:#1a1a1d;line-height:1.55;white-space:pre-wrap;border-left:2px solid #E63946;padding-left:12px;">${esc(details)}</p>
+              <p style="margin:0 0 8px;font-family:-apple-system,'Inter',sans-serif;font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase;">Précisions</p>
+              <p style="margin:0;font-size:13px;color:#1a1a1d;line-height:1.55;white-space:pre-wrap;border-left:2px solid #3D616D;padding-left:12px;">${esc(details)}</p>
             </td>
           </tr>` : ''}
 
           <tr>
-            <td style="padding:20px 28px;background:#fafaf8;border-top:1px solid rgba(0,0,0,0.06);font-size:12px;color:#666;font-family:-apple-system,sans-serif;">
-              Réponds-leur directement → <a href="mailto:${esc(email)}" style="color:#E63946;">${esc(email)}</a>
+            <td style="padding:20px 28px;background:#F6F7F7;border-top:1px solid rgba(0,0,0,0.06);font-size:12px;color:#666;font-family:-apple-system,sans-serif;">
+              Réponds-leur directement → <a href="mailto:${esc(email)}" style="color:#3D616D;">${esc(email)}</a>
             </td>
           </tr>
         </table>

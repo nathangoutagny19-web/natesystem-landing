@@ -61,13 +61,13 @@ export async function POST(req: NextRequest) {
       html: `<!DOCTYPE html><html><body style="margin:0;padding:32px 16px;background:#f5f4f0;font-family:-apple-system,sans-serif;">
 <table cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center">
 <table cellpadding="0" cellspacing="0" border="0" width="560" style="max-width:560px;background:#fff;border-radius:12px;border:1px solid rgba(0,0,0,.08);overflow:hidden;">
-<tr><td style="padding:24px 28px;background:#0e0e12;">
-  <p style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:#E63946;text-transform:uppercase;">Biblioth&egrave;que &middot; /bibliotheque</p>
+<tr><td style="padding:24px 28px;background:#010101;">
+  <p style="margin:0;font-family:-apple-system,'Inter',sans-serif;font-size:11px;letter-spacing:2px;color:#8DA9AD;text-transform:uppercase;">Biblioth&egrave;que &middot; /bibliotheque</p>
   <h1 style="margin:8px 0 0;font-size:22px;color:#fff;font-weight:600;">${esc(prenom)}</h1>
-  <p style="margin:6px 0 0;font-size:13px;color:#aaa;"><a href="mailto:${esc(email)}" style="color:#E63946;text-decoration:none;">${esc(email)}</a></p>
+  <p style="margin:6px 0 0;font-size:13px;color:#aaa;"><a href="mailto:${esc(email)}" style="color:#8DA9AD;text-decoration:none;">${esc(email)}</a></p>
 </td></tr>
 <tr><td style="padding:20px 28px;font-size:13px;color:#666;">
-  Langue : ${esc(lang)}<br /><br />R&eacute;ponds-lui &rarr; <a href="mailto:${esc(email)}" style="color:#E63946;">${esc(email)}</a>
+  Langue : ${esc(lang)}<br /><br />R&eacute;ponds-lui &rarr; <a href="mailto:${esc(email)}" style="color:#3D616D;">${esc(email)}</a>
 </td></tr></table></td></tr></table></body></html>`,
     }),
     fetch(`${API_URL}/api/leads/capture-lead-magnet`, {
