@@ -18,6 +18,6 @@ export const metadata: Metadata = {
     siteName: 'NateSystem',
     title: 'Egyedi szoftver- és alkalmazásfejlesztés | NateSystem',
     description: 'Az Ön vendégfogadása egyedi. A szoftvere is legyen az. Egyedi fejlesztőstúdió Tivatban, Montenegróban.',
-    images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
+    images: [{ url: '/og-image-2026-12.png', width: 1200, height: 630, alt: 'NateSystem' }],
   },
 }

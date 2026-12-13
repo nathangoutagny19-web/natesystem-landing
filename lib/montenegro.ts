@@ -600,8 +600,8 @@ export function montenegroMetadata(path: MontenegroPageData['path']) {
       locale: fr ? 'fr_FR' : 'en_US',
       ...(pair ? { alternateLocale: [fr ? 'en_US' : 'fr_FR'] } : {}),
       siteName: 'NateSystem',
-      images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
+      images: [{ url: '/og-image-2026-12.png', width: 1200, height: 630, alt: 'NateSystem' }],
     },
-    twitter: { card: 'summary_large_image' as const, title: d.title, description: d.description, images: ['/og-image-2026-11.png'] },
+    twitter: { card: 'summary_large_image' as const, title: d.title, description: d.description, images: ['/og-image-2026-12.png'] },
   }
 }

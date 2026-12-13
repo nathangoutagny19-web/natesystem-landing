@@ -18,7 +18,7 @@ export function guideMetadata(guide: Guide): Metadata {
     openGraph: {
       title: guide.title, description: guide.description, url, siteName: 'NateSystem', type: 'article',
       locale: guide.lang === 'fr' ? 'fr_FR' : 'en_GB', publishedTime: guide.date,
-      images: [{ url: '/og-image-2026-11.png' }],
+      images: [{ url: '/og-image-2026-12.png' }],
     },
   }
 }
@@ -47,7 +47,7 @@ export function guidesIndexMetadata(lang: 'fr' | 'en'): Metadata {
     alternates: { canonical: url, languages: { fr, en, 'x-default': en } },
     openGraph: {
       title: INDEX[lang].title, description: INDEX[lang].description, url, siteName: 'NateSystem', type: 'website',
-      locale: lang === 'fr' ? 'fr_FR' : 'en_GB', images: [{ url: '/og-image-2026-11.png' }],
+      locale: lang === 'fr' ? 'fr_FR' : 'en_GB', images: [{ url: '/og-image-2026-12.png' }],
     },
   }
 }

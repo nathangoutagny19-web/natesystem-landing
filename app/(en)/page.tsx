@@ -18,6 +18,6 @@ export const metadata: Metadata = {
     siteName: 'NateSystem',
     title: 'Software & App Development Studio in Tivat | NateSystem',
     description: 'The way you serve your clients is unique. Your software should be too. A custom development studio in Tivat, Montenegro.',
-    images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
+    images: [{ url: '/og-image-2026-12.png', width: 1200, height: 630, alt: 'NateSystem' }],
   },
 }

@@ -21,7 +21,7 @@ export function nicheMetadata(niche: Niche, lang: 'fr' | 'en'): Metadata {
       siteName: 'NateSystem',
       title: niche.meta.title[lang],
       description: niche.meta.description[lang],
-      images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
+      images: [{ url: '/og-image-2026-12.png', width: 1200, height: 630, alt: 'NateSystem' }],
     },
   }
 }

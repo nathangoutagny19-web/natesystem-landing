@@ -21,7 +21,7 @@ export function pillarMetadata(pillar: Pillar, lang: 'fr' | 'en'): Metadata {
       siteName: 'NateSystem',
       locale: lang === 'fr' ? 'fr_FR' : 'en_GB',
       type: 'website',
-      images: [{ url: '/og-image-2026-11.png' }],
+      images: [{ url: '/og-image-2026-12.png' }],
     },
   }
 }

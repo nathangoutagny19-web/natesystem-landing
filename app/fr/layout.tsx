@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     description:
       'Votre façon de servir vos clients est unique. Votre logiciel devrait l’être aussi. Studio de développement sur mesure à Tivat, Monténégro.',
     siteName: 'NateSystem',
-    images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
+    images: [{ url: '/og-image-2026-12.png', width: 1200, height: 630, alt: 'NateSystem' }],
     locale: 'fr_FR',
     alternateLocale: ['en_US', 'hu_HU'],
   },
