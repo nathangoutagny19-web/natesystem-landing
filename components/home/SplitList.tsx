@@ -4,7 +4,6 @@ import { useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from '@/components/ui/Link'
 import FadeUp from '@/components/ui/FadeUp'
-import SectorGlyph from '@/components/home/SectorGlyph'
 
 /**
  * DEUX COLONNES SÉPARÉES PAR UN FILET (refonte du 14 novembre 2026) : une
@@ -18,8 +17,6 @@ import SectorGlyph from '@/components/home/SectorGlyph'
 export type SplitItem = {
   key: string
   title: string
-  /** Le petit dessin du métier (SectorGlyph), s'il y en a un. */
-  glyph?: number
   body: ReactNode
   /** Absent : pas de lien (07/12/2026, services sans page dédiée). */
   href?: string
@@ -81,9 +78,6 @@ export default function SplitList({
                       <span className="sl-plus" aria-hidden="true" />
                     </button>
                     <div className="sl-body" hidden={!isOpen}>
-                      {it.glyph !== undefined && (
-                        <span className="sl-glyph"><SectorGlyph index={it.glyph} size={44} stroke={1.5} /></span>
-                      )}
                       <div className="font-sans sl-text">{it.body}</div>
                       {it.href && (
                         <Link href={it.href} className="v3-link sl-more">
@@ -150,8 +144,6 @@ export default function SplitList({
         .sl-open .sl-plus::after { transform: rotate(0deg); }
         .sl-body { padding: 0 0 28px 40px; animation: slIn 0.5s ease both; }
         @keyframes slIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-        .sl-glyph { display: block; margin-bottom: 4px; }
-        .sl-glyph :global(.glyph) { color: var(--sl-text); margin-bottom: 6px; }
         .sl-text { font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--sl-soft); max-width: 520px; }
         .sl-text :global(ul) { list-style: none; margin: 14px 0 0; padding: 0; }
         .sl-text :global(li) { position: relative; padding-left: 18px; margin-top: 8px; color: var(--sl-text); font-size: 14.5px; }

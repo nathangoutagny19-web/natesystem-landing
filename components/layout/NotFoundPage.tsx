@@ -3,7 +3,6 @@
 import Link from '@/components/ui/Link'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
-import SectorGlyph from '@/components/home/SectorGlyph'
 import { SECTOR_LIST, sectorHref } from '@/lib/sectors'
 import { localizedHref } from '@/lib/routes'
 import { AUDIT_LINK } from '@/lib/constants'
@@ -63,12 +62,10 @@ export default function NotFoundPage({ lang }: { lang: Lang }) {
           <p className="font-sans nf-lead">{t.lead}</p>
 
           <ul className="nf-list">
-            {SECTOR_LIST.map((s) => (
+            {SECTOR_LIST.map((s, i) => (
               <li key={s.slug}>
                 <Link href={sectorHref(s.slug, lang)} className="nf-item">
-                  <span className="nf-glyph" aria-hidden="true">
-                    <SectorGlyph index={s.glyph} size={34} stroke={1.3} />
-                  </span>
+                  <span className="nf-glyph" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <span className="font-serif nf-name">{s.name[lang]}</span>
                   <span className="nf-arrow" aria-hidden="true">→</span>
                 </Link>
@@ -96,12 +93,11 @@ export default function NotFoundPage({ lang }: { lang: Lang }) {
         .nf-list { list-style: none; margin: 44px 0 0; padding: 0; border-top: 1px solid rgba(246,247,247,0.14); }
         .nf-list li { border-bottom: 1px solid rgba(246,247,247,0.14); }
         .nf-col :global(.nf-item) { display: grid; grid-template-columns: 46px minmax(0, 1fr) 20px; align-items: center; gap: 12px; padding: 16px 0; text-decoration: none; color: #F6F7F7; }
-        .nf-glyph { display: inline-flex; }
-        .nf-glyph :global(.glyph) { color: rgba(246,247,247,0.7); margin: 0; transition: color 0.3s ease; }
+        .nf-glyph { font-family: var(--font-sans); font-size: 12px; letter-spacing: 1.6px; font-variant-numeric: tabular-nums; color: #8DA9AD; transition: color 0.3s ease; }
         .nf-name { font-size: clamp(20px, 2vw, 24px); line-height: 1.2; }
         .nf-arrow { color: rgba(246,247,247,0.45); transition: transform 0.3s ease, color 0.3s ease; }
         .nf-col :global(.nf-item:hover) .nf-arrow { color: var(--accent); transform: translateX(4px); }
-        .nf-col :global(.nf-item:hover) .nf-glyph :global(.glyph) { color: #F6F7F7; }
+        .nf-col :global(.nf-item:hover) .nf-glyph { color: #F6F7F7; }
         .nf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 40px; }
         .nf-col :global(.nf-home) { font-size: 15px; color: rgba(246,247,247,0.75); text-decoration: underline; text-underline-offset: 4px; }
       `}</style>

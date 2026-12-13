@@ -2,7 +2,6 @@
 
 import Link from '@/components/ui/Link'
 import FadeUp from '@/components/ui/FadeUp'
-import SectorGlyph from '@/components/home/SectorGlyph'
 import { useLang } from '@/components/providers/LangProvider'
 import { makeD } from '@/lib/lang'
 import { hasTranslation, localizedHref } from '@/lib/routes'
@@ -151,7 +150,9 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
                       style={{ objectPosition: t.pos ?? 'center' }}
                     />
                   ) : (
-                    <span className="wt-glyph"><SectorGlyph index={t.glyph ?? 2} /></span>
+                    /* Sans photo (13/12/2026, charte) : le dégradé bleu-gris et le
+                       lieu, plus de dessin au trait (« dégueulasse », Nathan). */
+                    <span className="font-serif wt-place" aria-hidden="true">{t.label[lang].split('·').pop()?.trim()}</span>
                   )}
                 </div>
                 <span className="font-mono wt-label">{t.label[lang]}</span>
@@ -187,11 +188,14 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
         }
         :global(.wt-tile:hover) .wt-media img { transform: scale(1.03); }
         .wt-media-plain {
-          display: flex; align-items: center; justify-content: center;
-          background: #010101; color: #F6F7F7;
+          display: flex; align-items: flex-end; justify-content: flex-start;
+          padding: 24px 26px;
+          background: linear-gradient(32deg, #010101 0%, #162329 38%, #3D616D 78%, #8DA9AD 118%);
+          color: #F6F7F7;
+          transition: filter 0.5s ease;
         }
-        .wt-glyph { transform: scale(3.2); color: #F6F7F7; }
-        .wt-glyph :global(.glyph) { color: #F6F7F7; margin-bottom: 0; }
+        :global(.wt-tile:hover) .wt-media-plain { filter: brightness(1.1); }
+        .wt-place { font-size: clamp(30px, 3vw, 44px); font-weight: 300; line-height: 1; letter-spacing: -0.01em; color: #F6F7F7; }
         .wt-label {
           margin-top: 20px; font-size: 10.5px; letter-spacing: 1.8px; text-transform: uppercase;
           color: var(--text-muted);
@@ -203,7 +207,6 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
           .wt-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
           .wt-grid-all { margin-top: 0; }
           .wt-line { font-size: 19px; }
-          .wt-glyph { transform: scale(2.4); }
         }
       `}</style>
     </section>

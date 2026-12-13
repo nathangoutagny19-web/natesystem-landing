@@ -25,7 +25,6 @@ export function SectorsSplit() {
     return {
       key: s.slug,
       title: s.name[lang],
-      glyph: s.glyph,
       body: (
         <>
           <p style={{ margin: 0 }}>{s.line[lang]}</p>

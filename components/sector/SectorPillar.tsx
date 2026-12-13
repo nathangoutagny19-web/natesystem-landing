@@ -8,7 +8,6 @@ import Footer from '@/components/layout/Footer'
 import MobileCta from '@/components/layout/MobileCta'
 import FadeUp from '@/components/ui/FadeUp'
 import ClientsBar from '@/components/home/ClientsBar'
-import SectorGlyph from '@/components/home/SectorGlyph'
 import DeviceMockup from '@/components/ui/DeviceMockup'
 import WorldMap from '@/components/about/WorldMap'
 import AuditFinal from '@/components/home/AuditFinal'
@@ -127,9 +126,8 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
                 priority
               />
             ) : (
-              <div className="sp-card" aria-hidden="true">
-                <SectorGlyph index={pillar.glyph} size={220} stroke={0.6} />
-              </div>
+              /* Sans maquette : le dégradé de la charte, plus de dessin au trait (13/12/2026). */
+              <div className="sp-card" aria-hidden="true" />
             )}
           </FadeUp>
           )}
@@ -352,11 +350,8 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
         .sp-ctas :global(.sp-link) { color: #F6F7F7; }
         .sp-card {
           aspect-ratio: 1 / 1; max-width: 440px; margin-left: auto; border-radius: 4px;
-          display: flex; align-items: center; justify-content: center;
-          background: radial-gradient(120% 90% at 75% 15%, rgba(var(--accent-rgb),0.14), transparent 60%), #10191D;
-          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+          background: linear-gradient(32deg, #010101 0%, #162329 38%, #3D616D 78%, #8DA9AD 118%);
         }
-        .sp-card :global(.glyph) { color: #F6F7F7; margin-bottom: 0; }
 
         .sp-num { font-style: normal; font-size: 17px; color: var(--accent); }
         .sp-who { margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border); }
