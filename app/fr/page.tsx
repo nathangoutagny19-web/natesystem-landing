@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import Nav from '@/components/layout/Nav'
 import MobileCta from '@/components/layout/MobileCta'
 import HeroNight from '@/components/home/HeroNight'
-import Constat from '@/components/home/Constat'
-import StatementBand from '@/components/home/StatementBand'
-import { SectorsSplit, ServicesSplit } from '@/components/home/HomeSplits'
+import PainsAnswers from '@/components/home/PainsAnswers'
+import Destination from '@/components/home/Destination'
+import { SectorsSplit } from '@/components/home/HomeSplits'
 import WorkTiles from '@/components/home/WorkTiles'
 import BandQuotes from '@/components/home/Testimonials'
 import Fondateur from '@/components/home/Fondateur'
@@ -43,9 +43,12 @@ export const metadata: Metadata = {
  * dessins au trait des secteurs, les vraies photos, les citations qui
  * défilent, la bande rouge de l'audit et l'agenda.
  *
- * Quittent l'accueil : les trois points « Ce qu'on construit » (BuildThree)
- * et les tuiles « Pour qui » (PourQui), remplacés par les deux sections en
- * deux colonnes. Les composants restent dans le dépôt.
+ * 13/12/2026 : après le hero, la page répond à ce qu'on entend en appel.
+ * Les douleurs et ce que l'outil fait en face (PainsAnswers), puis où l'on
+ * en est après (Destination), les preuves, le fondateur, et une FAQ faite
+ * des vraies objections. Quittent l'accueil : le constat, la bande noire de
+ * positionnement et les quatre services en deux colonnes. Les composants
+ * restent dans le dépôt.
  */
 export default function Home() {
   return (
@@ -57,33 +60,30 @@ export default function Home() {
 
       {/* Les logos des clients sont dans le hero depuis le 13/12/2026. */}
 
-      {/* 3, le constat */}
-      <Constat />
+      {/* 2, ce qu'on entend au premier appel, et ce que l'outil fait en face */}
+      <PainsAnswers />
 
-      {/* 4, nuit : la phrase de positionnement */}
-      <StatementBand />
+      {/* 3, nuit : où vous en êtes après */}
+      <Destination />
 
-      {/* 5, les quatre secteurs, photo des Chartreux et ses 40 h */}
+      {/* 4, les quatre secteurs, photo des Chartreux */}
       <SectorsSplit />
 
-      {/* 6, les réalisations, puis les avis qui défilent */}
+      {/* 5, les réalisations, puis les avis qui défilent */}
       <WorkTiles variant="home" />
       <section id="avis" style={{ padding: '0 0 clamp(96px, 12vw, 150px)' }}>
         <BandQuotes tone="light" />
       </section>
 
-      {/* 7, nuit : les quatre services, photo de Budapest */}
-      <ServicesSplit />
-
-      {/* 8, le fondateur */}
+      {/* 6, le fondateur */}
       <div style={{ paddingTop: 'clamp(112px, 14vw, 176px)', paddingBottom: 'clamp(96px, 12vw, 150px)' }}>
         <Fondateur />
       </div>
 
-      {/* 9, nuit : la FAQ numérotée */}
+      {/* 7, nuit : les questions qu'on nous pose en appel */}
       <FaqNight />
 
-      {/* 10, rouge : l'audit, puis l'agenda (c'est là que mènent tous les
+      {/* 8, l'audit, puis l'agenda (c'est là que mènent tous les
           boutons « Recevoir votre audit gratuit » du site) */}
       <AuditBand />
       <CtaFinal />
