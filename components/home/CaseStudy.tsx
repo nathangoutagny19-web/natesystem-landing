@@ -555,7 +555,7 @@ export default function CaseStudy() {
           margin-top: clamp(26px, 3vw, 36px);
         }
         .cs-arrow {
-          width: 36px; height: 36px; border-radius: 999px;
+          width: 36px; height: 36px; border-radius: 0;
           border: 1px solid var(--border); background: var(--bg-elevated);
           color: var(--text-secondary);
           display: inline-flex; align-items: center; justify-content: center;
@@ -565,7 +565,7 @@ export default function CaseStudy() {
         .cs-arrow:hover { border-color: var(--accent); color: var(--accent); }
         .cs-dots { display: flex; align-items: center; gap: 8px; }
         .cs-dot {
-          width: 7px; height: 7px; border-radius: 999px; padding: 0;
+          width: 7px; height: 7px; border-radius: 0; padding: 0;
           border: 0; background: var(--border-hover); cursor: pointer;
           transition: background 0.2s ease, width 0.2s ease;
         }

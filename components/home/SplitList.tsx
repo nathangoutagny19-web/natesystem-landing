@@ -123,7 +123,7 @@ export default function SplitList({
         .sl-tag {
           position: absolute; left: 16px; top: 16px;
           font-size: 9.5px; letter-spacing: 1.8px; text-transform: uppercase; color: #F6F7F7;
-          padding: 7px 12px; border-radius: 999px; background: rgba(1,1,1,0.55); border: 1px solid rgba(255, 255, 255, 0.18);
+          padding: 7px 12px; border-radius: 0; background: rgba(1,1,1,0.55); border: 1px solid rgba(255, 255, 255, 0.18);
           backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
         }
         .sl-kpi { position: absolute; right: 22px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-end; text-align: right; max-width: 60%; }

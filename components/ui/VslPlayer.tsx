@@ -187,7 +187,7 @@ export default function VslPlayer({
         .vsl-play {
           width: 64px;
           height: 64px;
-          border-radius: 999px;
+          border-radius: 0;
           background: #F6F7F7;
           color: #010101;
           display: flex;

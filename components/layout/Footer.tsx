@@ -131,8 +131,8 @@ export default function Footer() {
         .ft-langs { display: inline-flex; gap: 6px; font-size: 11px; color: rgba(246,247,247,0.35); }
         .ft-lang { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; letter-spacing: 1px; color: rgba(246,247,247,0.45); }
         .ft-lang[aria-pressed=true] { color: #F6F7F7; }
-        .ft-theme { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.12); }
-        .ft-theme-opt { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 24px; border-radius: 999px; border: 0; background: none; color: rgba(246,247,247,0.45); cursor: pointer; }
+        .ft-theme { display: inline-flex; padding: 3px; border-radius: 0; border: 1px solid rgba(255, 255, 255, 0.12); }
+        .ft-theme-opt { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 24px; border-radius: 0; border: 0; background: none; color: rgba(246,247,247,0.45); cursor: pointer; }
         .ft-theme-opt.on { background: rgba(255, 255, 255, 0.1); color: #F6F7F7; }
         .ft-copy { margin: 0; font-size: 10.5px; letter-spacing: 1px; color: rgba(246,247,247,0.4); }
 

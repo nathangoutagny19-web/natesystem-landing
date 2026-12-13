@@ -81,7 +81,7 @@ export default function LiteYouTube({
           transform: 'translate(-50%, -50%)',
           width: 68,
           height: 48,
-          borderRadius: 12,
+          borderRadius: 0,
           background: '#F6F7F7',
           display: 'flex',
           alignItems: 'center',

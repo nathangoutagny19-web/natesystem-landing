@@ -139,9 +139,9 @@ export default function CookieConsent() {
           max-width: calc(100vw - 40px);
           background: var(--bg-card, #fff);
           border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
-          border-radius: 14px;
+          border-radius: 0;
           padding: 18px 18px 16px;
-          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+          box-shadow: 0 12px 40px rgba(1, 1, 1, 0.12);
           font-family: var(--font-sans), system-ui, sans-serif;
           animation: nsCookieIn 0.35s ease-out;
         }
@@ -171,7 +171,7 @@ export default function CookieConsent() {
           font-size: 13px;
           font-weight: 500;
           padding: 8px 18px;
-          border-radius: 9px;
+          border-radius: 0;
           cursor: pointer;
           transition: opacity 0.2s ease, background 0.2s ease;
           border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
@@ -184,12 +184,13 @@ export default function CookieConsent() {
           background: var(--bg-elevated, rgba(0, 0, 0, 0.04));
         }
         .ns-cookie-btn--accept {
-          background: var(--accent,#3D616D);
-          color: #fff;
-          border-color: var(--accent,#3D616D);
+          background: var(--btn-bg, #010101);
+          color: var(--btn-fg, #F6F7F7);
+          border-color: var(--btn-bg, #010101);
         }
         .ns-cookie-btn--accept:hover {
-          opacity: 0.9;
+          background: var(--btn-bg-hover, #162329);
+          border-color: var(--btn-bg-hover, #162329);
         }
         @media (max-width: 480px) {
           .ns-cookie {
