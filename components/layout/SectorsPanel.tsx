@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from '@/components/ui/Link'
-import SectorGlyph from '@/components/home/SectorGlyph'
 import { makeD } from '@/lib/lang'
 import type { Lang } from '@/lib/i18n'
 import { SECTOR_LIST, sectorHash, type SectorSlug, sectorHref } from '@/lib/sectors'
@@ -24,6 +23,12 @@ import { BUILD_LIST, buildHref } from '@/lib/capabilities'
  *
  * `kind` (1er décembre 2026, studio) : le même panneau sert « Ce qu'on
  * construit » (applications, plateformes, logiciels, sites) et « Secteurs ».
+ *
+ * 13 décembre 2026, charte de Louis Aimé. Nathan sur la version précédente
+ * (filets, carte au dessin tracé) : « dégueulasse ces lignes icônes et tout ».
+ * Plus de dessin ni de filet : une grille de cinq cases en Public Sans Light,
+ * la sixième porte le lien « Tous les… » sur le dégradé bleu-gris de la
+ * charte. Le survol éclaire la case, rien ne bouge de place.
  */
 export function SectorsPanel({
   kind = 'sectors',
@@ -44,12 +49,13 @@ export function SectorsPanel({
   onPick: (slug?: SectorSlug) => void
 }) {
   const d = makeD(lang)
-  const [hover, setHover] = useState(0)
   const builds = kind === 'builds'
   const items = builds
-    ? BUILD_LIST.map((b) => ({ key: b.key, glyph: b.glyph, name: b.name[lang], line: b.line[lang], href: buildHref(b, lang), slug: undefined as SectorSlug | undefined }))
-    : SECTOR_LIST.map((s) => ({ key: s.slug, glyph: s.glyph, name: s.name[lang], line: s.line[lang], href: sectorHref(s.slug, lang), slug: s.slug as SectorSlug | undefined }))
-  const cur = items[hover]
+    ? BUILD_LIST.map((b) => ({ key: b.key, name: b.name[lang], line: b.line[lang], href: buildHref(b, lang), slug: undefined as SectorSlug | undefined }))
+    : SECTOR_LIST.map((s) => ({ key: s.slug, name: s.name[lang], line: s.line[lang], href: sectorHref(s.slug, lang), slug: s.slug as SectorSlug | undefined }))
+  const all = builds
+    ? { href: href('/services'), label: d('Tous nos services', 'All our services', 'Összes szolgáltatás') }
+    : { href: href('/services') + '#secteurs', label: d('Tous les secteurs', 'All industries', 'Összes ágazat') }
 
   return (
     <div
@@ -64,67 +70,47 @@ export function SectorsPanel({
         <div className="smp-intro">
           {builds ? (
             <>
-              <span className="font-mono smp-eyebrow">{d('Services', 'Services', 'Szolgáltatások')}</span>
+              <span className="smp-eyebrow">{d('Services', 'Services', 'Szolgáltatások')}</span>
               <p className="font-serif smp-title">
                 {d('Ce que le studio ', 'What the studio ', 'Amit a stúdió ')}
                 <span className="accent">{d('code sur mesure.', 'codes to measure.', 'egyedileg fejleszt.')}</span>
               </p>
-              <Link href={href('/services')} className="font-sans smp-all" tabIndex={open ? 0 : -1} onClick={() => onPick()}>
-                {d('Tous nos services', 'All our services', 'Összes szolgáltatás')} <span aria-hidden="true">→</span>
-              </Link>
             </>
           ) : (
             <>
-              <span className="font-mono smp-eyebrow">{d('Secteurs', 'Industries', 'Ágazatok')}</span>
+              <span className="smp-eyebrow">{d('Secteurs', 'Industries', 'Ágazatok')}</span>
               <p className="font-serif smp-title">
                 {d('Les maisons qui servent ', 'Businesses that serve ', 'Vállalkozások, amelyek ')}
                 <span className="accent">{d('une clientèle exigeante.', 'demanding clients.', 'igényes ügyfeleket szolgálnak ki.')}</span>
               </p>
-              <Link href={href('/services') + '#secteurs'} className="font-sans smp-all" tabIndex={open ? 0 : -1} onClick={() => onPick()}>
-                {d('Tous les secteurs', 'All industries', 'Összes ágazat')} <span aria-hidden="true">→</span>
-              </Link>
             </>
           )}
         </div>
 
-        <ol className="smp-list">
+        <ol className="smp-grid">
           {items.map((s, i) => (
             <li key={s.key} style={{ ['--i' as string]: i }}>
-              <Link
-                href={s.href}
-                className={`smp-item${i === hover ? ' smp-on' : ''}`}
-                tabIndex={open ? 0 : -1}
-                onMouseEnter={() => setHover(i)}
-                onFocus={() => setHover(i)}
-                onClick={() => onPick(s.slug)}
-              >
-                <span className="font-mono smp-num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="smp-text">
-                  <span className="font-serif smp-name">{s.name}</span>
-                  <span className="font-sans smp-line">{s.line}</span>
-                </span>
+              <Link href={s.href} className="smp-cell" tabIndex={open ? 0 : -1} onClick={() => onPick(s.slug)}>
+                <span className="smp-num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-serif smp-name">{s.name}</span>
+                <span className="font-sans smp-line">{s.line}</span>
                 <span className="smp-arrow" aria-hidden="true">→</span>
               </Link>
             </li>
           ))}
+          <li style={{ ['--i' as string]: items.length }}>
+            <Link href={all.href} className="smp-cell smp-all" tabIndex={open ? 0 : -1} onClick={() => onPick()}>
+              <span className="font-serif smp-all-label">{all.label}</span>
+              <span className="smp-all-arrow" aria-hidden="true">→</span>
+            </Link>
+          </li>
         </ol>
-
-        <div className="smp-card" aria-hidden="true">
-          <span className="font-mono smp-card-idx">
-            {String(hover + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
-          </span>
-          <div className="smp-card-art" key={cur.key}>
-            <SectorGlyph index={cur.glyph} size={196} stroke={0.6} />
-          </div>
-          <span className="font-mono smp-card-label">{cur.name}</span>
-        </div>
       </div>
 
       <style jsx>{`
         .smp {
           position: absolute; top: 100%; left: 0; right: 0; z-index: 2;
           background: #010101; color: #F6F7F7;
-          border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08);
           box-shadow: 0 48px 80px -40px rgba(1,1,1,0.35);
           clip-path: inset(0 0 100% 0); opacity: 0; visibility: hidden;
           transition: clip-path 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease, visibility 0s linear 0.55s;
@@ -134,74 +120,75 @@ export function SectorsPanel({
           transition: clip-path 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease, visibility 0s;
         }
         .smp-inner {
-          max-width: 1280px; margin: 0 auto; padding: 56px 32px 60px;
-          display: grid; grid-template-columns: 290px minmax(0, 1fr) 300px; gap: 64px; align-items: stretch;
+          max-width: 1280px; margin: 0 auto; padding: 52px 32px 56px;
+          display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 72px; align-items: start;
         }
 
-        .smp-intro { display: flex; flex-direction: column; }
-        .smp-eyebrow { font-size: 10.5px; letter-spacing: 2.6px; text-transform: uppercase; color: var(--accent); }
+        .smp-eyebrow {
+          font-family: var(--font-sans); font-size: 10.5px; font-weight: 400;
+          letter-spacing: 2.6px; text-transform: uppercase; color: #8DA9AD;
+        }
         .smp-title { margin: 20px 0 0; font-size: 31px; font-weight: 300; line-height: 1.14; color: #F6F7F7; }
-        .smp-title .accent { color: var(--accent); font-style: normal; }
-        .smp-intro :global(.smp-all) {
-          margin-top: auto; align-self: flex-start;
-          font-size: 13.5px; color: rgba(246,247,247,0.7); text-decoration: none;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 3px;
-          transition: color 0.2s ease, border-color 0.2s ease;
-        }
-        .smp-intro :global(.smp-all:hover) { color: var(--accent); border-color: var(--accent); }
+        .smp-title .accent { color: #8DA9AD; font-style: normal; }
 
-        .smp-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
-        .smp-list li { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-        .smp-open .smp-list li { animation: smpIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 60ms + 140ms); }
-        @keyframes smpIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        .smp-grid {
+          list-style: none; margin: 0; padding: 0;
+          display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+        }
+        .smp-grid li { display: flex; }
+        .smp-open .smp-grid li { animation: smpIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 45ms + 120ms); }
+        @keyframes smpIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-        .smp-list :global(.smp-item) {
-          position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr) 24px; align-items: baseline;
-          padding: 17px 4px 17px 0; text-decoration: none; color: inherit;
+        .smp-grid :global(.smp-cell) {
+          position: relative; flex: 1; display: flex; flex-direction: column;
+          min-height: 128px; padding: 20px 56px 22px 22px;
+          text-decoration: none; color: inherit;
+          background: rgba(219, 234, 229, 0.035);
+          transition: background-color 0.25s ease;
         }
-        .smp-list :global(.smp-item)::after {
-          content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-          background: var(--accent); transform: scaleX(0); transform-origin: left;
-          transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+        .smp-grid :global(.smp-cell:hover),
+        .smp-grid :global(.smp-cell:focus-visible) { background: rgba(219, 234, 229, 0.085); outline: none; }
+        .smp-num {
+          font-family: var(--font-sans); font-size: 11px; font-weight: 400; letter-spacing: 1.6px;
+          font-variant-numeric: tabular-nums; color: #8DA9AD;
         }
-        .smp-list :global(.smp-on)::after { transform: scaleX(1); }
-        .smp-num { font-family: var(--font-serif); font-style: normal; font-size: 17px; letter-spacing: 0; color: rgba(246,247,247,0.45); transition: color 0.3s ease; }
-        .smp-list :global(.smp-on) .smp-num { color: var(--accent); }
-        .smp-text { display: block; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-        .smp-list :global(.smp-on) .smp-text { transform: translateX(8px); }
-        .smp-name { display: block; font-size: 29px; font-weight: 300; line-height: 1.1; color: #F6F7F7; }
-        .smp-line { display: block; margin-top: 7px; font-size: 13.5px; font-weight: 300; line-height: 1.5; color: rgba(246,247,247,0.6); }
+        .smp-name { margin-top: 14px; font-size: 24px; font-weight: 300; line-height: 1.15; color: #F6F7F7; }
+        .smp-line { margin-top: 8px; font-size: 13.5px; font-weight: 300; line-height: 1.5; color: rgba(246, 247, 247, 0.62); }
         .smp-arrow {
-          align-self: center; justify-self: end; font-size: 18px; color: var(--accent);
-          opacity: 0; transform: translateX(-10px);
-          transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+          position: absolute; top: 18px; right: 22px; font-size: 17px; color: #F6F7F7;
+          opacity: 0; transition: opacity 0.25s ease;
         }
-        .smp-list :global(.smp-on) .smp-arrow { opacity: 1; transform: none; }
+        .smp-grid :global(.smp-cell:hover) .smp-arrow,
+        .smp-grid :global(.smp-cell:focus-visible) .smp-arrow { opacity: 1; }
 
-        .smp-card {
-          position: relative; display: flex; flex-direction: column; justify-content: space-between;
-          min-height: 320px; padding: 22px 24px; border-radius: 4px; overflow: hidden;
-          background: radial-gradient(120% 90% at 75% 15%, rgba(var(--accent-rgb),0.14), transparent 60%), #10191D;
-          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-          color: #F6F7F7;
+        /* La sixième case : le lien vers tout, sur le dégradé de la charte. */
+        .smp-grid :global(.smp-all) {
+          justify-content: flex-end; flex-direction: row; align-items: flex-end; gap: 12px;
+          padding-right: 22px;
+          background: linear-gradient(32deg, #162329 0%, #2a4550 45%, #3D616D 72%, #8DA9AD 120%);
+          transition: filter 0.25s ease;
         }
-        .smp-card-idx, .smp-card-label { font-size: 10.5px; letter-spacing: 2.2px; text-transform: uppercase; color: rgba(246,247,247,0.55); }
-        .smp-card-label { color: rgba(246,247,247,0.85); }
-        .smp-card-art { flex: 1; display: flex; align-items: center; justify-content: center; animation: smpArt 0.6s ease both; }
-        .smp-card-art :global(.glyph) { color: #F6F7F7; margin-bottom: 0; }
-        @keyframes smpArt { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+        .smp-grid :global(.smp-all:hover),
+        .smp-grid :global(.smp-all:focus-visible) {
+          background: linear-gradient(32deg, #162329 0%, #2a4550 45%, #3D616D 72%, #8DA9AD 120%);
+          filter: brightness(1.12);
+        }
+        .smp-all-label { margin-right: auto; font-size: 22px; font-weight: 300; line-height: 1.2; color: #F6F7F7; }
+        .smp-all-arrow { font-size: 18px; color: #F6F7F7; }
 
         @media (max-width: 1180px) {
-          .smp-inner { grid-template-columns: 250px minmax(0, 1fr); gap: 48px; }
-          .smp-card { display: none; }
+          .smp-inner { grid-template-columns: 230px minmax(0, 1fr); gap: 40px; }
+          .smp-title { font-size: 27px; }
         }
         @media (max-width: 900px) {
-          .smp-inner { grid-template-columns: 1fr; padding: 36px 24px 40px; }
+          .smp-inner { grid-template-columns: 1fr; padding: 28px 24px 32px; }
           .smp-intro { display: none; }
+          .smp-grid { grid-template-columns: 1fr; }
+          .smp-grid :global(.smp-cell) { min-height: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
           .smp, .smp-open { transition: opacity 0.2s ease, visibility 0s; clip-path: none; }
-          .smp-open .smp-list li, .smp-card-art { animation: none; }
+          .smp-open .smp-grid li { animation: none; }
         }
       `}</style>
     </div>
