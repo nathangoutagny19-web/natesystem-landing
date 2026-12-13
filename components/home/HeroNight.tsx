@@ -46,10 +46,15 @@ const TRUST_LOGOS = [
    petite phrase de FOMO » de Kargul). Elle se calcule, pour ne jamais
    afficher un trimestre passé : la date du build sert au rendu serveur et à
    l'hydratation (même texte des deux côtés), puis le navigateur la remplace
-   par la sienne. */
+   par la sienne.
+   Le point (Nathan, 13/12/2026 : « vert ou orange en fonction de la fomo ») :
+   vert les deux premiers mois du trimestre, orange le dernier mois, quand le
+   trimestre annoncé commence dans quelques semaines. Une couleur, jamais un
+   nombre de places : on n'affiche pas une rareté qu'on ne peut pas prouver. */
 function nextQuarter(date: Date) {
   const q = Math.floor(date.getMonth() / 3) + 2
-  return q > 4 ? { q: 1, y: date.getFullYear() + 1 } : { q, y: date.getFullYear() }
+  const soon = date.getMonth() % 3 === 2
+  return q > 4 ? { q: 1, y: date.getFullYear() + 1, soon } : { q, y: date.getFullYear(), soon }
 }
 const BUILD_DATE = new Date(process.env.NS_BUILD_DATE ?? '2026-12-13T00:00:00Z')
 
@@ -66,7 +71,7 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
   const [nq, setNq] = useState(() => nextQuarter(BUILD_DATE))
   useEffect(() => {
     const now = nextQuarter(new Date())
-    setNq((cur) => (cur.q === now.q && cur.y === now.y ? cur : now))
+    setNq((cur) => (cur.q === now.q && cur.y === now.y && cur.soon === now.soon ? cur : now))
   }, [])
   const ordFr = nq.q === 1 ? '1er' : `${nq.q}e`
   const badge = d(
@@ -79,7 +84,7 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
     <section className="hc" aria-labelledby="hn-title">
       <div className="hc-top">
         <p className="hc-badge ns-in" style={{ animationDelay: '0.05s', '--ns-y': '8px' } as React.CSSProperties}>
-          <span className="hc-dot" aria-hidden="true" />
+          <span className={`hc-dot${nq.soon ? ' hc-dot-soon' : ''}`} aria-hidden="true" />
           {badge}
         </p>
         {label && <p className="hc-label">{label}</p>}
@@ -176,11 +181,18 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
           font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.3;
           color: rgba(246, 247, 247, 0.88);
         }
+        /* Le seul vert et le seul orange du site : un voyant, pas une couleur de marque. */
         .hc-dot {
-          position: relative; flex: none; width: 8px; height: 8px; background: #DBEAE5;
+          position: relative; flex: none; width: 8px; height: 8px; background: #3DDC84;
+          --hc-glow: rgba(61, 220, 132, 0.55);
+          animation: hcPulse 2s ease-out infinite;
         }
-        .hc-dot { animation: hcBlink 2.4s ease-in-out infinite; }
-        @keyframes hcBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+        .hc-dot-soon { background: #FF9F43; --hc-glow: rgba(255, 159, 67, 0.55); }
+        @keyframes hcPulse {
+          0% { box-shadow: 0 0 0 0 var(--hc-glow); }
+          70% { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
+          100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+        }
         .hc-label {
           margin: 22px 0 0; font-family: var(--font-sans); font-size: 12px; font-weight: 400;
           letter-spacing: 2px; text-transform: uppercase; color: #8DA9AD;
