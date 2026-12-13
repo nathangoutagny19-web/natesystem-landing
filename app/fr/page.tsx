@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Nav from '@/components/layout/Nav'
 import MobileCta from '@/components/layout/MobileCta'
 import HeroNight from '@/components/home/HeroNight'
-import ClientsBar from '@/components/home/ClientsBar'
 import Constat from '@/components/home/Constat'
 import StatementBand from '@/components/home/StatementBand'
 import { SectorsSplit, ServicesSplit } from '@/components/home/HomeSplits'
@@ -56,8 +55,7 @@ export default function Home() {
       {/* 1, nuit : le titre, la vidéo, la carte depuis Tivat */}
       <HeroNight />
 
-      {/* 2, les logos des clients */}
-      <ClientsBar />
+      {/* Les logos des clients sont dans le hero depuis le 13/12/2026. */}
 
       {/* 3, le constat */}
       <Constat />

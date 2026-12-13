@@ -22,17 +22,23 @@ import VslPlayer from '@/components/ui/VslPlayer'
  * le premier écran ; la vidéo dépasse en bas pour inviter à descendre.
  */
 
-/* La preuve, sous les boutons : le nombre d'organisations clientes et quatre
-   de leurs logos (choix de Nathan, 13/12/2026). Le chiffre vient de la liste
-   qu'il a validée ; on le change ici s'il bouge. Pas d'étoiles tant qu'aucune
-   note publique n'existe. Logos passés en blanc par le CSS. */
+/* La preuve, sous les boutons : « +13 » organisations clientes et tous leurs
+   logos sur une ligne (Nathan, 13/12/2026 : « mets tous les logos sur cette
+   ligne et mets +13, pas que 13 »). Ce sont les logos de la bande des
+   clients (ClientsBar), mêmes accords ; la bande ne suit donc plus le hero.
+   Pas d'étoiles tant qu'aucune note publique n'existe. Logos passés en blanc
+   par le CSS. `size` : la hauteur d'affichage, réglée à l'œil pour que tous
+   pèsent pareil. */
 const TRUST_LOGOS = [
-  /* `size` : la hauteur d'affichage, réglée à l'œil pour que les quatre
-     pèsent pareil (le dessin des Chartreux est fin, il lui faut plus haut). */
+  { name: 'Services Exclusifs', src: '/logos/services-exclusifs.webp', w: 224, h: 150, size: 50 },
   { name: 'Wandering Yacht', src: '/logos/wandering-yacht.webp', w: 150, h: 150, size: 46 },
-  { name: 'Les Chartreux', src: '/logos/chartreux-dark.png', w: 471, h: 346, size: 64 },
-  { name: 'Université Jean Monnet', src: '/logos/ujm.webp', w: 268, h: 150, size: 44 },
   { name: 'The Chefs International', src: '/logos/the-chefs.png', w: 450, h: 330, size: 50 },
+  { name: 'Les Chartreux', src: '/logos/chartreux-dark.png', w: 471, h: 346, size: 66 },
+  { name: 'Université Jean Monnet', src: '/logos/ujm.webp', w: 268, h: 150, size: 42 },
+  { name: 'Chromosome', src: '/logos/chromosome.webp', w: 208, h: 150, size: 42 },
+  { name: 'Vendéglátás Menedzsment', src: '/logos/vendeglatas.webp', w: 450, h: 103, size: 22 },
+  { name: 'SimpleTeam', src: '/logos/simpleteam.webp', w: 108, h: 122, size: 30 },
+  { name: 'Association Aloess', src: '/logos/aloess.webp', w: 400, h: 123, size: 24 },
 ]
 
 /* L'étiquette annonce les projets du trimestre qui suit (Nathan aime « la
@@ -94,7 +100,7 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
 
         <div className="hc-trust ns-in" style={{ animationDelay: '0.32s', '--ns-y': '10px' } as React.CSSProperties}>
           <p className="hc-trust-t">
-            <span className="hc-trust-n">13</span>{' '}
+            <span className="hc-trust-n">{d('+13', '13+', '13+')}</span>{' '}
             {d(
               'organisations nous ont confié un projet',
               'organisations have trusted us with a project',
@@ -208,11 +214,12 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
         .hc-trust-n { font-weight: 500; color: #F6F7F7; }
         .hc-logos {
           list-style: none; margin: 22px 0 0; padding: 0;
-          display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px 56px;
+          display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px 44px;
+          max-width: 1320px;
         }
         .hc-logos li { display: flex; align-items: center; height: 64px; }
         .hc-logos img {
-          display: block; width: auto; height: var(--h); max-width: 130px; object-fit: contain;
+          display: block; width: auto; height: var(--h); max-width: 128px; object-fit: contain;
           filter: brightness(0) invert(1); opacity: 0.72;
         }
 
@@ -241,7 +248,7 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
           .hc-ctas { justify-content: flex-start; margin-top: 28px; }
           .hc-ctas :global(.hc-cta), .hc-ctas :global(.hc-ghost) { width: 100%; justify-content: center; }
           .hc-trust { margin-top: 44px; align-items: flex-start; }
-          .hc-logos { justify-content: flex-start; gap: 18px 34px; }
+          .hc-logos { justify-content: flex-start; gap: 16px 28px; }
           .hc-logos li { height: 52px; }
           .hc-logos img { height: calc(var(--h) * 0.8); max-width: 104px; }
           .hc-media { margin-top: 48px; }

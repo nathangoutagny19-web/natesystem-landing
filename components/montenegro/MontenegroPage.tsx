@@ -1,7 +1,6 @@
 import Link from '@/components/ui/Link'
 import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
-import ClientsBar from '@/components/home/ClientsBar'
 import HeroNight from '@/components/home/HeroNight'
 import { AUDIT_LINK, SITE_URL } from '@/lib/constants'
 import { localizedHref } from '@/lib/routes'
@@ -127,8 +126,6 @@ export default function MontenegroPage({ data, lang = 'en' }: { data: Montenegro
             apparence) : le H1 est le titre local juste en dessous, pour que
             Google lise Tivat, Kotor ou l'Adriatique comme sujet principal. */}
         <HeroNight label={ui.heroLabel} titleAs="p" />
-
-        <ClientsBar />
 
         {/* Le titre local et son introduction */}
         <section className="flex flex-col items-center text-center" style={{ padding: '72px 20px 0' }}>
