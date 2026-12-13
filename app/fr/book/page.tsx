@@ -568,7 +568,7 @@ export default function BookPage() {
     return lines.join('\n')
   }
 
-  const inputClass = 'w-full px-4 py-3 rounded-xl text-sm transition focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.3)] focus:border-[color:var(--accent)]'
+  const inputClass = 'w-full px-4 py-3 rounded-none text-sm transition focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.3)] focus:border-[color:var(--accent)]'
 
   const stepIndex = ['form', 'audit-1', 'audit-2', 'audit-3', 'audit-4', 'calendar'].indexOf(step)
   const progress = ((stepIndex + 1) / 6) * 100
@@ -754,7 +754,7 @@ export default function BookPage() {
       <style>{`
         .book-label { display: block; font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 6px; }
         .book-pill {
-          padding: 6px 14px; border-radius: 100px; font-family: var(--font-sans); font-size: 12px; font-weight: 400;
+          padding: 7px 14px; border-radius: 0; font-family: var(--font-sans); font-size: 12px; font-weight: 400;
           color: var(--text-secondary); background: var(--bg-elevated); border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
         }
         .book-pill:hover { border-color: var(--border-hover); color: var(--text); }
@@ -805,10 +805,9 @@ function SubmitButton({ disabled, label }: { disabled: boolean; label: string })
   return (
     <button type="submit" disabled={disabled} className="w-full mt-6 flex items-center justify-center gap-2" style={{
       padding: '16px 32px', background: 'var(--btn-bg)', color: 'var(--btn-fg)',
-      fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 600,
-      borderRadius: 12, border: 'none', cursor: disabled ? 'not-allowed' : 'pointer',
-      opacity: disabled ? 0.5 : 1, transition: 'all 0.3s',
-      boxShadow: '0 4px 16px rgba(var(--accent-rgb),0.25)',
+      fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 500,
+      borderRadius: 0, border: 'none', cursor: disabled ? 'not-allowed' : 'pointer',
+      opacity: disabled ? 0.5 : 1, transition: 'background 0.2s',
     }}>
       {label}
     </button>
@@ -832,23 +831,22 @@ function AuditStep({ stepLabel, title, titleAccent, subtitle, children, onNext, 
         </p>
       </div>
 
-      <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 16, padding: '32px' }}>
+      <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 14, padding: '32px' }}>
         {children}
 
         <div className="flex gap-3 mt-6">
           <button type="button" onClick={onBack} style={{
             padding: '14px 24px', background: 'transparent', border: '1px solid var(--border)',
-            borderRadius: 12, color: 'var(--text-secondary)', fontFamily: 'var(--font-sans)',
+            borderRadius: 0, color: 'var(--text-secondary)', fontFamily: 'var(--font-sans)',
             fontSize: 14, fontWeight: 400, cursor: 'pointer', transition: 'all 0.2s',
           }}>
             {backLabel}
           </button>
           <button type="button" onClick={onNext} disabled={!canNext || disabled} className="flex-1 flex items-center justify-center gap-2" style={{
             padding: '14px 32px', background: 'var(--btn-bg)', color: 'var(--btn-fg)',
-            fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 600,
-            borderRadius: 12, border: 'none', cursor: canNext && !disabled ? 'pointer' : 'not-allowed',
-            opacity: canNext && !disabled ? 1 : 0.5, transition: 'all 0.3s',
-            boxShadow: '0 4px 16px rgba(var(--accent-rgb),0.25)',
+            fontFamily: 'var(--font-sans)', fontSize: 15, fontWeight: 500,
+            borderRadius: 0, border: 'none', cursor: canNext && !disabled ? 'pointer' : 'not-allowed',
+            opacity: canNext && !disabled ? 1 : 0.5, transition: 'background 0.2s',
           }}>
             {nextLabel}
           </button>

@@ -66,7 +66,7 @@ export default function DeviceMockup({
         .dm-bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #131F24; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
         .dm-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
         .dm-host {
-          margin: 0 auto; transform: translateX(-24px); padding: 3px 14px; border-radius: 999px;
+          margin: 0 auto; transform: translateX(-24px); padding: 3px 14px; border-radius: 4px;
           background: rgba(255, 255, 255, 0.06); font-size: 11px; letter-spacing: 0.3px; color: rgba(246,247,247,0.6);
         }
         .dm-screen { position: relative; width: 100%; background: #EDF2F1; }

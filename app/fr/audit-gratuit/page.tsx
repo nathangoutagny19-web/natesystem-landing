@@ -68,7 +68,7 @@ export default function AuditGratuitPage() {
   }
 
   const inputClass =
-    'w-full px-4 py-3 rounded-xl text-sm transition focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.3)] focus:border-[color:var(--accent)]'
+    'w-full px-4 py-3 rounded-none text-sm transition focus:outline-none focus:ring-2 focus:ring-[rgba(var(--accent-rgb),0.3)] focus:border-[color:var(--accent)]'
   const inputStyle = { background: 'var(--bg-elevated)', border: '1px solid var(--border)', color: 'var(--text)' }
   const labelClass = 'block font-sans text-xs mb-2'
 
