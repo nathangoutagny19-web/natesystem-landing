@@ -66,9 +66,11 @@ export default function CalendlyInline({ name, email, minHeight = 720 }: Props) 
     const p = new URLSearchParams({
       hide_gdpr_banner: '1',
       hide_landing_page_details: '0',
-      primary_color: 'e63946',
-      background_color: theme === 'dark' ? '0e0e12' : 'ffffff',
-      text_color: theme === 'dark' ? 'f2f2f2' : '1a1a1a',
+      /* Les couleurs de la charte (13/12/2026) : bleu gris sur fond clair,
+         gris acier sur fond noir. */
+      primary_color: theme === 'dark' ? '8da9ad' : '3d616d',
+      background_color: theme === 'dark' ? '010101' : 'ffffff',
+      text_color: theme === 'dark' ? 'f6f7f7' : '010101',
     })
     if (name) p.set('name', name)
     if (email) p.set('email', email)
