@@ -268,10 +268,10 @@ export const YACHTING: Pillar = {
     /* Questions longues de la niche (05/12/2026) : chaque réponse ne dit que ce
        qui figure déjà dans « ce qu'on construit » plus haut. */
     {
-      q: { fr: 'Les propriétaires voient-ils leurs relevés en ligne ?', en: 'Can owners see their statements online?' },
+      q: { fr: 'Les propriétaires voient-ils leurs relevés en ligne ?', en: 'Can superyacht owners see their statements online?' },
       a: {
         fr: 'Oui. Chaque propriétaire a son espace, avec ses relevés et ses documents. Le relevé du mois part une fois que vous l’avez validé.',
-        en: 'Yes. Each owner has a private space with their statements and documents. The monthly statement goes out once you have approved it.',
+        en: 'Yes. Each yacht owner has a private space with their statements and documents. The monthly statement goes out once you have approved it.',
       },
     },
     {
