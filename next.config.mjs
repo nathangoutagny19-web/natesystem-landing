@@ -45,7 +45,8 @@ const nextConfig = {
     ]
     /* Sections hors métier, avec leurs sous-pages, dans toutes les langues. */
     const OFF_NICHE_TREES = ['atelier', 'bibliotheque', 'outils', 'tools', 'reviews']
-    const OFF_NICHE_CASES = ['chromosome', 'conseil-b2b-budapest', 'iut-saint-etienne']
+    /* 13/12/2026 : Chromosome et Vendéglátás Menedzsment reviennent (demande de Nathan). */
+    const OFF_NICHE_CASES = ['iut-saint-etienne']
     /* Articles redirigés vers le blog : retirés de Google le 19/11 (lib/seo-pruned.ts)
        et l'article hôtel (décision F). Même liste que REDIRECTED_BLOG_SLUGS. */
     const BLOG_GONE = [

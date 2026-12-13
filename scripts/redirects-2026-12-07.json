@@ -47,7 +47,7 @@
 },
 {
 "old": "/case-studies/chromosome/",
-"to": "/fr/realisations/"
+"to": "/fr/realisations/chromosome/"
 },
 {
 "old": "/case-studies/concierge-company-switzerland/",
@@ -55,7 +55,7 @@
 },
 {
 "old": "/case-studies/conseil-b2b-budapest/",
-"to": "/fr/realisations/"
+"to": "/fr/realisations/conseil-b2b-budapest/"
 },
 {
 "old": "/case-studies/institut-des-chartreux/",
@@ -411,7 +411,7 @@
 },
 {
 "old": "/en/case-studies/chromosome/",
-"to": "/work/"
+"to": "/work/chromosome/"
 },
 {
 "old": "/en/case-studies/concierge-company-switzerland/",
@@ -419,7 +419,7 @@
 },
 {
 "old": "/en/case-studies/conseil-b2b-budapest/",
-"to": "/work/"
+"to": "/work/conseil-b2b-budapest/"
 },
 {
 "old": "/en/case-studies/institut-des-chartreux/",
@@ -590,16 +590,8 @@
 "to": "/hu/case-studies/"
 },
 {
-"old": "/hu/case-studies/chromosome/",
-"to": "/hu/case-studies/"
-},
-{
 "old": "/hu/case-studies/concierge-company-switzerland/",
 "to": "/hu/case-studies/concierge-company-switzerland/"
-},
-{
-"old": "/hu/case-studies/conseil-b2b-budapest/",
-"to": "/hu/case-studies/"
 },
 {
 "old": "/hu/case-studies/institut-des-chartreux/",

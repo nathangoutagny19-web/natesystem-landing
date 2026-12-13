@@ -111,14 +111,19 @@ const TILES: Tile[] = [
   },
 ]
 
-/* 07/12/2026 : seuls les cas encore publiés ont leur tuile. Chromosome, le
-   conseil de Budapest et l'IUT sont hors métier, leur page est redirigée. */
-const LIVE_TILES = TILES.filter((t) => hasTranslation(t.href, 'fr'))
+/* 07/12/2026 : seuls les cas encore publiés ont leur tuile (l'IUT est
+   redirigé). 13/12/2026 : Vendéglátás Menedzsment et Chromosome reviennent
+   (Nathan). Sur /work/, les cas avec une vraie photo d'abord ; l'accueil garde
+   ses trois tuiles. */
+const byKey = (keys: string[]) =>
+  keys.map((k) => TILES.find((t) => t.key === k)).filter((t): t is Tile => !!t && hasTranslation(t.href, 'fr'))
+const ALL_ORDER = ['chartreux', 'vendeglatas', 'chromosome', 'yachting-tivat', 'conciergerie-suisse', 'iut']
+const HOME_ORDER = ['chartreux', 'yachting-tivat', 'conciergerie-suisse']
 
 export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'all' }) {
   const { lang } = useLang()
   const d = makeD(lang)
-  const tiles = variant === 'home' ? LIVE_TILES.slice(0, 3) : LIVE_TILES
+  const tiles = byKey(variant === 'home' ? HOME_ORDER : ALL_ORDER)
 
   return (
     <section id={variant === 'home' ? 'realisations' : 'tous-les-cas'} className="lx-section" style={{ paddingTop: variant === 'home' ? 0 : 24 }}>

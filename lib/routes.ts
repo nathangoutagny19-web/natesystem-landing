@@ -73,7 +73,7 @@ export const FR_GONE = [
 export const TRANSLATED_ROUTES = EN_TRANSLATED
 
 /** Les cas clients publiés dans chaque langue (07/12/2026 : les trois cas hors métier sont redirigés). */
-export const CASE_STUDY_SLUGS = ['institut-des-chartreux', 'yacht-management-company-tivat', 'concierge-company-switzerland'] as const
+export const CASE_STUDY_SLUGS = ['institut-des-chartreux', 'yacht-management-company-tivat', 'concierge-company-switzerland', 'conseil-b2b-budapest', 'chromosome'] as const
 
 /** Slugs anglais différents du slug français (le plus long préfixe gagne). */
 const EN_SLUGS: [string, string][] = [
