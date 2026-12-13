@@ -32,16 +32,21 @@ import { absoluteUrl } from '@/lib/routes'
    polices variables : un seul fichier par alphabet couvre toutes les graisses
    utilisées (300 à 600). Hébergées sur le site par next/font, préchargées, et
    la police de secours calée sur leurs dimensions (pas de saut de page à leur
-   arrivée, CLS mesuré à 0,35 avant next/font le 19/11/2026). latin-ext : les
-   ő et ű du hongrois. Plus d'italique : la charte n'en a pas. */
+   arrivée, CLS mesuré à 0,35 avant next/font le 19/11/2026). Plus d'italique :
+   la charte n'en a pas.
+
+   `subsets` ne règle que le préchargement : le latin seul. Le latin étendu
+   (les ő et ű du hongrois) reste déclaré et ne se charge que sur les pages qui
+   en ont besoin. Précharger les deux pesait 178 Ko au lieu de 75 et retardait
+   d'une demi-seconde l'image du haut de /work/ sur mobile (13/12/2026). */
 const publicSans = Public_Sans({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-public',
   display: 'swap',
 })
 
 const inter = Inter({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-inter',
   display: 'swap',
 })
