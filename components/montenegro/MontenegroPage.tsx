@@ -3,7 +3,8 @@ import Nav from '@/components/layout/Nav'
 import Footer from '@/components/layout/Footer'
 import ClientsBar from '@/components/home/ClientsBar'
 import Hero from '@/components/home/Hero'
-import { SITE_URL } from '@/lib/constants'
+import { AUDIT_LINK, SITE_URL } from '@/lib/constants'
+import { localizedHref } from '@/lib/routes'
 import type { MontenegroPageData } from '@/lib/montenegro'
 
 /* Les liens vers les pages métiers depuis chaque page locale (19/11/2026). */
@@ -14,16 +15,49 @@ const PILLAR_LINKS = {
   villas: { href: '/luxury-villa-management-software', label: 'Luxury villa and estate management software' },
   owner: { href: '/guides/owner-statement', label: 'Guide: owner statements for villas and yachts' },
 }
+/* Leurs jumelles françaises (13/12/2026). Le guide APA n'existe qu'en anglais :
+   à sa place, le guide « sur mesure ou du marché ». */
+const PILLAR_LINKS_FR = {
+  yacht: { href: '/fr/logiciel-gestion-yacht-sur-mesure', label: 'Logiciel de gestion de yachts sur mesure' },
+  yachtGuide: { href: '/fr/guides/logiciel-gestion-yacht-sur-mesure-ou-du-marche', label: 'Guide : logiciel de gestion de yacht, sur mesure ou du marché ?' },
+  concierge: { href: '/fr/logiciel-conciergerie-de-luxe', label: 'Logiciel pour conciergerie de luxe' },
+  villas: { href: '/fr/logiciel-gestion-villas-de-luxe', label: 'Logiciel de gestion de villas de luxe' },
+  owner: { href: '/fr/guides/releve-proprietaire', label: 'Guide : le relevé propriétaire, pour villas et yachts' },
+}
 /* 07/12/2026 : plus de lien vers la page hôtels (hors métier, redirigée). */
-const LOCAL_LINKS: Record<string, { href: string; label: string }[]> = {
+const LOCAL_LINKS: Record<MontenegroPageData['path'], { href: string; label: string }[]> = {
   '/montenegro': [PILLAR_LINKS.yacht, PILLAR_LINKS.concierge, PILLAR_LINKS.villas],
   '/montenegro/tivat': [PILLAR_LINKS.yacht, PILLAR_LINKS.apa, PILLAR_LINKS.concierge, PILLAR_LINKS.villas, PILLAR_LINKS.owner],
   '/montenegro/kotor': [PILLAR_LINKS.villas, PILLAR_LINKS.concierge],
   '/adriatic': [PILLAR_LINKS.yacht, PILLAR_LINKS.apa, PILLAR_LINKS.owner],
+  '/fr/agence-site-web-tivat': [PILLAR_LINKS_FR.yacht, PILLAR_LINKS_FR.yachtGuide, PILLAR_LINKS_FR.concierge, PILLAR_LINKS_FR.villas, PILLAR_LINKS_FR.owner],
 }
 
+/* Les libellés fixes de la page, par langue (13/12/2026). */
+const UI = {
+  en: {
+    heroLabel: 'Based in Tivat · Working worldwide',
+    why: 'Why NateSystem',
+    byIndustry: 'By industry',
+    questions: 'Questions',
+    cta: 'Get your free audit',
+    faqLang: 'en',
+  },
+  fr: {
+    heroLabel: 'Basés à Tivat · Sur place ou à distance',
+    why: 'Pourquoi NateSystem',
+    byIndustry: 'Par métier',
+    questions: 'Questions fréquentes',
+    cta: 'Recevoir votre audit gratuit',
+    faqLang: 'fr-FR',
+  },
+} as const
+
 /**
- * Les pages Monténégro (/montenegro, /montenegro/tivat, /montenegro/kotor, /adriatic), anglais seulement.
+ * Les pages Monténégro (/montenegro, /montenegro/tivat, /montenegro/kotor,
+ * /adriatic) en anglais, et la page Tivat en français (/fr/agence-site-web-tivat,
+ * 13/12/2026). `lang` choisit les libellés fixes, le bouton et la langue du
+ * JSON-LD ; le texte vient de `data`.
  *
  * Composant serveur : tout le texte est dans le HTML livré, ce que Google lit
  * en premier. La FAQ est en <details>, sans JavaScript, et son JSON-LD reprend
@@ -34,8 +68,9 @@ const LOCAL_LINKS: Record<string, { href: string; label: string }[]> = {
  * seulement par son logo, dans la barre (accord écrit de Ray du 16/11/2026,
  * voir ClientsBar).
  */
-export default function MontenegroPage({ data }: { data: MontenegroPageData }) {
+export default function MontenegroPage({ data, lang = 'en' }: { data: MontenegroPageData; lang?: 'en' | 'fr' }) {
   const url = `${SITE_URL}${data.path}/`
+  const ui = UI[lang]
 
   const jsonLd = [
     {
@@ -66,7 +101,7 @@ export default function MontenegroPage({ data }: { data: MontenegroPageData }) {
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      inLanguage: 'en',
+      inLanguage: ui.faqLang,
       url,
       mainEntity: data.faq.map((f) => ({
         '@type': 'Question',
@@ -89,7 +124,7 @@ export default function MontenegroPage({ data }: { data: MontenegroPageData }) {
             balisé H1 (même apparence) : le H1 est le titre local juste en
             dessous, pour que Google lise Tivat, Kotor ou l'Adriatique comme
             sujet principal de la page. */}
-        <Hero label="Based in Tivat · Working worldwide" titleAs="p" />
+        <Hero label={ui.heroLabel} titleAs="p" />
 
         <ClientsBar />
 
@@ -149,7 +184,7 @@ export default function MontenegroPage({ data }: { data: MontenegroPageData }) {
 
         {/* Why */}
         <section style={{ padding: '24px 20px 72px', maxWidth: 1080, margin: '0 auto' }}>
-          <h2 className="font-serif italic font-normal text-center" style={h2}>Why NateSystem</h2>
+          <h2 className="font-serif italic font-normal text-center" style={h2}>{ui.why}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5" style={{ marginTop: 36 }}>
             {data.why.map((w) => (
               <div key={w.title} style={{ padding: 24, borderRadius: 16, border: '1px solid var(--border)' }}>
@@ -163,9 +198,9 @@ export default function MontenegroPage({ data }: { data: MontenegroPageData }) {
         {/* Par métier : les pages piliers et les guides (SEO local, 19/11/2026).
             Chaque page locale renvoie vers les métiers qu'elle sert. */}
         <section style={{ padding: '24px 20px 72px', maxWidth: 820, margin: '0 auto' }}>
-          <h2 className="font-serif italic font-normal text-center" style={h2}>By industry</h2>
+          <h2 className="font-serif italic font-normal text-center" style={h2}>{ui.byIndustry}</h2>
           <ul style={{ listStyle: 'none', margin: '28px 0 0', padding: 0, borderTop: '1px solid var(--border)' }}>
-            {(LOCAL_LINKS[data.path] ?? []).map((l) => (
+            {LOCAL_LINKS[data.path].map((l) => (
               <li key={l.href} style={{ borderBottom: '1px solid var(--border)' }}>
                 <Link href={l.href} className="font-sans" style={{ display: 'flex', justifyContent: 'space-between', gap: 16, padding: '16px 0', fontSize: 17, color: 'var(--text)', textDecoration: 'none' }}>
                   <span>{l.label}</span>
@@ -178,7 +213,7 @@ export default function MontenegroPage({ data }: { data: MontenegroPageData }) {
 
         {/* FAQ */}
         <section style={{ padding: '24px 20px 72px', maxWidth: 820, margin: '0 auto' }}>
-          <h2 className="font-serif italic font-normal text-center" style={h2}>Questions</h2>
+          <h2 className="font-serif italic font-normal text-center" style={h2}>{ui.questions}</h2>
           <div style={{ marginTop: 28 }}>
             {data.faq.map((f) => (
               <details key={f.q} style={{ borderBottom: '1px solid var(--border)', padding: '18px 0' }}>
@@ -193,9 +228,9 @@ export default function MontenegroPage({ data }: { data: MontenegroPageData }) {
         <section className="flex flex-col items-center text-center" style={{ padding: '24px 20px 96px' }}>
           <h2 className="font-serif italic font-normal" style={{ ...h2, maxWidth: 720 }}>{data.ctaTitle}</h2>
           <p className="font-sans" style={{ ...body, maxWidth: 600, marginTop: 16 }}>{data.ctaText}</p>
-          <Link href="/#rendez-vous" className="btn-primary" style={{ fontSize: 14, marginTop: 28 }}>
+          <Link href={localizedHref(AUDIT_LINK, lang)} className="btn-primary" style={{ fontSize: 14, marginTop: 28 }}>
             <span className="btn-primary-dot" />
-            Get your free audit →
+            {ui.cta} →
           </Link>
         </section>
       </main>

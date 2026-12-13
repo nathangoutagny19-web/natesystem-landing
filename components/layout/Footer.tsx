@@ -66,7 +66,8 @@ export default function Footer() {
               {/* L'index des guides remplace Ressources (07/12/2026) ; le hongrois garde sa page. */}
               <FtLink href={lang === 'hu' ? '/resources' : lang === 'fr' ? '/fr/guides' : '/guides'}>{lang === 'hu' ? t('nav.resources') : 'Guides'}</FtLink>
               <FtLink href="/a-propos">{t('nav.about')}</FtLink>
-              {/* Pages Monténégro, anglaises seulement : leur seul lien interne. */}
+              {/* Pages Monténégro, en anglais ; Tivat a sa page française depuis le 13/12/2026. */}
+              {lang === 'fr' && <FtLink href="/fr/agence-site-web-tivat">Agence site web à Tivat</FtLink>}
               <FtLink href="/montenegro">Montenegro · Tivat · Kotor</FtLink>
             </div>
             <div className="ft-col">

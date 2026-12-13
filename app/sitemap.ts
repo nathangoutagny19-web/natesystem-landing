@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { publishedPosts } from '@/lib/blog'
-import { absoluteUrl, CASE_STUDY_SLUGS, EN_ONLY_ROUTES, EN_TRANSLATED, hasTranslation, HU_TRANSLATED } from '@/lib/routes'
+import { absoluteUrl, CASE_STUDY_SLUGS, EN_ONLY_ROUTES, EN_TRANSLATED, hasTranslation, HU_TRANSLATED, LOCAL_ROUTE_PAIRS } from '@/lib/routes'
 import { PILLARS } from '@/lib/pillars'
 import { CAPABILITIES } from '@/lib/capabilities'
 import { GUIDES } from '@/lib/guides'
@@ -89,10 +89,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ]
 
-  /* 4. Pages locales, anglais seulement : Monténégro, Tivat, Kotor, Adriatique. */
+  /* 4. Pages locales : Monténégro, Tivat, Kotor, Adriatique, en anglais. Tivat
+        a une jumelle française depuis le 13/12/2026 (LOCAL_ROUTE_PAIRS) : les
+        deux entrées portent alors leurs langues sœurs. */
   const localRoutes: MetadataRoute.Sitemap = EN_ONLY_ROUTES
     .filter((p) => p.startsWith('/montenegro') || p === '/adriatic')
-    .map((p) => ({ url: slash(p), changeFrequency: 'monthly' as const, priority: 0.9 }))
+    .flatMap((p) => {
+      const pair = LOCAL_ROUTE_PAIRS.find((x) => x.en === p)
+      if (!pair) return [{ url: slash(p), changeFrequency: 'monthly' as const, priority: 0.9 }]
+      const languages = { 'fr-FR': slash(pair.fr), en: slash(pair.en) }
+      return [pair.en, pair.fr].map((u) => ({
+        url: slash(u), changeFrequency: 'monthly' as const, priority: 0.9, alternates: { languages },
+      }))
+    })
 
   /* 5. Les articles du blog encore servis. */
   const blogRoutes: MetadataRoute.Sitemap = publishedPosts.map((post) => ({

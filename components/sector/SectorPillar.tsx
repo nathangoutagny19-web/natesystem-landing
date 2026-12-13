@@ -103,8 +103,9 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
                 <Link href={localizedHref(AUDIT_LINK, lang)} className="v3-pill">
                   {fr ? 'Recevoir votre audit gratuit' : 'Get your free audit'} <span aria-hidden="true">→</span>
                 </Link>
-                <Link href="/montenegro/tivat" className="v3-link sp-link">
-                  {fr ? 'Notre base à Tivat (en anglais)' : 'Our base in Tivat'}
+                {/* Depuis le 13/12/2026, la page Tivat existe en français. */}
+                <Link href={fr ? '/fr/agence-site-web-tivat' : '/montenegro/tivat'} className="v3-link sp-link">
+                  {fr ? 'Notre agence à Tivat' : 'Our base in Tivat'}
                 </Link>
               </div>
             </div>

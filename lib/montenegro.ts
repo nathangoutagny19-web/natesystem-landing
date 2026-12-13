@@ -1,5 +1,8 @@
 /**
- * LE CONTENU DES PAGES MONTÉNÉGRO (anglais seulement), 8 novembre 2026.
+ * LE CONTENU DES PAGES MONTÉNÉGRO, 8 novembre 2026. En anglais, plus une page
+ * française depuis le 13/12/2026 : Tivat, à /fr/agence-site-web-tivat, jumelle
+ * de /montenegro/tivat (LOCAL_ROUTE_PAIRS). Son texte est écrit en français,
+ * pas traduit de l'anglais, et vouvoie.
  *
  * Nathan veut sortir premier sur les recherches Tivat / Kotor / Montenegro,
  * pour le site web, le développement, le logiciel, la création de contenu,
@@ -13,9 +16,11 @@
  * prospection (6:10prospection/03-recherche-marche/).
  */
 
+import { LOCAL_ROUTE_PAIRS } from './routes'
+
 export type MontenegroPageData = {
-  /** Chemin sans préfixe de langue, sans slash final. */
-  path: '/montenegro' | '/montenegro/tivat' | '/montenegro/kotor' | '/adriatic'
+  /** Adresse publique, sans slash final. */
+  path: '/montenegro' | '/montenegro/tivat' | '/montenegro/kotor' | '/adriatic' | '/fr/agence-site-web-tivat'
   title: string
   description: string
   eyebrow: string
@@ -445,23 +450,155 @@ export const MONTENEGRO_PAGES: Record<MontenegroPageData['path'], MontenegroPage
     ctaTitle: 'See where your charter operation loses time.',
     ctaText: 'Book a slot for the free audit. We look at how your boats, requests and owners are handled today, and you leave with what we found. Free, no commitment.',
   },
+
+  /* TIVAT EN FRANÇAIS (13/12/2026), jumelle de /montenegro/tivat. Même
+     structure, texte écrit en français et centré sur le site web. Mêmes
+     règles qu'en haut du fichier ; la société de yachting cliente reste sans
+     nom, comme en anglais. */
+  '/fr/agence-site-web-tivat': {
+    path: '/fr/agence-site-web-tivat',
+    title: 'Agence de création de site web à Tivat, Monténégro | NateSystem',
+    description:
+      'Agence installée à Tivat : sites web sur mesure, rapides et multilingues, reliés à vos demandes et à votre équipe. Le site et le code sont à vous.',
+    eyebrow: 'Basés à Tivat · Porto Montenegro',
+    h1: 'Une agence de création de site web à Tivat, au Monténégro.',
+    intro:
+      'NateSystem est une agence de création de site web et de logiciels sur mesure, installée à Tivat. Nous concevons des sites pour les sociétés de charter et de gestion de yachts, les villas, les conciergeries, et pour toute entreprise de Tivat qui veut un site à son image, relié à ses demandes et à son équipe. Le fondateur est français : vous parlez en français avec celui qui construit votre site. Nous nous occupons aussi des contenus et de la publicité, et le site comme le code vous appartiennent.',
+    breadcrumb: [
+      { name: 'NateSystem', href: '/fr' },
+      { name: 'Agence site web à Tivat', href: '/fr/agence-site-web-tivat' },
+    ],
+    areaServed: ['Tivat', 'Porto Montenegro', 'Kotor', 'Monténégro', 'Suisse', 'France', 'Hongrie'],
+    servicesTitle: 'Ce que nous créons à Tivat',
+    services: [
+      {
+        title: 'Création de site web',
+        text: 'Un client se fait une idée de votre maison en quelques secondes, sur son téléphone. Nous dessinons et développons un site à la hauteur de votre service : rapide, dans les langues de vos clients, avec des formulaires qui arrivent directement à la bonne personne.',
+        items: [
+          'Sites rapides, bilingues ou multilingues',
+          'Formulaires de demande et de réservation reliés à votre équipe',
+          'Référencement naturel, pour qu’on vous trouve sur Google',
+        ],
+      },
+      {
+        title: 'Logiciel sur mesure, relié au site',
+        text: 'Une demande arrivée par le site ne devrait pas finir recopiée dans un tableur. Nous construisons l’outil qui suit vos réservations, vos propriétaires, vos fournisseurs et vos paiements, et nous le branchons sur le site, autour de la façon dont votre équipe travaille déjà.',
+        items: [
+          'Dépenses et factures par yacht ou par villa, prêtes pour le propriétaire',
+          'Commandes aux fournisseurs et livraisons suivies au même endroit',
+          'Devis, factures et relevés générés, pas ressaisis',
+        ],
+      },
+      {
+        title: 'Contenus et réseaux sociaux',
+        text: 'Le bateau qui quitte Porto Montenegro, la baie en fin de journée : à Tivat, les images ne manquent pas, encore faut-il les tourner. Nous faisons les photos et les vidéos, puis nous publions à un rythme que vous n’avez pas à relancer.',
+        items: [
+          'Photo et vidéo de vos yachts, de vos villas ou de votre lieu',
+          'Instagram et reels à l’image de votre marque',
+          'Une publication régulière, toute la saison',
+        ],
+      },
+      {
+        title: 'Publicité et demandes',
+        text: 'Une campagne n’amène des clients que si la page qui la reçoit donne envie de réserver, et si chaque demande obtient une réponse. Nous menons vos campagnes Meta et Google, nous créons la page de chacune, et nous suivons chaque demande jusqu’à la réservation.',
+        items: [
+          'Campagnes Meta et Google tournées vers les clients que vous visez',
+          'Une page dédiée à chaque campagne',
+          'Chaque demande suivie, du clic à la réservation',
+        ],
+      },
+    ],
+    painsTitle: 'Ce que nous entendons chez les entreprises de Tivat',
+    pains: [
+      'Les demandes arrivent par WhatsApp, Instagram, l’e-mail et le formulaire du site, et personne ne les voit toutes au même endroit.',
+      'Tout passe par le dirigeant, sur plusieurs téléphones et plusieurs lignes WhatsApp, le jour comme la nuit.',
+      'Les extras livrés en juillet sont oubliés sur la facture.',
+      'Personne ne sait dire ce qu’un yacht a dépensé la saison dernière, ni pour quoi.',
+      'Le relevé mensuel du propriétaire est un chantier à chaque fois, et les propriétaires sont difficiles à joindre.',
+      'Un logiciel de yachting générique qui impose sa façon de travailler, et la crainte de dépendre d’une plateforme qui ne vous appartient pas.',
+    ],
+    painsOutro: 'Ils veulent garder leur réactivité et prendre plus de clients sans embaucher, et sans y laisser leurs soirées.',
+    localTitle: 'Au rythme de la saison à Porto Montenegro',
+    local: [
+      'À Tivat, tout se joue sur la saison : les bateaux arrivent, les équipages changent, les propriétaires passent, les fournisseurs sont réservés des semaines à l’avance puis changés la veille. Les semaines les plus chargées sont celles où rien ne doit lâcher, le site compris.',
+      'Nous sommes installés à Tivat et travaillons déjà avec une société de yachting ici : on peut se voir sur place, autour de Porto Montenegro ou de Kotor.',
+      'Depuis Tivat, nous travaillons aussi à distance pour des clients en Suisse, en France et en Hongrie : conciergeries, services aux propriétés, écoles, consultants. La méthode est la même, et le code vous appartient toujours.',
+    ],
+    related: [
+      { label: 'Création de site internet sur mesure', href: '/fr/creation-site-internet-sur-mesure' },
+      { label: 'Application web sur mesure', href: '/fr/application-web-sur-mesure' },
+      { label: 'Logiciel de gestion sur mesure', href: '/fr/logiciel-gestion-sur-mesure' },
+      { label: 'Plateforme sur mesure', href: '/fr/plateforme-sur-mesure' },
+    ],
+    why: [
+      {
+        title: 'Un seul interlocuteur, en français',
+        text: 'Nathan Goutagny, le fondateur, mène l’audit et construit votre site. Pas de commercial ni de développeur junior entre vous et lui, et pas de barrière de langue.',
+      },
+      {
+        title: 'Tout est relié',
+        text: 'Le site, l’outil de réservation, les réseaux sociaux et la publicité sont faits par les mêmes personnes et partagent les mêmes données. Une demande venue d’Instagram arrive au même endroit qu’une demande venue du site.',
+      },
+      {
+        title: 'Le site est à vous',
+        text: 'Le code, le site et les données vous appartiennent. Si vous partez un jour, vous emportez tout. Aucun abonnement qui vous retient.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Êtes-vous une agence de création de site web à Tivat ?',
+        a: 'Oui. NateSystem est une agence de création de site web et de logiciels sur mesure installée à Tivat, au Monténégro. Nous travaillons pour les sociétés de yachting, les villas, les conciergeries et les entreprises de la côte, et à distance pour des clients en Suisse, en France et en Hongrie.',
+      },
+      {
+        q: 'Pouvez-vous refaire le site de notre société de charter ou de nos villas ?',
+        a: 'Oui. Nous dessinons et développons le site, relions ses formulaires à votre équipe et à vos outils, et nous occupons du référencement pour qu’on vous trouve sur Google.',
+      },
+      {
+        q: 'Le site peut-il être en français, en anglais et dans d’autres langues ?',
+        a: 'Oui. Nous construisons des sites bilingues ou multilingues, avec une adresse par langue, pour que Google montre à chacun la bonne version.',
+      },
+      {
+        q: 'Vous occupez-vous aussi des contenus et de la publicité ?',
+        a: 'Oui. Nous faisons les photos et les vidéos, gérons vos réseaux sociaux et vos campagnes Meta et Google, et tout arrive sur votre site, où chaque demande est suivie.',
+      },
+      {
+        q: 'À qui appartiennent le site et le code ?',
+        a: 'À vous. Le code, le site et les données vous appartiennent, et vous gardez tout si vous arrêtez de travailler avec nous.',
+      },
+      {
+        q: 'Comment commencer ?',
+        a: 'Par un audit gratuit. Vous nous montrez votre site et la façon dont vos demandes sont traitées aujourd’hui, et vous repartez avec l’audit, que nous travaillions ensemble ensuite ou non.',
+      },
+    ],
+    ctaTitle: 'Voyez où votre entreprise perd du temps et des demandes.',
+    ctaText: 'Réservez un créneau : nous regardons votre site et la façon dont vos demandes sont traitées, et vous repartez avec ce que nous avons trouvé. Sans engagement.',
+  },
 }
 
-/** Métadonnées d'une page Monténégro : anglais seul, donc canonique sur
- *  elle-même et aucun hreflang vers une version française qui n'existe pas. */
+/** Métadonnées d'une page Monténégro. Canonique toujours sur elle-même.
+ *  Une page avec jumelle (LOCAL_ROUTE_PAIRS, aujourd'hui Tivat EN ↔ FR)
+ *  déclare les deux langues des deux côtés, x-default sur l'anglais, avec le
+ *  code fr-FR du reste du site ; les autres déclarent seulement l'anglais. */
 export function montenegroMetadata(path: MontenegroPageData['path']) {
   const d = MONTENEGRO_PAGES[path]
-  const url = `https://www.natesystem.com${path}/`
+  const abs = (p: string) => `https://www.natesystem.com${p}/`
+  const url = abs(path)
+  const pair = LOCAL_ROUTE_PAIRS.find((p) => p.en === path || p.fr === path)
+  const fr = path.startsWith('/fr/')
+  const languages = pair
+    ? { en: abs(pair.en), 'fr-FR': abs(pair.fr), 'x-default': abs(pair.en) }
+    : { en: url, 'x-default': url }
   return {
     title: d.title,
     description: d.description,
-    alternates: { canonical: url, languages: { en: url, 'x-default': url } },
+    alternates: { canonical: url, languages },
     openGraph: {
       title: d.title,
       description: d.description,
       url,
       type: 'website' as const,
-      locale: 'en_US',
+      locale: fr ? 'fr_FR' : 'en_US',
+      ...(pair ? { alternateLocale: [fr ? 'en_US' : 'fr_FR'] } : {}),
       siteName: 'NateSystem',
       images: [{ url: '/og-image-2026-11.png', width: 1200, height: 630, alt: 'NateSystem' }],
     },

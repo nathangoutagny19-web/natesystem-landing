@@ -141,6 +141,16 @@ export const NICHE_ROUTE_PAIRS: { fr: string; en: string }[] = Object.values(NIC
   en: `/for/${s.en}`,
 }))
 
+/**
+ * LES PAGES LOCALES QUI ONT UNE JUMELLE FRANÇAISE (13/12/2026), en adresses
+ * publiques. Le slug français suit la recherche française, pas la traduction
+ * du slug anglais. Lues par le drapeau de langue, le sitemap et les balises
+ * hreflang (lib/montenegro.ts).
+ */
+export const LOCAL_ROUTE_PAIRS: { fr: string; en: string }[] = [
+  { fr: '/fr/agence-site-web-tivat', en: '/montenegro/tivat' },
+]
+
 const clean = (p: string) => p.split('#')[0].split('?')[0].replace(/\/+$/, '') || '/'
 const swapPrefix = (path: string, table: [string, string][], dir: 0 | 1): string => {
   const hit = table
