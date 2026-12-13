@@ -6,7 +6,6 @@ import { useLang } from '@/components/providers/LangProvider'
 import { makeD } from '@/lib/lang'
 import { AUDIT_LINK } from '@/lib/constants'
 import { localizedHref } from '@/lib/routes'
-import { useTheme } from '@/components/providers/ThemeProvider'
 import { SECTOR_LIST, sectorHash, sectorHref } from '@/lib/sectors'
 import { BUILD_LIST, buildHref } from '@/lib/capabilities'
 
@@ -22,7 +21,6 @@ import { BUILD_LIST, buildHref } from '@/lib/capabilities'
 export default function Footer() {
   const { lang, t, setLang } = useLang()
   const d = makeD(lang)
-  const { theme, toggleTheme } = useTheme()
 
   return (
     <footer className="ft">
@@ -87,14 +85,6 @@ export default function Footer() {
               <span aria-hidden="true">/</span>
               <button type="button" className="ft-lang" onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
             </span>
-            <div className="ft-theme" role="group" aria-label={d('Thème', 'Theme', 'Téma')}>
-              <button className={`ft-theme-opt${theme === 'light' ? ' on' : ''}`} onClick={() => theme !== 'light' && toggleTheme()} aria-label="Switch to light mode">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" /></svg>
-              </button>
-              <button className={`ft-theme-opt${theme === 'dark' ? ' on' : ''}`} onClick={() => theme !== 'dark' && toggleTheme()} aria-label="Switch to dark mode">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
-              </button>
-            </div>
           </div>
           <p className="font-mono ft-copy">© 2026 NateSystem · Nathan Goutagny · SIRET 92949816000035</p>
         </div>
@@ -131,9 +121,6 @@ export default function Footer() {
         .ft-langs { display: inline-flex; gap: 6px; font-size: 11px; color: rgba(246,247,247,0.35); }
         .ft-lang { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; letter-spacing: 1px; color: rgba(246,247,247,0.45); }
         .ft-lang[aria-pressed=true] { color: #F6F7F7; }
-        .ft-theme { display: inline-flex; padding: 3px; border-radius: 0; border: 1px solid rgba(255, 255, 255, 0.12); }
-        .ft-theme-opt { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 24px; border-radius: 0; border: 0; background: none; color: rgba(246,247,247,0.45); cursor: pointer; }
-        .ft-theme-opt.on { background: rgba(255, 255, 255, 0.1); color: #F6F7F7; }
         .ft-copy { margin: 0; font-size: 10.5px; letter-spacing: 1px; color: rgba(246,247,247,0.4); }
 
         .ft-mark {

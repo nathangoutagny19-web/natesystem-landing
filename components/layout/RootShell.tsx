@@ -136,8 +136,9 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
         {/* Le site ouvre TOUJOURS en clair. Decision de Nathan, 8 septembre 2026.
             Le theme n'est plus persiste : ce script efface la preference laissee
             par l'ancienne version, sinon un visiteur qui avait bascule en sombre
-            une fois rouvrait en sombre pour toujours. Le bouton continue de
-            fonctionner, mais seulement pour la session en cours. */}
+            une fois rouvrait en sombre pour toujours. Depuis la charte du
+            13/12/2026, il n'y a plus de bouton clair/sombre : la charte fixe
+            elle-même ses sections sombres et ses sections claires. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var d=document.documentElement;d.classList.add('light');d.classList.remove('dark');localStorage.removeItem('ns-theme')}catch(e){}})()`,
