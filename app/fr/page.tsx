@@ -7,6 +7,7 @@ import Destination from '@/components/home/Destination'
 import ServiceCards from '@/components/home/ServiceCards'
 import { SectorsSplit } from '@/components/home/HomeSplits'
 import WorkTiles from '@/components/home/WorkTiles'
+import WorkShowcase from '@/components/home/WorkShowcase'
 import BandQuotes from '@/components/home/Testimonials'
 import Fondateur from '@/components/home/Fondateur'
 import FaqNight from '@/components/home/FaqNight'
@@ -65,6 +66,11 @@ export default function Home() {
       {/* 2, nuit : ce que nous construisons, en cartes, juste sous la vidéo
           (Nathan, 13/12/2026 au soir : « services remonte-le ici »). */}
       <ServiceCards />
+
+      {/* 2 ter, nos démos en grandes cartes façon kargul.studio, entre les
+          services et les réalisations (Nathan, 13/12/2026 au soir : « des
+          mockups qu'on a faits entre services et case study ») */}
+      <WorkShowcase />
 
       {/* 2 bis, les réalisations juste après les services (Nathan, 13/12/2026
           au soir : « remonte-le après services »), puis les avis qui défilent */}
