@@ -764,7 +764,7 @@ export const DEVELOPERS: Pillar = {
   meta: {
     title: {
       fr: 'Maquette 3D interactive pour promoteurs | NateSystem',
-      en: '3D Sales Tools for Real Estate Developers | NateSystem',
+      en: 'Real Estate Developer Software: 3D Sales Tool | NateSystem',
     },
     description: {
       fr: 'Votre programme immobilier en 3D interactive : choix du lot, vue, disponibilités en direct, demandes de visite. Pour les promoteurs au Monténégro.',
