@@ -159,20 +159,21 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
     <section id="ce-que-nous-construisons" className={`sc v3-night${compactTop ? ' sc-compact' : ''}${heading === 'h1' ? ' sc-page' : ''}`}>
       <div className="sc-wrap">
         <FadeUp>
+          {/* L'en-tête, sur le modèle de kargul.studio (Nathan, 13/12/2026 au soir :
+              « trop gros, et des trucs écrits pour rien dire ») : un titre court,
+              une ligne, plus de surtitre ni de lien vers l'audit. Sur la page
+              /services, le H1 garde « Ce que nous construisons ». */}
           <div className="sc-head">
-            <span className="lx-eyebrow">{d('Services', 'Services', 'Szolgáltatások')}</span>
-            <Title className="lx-title sc-title">{d('Ce que nous construisons', 'What we build', 'Amit építünk')}</Title>
+            <Title className="lx-title sc-title">
+              {heading === 'h1' ? d('Ce que nous construisons', 'What we build', 'Amit építünk') : d('Services', 'Services', 'Szolgáltatások')}
+            </Title>
             <p className="lx-lead sc-lead">
               {d(
-                'Le logiciel, les applications et le site des maisons qui servent une clientèle exigeante. Construits sur mesure, et à vous.',
-                'The software, apps and website of businesses that serve demanding clients. Built to measure, and yours.',
-                'Igényes ügyfeleket kiszolgáló vállalkozások szoftvere, alkalmazásai és weboldala. Egyedi fejlesztés, és az Öné.'
+                'Logiciels, applications, sites et branding, construits sur mesure et à vous.',
+                'Software, apps, websites and branding, built to measure and yours.',
+                'Szoftverek, alkalmazások, weboldalak és arculat: egyedi fejlesztés, és az Öné.'
               )}
             </p>
-            <Link href={localizedHref('/services/audit', lang)} className="sc-audit">
-              {d('Tout commence par un audit gratuit', 'It all starts with a free audit', 'Minden egy ingyenes audittal kezdődik')}
-              <span aria-hidden="true">→</span>
-            </Link>
           </div>
         </FadeUp>
 
@@ -214,25 +215,21 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
       </div>
 
       <style jsx>{`
-        .sc { padding: clamp(96px, 12vw, 150px) 24px; }
+        .sc { padding: clamp(80px, 9vw, 120px) 24px; }
         .sc-compact { padding-top: 0; }
         .sc-page { padding-top: clamp(150px, 18vw, 200px); }
         .sc-wrap { max-width: 1240px; margin: 0 auto; }
         .sc-head { text-align: center; max-width: 760px; margin: 0 auto; }
         .sc-head :global(.lx-title) { max-width: none; margin: 0 auto; }
         .sc-lead { margin-left: auto; margin-right: auto; }
-        .sc-head :global(.sc-audit) {
-          display: inline-flex; gap: 10px; margin-top: 30px; padding-bottom: 4px;
-          font-size: 14.5px; font-weight: 500; color: #F6F7F7; text-decoration: none;
-          border-bottom: 1px solid rgba(246, 247, 247, 0.3);
-        }
-        .sc-head :global(.sc-audit:hover) { color: #8DA9AD; border-color: #8DA9AD; }
+        .sc:not(.sc-page) .sc-head :global(.sc-title) { font-size: clamp(30px, 3.2vw, 42px); }
+        .sc-head .sc-lead { margin-top: 14px; font-size: 16px; }
         /* La grille (13/12/2026, gabarit Kargul, puis « plus petit, plus clair ») :
            trois cartes puis deux larges, sur 1100 px ; cartes gris-bleu plus
            claires que le fond, bandeau = titre + dessin, puis le texte et une
            rangée d'étiquettes. */
         .sc-grid {
-          margin: clamp(56px, 7vw, 80px) auto 0; max-width: 1100px;
+          margin: clamp(40px, 5vw, 56px) auto 0; max-width: 1100px;
           display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px;
         }
         .sc-grid :global(.sc-cell) { grid-column: span 2; display: flex; }
