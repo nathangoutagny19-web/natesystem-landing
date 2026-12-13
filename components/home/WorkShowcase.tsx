@@ -269,12 +269,12 @@ export default function WorkShowcase() {
         /* Dark like the Services grid above it, then the brand gradient fades
            into the light case studies in the bottom margin, where there is no
            text any more. */
+        /* A clean edge into the light section below: the squeezed gradient
+           read as a dirty band (Nathan, 13/12/2026: « fais plus propre la
+           séparation »). */
         .ws {
-          padding: clamp(8px, 1vw, 16px) 24px clamp(190px, 18vw, 240px);
-          background: #010101 linear-gradient(180deg,
-            #010101 0, #010101 calc(100% - 200px),
-            #162329 calc(100% - 150px), #3D616D calc(100% - 100px),
-            #8DA9AD calc(100% - 52px), var(--bg) 100%);
+          padding: clamp(8px, 1vw, 16px) 24px clamp(80px, 9vw, 120px);
+          background: #010101;
         }
         .ws-wrap { max-width: 1240px; margin: 0 auto; }
         .ws-head { text-align: center; max-width: 760px; margin: 0 auto; }

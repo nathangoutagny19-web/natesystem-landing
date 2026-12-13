@@ -127,7 +127,7 @@ export default function WorkTiles({ variant = 'home' }: { variant?: 'home' | 'al
   const tiles = byKey(variant === 'home' ? HOME_ORDER : ALL_ORDER)
 
   return (
-    <section id={variant === 'home' ? 'realisations' : 'tous-les-cas'} className="lx-section" style={{ paddingTop: variant === 'home' ? 0 : 24 }}>
+    <section id={variant === 'home' ? 'realisations' : 'tous-les-cas'} className="lx-section" style={{ paddingTop: variant === 'home' ? 'clamp(80px, 9vw, 120px)' : 24 }}>
       <div className="lx-wrap">
         {variant === 'home' && (
           <FadeUp>
