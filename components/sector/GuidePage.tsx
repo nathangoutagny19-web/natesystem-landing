@@ -79,7 +79,10 @@ export default function GuidePage({ guide }: { guide: Guide }) {
 
       <section className="gp-hero v3-night ns-grad">
         <div className="gp-col">
-          <FadeUp>
+          {/* Le haut du guide s'affiche tout de suite, sans fondu : son
+              texte est le plus grand élément de l'écran, celui qui fixe la
+              vitesse mesurée par Google sur téléphone. */}
+          <div>
             <p className="v3-label">{guide.label}</p>
             <h1 className="font-serif gp-h1">
               {guide.h1[0]}
@@ -91,7 +94,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
               {' · '}
               <time dateTime={modified}>{updatedLabel(modified, fr ? 'fr' : 'en')}</time>
             </p>
-          </FadeUp>
+          </div>
         </div>
       </section>
 

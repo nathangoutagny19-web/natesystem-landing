@@ -43,14 +43,17 @@ export default function GuidesIndex({ lang }: { lang: 'fr' | 'en' }) {
 
       <section className="gi-hero v3-night ns-grad">
         <div className="gi-col">
-          <FadeUp>
+          {/* Le haut du guide s'affiche tout de suite, sans fondu : son
+              texte est le plus grand élément de l'écran, celui qui fixe la
+              vitesse mesurée par Google sur téléphone. */}
+          <div>
             <p className="v3-label">{c.label}</p>
             <h1 className="font-serif gi-h1">
               {c.h1[0]}
               <em>{c.h1[1]}</em>
             </h1>
             <p className="font-sans gi-lead">{c.lead}</p>
-          </FadeUp>
+          </div>
         </div>
       </section>
 
