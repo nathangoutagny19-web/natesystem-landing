@@ -2,7 +2,8 @@ import type { Pillar } from './pillars'
 import { ROW_WAY, ROW_OWN, ROW_CHANGE, FAQ_OWN, FAQ_WHERE, FAQ_WHO, FAQ_START } from './pillars'
 
 /**
- * « CE QU'ON CONSTRUIT » : LES QUATRE PAGES DU STUDIO (1er décembre 2026).
+ * « CE QU'ON CONSTRUIT » : LES PAGES DU STUDIO (1er décembre 2026 ; la 3D le
+ * 4 décembre, le branding le 13 décembre).
  *
  * Décision de Nathan : NateSystem se présente comme un studio de
  * développement sur mesure, à Tivat (natesystem-os/brain/decisions/
@@ -783,8 +784,190 @@ export const VIZ3D: Pillar = {
   ],
 }
 
+/* ——— Branding (13 décembre 2026) ———
+   Décision de Nathan, 13/12/2026 : le branding se vend en prestation. Il est
+   dessiné par un designer de marque partenaire, celui qui a dessiné
+   l'identité de NateSystem, puis appliqué par le studio au site et aux
+   outils. Rien n'a encore été livré à un client : la page décrit ce qu'on
+   fait, sans référence ni chiffre, sans délai ni prix. La seule preuve
+   montrée est le site lui-même. */
+export const BRANDING: Pillar = {
+  key: 'branding',
+  glyph: 12,
+  iso: 'branding',
+  path: { fr: '/fr/creation-identite-visuelle', en: '/branding' },
+  meta: {
+    title: {
+      fr: 'Création d’identité visuelle et branding | NateSystem',
+      en: 'Branding & Visual Identity Design in Tivat | NateSystem',
+    },
+    description: {
+      fr: 'Logo, direction artistique, charte graphique, print, photo et vidéo, par un designer de marque, puis appliqués par le studio à votre site et à vos outils.',
+      en: 'Logo, art direction, brand guidelines, print, photo and video, by a brand designer, then applied by the studio to your website and your tools.',
+    },
+  },
+  serviceType: { fr: 'Création d’identité visuelle', en: 'Branding and visual identity design' },
+  label: { fr: 'Branding · Logo · Charte graphique', en: 'Branding · Logo · Brand guidelines' },
+  h1: {
+    fr: ['Votre marque, ', 'du logo au dernier écran.'],
+    en: ['Your brand, ', 'from the logo to the last screen.'],
+  },
+  sub: {
+    fr: 'Un designer de marque dessine votre logo, votre direction artistique et votre charte graphique. Le studio les applique ensuite partout où vos clients vous voient : le site, les devis, les espaces clients, l’application de l’équipe.',
+    en: 'A brand designer draws your logo, art direction and brand guidelines. The studio then applies them wherever your clients see you: the website, the quotes, the client spaces, the team app.',
+  },
+  answer: {
+    fr: 'Le branding, c’est l’identité visuelle d’une entreprise : son logo, sa direction artistique, ses couleurs, ses typographies et les règles pour s’en servir, jusqu’aux supports imprimés, aux photos et aux vidéos. Chez NateSystem, studio basé à Tivat au Monténégro, l’identité est dessinée par un designer de marque, puis appliquée par le studio au site internet et aux outils qu’il construit, pour que tout ce que voient vos clients se ressemble.',
+    en: 'Branding is a business’s visual identity: its logo, art direction, colours, typefaces and the rules for using them, down to print, photos and video. At NateSystem, a studio based in Tivat, Montenegro, the identity is drawn by a brand designer, then applied by the studio to the website and the tools it builds, so everything your clients see looks like one brand.',
+  },
+  updated: '2026-12-13',
+  whoTitle: {
+    fr: ['Pour les maisons ', 'dont l’image doit suivre le service.'],
+    en: ['For businesses ', 'whose image must keep up with their service.'],
+  },
+  buildsTitle: {
+    fr: ['Ce qu’on dessine, ', 'puis ce qu’on applique.'],
+    en: ['What we design, ', 'then what we apply.'],
+  },
+  forWho: [
+    {
+      title: { fr: 'Ceux qui se lancent', en: 'If you are starting out' },
+      text: {
+        fr: 'Une identité complète dès le départ, prête pour le site, les réseaux et le print.',
+        en: 'A complete identity from day one, ready for the website, social media and print.',
+      },
+    },
+    {
+      title: { fr: 'Ceux dont l’image a pris du retard', en: 'If your image has fallen behind' },
+      text: {
+        fr: 'Le service a monté en gamme, le logo et les supports pas encore. On les remet au niveau.',
+        en: 'Your service has moved upmarket, your logo and materials have not. We bring them up to level.',
+      },
+    },
+    {
+      title: { fr: 'Ceux dont chaque document est différent', en: 'If every document looks different' },
+      text: {
+        fr: 'Une police sur le devis, une autre sur le site, une troisième sur la carte. Avec une charte claire, tout se ressemble.',
+        en: 'One font on the quote, another on the website, a third on the card. With clear guidelines, everything matches.',
+      },
+    },
+  ],
+  pain: {
+    fr: 'Un client exigeant juge ce qu’il voit avant de vous parler : un site qui ne ressemble pas à la carte de visite, un devis dans la police par défaut, et il se demande si le service sera à la hauteur.',
+    en: 'A demanding client judges what they see before they talk to you: a website that does not look like the business card, a quote in the default font, and they wonder whether the service will match.',
+  },
+  builds: [
+    {
+      title: { fr: 'Logo et direction artistique', en: 'Logo and art direction' },
+      text: {
+        fr: 'Le logo dessiné sur une grille, avec une version courte pour les petits formats, et la direction artistique qui donne le ton de toutes vos images.',
+        en: 'The logo drawn on a grid, with a short version for small formats, and the art direction that sets the tone of all your images.',
+      },
+    },
+    {
+      title: { fr: 'La charte graphique', en: 'The brand guidelines' },
+      text: {
+        fr: 'Couleurs, typographies, marges, fonds autorisés et ce qu’on ne fait pas avec le logo, dans un document simple à suivre, par vous comme par vos prestataires.',
+        en: 'Colours, typefaces, margins, allowed backgrounds and what not to do with the logo, in one simple document for you and your suppliers.',
+      },
+    },
+    {
+      title: { fr: 'L’animation', en: 'Animation' },
+      text: {
+        fr: 'Le logo et les éléments de la marque mis en mouvement, pour la vidéo, les réseaux et le site.',
+        en: 'The logo and brand elements set in motion, for video, social media and the website.',
+      },
+    },
+    {
+      title: { fr: 'Le print', en: 'Print' },
+      text: {
+        fr: 'Carte de visite, flyer, affiche, prêts à partir chez l’imprimeur.',
+        en: 'Business card, flyer, poster, ready for the printer.',
+      },
+    },
+    {
+      title: { fr: 'La photo et la vidéo', en: 'Photo and video' },
+      text: {
+        fr: 'Shooting et retouche, scénario, tournage et montage : des images de votre maison, dans la direction artistique de la marque.',
+        en: 'Shooting and retouching, script, filming and editing: images of your business, in the brand’s art direction.',
+      },
+    },
+    {
+      title: { fr: 'Le site et les outils', en: 'The website and the tools' },
+      text: {
+        fr: 'L’identité appliquée par le studio au site internet, aux devis, aux factures et aux espaces de vos clients.',
+        en: 'The identity applied by the studio to the website, quotes, invoices and your client spaces.',
+      },
+    },
+  ],
+  compare: {
+    title: {
+      fr: ['Un logo seul, ', 'ou une identité appliquée partout ?'],
+      en: ['A logo on its own, ', 'or an identity applied everywhere?'],
+    },
+    marketLabel: { fr: 'Un logo seul', en: 'A logo on its own' },
+    intro: {
+      fr: 'Ce que vous recevez dans chaque cas, et qui l’applique ensuite à votre site et à vos outils.',
+      en: 'What you get in each case, and who then applies it to your website and your tools.',
+    },
+    rows: [
+      {
+        criterion: { fr: 'Ce que vous recevez', en: 'What you get' },
+        market: { fr: 'Un fichier de logo', en: 'A logo file' },
+        custom: { fr: 'Le logo, les couleurs, les typographies et leurs règles', en: 'The logo, colours, typefaces and their rules' },
+      },
+      {
+        criterion: { fr: 'Le site', en: 'The website' },
+        market: { fr: 'À refaire à part', en: 'To be redone separately' },
+        custom: { fr: 'Construit par le studio, aux couleurs de la charte', en: 'Built by the studio, in the brand’s colours' },
+      },
+      {
+        criterion: { fr: 'Devis, factures, espaces clients', en: 'Quotes, invoices, client spaces' },
+        market: { fr: 'Chacun à sa façon', en: 'Each one its own way' },
+        custom: { fr: 'Aux couleurs de la marque, dans les outils construits par le studio', en: 'In the brand’s colours, inside the tools the studio builds' },
+      },
+      {
+        criterion: { fr: 'Les supports du quotidien', en: 'Everyday materials' },
+        market: { fr: 'À inventer à chaque fois', en: 'Made up each time' },
+        custom: { fr: 'Cartes de visite, flyers, posts, prêts à servir', en: 'Business cards, flyers, posts, ready to use' },
+      },
+    ],
+  },
+  faq: [
+    {
+      q: { fr: 'Qui dessine l’identité ?', en: 'Who designs the identity?' },
+      a: {
+        fr: 'Un designer de marque avec qui le studio travaille, qui dessine des logos et des identités visuelles depuis plus de sept ans. C’est lui qui a dessiné l’identité de NateSystem, celle que vous voyez sur ce site. Le studio l’applique ensuite au site et aux outils.',
+        en: 'A brand designer the studio works with, who has been designing logos and visual identities for more than seven years. He designed NateSystem’s identity, the one you see on this site. The studio then applies it to the website and the tools.',
+      },
+    },
+    {
+      q: { fr: 'Le branding se commande-t-il sans le site ?', en: 'Can we order the branding without the website?' },
+      a: {
+        fr: 'Oui, les deux se commandent séparément. Faits ensemble, l’identité est pensée dès le départ pour l’écran.',
+        en: 'Yes, they can be ordered separately. Done together, the identity is designed for the screen from the start.',
+      },
+    },
+    {
+      q: { fr: 'Gardez-vous notre logo actuel ?', en: 'Do you keep our current logo?' },
+      a: {
+        fr: 'S’il tient encore, on le garde et on construit la charte autour. Sinon, on vous le dit et on propose de le redessiner.',
+        en: 'If it still holds up, we keep it and build the guidelines around it. If not, we tell you and offer to redraw it.',
+      },
+    },
+    FAQ_WHERE,
+    FAQ_START,
+  ],
+  related: [
+    {
+      href: { fr: '/fr/creation-site-internet-sur-mesure', en: '/web-design-development' },
+      title: { fr: 'Création de site internet sur mesure', en: 'Web design and development' },
+    },
+  ],
+}
+
 /** L'ordre du menu « Ce qu'on construit ». */
-export const CAPABILITIES: Pillar[] = [APPS, PLATFORMS, SOFTWARE, WEBSITES, VIZ3D]
+export const CAPABILITIES: Pillar[] = [APPS, PLATFORMS, SOFTWARE, WEBSITES, VIZ3D, BRANDING]
 
 /**
  * Le menu « Ce qu'on construit » (panneau du menu, menu mobile, pied de page).
@@ -854,6 +1037,17 @@ export const BUILD_LIST: BuildItem[] = [
       hu: 'A projektje interaktív 3D-ben: körbejárható, megérinthető, választható.',
     },
     path: VIZ3D.path,
+  },
+  {
+    key: 'branding',
+    glyph: 12,
+    name: { fr: 'Branding', en: 'Branding', hu: 'Arculattervezés' },
+    line: {
+      fr: 'Logo, direction artistique, charte graphique, appliqués à votre site et à vos outils.',
+      en: 'Logo, art direction, brand guidelines, applied to your website and your tools.',
+      hu: 'Logó, arculati irány, arculati kézikönyv, a weboldalán és az eszközeiben alkalmazva.',
+    },
+    path: BRANDING.path,
   },
 ]
 

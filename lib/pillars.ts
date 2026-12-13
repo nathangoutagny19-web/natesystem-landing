@@ -57,6 +57,9 @@ export type Pillar = {
   mock?: { kind: 'browser' | 'phone'; src: L; alt: L; caption: L; host?: string; ratio: string; live?: boolean }
   /** La démo 3D jouable, en pleine largeur sous le titre (components/demo/VelaEmbed.tsx, la démo Vela Residences, 04/12/2026). */
   scene3d?: { caption: L }
+  /** Une illustration isométrique en haut de page, à la place de la maquette
+   *  (components/home/iso, 13/12/2026 : page Branding). */
+  iso?: 'branding'
   /** Les pages sœurs à lire aussi, affichées avec les guides (13/12/2026 : gestion de yachts ↔ charter). */
   related?: { href: L; title: L }[]
 }

@@ -9,6 +9,7 @@ import MobileCta from '@/components/layout/MobileCta'
 import FadeUp from '@/components/ui/FadeUp'
 import ClientsBar from '@/components/home/ClientsBar'
 import DeviceMockup from '@/components/ui/DeviceMockup'
+import { IsoBranding } from '@/components/home/iso'
 import WorldMap from '@/components/about/WorldMap'
 import AuditFinal from '@/components/home/AuditFinal'
 import { useLang } from '@/components/providers/LangProvider'
@@ -114,6 +115,9 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
             {pillar.mock?.live ? (
               /* La démo jouable (02/12/2026) : une vraie petite appli, rendue côté serveur. */
               <LivePhoneDemo lang={fr ? 'fr' : 'en'} caption={t(pillar.mock.caption)} />
+            ) : pillar.iso === 'branding' ? (
+              /* Page Branding : l'illustration isométrique de la carte Services (13/12/2026). */
+              <div className="sp-iso" aria-hidden="true"><IsoBranding lang={fr ? 'fr' : 'en'} /></div>
             ) : pillar.mock ? (
               /* Pages « Services » : le travail montré en maquette (01/12/2026). */
               <DeviceMockup
@@ -348,6 +352,12 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
         .sp-sub { margin: 30px 0 0; max-width: 560px; font-size: clamp(15.5px, 1.4vw, 17.5px); font-weight: 300; line-height: 1.7; color: rgba(246,247,247,0.68); }
         .sp-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 38px; }
         .sp-ctas :global(.sp-link) { color: #F6F7F7; }
+        .sp-iso {
+          aspect-ratio: 400 / 420; width: 100%; max-width: 520px; margin-left: auto;
+          background:
+            repeating-linear-gradient(30deg, rgba(219, 234, 229, 0.045) 0 1px, transparent 1px 28px),
+            repeating-linear-gradient(150deg, rgba(219, 234, 229, 0.045) 0 1px, transparent 1px 28px);
+        }
         .sp-card {
           aspect-ratio: 1 / 1; max-width: 440px; margin-left: auto; border-radius: 4px;
           background: linear-gradient(32deg, #010101 0%, #162329 38%, #3D616D 78%, #8DA9AD 118%);
@@ -405,6 +415,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
         @media (max-width: 900px) {
           .sp-hero-inner { grid-template-columns: 1fr; }
           .sp-card { margin: 0; max-width: 300px; }
+          .sp-iso { margin: 8px auto 0; max-width: 420px; }
           .sp-who { grid-template-columns: 1fr; }
           .sp-who-item, .sp-who > :global(*:not(:first-child)) .sp-who-item { padding: 24px 0; border-right: 0; border-bottom: 1px solid var(--border); }
           .sp-builds { grid-template-columns: 1fr; }

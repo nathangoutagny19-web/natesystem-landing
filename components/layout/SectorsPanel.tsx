@@ -136,6 +136,8 @@ export function SectorsPanel({
           display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
         }
         .smp-grid li { display: flex; }
+        /* Un nombre impair de cases : « Tous nos services » prend toute la ligne (13/12/2026, six services). */
+        .smp-grid li:last-child:nth-child(odd) { grid-column: span 2; }
         .smp-open .smp-grid li { animation: smpIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 45ms + 120ms); }
         @keyframes smpIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 

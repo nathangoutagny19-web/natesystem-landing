@@ -19,8 +19,8 @@ import { absoluteUrl } from '@/lib/routes'
 /**
  * LA PAGE SERVICES, UNE SEULE PAGE (refonte du 9 novembre 2026, haut de
  * page refait le 13/12/2026). En tête, la grille « Ce que nous
- * construisons » (ServiceCards, la même que sur l'accueil) : les cinq
- * entrées du menu, chacune reliée à sa page. Puis les quatre étapes, la
+ * construisons » (ServiceCards, la même que sur l'accueil) : cinq familles
+ * et leurs catégories, reliées aux pages du menu. Puis les quatre étapes, la
  * méthode (le 10-80-10), les métiers en détail, le comparatif, la FAQ et
  * l'appel final.
  *
@@ -42,10 +42,10 @@ function servicesJsonLd(lang: Lang) {
         name: lang === 'en' ? 'Our services' : lang === 'hu' ? 'Szolgáltatásaink' : 'Nos services',
         description:
           lang === 'en'
-            ? 'What NateSystem builds for luxury hospitality: business software, apps, platforms, websites and interactive 3D. Built to measure, and the code is yours.'
+            ? 'What NateSystem builds for luxury hospitality: business software, apps, platforms, websites, interactive 3D and branding. Built to measure, and the code is yours.'
             : lang === 'hu'
-              ? 'Amit a NateSystem a luxusvendéglátásnak épít: üzleti szoftverek, alkalmazások, platformok, weboldalak és interaktív 3D. Egyedi fejlesztés, a kód az Öné.'
-              : 'Ce que NateSystem construit pour l’hospitalité de luxe : logiciels métier, applications, plateformes, sites internet et 3D interactive. Sur mesure, et le code vous appartient.',
+              ? 'Amit a NateSystem a luxusvendéglátásnak épít: üzleti szoftverek, alkalmazások, platformok, weboldalak, interaktív 3D és arculattervezés. Egyedi fejlesztés, a kód az Öné.'
+              : 'Ce que NateSystem construit pour l’hospitalité de luxe : logiciels métier, applications, plateformes, sites internet, 3D interactive et branding. Sur mesure, et le code vous appartient.',
         inLanguage: lang,
         isPartOf: { '@id': `${base}/#organization` },
       },
