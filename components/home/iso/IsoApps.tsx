@@ -41,7 +41,8 @@ function Check({ x, y, s, box, tick }: { x: number; y: number; s: number; box: s
   )
 }
 
-export function IsoApps({ lang }: { lang: Lang }) {
+/** `viewBox` : un cadrage plus serré du même dessin (cartes Services, 13/12/2026). */
+export function IsoApps({ lang, viewBox = '0 0 400 320' }: { lang: Lang; viewBox?: string }) {
   const id = useSvgId()
   const t = W[lang]
 
@@ -85,7 +86,7 @@ export function IsoApps({ lang }: { lang: Lang }) {
   const [sx, sy] = iso(dropX, yk, th + (zp - th) * 0.86)
 
   return (
-    <svg viewBox="0 0 400 320" className="iso" role="img" aria-hidden="true">
+    <svg viewBox={viewBox} className="iso" role="img" aria-hidden="true">
       <Defs id={id} />
       <defs>
         <linearGradient id={`${id}-photo`} x1="0" y1="0" x2="0" y2="1">

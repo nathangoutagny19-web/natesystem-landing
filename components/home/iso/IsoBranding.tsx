@@ -64,7 +64,8 @@ function Cote({ a, b, n }: { a: V3; b: V3; n: V3 }) {
   )
 }
 
-export function IsoBranding({ lang }: { lang: Lang }) {
+/** `viewBox` : un cadrage plus serré du même dessin (cartes Services, 13/12/2026). */
+export function IsoBranding({ lang, viewBox = '0 0 400 420' }: { lang: Lang; viewBox?: string }) {
   const id = useSvgId()
   const t = W[lang]
   const u0 = MX - 3 * X, v0 = MY - 3 * X // le coin de la zone de protection
@@ -75,7 +76,7 @@ export function IsoBranding({ lang }: { lang: Lang }) {
   const brY = by - 14
   const [ax] = iso(MX, MY, 0)
   return (
-    <svg viewBox="0 0 400 420" className="iso" role="img" aria-hidden="true">
+    <svg viewBox={viewBox} className="iso" role="img" aria-hidden="true">
       <Defs id={id} />
       <g transform="translate(182 210)">
         {/* La charte, au sol */}

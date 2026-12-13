@@ -52,7 +52,8 @@ function Cote({ a, b, n }: { a: V3; b: V3; n: V3 }) {
   )
 }
 
-export function IsoWebsite({ lang }: { lang: Lang }) {
+/** `viewBox` : un cadrage plus serré du même dessin (cartes Services, 13/12/2026). */
+export function IsoWebsite({ lang, viewBox = '0 0 400 420' }: { lang: Lang; viewBox?: string }) {
   const id = useSvgId()
   const t = W[lang]
   const stack = STACK[lang]
@@ -61,7 +62,7 @@ export function IsoWebsite({ lang }: { lang: Lang }) {
   const rowY = EXIT_Y
   const [lx, ly] = iso(SEND_X, EXIT_Y, (zTop + zTool) / 2)
   return (
-    <svg viewBox="0 0 400 420" className="iso" role="img" aria-hidden="true">
+    <svg viewBox={viewBox} className="iso" role="img" aria-hidden="true">
       <Defs id={id} />
       <g transform="translate(178 135)">
         {/* L'outil, au sol */}

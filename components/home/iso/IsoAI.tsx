@@ -93,7 +93,8 @@ function Disc({ cx, cy, z, r, h, children }: { cx: number; cy: number; z: number
   )
 }
 
-export function IsoAI({ lang }: { lang: Lang }) {
+/** `viewBox` : un cadrage plus serré du même dessin (cartes Services, 13/12/2026). */
+export function IsoAI({ lang, viewBox = '0 0 400 320' }: { lang: Lang; viewBox?: string }) {
   const id = useSvgId()
   const t = W[lang]
   const words = [DAY, t.vGuests, t.vService]
@@ -104,7 +105,7 @@ export function IsoAI({ lang }: { lang: Lang }) {
   const reviewW = 9 + t.review.length * 4.75
   const l2: P[] = [[0, 0], [PW, 0], [PW, D2], [0, D2]]
   return (
-    <svg viewBox="0 0 400 320" className="iso" role="img" aria-hidden="true">
+    <svg viewBox={viewBox} className="iso" role="img" aria-hidden="true">
       <Defs id={id} />
       <g transform="translate(172 129)">
         {/* ombre portée au sol */}

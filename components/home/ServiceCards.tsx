@@ -132,12 +132,24 @@ const FAMILIES: Family[] = [
   },
 ]
 
+/* Le cadrage de chaque dessin : sa vraie emprise (mesurée dans le navigateur),
+   plus une marge pour le soulèvement au survol. Le bandeau étant bas, le dessin
+   remplit ainsi la place au lieu de garder les marges de son cadre d'origine. */
+const CROP: Record<Key, string> = {
+  software: '43 20 318 289',
+  apps: '19 8 351 300',
+  ai: '54 17 315 288',
+  websites: '13 25 362 369',
+  branding: '39 30 323 362',
+}
+
 function Visual({ k, lang }: { k: Key; lang: Lang }) {
-  if (k === 'software') return <IsoSoftware lang={lang} />
-  if (k === 'apps') return <IsoApps lang={lang} />
-  if (k === 'ai') return <IsoAI lang={lang} />
-  if (k === 'websites') return <IsoWebsite lang={lang} />
-  return <IsoBranding lang={lang} />
+  const viewBox = CROP[k]
+  if (k === 'software') return <IsoSoftware lang={lang} viewBox={viewBox} />
+  if (k === 'apps') return <IsoApps lang={lang} viewBox={viewBox} />
+  if (k === 'ai') return <IsoAI lang={lang} viewBox={viewBox} />
+  if (k === 'websites') return <IsoWebsite lang={lang} viewBox={viewBox} />
+  return <IsoBranding lang={lang} viewBox={viewBox} />
 }
 
 /** Le lien d'une page du menu « Ce qu'on construit », par sa clé. */
@@ -178,8 +190,18 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
           {FAMILIES.map((f, i) => (
             <FadeUp key={f.key} delay={0.05 * (i % 3)} className={f.wide ? 'sc-cell sc-cell-wide' : 'sc-cell'}>
               <article className={`sc-card${f.wide ? ' sc-wide' : ''}`}>
-                <h3 className="sc-name">{f.name[lang]}</h3>
-                <div className={`sc-vis sc-vis-${f.key}`}><Visual k={f.key} lang={lang} /></div>
+                {/* Le bandeau, façon Kargul : le titre posé sur le dessin, tout le
+                    bandeau mène à la page (ou à l'audit pour l'IA). */}
+                <Link href={f.page ? pageHref(f.page, lang) : localizedHref('/services/audit', lang)} className="sc-band">
+                  <span className="sc-band-top">
+                    <h3 className="sc-name">{f.name[lang]}</h3>
+                    <span className="sc-go">
+                      {f.page ? d('Le détail', 'In detail', 'Részletek') : d('Où l’ajouter', 'Where it fits', 'Hol érdemes')}{' '}
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </span>
+                  <span className={`sc-vis sc-vis-${f.key}`}><Visual k={f.key} lang={lang} /></span>
+                </Link>
                 <div className="sc-body">
                   <p className="sc-text">{f.text[lang]}</p>
                   <ul className="sc-tags">
@@ -194,24 +216,11 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
                         )}
                       </li>
                     ))}
+                    {/* Les technologies, au contour : même liste, comme chez Kargul. */}
+                    {f.stack.map((t) => (
+                      <li key={t}><span className="sc-tech">{t}</span></li>
+                    ))}
                   </ul>
-                  {f.stack.length > 0 && (
-                    <div className="sc-stack">
-                      <span className="sc-stack-label">{d('Construit avec', 'Built with', 'Amivel építjük')}</span>
-                      <ul>
-                        {f.stack.map((t) => <li key={t}>{t}</li>)}
-                      </ul>
-                    </div>
-                  )}
-                  {f.page ? (
-                    <Link href={pageHref(f.page, lang)} className="sc-more">
-                      {d('Le détail', 'In detail', 'Részletek')} <span aria-hidden="true">→</span>
-                    </Link>
-                  ) : (
-                    <Link href={localizedHref('/services/audit', lang)} className="sc-more">
-                      {d('L’audit dit où l’ajouter', 'The audit shows where it fits', 'Az audit megmutatja, hol érdemes')} <span aria-hidden="true">→</span>
-                    </Link>
-                  )}
                 </div>
               </article>
             </FadeUp>
@@ -233,69 +242,50 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
           border-bottom: 1px solid rgba(246, 247, 247, 0.3);
         }
         .sc-head :global(.sc-audit:hover) { color: #8DA9AD; border-color: #8DA9AD; }
+        /* La grille, au gabarit de Kargul (13/12/2026) : trois cartes, puis deux
+           larges, 24 px entre elles ; chaque carte = un bandeau de hauteur fixe
+           (titre posé sur le dessin), puis le texte et une seule liste
+           d'étiquettes. */
         .sc-grid {
           margin-top: clamp(56px, 7vw, 80px);
-          display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px;
+          display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px;
         }
         .sc-grid :global(.sc-cell) { grid-column: span 2; display: flex; }
         .sc-grid :global(.sc-cell-wide) { grid-column: span 3; }
-        /* Une carte = trois zones : le nom, l'illustration, le texte et ses catégories.
-           Empilées dans les cartes du haut ; en ligne (illustration à droite,
-           jusqu'aux bords) dans les cartes larges et sur tablette. */
-        .sc-card {
-          --pad: clamp(26px, 2.6vw, 36px);
-          width: 100%; display: grid; grid-template-columns: minmax(0, 1fr);
-          grid-template-rows: auto auto 1fr; grid-template-areas: 'name' 'vis' 'body';
-          background: #0C1215; padding: var(--pad);
-        }
-        .sc-name { grid-area: name; margin: 0; font-family: var(--font-serif); font-weight: 300; font-size: clamp(24px, 2.1vw, 28px); line-height: 1.15; color: #F6F7F7; }
-        .sc-vis {
-          grid-area: vis; position: relative; aspect-ratio: 400 / 320; margin: 22px calc(-1 * var(--pad)) 24px;
-          display: flex; align-items: center; justify-content: center;
+        .sc-card { width: 100%; display: flex; flex-direction: column; background: #0C1215; }
+        .sc-card :global(.sc-band) {
+          position: relative; display: block; height: 272px; overflow: hidden;
+          text-decoration: none; color: inherit;
           background:
-            radial-gradient(90% 80% at 50% 45%, rgba(61, 97, 109, 0.22) 0%, rgba(12, 18, 21, 0) 70%),
+            radial-gradient(80% 75% at 55% 58%, rgba(61, 97, 109, 0.22) 0%, rgba(12, 18, 21, 0) 70%),
             repeating-linear-gradient(30deg, rgba(219, 234, 229, 0.045) 0 1px, transparent 1px 28px),
             repeating-linear-gradient(150deg, rgba(219, 234, 229, 0.045) 0 1px, transparent 1px 28px);
-          overflow: hidden;
         }
-        .sc-body { grid-area: body; display: flex; flex-direction: column; }
-        .sc-wide {
-          grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: 28px;
-          grid-template-rows: auto 1fr; grid-template-areas: 'name vis' 'body vis';
+        .sc-wide :global(.sc-band) { height: 330px; }
+        .sc-card :global(.sc-band:focus-visible) { outline: 1px solid #DBEAE5; outline-offset: -1px; }
+        .sc-band-top {
+          position: absolute; z-index: 1; top: 22px; left: 24px; right: 24px;
+          display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
         }
-        .sc-wide .sc-vis {
-          aspect-ratio: auto; min-height: 420px;
-          margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
+        .sc-name { margin: 0; font-family: var(--font-serif); font-weight: 300; font-size: 22px; line-height: 1.2; color: #F6F7F7; }
+        .sc-go {
+          flex: none; font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase;
+          color: rgba(246, 247, 247, 0.5); transition: color 0.2s;
         }
-        .sc-wide .sc-body { margin-top: 18px; }
-        .sc-text { margin: 0; font-size: 15.5px; font-weight: 300; line-height: 1.7; color: rgba(246, 247, 247, 0.68); }
-        .sc-tags { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-        .sc-tags :global(.sc-tag), .sc-tags :global(.sc-tag-link) {
-          display: inline-flex; gap: 7px; align-items: center;
-          font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase;
-          color: #DBEAE5; background: rgba(219, 234, 229, 0.07); padding: 8px 11px; text-decoration: none;
-        }
-        .sc-tags :global(.sc-tag-link) { background: rgba(219, 234, 229, 0.12); box-shadow: inset 0 0 0 1px rgba(219, 234, 229, 0.18); }
-        .sc-tags :global(.sc-tag-link:hover) { background: #DBEAE5; color: #010101; }
-        .sc-stack {
-          margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(219, 234, 229, 0.1);
-          display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
-        }
-        .sc-stack-label {
-          font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase;
-          color: rgba(246, 247, 247, 0.42);
-        }
-        .sc-stack ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-        .sc-stack li {
+        .sc-card :global(.sc-band:hover) .sc-go { color: #F6F7F7; }
+        .sc-vis { position: absolute; top: 58px; right: 14px; bottom: 8px; left: 14px; display: block; }
+        .sc-body { flex: 1; display: flex; flex-direction: column; padding: 20px 24px 26px; }
+        .sc-text { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.65; color: rgba(246, 247, 247, 0.68); }
+        .sc-tags { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+        .sc-tags :global(.sc-tag), .sc-tags :global(.sc-tag-link), .sc-tags :global(.sc-tech) {
+          display: inline-flex; gap: 6px; align-items: center;
           font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.3px; text-transform: uppercase;
-          color: rgba(246, 247, 247, 0.72); padding: 6px 9px;
-          box-shadow: inset 0 0 0 1px rgba(219, 234, 229, 0.16);
+          padding: 7px 9px; text-decoration: none;
         }
-        .sc-body :global(.sc-more) {
-          margin-top: auto; padding-top: 26px; align-self: flex-start;
-          font-size: 14px; font-weight: 500; color: #F6F7F7; text-decoration: none;
-        }
-        .sc-body :global(.sc-more:hover) { color: #8DA9AD; }
+        .sc-tags :global(.sc-tag) { color: #DBEAE5; background: rgba(219, 234, 229, 0.08); }
+        .sc-tags :global(.sc-tag-link) { color: #DBEAE5; background: rgba(219, 234, 229, 0.13); box-shadow: inset 0 0 0 1px rgba(219, 234, 229, 0.2); }
+        .sc-tags :global(.sc-tag-link:hover) { background: #DBEAE5; color: #010101; }
+        .sc-tags :global(.sc-tech) { color: rgba(246, 247, 247, 0.6); box-shadow: inset 0 0 0 1px rgba(219, 234, 229, 0.16); }
 
         /* Les illustrations */
         .sc-vis :global(.iso-l1), .sc-vis :global(.iso-l2), .sc-vis :global(.iso-l3) {
@@ -308,28 +298,22 @@ export default function ServiceCards({ heading = 'h2', compactTop = false }: { h
           .sc-card:hover .sc-vis :global(.iso-l2), .sc-card:hover .sc-vis :global(.iso-l3) { transform: none; }
         }
 
+        /* Tablette : deux colonnes, la dernière carte sur toute la largeur. */
         @media (max-width: 1080px) {
-          .sc-grid { grid-template-columns: minmax(0, 1fr); }
+          .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .sc-grid :global(.sc-cell), .sc-grid :global(.sc-cell-wide) { grid-column: span 1; }
-          .sc-card, .sc-wide {
-            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: 28px;
-            grid-template-rows: auto 1fr; grid-template-areas: 'name vis' 'body vis';
-          }
-          .sc-card .sc-vis, .sc-wide .sc-vis {
-            aspect-ratio: auto; min-height: 360px;
-            margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
-          }
-          .sc-body { margin-top: 18px; }
+          .sc-grid :global(.sc-cell:last-child) { grid-column: span 2; }
+          /* Deux cartes côte à côte = deux bandeaux de même hauteur. */
+          .sc-wide :global(.sc-band) { height: 272px; }
+          .sc-grid :global(.sc-cell:last-child .sc-band) { height: 330px; }
         }
-        @media (max-width: 760px) {
-          .sc-grid { gap: 16px; }
-          .sc-card, .sc-wide {
-            grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr;
-            grid-template-areas: 'name' 'vis' 'body';
-          }
-          .sc-card .sc-vis { aspect-ratio: 400 / 320; min-height: 0; margin: 22px calc(-1 * var(--pad)) 4px; }
-          .sc-wide .sc-vis { aspect-ratio: 400 / 380; }
-          .sc-body, .sc-wide .sc-body { margin-top: 18px; }
+        /* Téléphone : une colonne, un bandeau un peu plus haut pour garder le détail. */
+        @media (max-width: 700px) {
+          .sc-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+          .sc-grid :global(.sc-cell:last-child) { grid-column: span 1; }
+          .sc-card :global(.sc-band), .sc-wide :global(.sc-band) { height: 300px; }
+          .sc-band-top { left: 20px; right: 20px; top: 20px; }
+          .sc-body { padding: 18px 20px 22px; }
         }
       `}</style>
     </section>

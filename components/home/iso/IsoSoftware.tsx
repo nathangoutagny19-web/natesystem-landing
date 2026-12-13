@@ -76,7 +76,8 @@ function DocLines({ ink, strong, rows, rule }: { ink: string; strong: string; ro
   )
 }
 
-export function IsoSoftware({ lang }: { lang: Lang }) {
+/** `viewBox` : un cadrage plus serré du même dessin (cartes Services, 13/12/2026). */
+export function IsoSoftware({ lang, viewBox = '0 0 400 320' }: { lang: Lang; viewBox?: string }) {
   const id = useSvgId()
   const t = W[lang]
   const paidW = 9 + t.paid.length * 4.35
@@ -84,7 +85,7 @@ export function IsoSoftware({ lang }: { lang: Lang }) {
   const selMid = sel + ROWH / 2
   const corners: P[] = [[0, 0], [PW, 0], [PW, PD], [0, PD]]
   return (
-    <svg viewBox="0 0 400 320" className="iso" role="img" aria-hidden="true">
+    <svg viewBox={viewBox} className="iso" role="img" aria-hidden="true">
       <Defs id={id} />
       <g transform="translate(167 127)">
         {/* ombre portée au sol */}
