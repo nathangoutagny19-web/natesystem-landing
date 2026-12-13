@@ -224,9 +224,11 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
                   <button
                     key={l}
                     className={`lang-option ${lang === l ? 'active' : ''}`}
+                    aria-current={lang === l ? 'true' : undefined}
                     onClick={() => { setLang(l); setLangOpen(false) }}
                   >
-                    <span className={`lang-flag lang-flag-${l}`} /> {LANG_LABEL[l]}
+                    <span className="lang-code">{l.toUpperCase()}</span>
+                    <span>{LANG_LABEL[l]}</span>
                   </button>
                 ))}
               </div>
@@ -330,13 +332,14 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
           <MobileLink href={l('/a-propos')} onClick={() => setMenuOpen(false)}>{t('nav.about')}</MobileLink>
 
           <div className="flex gap-2 mt-4 flex-wrap">
-            {(['en', 'fr'] as const).map(l => (
-              <button key={l} className="px-4 py-2 text-sm font-medium transition-all" style={{
-                background: lang === l ? 'var(--accent-subtle)' : 'transparent',
-                color: lang === l ? 'var(--accent)' : 'var(--text-muted)',
-                border: `1px solid ${lang === l ? 'var(--accent)' : 'var(--border)'}`,
+            {(['fr', ...PREFIXED_LANGS] as const).map(l => (
+              <button key={l} type="button" className="px-4 py-2 text-sm transition-all" aria-current={lang === l ? 'true' : undefined} style={{
+                fontWeight: 400, letterSpacing: 1.4,
+                background: lang === l ? 'var(--text)' : 'transparent',
+                color: lang === l ? 'var(--bg)' : 'var(--text-secondary)',
+                border: `1px solid ${lang === l ? 'var(--text)' : 'var(--border-hover)'}`,
               }} onClick={() => setLang(l)}>
-                <span className={`lang-flag lang-flag-${l} mr-2`} style={{ display: 'inline-block' }} /> {l.toUpperCase()}
+                {l.toUpperCase()}
               </button>
             ))}
           </div>

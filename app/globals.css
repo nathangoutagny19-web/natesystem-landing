@@ -602,45 +602,39 @@ html.light .mega-item-icon {
   transition: all 0.2s ease;
 }
 .lang-current:hover { border-color: var(--border-hover); color: var(--text); }
-.lang-flag {
-  width: 18px; height: 13px; border-radius: 2px;
-  display: inline-block; vertical-align: middle;
-  background-size: cover; background-position: center;
-}
-.lang-flag-en {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='a'%3E%3Crect width='60' height='30'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath d='M0 0v30h60V0z' fill='%23012169'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' stroke='%23C8102E' stroke-width='4' clip-path='url(%23a)'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E");
-}
-.lang-flag-fr {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='1' height='2' fill='%23002395'/%3E%3Crect x='1' width='1' height='2' fill='%23fff'/%3E%3Crect x='2' width='1' height='2' fill='%23ED2939'/%3E%3C/svg%3E");
-}
-.lang-flag-hu {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 3'%3E%3Crect width='6' height='1' fill='%23CE2939'/%3E%3Crect y='1' width='6' height='1' fill='%23fff'/%3E%3Crect y='2' width='6' height='1' fill='%23477050'/%3E%3C/svg%3E");
-}
+/* Le menu des langues dans la charte (13/12/2026, Nathan : « mets dans le
+   thème ») : un panneau carré, sans drapeaux ni ombre, le code en petites
+   capitales et le nom en Inter Light. Clair sur le menu clair, verre sombre
+   sur le menu posé sur la nuit. */
 .lang-options {
-  position: absolute; top: calc(100% + 6px); right: 0; min-width: 150px;
-  background: var(--bg-card); border: 1px solid var(--border-hover); border-radius: 10px;
-  padding: 4px; opacity: 0; visibility: hidden; transform: translateY(-6px);
-  transition: all 0.2s ease;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  position: absolute; top: calc(100% + 10px); right: -14px; min-width: 176px;
+  background: rgba(246,247,247,0.97); border: 1px solid rgba(22,35,41,0.12); border-radius: 0;
+  padding: 6px 0; opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  box-shadow: none;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 }
 .lang-dropdown.open .lang-options {
   opacity: 1; visibility: visible; transform: translateY(0);
 }
 .lang-option {
-  display: flex; align-items: center; gap: 8px; width: 100%;
-  padding: 8px 12px; background: transparent; border: none;
-  border-radius: 8px; cursor: pointer;
-  color: var(--text-secondary); font-family: var(--font-sans);
-  font-size: 13px; font-weight: 400; transition: all 0.15s;
+  position: relative; display: flex; align-items: baseline; gap: 14px; width: 100%;
+  padding: 10px 18px; background: transparent; border: none; border-radius: 0; cursor: pointer;
+  color: #3D616D; font-family: var(--font-sans); font-size: 14px; font-weight: 300; text-align: left;
+  transition: color 0.15s, background 0.15s;
 }
-.lang-option:hover { background: var(--bg-elevated); color: var(--text); }
-.lang-option.active { color: var(--accent); font-weight: 500; }
-
-/* Light mode overrides */
-html.light .lang-current { border-color: rgba(0,0,0,0.1); }
-html.light .lang-current:hover { border-color: rgba(0,0,0,0.2); }
-html.light .lang-options { background: #fff; box-shadow: 0 12px 32px rgba(0,0,0,0.08); border-color: rgba(0,0,0,0.08); }
-html.light .lang-option:hover { background: #EDF2F1; }
+.lang-code { min-width: 20px; font-size: 10.5px; font-weight: 400; letter-spacing: 1.6px; color: #51737D; }
+.lang-option:hover { background: rgba(22,35,41,0.04); color: #010101; }
+.lang-option.active { color: #010101; }
+.lang-option.active::before {
+  content: ''; position: absolute; left: 0; top: 50%; width: 2px; height: 16px; margin-top: -8px; background: #010101;
+}
+.nav-bar.nav-dark .lang-options { background: rgba(1,1,1,0.82); border-color: rgba(219,234,229,0.16); }
+.nav-bar.nav-dark .lang-option { color: rgba(246,247,247,0.66); }
+.nav-bar.nav-dark .lang-code { color: #8DA9AD; }
+.nav-bar.nav-dark .lang-option:hover { background: rgba(219,234,229,0.06); color: #F6F7F7; }
+.nav-bar.nav-dark .lang-option.active { color: #F6F7F7; }
+.nav-bar.nav-dark .lang-option.active::before { background: #F6F7F7; }
 
 /* ——— THEME TOGGLE (pill in footer) ——— */
 .theme-toggle {
