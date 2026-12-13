@@ -1,86 +1,35 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
 import { useLang } from '@/components/providers/LangProvider'
+import { makeD } from '@/lib/lang'
 import { whatsappLink } from '@/lib/whatsapp'
 import { track } from '@/lib/track'
 
 const SIZE = 56
-const MARGIN = 24
 
 /**
- * Floating WhatsApp button, bottom-right, DRAGGABLE.
+ * Floating WhatsApp button, pinned bottom-right.
  *
  * Opens a WhatsApp chat with Nathan pre-filled in the visitor's language.
- * The visitor can drag it anywhere (position persisted in localStorage);
- * a real drag never triggers the chat (click vs drag is disambiguated by
- * a small movement threshold). Hidden via `data-hide-whatsapp-float`.
+ * It used to be draggable, with its spot computed in pixels when the page
+ * loaded: it wandered from page to page and after a window resize. Nathan,
+ * 13/12/2026: « fais pour qu'il ne bouge pas ». It is now a plain link held
+ * by right/bottom. Hidden via `data-hide-whatsapp-float`.
  */
 export default function WhatsAppFloat() {
   const { lang } = useLang()
+  const d = makeD(lang)
   const href = whatsappLink(lang)
-  const label = lang === 'en' ? 'Chat with Nathan on WhatsApp' : 'Discuter avec Nathan sur WhatsApp'
-
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(null)
-  const drag = useRef({ active: false, moved: 0, offX: 0, offY: 0 })
-
-  // Default = bottom-right, unless a saved position exists.
-  useEffect(() => {
-    const def = { x: window.innerWidth - SIZE - MARGIN, y: window.innerHeight - SIZE - MARGIN }
-    try {
-      const s = localStorage.getItem('wa-float-pos')
-      if (s) {
-        const p = JSON.parse(s)
-        setPos({
-          x: Math.max(8, Math.min(window.innerWidth - SIZE - 8, p.x)),
-          y: Math.max(8, Math.min(window.innerHeight - SIZE - 8, p.y)),
-        })
-        return
-      }
-    } catch {}
-    setPos(def)
-  }, [])
-
-  const onPointerDown = useCallback((e: React.PointerEvent) => {
-    if (!pos) return
-    drag.current = { active: true, moved: 0, offX: e.clientX - pos.x, offY: e.clientY - pos.y }
-    ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
-  }, [pos])
-
-  const onPointerMove = useCallback((e: React.PointerEvent) => {
-    if (!drag.current.active) return
-    drag.current.moved += Math.abs(e.movementX) + Math.abs(e.movementY)
-    const nx = Math.max(8, Math.min(window.innerWidth - SIZE - 8, e.clientX - drag.current.offX))
-    const ny = Math.max(8, Math.min(window.innerHeight - SIZE - 8, e.clientY - drag.current.offY))
-    setPos({ x: nx, y: ny })
-  }, [])
-
-  const onPointerUp = useCallback(() => {
-    if (drag.current.active && drag.current.moved > 5 && pos) {
-      try { localStorage.setItem('wa-float-pos', JSON.stringify(pos)) } catch {}
-    }
-    drag.current.active = false
-  }, [pos])
-
-  const onClick = useCallback(() => {
-    // A real drag (moved past threshold) must not open the chat.
-    if (drag.current.moved > 5) { drag.current.moved = 0; return }
-    track('whatsapp_click', { page: window.location.pathname })
-    window.open(href, '_blank', 'noopener,noreferrer')
-  }, [href])
+  const label = d('Discuter avec Nathan sur WhatsApp', 'Chat with Nathan on WhatsApp', 'Írjon Nathannek WhatsAppon')
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
       aria-label={label}
       className="wa-float"
-      style={pos ? { left: pos.x, top: pos.y } : { right: MARGIN, bottom: MARGIN }}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onClick={onClick}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.open(href, '_blank', 'noopener,noreferrer') } }}
+      onClick={() => track('whatsapp_click', { page: window.location.pathname })}
     >
       <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <path
@@ -105,19 +54,20 @@ export default function WhatsAppFloat() {
           justify-content: center;
           box-shadow: 0 8px 24px rgba(1, 1, 1, 0.22);
           z-index: 95;
-          cursor: grab;
-          touch-action: none;
-          user-select: none;
-          transition: transform 0.2s ease, box-shadow 0.25s ease;
+          right: 24px;
+          bottom: 24px;
+          cursor: pointer;
+          text-decoration: none;
+          transition: background-color 0.2s ease;
         }
         :global(.wa-float:hover) { background: #162329; }
-        :global(.wa-float:active) { cursor: grabbing; }
+        :global(.wa-float:focus-visible) { outline: 2px solid #8DA9AD; outline-offset: 3px; }
         :global(body[data-hide-whatsapp-float='true'] .wa-float) { display: none; }
         @media (max-width: 480px) {
           :global(.wa-float) { width: 52px; height: 52px; }
         }
         @media print { :global(.wa-float) { display: none !important; } }
       `}</style>
-    </div>
+    </a>
   )
 }
