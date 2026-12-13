@@ -23,6 +23,11 @@ import { IsoSoftware, IsoApps, IsoAI, IsoWebsite, IsoBranding } from './iso'
  * micro-étiquette (style dans iso/line.tsx). Une seule rangée d'étiquettes
  * par carte, catégories puis technologies, comme sur kargul.studio.
  *
+ * Les textes (13/12/2026 au soir, sur le modèle de Kargul) : la douleur
+ * d'abord, prise dans ce qu'on entend en appel (PainsAnswers), puis ce qu'on
+ * construit. Aucun chiffre. Le logiciel : « vous tordez votre orga pour votre
+ * software, nous on fait le software qui s'adapte à votre orga » (Nathan).
+ *
  * L'IA : jamais vendue comme objet (garde-fou de publication), seulement le
  * geste qu'elle fait gagner, et une personne relit avant tout envoi. La
  * position de Nathan du 16/11/2026 : « pas de l'IA pour l'IA ».
@@ -49,9 +54,9 @@ const FAMILIES: Family[] = [
     page: 'software',
     name: { fr: 'Logiciels sur mesure', en: 'Custom software', hu: 'Egyedi szoftverek' },
     text: {
-      fr: 'Le logiciel qui fait tourner votre maison, construit sur vos mots, avec un espace pour chacun : vos clients, vos propriétaires, vos partenaires.',
-      en: 'The software that runs your business, built on your words, with a space for each person: your clients, your owners, your partners.',
-      hu: 'A szoftver, amely a vállalkozását működteti, az Ön szavaira építve, mindenkinek saját felülettel: ügyfeleinek, tulajdonosainak, partnereinek.',
+      fr: 'Vous tordez votre organisation pour rentrer dans un logiciel du marché, et ça se paie : ressaisies, tableurs à côté, extras jamais facturés. On construit le logiciel qui s’adapte à votre façon de travailler.',
+      en: 'You bend your business to fit off-the-shelf software, and it costs you: retyping, side spreadsheets, extras that never get invoiced. We build the software that adapts to the way you work.',
+      hu: 'A vállalkozását egy dobozos szoftverhez igazítja, és ennek ára van: újragépelés, mellékes táblázatok, soha ki nem számlázott extrák. Mi olyan szoftvert építünk, amely az Ön munkamódjához igazodik.',
     },
     cats: [
       { label: { fr: 'Plateformes', en: 'Platforms', hu: 'Platformok' }, page: 'platforms' },
@@ -66,9 +71,9 @@ const FAMILIES: Family[] = [
     page: 'apps',
     name: { fr: 'Applications', en: 'Apps', hu: 'Alkalmazások' },
     text: {
-      fr: 'Votre équipe voit sa journée sur son téléphone et coche ce qui est fait, avec une photo si besoin. Sur ordinateur comme sur téléphone.',
-      en: 'Your team sees their day on their phone and ticks off what’s done, with a photo when needed. On desktop and on mobile.',
-      hu: 'A csapata a telefonján látja a napját, és kipipálja, ami elkészült, szükség esetén fotóval. Számítógépen és telefonon.',
+      fr: 'Qui est passé, quand, et est-ce que c’est fini ? Aujourd’hui, vous l’apprenez par téléphone ou par le client. Avec l’app, l’équipe voit sa journée et coche ce qui est fait, photo à l’appui.',
+      en: 'Who went, when, and is it done? Today you find out by phone, or from the client. With the app, the team sees their day and ticks off what’s done, with a photo.',
+      hu: 'Ki járt ott, mikor, és elkészült-e? Ma ezt telefonon tudja meg, vagy az ügyféltől. Az alkalmazással a csapat látja a napját, és fotóval kipipálja, ami elkészült.',
     },
     cats: [
       { label: { fr: 'App de l’équipe', en: 'Team app', hu: 'Csapat app' } },
@@ -81,9 +86,9 @@ const FAMILIES: Family[] = [
     key: 'ai',
     name: { fr: 'IA intégrée', en: 'Built-in AI', hu: 'Beépített MI' },
     text: {
-      fr: 'Là où elle fait gagner un geste : les messages lus et rangés au bon endroit, le devis préparé depuis une phrase, la facture vérifiée. Une personne relit, rien ne part sans votre accord.',
-      en: 'Where it saves a gesture: messages read and filed in the right place, a quote prepared from one sentence, an invoice checked. A person reviews, nothing goes out without your OK.',
-      hu: 'Ott, ahol megspórol egy mozdulatot: az üzenetek elolvasva és a helyükre téve, az ajánlat egyetlen mondatból előkészítve, a számla ellenőrizve. Egy ember átnézi, semmi sem megy ki az Ön jóváhagyása nélkül.',
+      fr: 'Des messages qui attendent des jours, des devis recopiés à la main. L’IA lit chaque message, le range dans le bon dossier et prépare le devis. Une personne relit, rien ne part sans votre accord.',
+      en: 'Messages that wait for days, quotes retyped by hand. The AI reads each message, files it in the right place and prepares the quote. A person reviews, nothing goes out without your OK.',
+      hu: 'Napokig váró üzenetek, kézzel újragépelt ajánlatok. Az MI elolvas minden üzenetet, a helyére teszi, és előkészíti az ajánlatot. Egy ember átnézi, semmi sem megy ki az Ön jóváhagyása nélkül.',
     },
     cats: [
       { label: { fr: 'Messages lus et rangés', en: 'Messages read and filed', hu: 'Feldolgozott üzenetek' } },
@@ -98,9 +103,9 @@ const FAMILIES: Family[] = [
     wide: true,
     name: { fr: 'Sites complets', en: 'Full websites', hu: 'Teljes weboldalak' },
     text: {
-      fr: 'Le site complet, du design à la mise en ligne, en plusieurs langues. Seul, ou relié à votre logiciel pour que chaque demande arrive dans l’outil.',
-      en: 'The complete website, from design to launch, in several languages. On its own, or connected to your software so every request lands in the tool.',
-      hu: 'A teljes weboldal a tervezéstől az indulásig, több nyelven. Önállóan, vagy a szoftveréhez kötve, hogy minden kérés az eszközbe érkezzen.',
+      fr: 'Les demandes arrivent par le site, WhatsApp et l’e-mail, et certaines dorment dans une boîte que personne ne regarde. On construit le site complet, en plusieurs langues, relié à votre logiciel : chaque demande arrive dans l’outil.',
+      en: 'Requests come in through the website, WhatsApp and email, and some sit in an inbox nobody checks. We build the complete website, in several languages, connected to your software: every request lands in the tool.',
+      hu: 'A kérések a weboldalon, WhatsAppon és e-mailben érkeznek, és némelyik egy olyan postafiókban vár, amelyet senki sem néz. Mi a teljes weboldalt építjük, több nyelven, a szoftveréhez kötve: minden kérés az eszközbe érkezik.',
     },
     cats: [
       { label: { fr: 'Plusieurs langues', en: 'Multilingual', hu: 'Többnyelvű' } },
@@ -116,9 +121,9 @@ const FAMILIES: Family[] = [
     wide: true,
     name: { fr: 'Branding', en: 'Branding', hu: 'Arculattervezés' },
     text: {
-      fr: 'Votre logo, votre direction artistique et votre charte graphique, dessinés par un designer de marque, puis appliqués par le studio à votre site et à vos outils.',
-      en: 'Your logo, art direction and brand guidelines, drawn by a brand designer, then applied by the studio to your website and your tools.',
-      hu: 'Logója, arculati iránya és arculati kézikönyve: egy márkatervező rajzolja meg őket, a stúdió pedig alkalmazza a weboldalán és az eszközeiben.',
+      fr: 'Un logo d’un côté, un site d’un autre, des devis sous Word : d’un support à l’autre, votre maison ne se ressemble plus. Un designer de marque dessine votre identité, et le studio l’applique à votre site et à vos outils.',
+      en: 'A logo here, a website there, quotes in Word: from one place to the next, your business stops looking like itself. A brand designer draws your identity, and the studio applies it to your website and your tools.',
+      hu: 'Egy logó itt, egy weboldal ott, ajánlatok Wordben: felületről felületre a vállalkozása már nem hasonlít önmagára. Egy márkatervező megrajzolja az arculatát, a stúdió pedig alkalmazza a weboldalán és az eszközeiben.',
     },
     cats: [
       { label: { fr: 'Logo et direction artistique', en: 'Logo and art direction', hu: 'Logó és arculati irány' } },
