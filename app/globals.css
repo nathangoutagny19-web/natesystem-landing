@@ -1428,6 +1428,19 @@ html.light .nav-bar.nav-dark.nav-menu-open {
 
 /* La section nuit, réutilisable. */
 .v3-night { background: #010101; color: #F6F7F7; }
+
+/* Le haut de page sombre porte le dégradé de la marque, comme l'accueil et
+   la page « logo + dégradé » de la charte : du Noir profond à l'Ardoise sur
+   le texte, puis Bleu gris, Gris acier et Blanc froid dans la marge du bas,
+   où il n'y a plus de texte. Le fond passe ainsi au clair sans couture vers
+   la section qui suit. La marge du bas grandit d'autant. */
+section.v3-night.ns-grad {
+  background: #010101 linear-gradient(180deg,
+    #010101 0, #0b1519 34%, #162329 62%,
+    #27414b calc(100% - 190px), #3D616D calc(100% - 128px),
+    #8DA9AD calc(100% - 62px), var(--bg) 100%);
+  padding-bottom: clamp(200px, 19vw, 250px);
+}
 .v3-night .lx-title { color: #F6F7F7; }
 .v3-night .lx-lead { color: rgba(246,247,247,0.66); }
 .v3-night .lx-eyebrow { color: rgba(246,247,247,0.5); }

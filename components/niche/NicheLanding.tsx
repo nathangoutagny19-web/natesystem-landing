@@ -48,7 +48,7 @@ export default function NicheLanding({ niche }: { niche: Niche }) {
       <Nav tone="dark" />
 
       {/* 1, nuit : le métier, la phrase, les preuves */}
-      <section className="nl-hero v3-night">
+      <section className="nl-hero v3-night ns-grad">
         <div className="nl-hero-inner">
           <FadeUp>
             <div>

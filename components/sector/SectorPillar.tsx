@@ -89,7 +89,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
       <Nav tone="dark" />
 
       {/* 1, nuit : le titre et le dessin du métier */}
-      <section className="sp-hero v3-night">
+      <section className="sp-hero v3-night ns-grad">
         <div className={`sp-hero-inner${pillar.scene3d ? ' sp-hero-solo' : ''}`}>
           <FadeUp>
             <div>

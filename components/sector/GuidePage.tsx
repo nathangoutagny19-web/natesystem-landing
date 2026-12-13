@@ -77,7 +77,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Nav tone="dark" />
 
-      <section className="gp-hero v3-night">
+      <section className="gp-hero v3-night ns-grad">
         <div className="gp-col">
           <FadeUp>
             <p className="v3-label">{guide.label}</p>

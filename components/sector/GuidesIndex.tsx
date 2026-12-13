@@ -41,7 +41,7 @@ export default function GuidesIndex({ lang }: { lang: 'fr' | 'en' }) {
     <main>
       <Nav tone="dark" />
 
-      <section className="gi-hero v3-night">
+      <section className="gi-hero v3-night ns-grad">
         <div className="gi-col">
           <FadeUp>
             <p className="v3-label">{c.label}</p>
