@@ -47,6 +47,7 @@ NateSystem was founded and is run by Nathan Goutagny, who designs and codes ever
 - Kotor: https://www.natesystem.com/montenegro/kotor/
 - Yacht charter and management software for the Adriatic (Montenegro on site, Croatia remotely): https://www.natesystem.com/adriatic/
 - Yacht management software: https://www.natesystem.com/yacht-management-software/
+- Yacht charter management software and CRM (enquiries, fleet availability, quotes, bookings, deposits, APA): https://www.natesystem.com/yacht-charter-software/
 - Luxury concierge company software: https://www.natesystem.com/luxury-concierge-software/
 - Luxury villa and estate management software: https://www.natesystem.com/luxury-villa-management-software/
 - Guides: https://www.natesystem.com/guides/
@@ -73,6 +74,8 @@ NateSystem est un studio de développement sur mesure basé à Tivat, au Montén
 - Agence de création de site web à Tivat (Monténégro), en français : https://www.natesystem.com/fr/agence-site-web-tivat/
 - Visualisation 3D interactive : https://www.natesystem.com/fr/visualisation-3d-interactive/
 - Maquette 3D interactive pour promoteurs immobiliers : https://www.natesystem.com/fr/logiciel-promoteur-immobilier/
+- Logiciel de gestion de yachts sur mesure : https://www.natesystem.com/fr/logiciel-gestion-yacht-sur-mesure/
+- Logiciel de gestion de yacht charter (demandes, disponibilités, devis, réservations, APA) : https://www.natesystem.com/fr/logiciel-yacht-charter/
 - Guides : https://www.natesystem.com/fr/guides/
 - Guide, logiciel de gestion de yacht, sur mesure ou du marché : https://www.natesystem.com/fr/guides/logiciel-gestion-yacht-sur-mesure-ou-du-marche/
 - Guide, logiciel de conciergerie, sur mesure ou du marché : https://www.natesystem.com/fr/guides/logiciel-conciergerie-sur-mesure-ou-du-marche/

@@ -261,12 +261,22 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
         </div>
       </section>
 
-      {/* Les guides du métier, dans la langue de la page (maillage interne) */}
-      {GUIDES.some((g) => g.lang === lang && g.pillar.href === pillar.path[lang]) && (
+      {/* Les pages sœurs puis les guides du métier, dans la langue de la page
+          (maillage interne). Les pages sœurs depuis le 13/12/2026 : gestion de
+          yachts ↔ charter. */}
+      {(pillar.related?.length || GUIDES.some((g) => g.lang === lang && g.pillar.href === pillar.path[lang])) && (
         <section className="lx-section" style={{ paddingTop: 0 }}>
           <div className="lx-wrap">
-            <span className="v3-label">{fr ? 'Guides' : 'Guides'}</span>
+            <span className="v3-label">{pillar.related?.length ? (fr ? 'À voir aussi' : 'See also') : 'Guides'}</span>
             <ul className="sp-guides">
+              {pillar.related?.map((r) => (
+                <li key={r.href[lang]}>
+                  <Link href={r.href[lang]} className="sp-guide">
+                    <span className="font-serif sp-guide-title">{t(r.title)}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
               {GUIDES.filter((g) => g.lang === lang && g.pillar.href === pillar.path[lang]).map((g) => (
                 <li key={g.path}>
                   <Link href={g.path} className="sp-guide">

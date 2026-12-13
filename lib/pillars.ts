@@ -57,6 +57,8 @@ export type Pillar = {
   mock?: { kind: 'browser' | 'phone'; src: L; alt: L; caption: L; host?: string; ratio: string; live?: boolean }
   /** La démo 3D jouable, en pleine largeur sous le titre (components/demo/VelaEmbed.tsx, la démo Vela Residences, 04/12/2026). */
   scene3d?: { caption: L }
+  /** Les pages sœurs à lire aussi, affichées avec les guides (13/12/2026 : gestion de yachts ↔ charter). */
+  related?: { href: L; title: L }[]
 }
 
 export const YACHTING: Pillar = {
@@ -72,6 +74,9 @@ export const YACHTING: Pillar = {
     ratio: '1440 / 820',
   },
   path: { fr: '/fr/logiciel-gestion-yacht-sur-mesure', en: '/yacht-management-software' },
+  related: [
+    { href: { fr: '/fr/logiciel-yacht-charter', en: '/yacht-charter-software' }, title: { fr: 'Logiciel de gestion de yacht charter', en: 'Yacht charter management software' } },
+  ],
   meta: {
     title: {
       fr: 'Logiciel de gestion de yachts sur mesure | NateSystem',
@@ -365,6 +370,229 @@ export const FAQ_START = {
     fr: 'Par un audit gratuit : on regarde ensemble comment vous travaillez aujourd’hui, et vous repartez avec votre audit.',
     en: 'With a free audit: we look together at how you work today, and you leave with your audit.',
   },
+}
+
+/* ——— Yacht charter (13/12/2026) ———
+   Gestion de yachts et charter : deux pages, chacune sur sa recherche.
+   Tout ce qui est dit ici est déjà publié ailleurs (page yacht, page Tivat,
+   guide APA) : rien de neuf n'est affirmé. */
+export const CHARTER: Pillar = {
+  key: 'charter',
+  glyph: 0,
+  /* La même maquette de démo que la page yacht, données fictives. */
+  mock: {
+    kind: 'browser',
+    src: { fr: '/showcase/yachting-fr.jpg', en: '/showcase/yachting-en.jpg' },
+    alt: { fr: 'Yachts : prochain embarquement, avitaillement et brief d’équipage, démo', en: 'Yachts: next boarding, provisioning and crew brief, demo' },
+    caption: { fr: 'Démo · données fictives', en: 'Demo · sample data' },
+    host: 'app.demeures-cimes.demo',
+    ratio: '1440 / 820',
+  },
+  path: { fr: '/fr/logiciel-yacht-charter', en: '/yacht-charter-software' },
+  related: [
+    { href: { fr: '/fr/logiciel-gestion-yacht-sur-mesure', en: '/yacht-management-software' }, title: { fr: 'Logiciel de gestion de yachts sur mesure', en: 'Custom yacht management software' } },
+  ],
+  meta: {
+    title: {
+      fr: 'Logiciel de gestion de yacht charter sur mesure | NateSystem',
+      en: 'Yacht Charter Management Software & CRM | NateSystem',
+    },
+    description: {
+      fr: 'Demandes, disponibilités de la flotte, devis à vos couleurs, réservations, acomptes, APA et fichier clients, dans un outil fait pour vous. Le code est à vous.',
+      en: 'Enquiries, fleet availability, quotes in your colours, bookings, deposits, APA and a charter CRM in one tool, built around your company. You own the code.',
+    },
+  },
+  serviceType: { fr: 'Logiciel de gestion de yacht charter sur mesure', en: 'Custom yacht charter management software' },
+  label: { fr: 'Yachting · Sociétés de charter · Brokers', en: 'Yachting · Charter companies · Brokers' },
+  h1: {
+    fr: ['Un logiciel de gestion de yacht charter, ', 'de la première demande à l’APA.'],
+    en: ['Yacht charter management software, ', 'from the first enquiry to the APA.'],
+  },
+  sub: {
+    fr: 'Toutes les demandes dans une seule liste, les disponibilités de la flotte avant de répondre, des devis montés depuis vos tarifs, et pour chaque réservation ce qui est payé et ce qui reste dû. Conçu et codé à Tivat, au bord de Porto Montenegro. Le code et les données vous appartiennent.',
+    en: 'Every enquiry in one list, the fleet’s availability before you reply, quotes built from your rates, and for each booking what is paid and what is due. Designed and coded in Tivat, by Porto Montenegro. You own the code and the data.',
+  },
+  answer: {
+    fr: 'Un logiciel de gestion de yacht charter est l’outil sur lequel une société de charter fait tourner ses réservations : demandes, disponibilités de la flotte, devis, acomptes et soldes, APA et fichier clients. NateSystem le conçoit et le code à Tivat, au Monténégro, sur la façon dont une société de charter travaille déjà, plutôt que de vendre un produit tout fait auquel l’équipe doit s’adapter. Il tourne sur l’ordinateur du bureau et sur le téléphone à bord, et le code et les données appartiennent à la société.',
+    en: 'Yacht charter management software is the tool a charter company runs its bookings on: enquiries, availability across the fleet, quotes, deposits and balances, the APA and the client file. NateSystem designs and codes it in Tivat, Montenegro, around the way one charter company already works, rather than selling a ready-made product the team has to adapt to. It runs on the office computer and on a phone on board, and the company owns the code and the data.',
+  },
+  updated: '2026-12-13',
+  whoTitle: {
+    fr: ['Les sociétés qui ', 'mettent les yachts en charter.'],
+    en: ['The companies that ', 'put yachts on charter.'],
+  },
+  buildsTitle: {
+    fr: ['De la demande ', 'au dernier justificatif.'],
+    en: ['From the enquiry ', 'to the last receipt.'],
+  },
+  forWho: [
+    {
+      title: { fr: 'Sociétés de charter', en: 'Charter companies' },
+      text: {
+        fr: 'Les dates de toute la flotte d’un coup d’œil, des devis montés depuis vos tarifs, et chaque réservation suivie jusqu’au dernier paiement.',
+        en: 'The whole fleet’s dates at a glance, quotes built from your rates, and every booking followed to the last payment.',
+      },
+    },
+    {
+      title: { fr: 'Charter et gestion dans la même société', en: 'Charter and management under one roof' },
+      text: {
+        fr: 'Les réservations des clients de charter et les relevés des propriétaires, dans le même outil et sur les mêmes bateaux.',
+        en: 'Bookings for charter guests and statements for yacht owners, in the same tool and on the same boats.',
+      },
+    },
+    {
+      title: { fr: 'Brokers et agents', en: 'Brokers and agents' },
+      text: {
+        fr: 'Clients, propriétaires et brokers avec leurs demandes au même endroit, avec l’historique de chaque charter.',
+        en: 'Clients, owners and brokers with their requests in one place, with the history of every charter.',
+      },
+    },
+  ],
+  pain: {
+    fr: 'Une demande arrive sur WhatsApp en fin de soirée, pour le week-end qui vient. Quelqu’un regarde quel bateau est libre, refait un devis à la main, puis relance l’acompte, le solde et l’APA. Ce que les clients avaient aimé l’été dernier est dans un vieux fil ou dans la tête d’une seule personne. En pleine saison, les devis partent en retard et les détails se perdent entre ceux qui suivent le dossier.',
+    en: 'An enquiry comes in on WhatsApp late in the evening, for the coming weekend. Someone checks which boat is free, rebuilds a quote by hand, then chases the deposit, the balance and the APA. What the guests enjoyed last summer sits in an old thread or in one person’s head. In high season, quotes go out late and details slip between the people handling the booking.',
+  },
+  builds: [
+    {
+      title: { fr: 'Toutes les demandes dans une liste', en: 'Every enquiry in one list' },
+      text: {
+        fr: 'Site internet, e-mail, WhatsApp ou broker : chaque demande arrive dans la même liste, avec une personne responsable.',
+        en: 'From your website, email, WhatsApp or a broker: each enquiry lands in the same list, with one person in charge of it.',
+      },
+    },
+    {
+      title: { fr: 'Les disponibilités de la flotte', en: 'Availability across the fleet' },
+      text: {
+        fr: 'Quel yacht est libre aux dates demandées, visible avant de répondre.',
+        en: 'Which yacht is free on the requested dates, visible before you reply.',
+      },
+    },
+    {
+      title: { fr: 'Des devis à vos couleurs', en: 'Quotes in your colours' },
+      text: {
+        fr: 'Montés depuis votre flotte et vos tarifs, envoyés comme votre propre proposition, sans tout refaire à la main.',
+        en: 'Built from your fleet and your rates and sent as your own proposal, without starting from a blank page.',
+      },
+    },
+    {
+      title: { fr: 'Acomptes, soldes et APA', en: 'Deposits, balances and APA' },
+      text: {
+        fr: 'Pour chaque réservation : ce qui est payé, ce qui reste dû, et pour quand.',
+        en: 'For each booking: what is paid, what is still due, and by when.',
+      },
+    },
+    {
+      title: { fr: 'L’APA depuis le téléphone, à bord', en: 'The APA from a phone on board' },
+      text: {
+        fr: 'Chaque dépense saisie sur le moment avec la photo du ticket, à côté de l’acompte et du solde de la réservation.',
+        en: 'Each expense recorded on the spot with a photo of the receipt, next to the deposit and the balance of the booking.',
+      },
+    },
+    {
+      title: { fr: 'Les factures de charter', en: 'Charter invoices' },
+      text: {
+        fr: 'Elles partent de l’outil avec votre numérotation. Rien à ressaisir depuis un tableur.',
+        en: 'They go out from the tool with your numbering. Nothing to retype from a spreadsheet.',
+      },
+    },
+    {
+      title: { fr: 'Le fichier clients du charter', en: 'The charter CRM' },
+      text: {
+        fr: 'Chaque client a sa fiche : ses charters passés, ses demandes, ses préférences et vos échanges. Celui qui reprend la demande sait tout de suite à qui il parle.',
+        en: 'Each client has a record: past charters, requests, preferences and your exchanges. Whoever picks up the enquiry knows straight away who they are talking to.',
+      },
+    },
+    {
+      title: { fr: 'L’espace client', en: 'The client space' },
+      text: {
+        fr: 'Vos clients de charter voient ce qu’ils ont payé et ce qu’il leur reste à payer.',
+        en: 'Your charter clients see what they have paid and what is left to pay.',
+      },
+    },
+    {
+      title: { fr: 'Check-in et check-out', en: 'Check-in and check-out' },
+      text: {
+        fr: 'Chaque yacht contrôlé à l’arrivée et au départ, photos à l’appui. Les tâches de maintenance vont à un responsable.',
+        en: 'Each yacht checked in and out, with photos. Maintenance tasks go to the person in charge.',
+      },
+    },
+    {
+      title: { fr: 'La journée de l’équipe', en: 'The team’s day' },
+      text: {
+        fr: 'Les tâches du jour, le calendrier partagé et ce qui demande une action, pour tout le bureau.',
+        en: 'Today’s tasks, the shared calendar and what needs attention, for the whole office.',
+      },
+    },
+  ],
+  compare: {
+    intro: {
+      fr: 'Il existe de bons logiciels de charter prêts à l’emploi. Si l’un d’eux couvre votre façon de vendre et d’organiser vos charters, prenez-le : l’audit vous le dira. Le sur mesure se justifie quand vos devis, vos extras et vos conditions de paiement ne rentrent pas dans leurs cases.',
+      en: 'There is good ready-made charter software. If one of them covers the way you sell and run your charters, take it: the audit will tell you so. Custom makes sense when your quotes, extras and payment terms do not fit their boxes.',
+    },
+    rows: [
+      ROW_WAY,
+      ROW_OWN,
+      {
+        criterion: { fr: 'Le devis que reçoit votre client', en: 'The quote your client receives' },
+        market: { fr: 'Leur modèle', en: 'Their template' },
+        custom: { fr: 'Votre proposition, à vos couleurs', en: 'Your proposal, in your colours' },
+      },
+      ROW_CHANGE,
+      {
+        criterion: { fr: 'Le meilleur choix quand', en: 'The better choice when' },
+        market: { fr: 'Vos charters suivent le modèle standard', en: 'Your charters follow the standard model' },
+        custom: { fr: 'Vous mêlez charter, gestion et services, et vos conditions changent d’un client à l’autre', en: 'You mix charter, management and services, and your terms change from one client to the next' },
+      },
+    ],
+  },
+  faq: [
+    {
+      q: { fr: 'Peut-il remplacer notre tableur de réservations ?', en: 'Can it replace our charter booking spreadsheet?' },
+      a: {
+        fr: 'Souvent, oui. Disponibilités, devis et réservations sont dans l’outil, avec ce qui est payé et ce qui reste dû pour chaque réservation. Certaines sociétés gardent leur outil de réservation ou de comptabilité, d’autres remplacent leurs tableurs et leurs fils WhatsApp : l’audit décide de ce qu’on garde.',
+        en: 'Often, yes. Availability, quotes and bookings sit in the tool, with what is paid and what is due for each booking. Some companies keep their booking or accounting tool, others replace spreadsheets and WhatsApp threads. The audit decides what stays.',
+      },
+    },
+    {
+      q: { fr: 'Est-ce un CRM pour le yacht charter ?', en: 'Is it a yacht charter CRM?' },
+      a: {
+        fr: 'Oui. Clients, propriétaires, brokers et leurs demandes y sont réunis, avec l’historique de chaque charter : les devis et les relances partent de ce que vous savez déjà.',
+        en: 'Yes. Clients, owners, brokers and their requests sit in one place, with the history of every charter, so quotes and follow-ups start from what you already know.',
+      },
+    },
+    {
+      q: { fr: 'Les devis peuvent-ils partir à nos couleurs ?', en: 'Can quotes go out as proposals in our branding?' },
+      a: {
+        fr: 'Oui. Le devis se monte depuis votre flotte et vos tarifs, à vos couleurs : le client reçoit une proposition qui ressemble à votre société.',
+        en: 'Yes. The quote is built from your fleet and your rates, in your colours, so the client receives a proposal that looks like your company.',
+      },
+    },
+    {
+      q: { fr: 'Comment l’APA est-elle suivie ?', en: 'How is the APA tracked?' },
+      a: {
+        fr: 'Avec la réservation : acompte, solde et APA côte à côte, avec ce qui est payé, ce qui reste dû et pour quand. À bord, chaque dépense est saisie depuis un téléphone avec la photo du ticket.',
+        en: 'With the booking: deposit, balance and APA side by side, with what has been paid, what is still due and by when. On board, each expense is recorded from a phone with a photo of the receipt.',
+      },
+    },
+    {
+      q: { fr: 'Les brokers ont-ils leur place ?', en: 'Do brokers fit in?' },
+      a: {
+        fr: 'Oui. Les brokers et leurs demandes sont au même endroit que vos clients, avec l’historique de chaque charter.',
+        en: 'Yes. Brokers and their requests sit in the same place as your clients, with the history of every charter.',
+      },
+    },
+    {
+      q: { fr: 'Nous gérons aussi des yachts pour des propriétaires. C’est couvert ?', en: 'We also manage yachts for owners. Is that covered?' },
+      a: {
+        fr: 'Oui, dans le même outil : les dépenses par yacht avec leurs factures, et le relevé mensuel du propriétaire, envoyé après votre validation. Cette partie est décrite sur notre page logiciel de gestion de yachts.',
+        en: 'Yes, in the same tool: expenses per yacht with their invoices, and the monthly owner statement, sent once you approve it. That side is described on our yacht management software page.',
+      },
+    },
+    FAQ_OWN,
+    FAQ_WHERE,
+    FAQ_WHO,
+    FAQ_START,
+  ],
 }
 
 /* ——— Conciergerie de luxe et travel designers ———
@@ -919,7 +1147,7 @@ export const DEVELOPERS: Pillar = {
 }
 
 /* HOTELS reste écrit plus haut mais n'est plus publié : les hôtels sont hors métier (07/12/2026), sa page est redirigée. */
-export const PILLARS: Pillar[] = [YACHTING, CONCIERGE, PROPERTIES, DEVELOPERS]
+export const PILLARS: Pillar[] = [YACHTING, CHARTER, CONCIERGE, PROPERTIES, DEVELOPERS]
 
 /** Les paires français ↔ anglais, pour le drapeau de langue et le sitemap. */
 export const PILLAR_PAIRS: { fr: string; en: string }[] = PILLARS.map((p) => p.path)

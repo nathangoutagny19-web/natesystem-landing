@@ -95,7 +95,7 @@ const FR_SLUGS: [string, string][] = [['/case-studies', '/realisations']]
  */
 export const EN_ONLY_ROUTES = [
   '/montenegro', '/montenegro/tivat', '/montenegro/kotor', '/adriatic',
-  '/yacht-management-software', '/luxury-concierge-software', '/luxury-villa-management-software',
+  '/yacht-management-software', '/yacht-charter-software', '/luxury-concierge-software', '/luxury-villa-management-software',
   '/app-development', '/platform-development', '/custom-software-development', '/web-design-development',
   '/interactive-3d-visualization', '/real-estate-developer-software',
   '/guides', '/glossary',
@@ -109,6 +109,7 @@ export const EN_ONLY_ROUTES = [
  */
 export const PILLAR_ROUTE_PAIRS: { fr: string; en: string }[] = [
   { fr: '/fr/logiciel-gestion-yacht-sur-mesure', en: '/yacht-management-software' },
+  { fr: '/fr/logiciel-yacht-charter', en: '/yacht-charter-software' },
   { fr: '/fr/logiciel-conciergerie-de-luxe', en: '/luxury-concierge-software' },
   { fr: '/fr/logiciel-gestion-villas-de-luxe', en: '/luxury-villa-management-software' },
   { fr: '/fr/application-web-sur-mesure', en: '/app-development' },

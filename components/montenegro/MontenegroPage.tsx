@@ -10,6 +10,7 @@ import type { MontenegroPageData } from '@/lib/montenegro'
 /* Les liens vers les pages métiers depuis chaque page locale (19/11/2026). */
 const PILLAR_LINKS = {
   yacht: { href: '/yacht-management-software', label: 'Custom yacht management software' },
+  charter: { href: '/yacht-charter-software', label: 'Yacht charter management software' },
   apa: { href: '/guides/yacht-charter-apa-tracking', label: 'Guide: tracking the APA on a yacht charter' },
   concierge: { href: '/luxury-concierge-software', label: 'Software for luxury concierge services' },
   villas: { href: '/luxury-villa-management-software', label: 'Luxury villa and estate management software' },
@@ -19,6 +20,7 @@ const PILLAR_LINKS = {
    à sa place, le guide « sur mesure ou du marché ». */
 const PILLAR_LINKS_FR = {
   yacht: { href: '/fr/logiciel-gestion-yacht-sur-mesure', label: 'Logiciel de gestion de yachts sur mesure' },
+  charter: { href: '/fr/logiciel-yacht-charter', label: 'Logiciel de gestion de yacht charter' },
   yachtGuide: { href: '/fr/guides/logiciel-gestion-yacht-sur-mesure-ou-du-marche', label: 'Guide : logiciel de gestion de yacht, sur mesure ou du marché ?' },
   concierge: { href: '/fr/logiciel-conciergerie-de-luxe', label: 'Logiciel pour conciergerie de luxe' },
   villas: { href: '/fr/logiciel-gestion-villas-de-luxe', label: 'Logiciel de gestion de villas de luxe' },
@@ -26,11 +28,11 @@ const PILLAR_LINKS_FR = {
 }
 /* 07/12/2026 : plus de lien vers la page hôtels (hors métier, redirigée). */
 const LOCAL_LINKS: Record<MontenegroPageData['path'], { href: string; label: string }[]> = {
-  '/montenegro': [PILLAR_LINKS.yacht, PILLAR_LINKS.concierge, PILLAR_LINKS.villas],
-  '/montenegro/tivat': [PILLAR_LINKS.yacht, PILLAR_LINKS.apa, PILLAR_LINKS.concierge, PILLAR_LINKS.villas, PILLAR_LINKS.owner],
+  '/montenegro': [PILLAR_LINKS.yacht, PILLAR_LINKS.charter, PILLAR_LINKS.concierge, PILLAR_LINKS.villas],
+  '/montenegro/tivat': [PILLAR_LINKS.yacht, PILLAR_LINKS.charter, PILLAR_LINKS.apa, PILLAR_LINKS.concierge, PILLAR_LINKS.villas, PILLAR_LINKS.owner],
   '/montenegro/kotor': [PILLAR_LINKS.villas, PILLAR_LINKS.concierge],
-  '/adriatic': [PILLAR_LINKS.yacht, PILLAR_LINKS.apa, PILLAR_LINKS.owner],
-  '/fr/agence-site-web-tivat': [PILLAR_LINKS_FR.yacht, PILLAR_LINKS_FR.yachtGuide, PILLAR_LINKS_FR.concierge, PILLAR_LINKS_FR.villas, PILLAR_LINKS_FR.owner],
+  '/adriatic': [PILLAR_LINKS.yacht, PILLAR_LINKS.charter, PILLAR_LINKS.apa, PILLAR_LINKS.owner],
+  '/fr/agence-site-web-tivat': [PILLAR_LINKS_FR.yacht, PILLAR_LINKS_FR.charter, PILLAR_LINKS_FR.yachtGuide, PILLAR_LINKS_FR.concierge, PILLAR_LINKS_FR.villas, PILLAR_LINKS_FR.owner],
 }
 
 /* Les libellés fixes de la page, par langue (13/12/2026). */

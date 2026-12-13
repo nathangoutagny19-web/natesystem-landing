@@ -86,7 +86,7 @@ export const GUIDES: Guide[] = [
         ],
       },
     ],
-    pillar: { href: '/yacht-management-software', label: 'Custom yacht management software' },
+    pillar: { href: '/yacht-charter-software', label: 'Yacht charter management software' },
     faq: [
       { q: 'Who manages the APA during a charter?', a: 'The captain, who spends it on the costs of the trip and accounts for it to the client at the end.' },
       { q: 'What happens if the APA runs out?', a: 'The client tops it up during the charter, so the trip can go on as planned.' },
