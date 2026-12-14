@@ -18,6 +18,12 @@ import { hasTranslation, urlFor } from './routes'
 
 const OG_LOCALE: Record<Lang, string> = { fr: 'fr_FR', en: 'en_US', hu: 'hu_HU' }
 
+/** Une image de partage (og:image). */
+export type ShareImage = { url: string; width: number; height: number; alt: string }
+
+/** L'image de partage par défaut, celle du layout racine. */
+export const DEFAULT_SHARE_IMAGE: ShareImage = { url: '/og-image-2026-12.png', width: 1200, height: 630, alt: 'NateSystem' }
+
 /** L'adresse absolue, avec la barre finale du site (trailingSlash). */
 const abs = (p: string) => `${SITE_URL}${p === '/' ? '/' : `${p}/`}`
 
@@ -50,6 +56,7 @@ export function localeMetadata({
   description,
   keywords,
   robots,
+  image = DEFAULT_SHARE_IMAGE,
 }: {
   lang: Lang
   path: string
@@ -57,6 +64,8 @@ export function localeMetadata({
   description: string
   keywords?: string[]
   robots?: Metadata['robots']
+  /** Une image de partage propre à la page, sinon celle du site. */
+  image?: ShareImage
 }): Metadata {
   const alternates = localeAlternates(lang, path)
   const url = alternates.canonical as string
@@ -75,11 +84,18 @@ export function localeMetadata({
       url,
       type: 'website',
       locale: OG_LOCALE[lang],
-      images: [{ url: '/og-image-2026-12.png', width: 1200, height: 630, alt: 'NateSystem' }],
+      images: [image],
     },
   }
 }
 
-export function enMetadata(args: { path: string; title: string; description: string; keywords?: string[]; robots?: Metadata['robots'] }): Metadata {
+export function enMetadata(args: {
+  path: string
+  title: string
+  description: string
+  keywords?: string[]
+  robots?: Metadata['robots']
+  image?: ShareImage
+}): Metadata {
   return localeMetadata({ ...args, lang: 'en' })
 }

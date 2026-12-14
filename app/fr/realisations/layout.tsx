@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description: 'Des résultats réels, mesurés et documentés chez de vrais clients.',
     url: 'https://www.natesystem.com/fr/realisations/',
     type: 'website',
-    images: [{ url: '/og-image-2026-12.png', width: 1200, height: 630, alt: 'NateSystem' }],
+    images: [{ url: '/og/work-2026-12-fr.jpg', width: 2400, height: 1260, alt: 'Réalisations : projets clients construits par Nate System' }],
   },
 }
 
