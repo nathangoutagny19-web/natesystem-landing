@@ -83,6 +83,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
             : { fr: slash(g.alternate), en: slash(g.path) } } }
         : {}),
     })),
+    /* The lead magnet AUDIT (14/12/2026): English only, its own page (app/(en)/guides/yacht-charter-website-audit). */
+    { url: slash('/guides/yacht-charter-website-audit'), lastModified: '2026-12-16', changeFrequency: 'monthly' as const, priority: 0.8 },
     ...(['/guides', '/fr/guides'] as const).map((u) => ({
       url: slash(u),
       changeFrequency: 'monthly' as const,
