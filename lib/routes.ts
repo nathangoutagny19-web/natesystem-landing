@@ -101,7 +101,7 @@ export const EN_ONLY_ROUTES = [
   '/guides', '/glossary',
   '/guides/yacht-charter-apa-tracking', '/guides/owner-statement',
   '/guides/yacht-management-software-custom-or-off-the-shelf', '/guides/luxury-concierge-software-custom-or-off-the-shelf',
-  '/guides/yacht-charter-website-audit',
+  '/guides/yacht-charter-website-audit', '/guides/yacht-owner-statement-apa-kit',
 ] as const
 
 /**

@@ -85,6 +85,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     /* The lead magnet AUDIT (14/12/2026): English only, its own page (app/(en)/guides/yacht-charter-website-audit). */
     { url: slash('/guides/yacht-charter-website-audit'), lastModified: '2026-12-16', changeFrequency: 'monthly' as const, priority: 0.8 },
+    /* The lead magnet OWNER (guide of 06/01/2027, page live from 14/12/2026): English only, its own page (app/(en)/guides/yacht-owner-statement-apa-kit). */
+    { url: slash('/guides/yacht-owner-statement-apa-kit'), lastModified: '2026-12-14', changeFrequency: 'monthly' as const, priority: 0.8 },
     ...(['/guides', '/fr/guides'] as const).map((u) => ({
       url: slash(u),
       changeFrequency: 'monthly' as const,
