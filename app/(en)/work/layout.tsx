@@ -6,7 +6,7 @@ export const metadata: Metadata = enMetadata({
   title: 'Case studies: NateSystem client work',
   description:
     'Real results, measured and documented. How our clients replaced their scattered tools with custom software with AI built in.',
-  image: { url: '/og/work-v2-2026-12-en.jpg', width: 2400, height: 1254, alt: "Our work: client projects built by Nate System" },
+  image: { url: '/og/work-2026-12-en.jpg', width: 2400, height: 1260, alt: "Our work: client projects built by Nate System" },
 })
 
 export default function EnCaseStudiesLayout({ children }: { children: React.ReactNode }) {
