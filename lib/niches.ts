@@ -18,7 +18,9 @@
  * aucun client nommé ; les cas sont ceux déjà publiés, anonymes ; les visuels
  * sont des démos à données fictives.
  */
-import type { L } from '@/lib/pillars'
+/* The niche pages exist in French and English only (noindex, outside the
+   menu): their text keeps two languages, unlike the pillar pages. */
+type L = { fr: string; en: string }
 import { NICHE_SLUGS } from '@/lib/routes'
 
 export type NicheKey = 'yachting' | 'lifestyle' | 'propertyCare' | 'villas'

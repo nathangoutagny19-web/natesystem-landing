@@ -61,13 +61,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   })
 
-  /* 2. Pages piliers et « Ce qu'on construit » : paires français / anglais. */
+  /* 2. Pages piliers et « Ce qu'on construit » : français, anglais et, depuis
+        le 16/12/2026, hongrois. */
   const pairRoutes: MetadataRoute.Sitemap = [...CAPABILITIES, ...PILLARS].flatMap((p) => {
-    const languages = { fr: slash(p.path.fr), en: slash(p.path.en) }
-    return [
-      { url: slash(p.path.en), lastModified: p.updated, changeFrequency: 'monthly' as const, priority: 0.95, alternates: { languages } },
-      { url: slash(p.path.fr), lastModified: p.updated, changeFrequency: 'monthly' as const, priority: 0.95, alternates: { languages } },
-    ]
+    const languages = { fr: slash(p.path.fr), en: slash(p.path.en), hu: slash(p.path.hu) }
+    return [p.path.en, p.path.fr, p.path.hu].map((u) => ({
+      url: slash(u), lastModified: p.updated, changeFrequency: 'monthly' as const, priority: 0.95, alternates: { languages },
+    }))
   })
 
   /* 3. Guides, lexique compris, avec l'autre langue quand elle existe, et l'index des guides. */

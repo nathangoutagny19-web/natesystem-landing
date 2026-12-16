@@ -2,6 +2,8 @@
 
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import { makeD } from '@/lib/lang'
+import type { Lang } from '@/lib/i18n'
 
 /**
  * LA DÉMO VELA RESIDENCES DANS LA PAGE (4 décembre 2026).
@@ -18,9 +20,9 @@ import { useEffect, useState } from 'react'
  * plein écran, parce qu'un site dans un cadre de 350 px ne se joue pas.
  * Programme fictif, images générées par IA : la légende le dit.
  */
-export default function VelaEmbed({ lang, caption }: { lang: 'fr' | 'en'; caption: string }) {
+export default function VelaEmbed({ lang, caption }: { lang: Lang; caption: string }) {
   const [wide, setWide] = useState(false)
-  const fr = lang === 'fr'
+  const d = makeD(lang)
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 900px)')
@@ -37,7 +39,7 @@ export default function VelaEmbed({ lang, caption }: { lang: 'fr' | 'en'; captio
           {wide ? (
             <iframe
               src="/demo/vela/"
-              title={fr ? 'Démo interactive : Vela Residences, programme fictif' : 'Interactive demo: Vela Residences, a fictional development'}
+              title={d('Démo interactive : Vela Residences, programme fictif', 'Interactive demo: Vela Residences, a fictional development', 'Interaktív demó: Vela Residences, fiktív projekt')}
               loading="lazy"
               className="ve-iframe"
               allow="fullscreen"
@@ -46,7 +48,7 @@ export default function VelaEmbed({ lang, caption }: { lang: 'fr' | 'en'; captio
             <a href="/demo/vela/" className="ve-poster">
               <Image
                 src="/demo/vela/img/vela-facade.jpg"
-                alt={fr ? 'Vela Residences, une tour fictive sur la baie de Tivat, au coucher du soleil' : 'Vela Residences, a fictional tower on the Bay of Tivat at sunset'}
+                alt={d('Vela Residences, une tour fictive sur la baie de Tivat, au coucher du soleil', 'Vela Residences, a fictional tower on the Bay of Tivat at sunset', 'Vela Residences, egy fiktív torony a Tivati-öbölben, naplementekor')}
                 fill
                 sizes="92vw"
                 /* Sur téléphone, cette affiche est la plus grande image du haut
@@ -55,7 +57,7 @@ export default function VelaEmbed({ lang, caption }: { lang: 'fr' | 'en'; captio
                 fetchPriority="high"
                 style={{ objectFit: 'cover', objectPosition: 'center' }}
               />
-              <span className="font-sans ve-open">{fr ? 'Ouvrir la démo' : 'Open the demo'} →</span>
+              <span className="font-sans ve-open">{d('Ouvrir la démo', 'Open the demo', 'A demó megnyitása')} →</span>
             </a>
           )}
         </div>
@@ -64,7 +66,7 @@ export default function VelaEmbed({ lang, caption }: { lang: 'fr' | 'en'; captio
         <span className="ve-cap-dot" aria-hidden="true" />
         {caption}
         <a href="/demo/vela/" target="_blank" rel="noopener" className="ve-full">
-          {fr ? 'Plein écran ↗' : 'Full screen ↗'}
+          {d('Plein écran ↗', 'Full screen ↗', 'Teljes képernyő ↗')}
         </a>
       </figcaption>
 

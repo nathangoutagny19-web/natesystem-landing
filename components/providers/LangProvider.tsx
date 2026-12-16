@@ -71,9 +71,11 @@ export function mirrorPath(pathname: string, target: Lang): string {
   const here = (pathname.split('#')[0].split('?')[0].replace(/\/+$/, '') || '/')
   /* Les pages de niche (08/12/2026) et la page Tivat (13/12/2026) se relient
      de la même façon ; elles n'existent pas en hongrois, le drapeau HU ramène
-     à l'accueil hongrois. */
-  const pair = [...PILLAR_ROUTE_PAIRS, ...NICHE_ROUTE_PAIRS, ...LOCAL_ROUTE_PAIRS].find((p) => p.fr === here || p.en === here)
-  if (pair) return target === 'fr' ? `${pair.fr}/` : target === 'en' ? `${pair.en}/` : '/hu/'
+     à l'accueil hongrois. Les pages piliers ont leur version hongroise depuis
+     le 16/12/2026. */
+  const pairs: { fr: string; en: string; hu?: string }[] = [...PILLAR_ROUTE_PAIRS, ...NICHE_ROUTE_PAIRS, ...LOCAL_ROUTE_PAIRS]
+  const pair = pairs.find((p) => p.fr === here || p.en === here || p.hu === here)
+  if (pair) return target === 'fr' ? `${pair.fr}/` : target === 'en' ? `${pair.en}/` : pair.hu ? `${pair.hu}/` : '/hu/'
   if (isEnglishOnly(here)) return target === 'en' ? `${here}/` : target === 'fr' ? '/fr/' : '/hu/'
   const { path } = parseUrl(here)
   if (!hasTranslation(path, target)) return target === 'en' ? '/' : `/${target}/`

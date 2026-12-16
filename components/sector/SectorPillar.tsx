@@ -9,11 +9,13 @@ import MobileCta from '@/components/layout/MobileCta'
 import FadeUp from '@/components/ui/FadeUp'
 import ClientsBar from '@/components/home/ClientsBar'
 import DeviceMockup from '@/components/ui/DeviceMockup'
-import { IsoBranding } from '@/components/home/iso'
+import { IsoBranding, IsoSoftware, IsoAI, IsoPlatforms, IsoApps, IsoWebsite } from '@/components/home/iso'
 import WorldMap from '@/components/about/WorldMap'
 import AuditFinal from '@/components/home/AuditFinal'
 import { useLang } from '@/components/providers/LangProvider'
-import { localizedHref } from '@/lib/routes'
+import { absoluteUrl, localizedHref } from '@/lib/routes'
+import { makeD } from '@/lib/lang'
+import type { Lang } from '@/lib/i18n'
 import { AUDIT_LINK, SITE_URL } from '@/lib/constants'
 import type { Pillar } from '@/lib/pillars'
 import { GUIDES } from '@/lib/guides'
@@ -33,11 +35,24 @@ const VelaEmbed = dynamic(() => import('@/components/demo/VelaEmbed'))
  * Données structurées : Service, FAQPage (mot pour mot ce qui est affiché) et
  * BreadcrumbList.
  */
+/* Le hongrois n'a pas de captures de la démo (elle existe en français et en
+   anglais) : à la place d'un écran en anglais, le dessin du métier, celui des
+   cartes Services, qui parle hongrois (16/12/2026, « tout en hongrois quand
+   on est en hongrois »). */
+function HeroIso({ k, lang }: { k: string; lang: Lang }) {
+  if (k === 'charter' || k === 'conciergerie') return <IsoAI lang={lang} />
+  if (k === 'proprietes') return <IsoApps lang={lang} />
+  if (k === 'platforms') return <IsoPlatforms lang={lang} />
+  if (k === 'websites') return <IsoWebsite lang={lang} />
+  return <IsoSoftware lang={lang} />
+}
+
 export default function SectorPillar({ pillar }: { pillar: Pillar }) {
-  const { lang: rawLang } = useLang()
-  const lang: 'fr' | 'en' = rawLang === 'fr' ? 'fr' : 'en'
-  const t = (v: { fr: string; en: string }) => v[lang]
+  const { lang } = useLang()
+  const t = (v: Record<Lang, string>) => v[lang]
+  const d = makeD(lang)
   const fr = lang === 'fr'
+  const mockSrc = pillar.mock ? pillar.mock.src[lang] : undefined
   const [open, setOpen] = useState(0)
   const url = `${SITE_URL}${pillar.path[lang]}/`
 
@@ -77,7 +92,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: fr ? 'Accueil' : 'Home', item: fr ? `${SITE_URL}/fr/` : `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 1, name: d('Accueil', 'Home', 'Főoldal'), item: absoluteUrl('/', lang) },
         { '@type': 'ListItem', position: 2, name: t(pillar.serviceType), item: url },
       ],
     },
@@ -101,12 +116,15 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
               <p className="font-sans sp-sub">{t(pillar.sub)}</p>
               <div className="sp-ctas">
                 <Link href={localizedHref(AUDIT_LINK, lang)} className="v3-pill">
-                  {fr ? 'Recevoir votre audit gratuit' : 'Get your free audit'} <span aria-hidden="true">→</span>
+                  {d('Recevoir votre audit gratuit', 'Get your free audit', 'Kérje ingyenes auditját')} <span aria-hidden="true">→</span>
                 </Link>
-                {/* Depuis le 13/12/2026, la page Tivat existe en français. */}
-                <Link href={fr ? '/fr/agence-site-web-tivat' : '/montenegro/tivat'} className="v3-link sp-link">
-                  {fr ? 'Notre agence à Tivat' : 'Our base in Tivat'}
-                </Link>
+                {/* Depuis le 13/12/2026, la page Tivat existe en français. Pas de
+                    page Tivat en hongrois : le lien n'y apparaît pas. */}
+                {lang !== 'hu' && (
+                  <Link href={fr ? '/fr/agence-site-web-tivat' : '/montenegro/tivat'} className="v3-link sp-link">
+                    {fr ? 'Notre agence à Tivat' : 'Our base in Tivat'}
+                  </Link>
+                )}
               </div>
             </div>
           </FadeUp>
@@ -114,15 +132,17 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
           <FadeUp delay={0.1}>
             {pillar.mock?.live ? (
               /* La démo jouable (02/12/2026) : une vraie petite appli, rendue côté serveur. */
-              <LivePhoneDemo lang={fr ? 'fr' : 'en'} caption={t(pillar.mock.caption)} />
+              <LivePhoneDemo lang={lang} caption={t(pillar.mock.caption)} />
             ) : pillar.iso === 'branding' ? (
               /* Page Branding : l'illustration isométrique de la carte Services (13/12/2026). */
-              <div className="sp-iso" aria-hidden="true"><IsoBranding lang={fr ? 'fr' : 'en'} /></div>
-            ) : pillar.mock ? (
+              <div className="sp-iso" aria-hidden="true"><IsoBranding lang={lang} /></div>
+            ) : pillar.mock && !mockSrc ? (
+              <div className="sp-iso" aria-hidden="true"><HeroIso k={pillar.key} lang={lang} /></div>
+            ) : pillar.mock && mockSrc ? (
               /* Pages « Services » : le travail montré en maquette (01/12/2026). */
               <DeviceMockup
                 kind={pillar.mock.kind}
-                src={t(pillar.mock.src)}
+                src={mockSrc}
                 alt={t(pillar.mock.alt)}
                 caption={t(pillar.mock.caption)}
                 host={pillar.mock.host}
@@ -138,13 +158,13 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
         </div>
         {pillar.scene3d && (
           <div className="sp-3d">
-            <VelaEmbed lang={fr ? 'fr' : 'en'} caption={t(pillar.scene3d.caption)} />
+            <VelaEmbed lang={lang} caption={t(pillar.scene3d.caption)} />
           </div>
         )}
         {/* La réponse directe : qui, quoi, où, pour qui (05/12/2026). C'est le
             passage que reprennent Google et les moteurs de réponse. */}
         <div className="sp-brief">
-          <p className="v3-label">{fr ? 'En bref' : 'In short'}</p>
+          <p className="v3-label">{d('En bref', 'In short', 'Röviden')}</p>
           <p className="font-sans sp-answer">{t(pillar.answer)}</p>
           <p className="font-mono sp-updated">
             <time dateTime={pillar.updated}>{updatedLabel(pillar.updated, lang)}</time>
@@ -158,7 +178,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
       <section className="lx-section">
         <div className="lx-wrap">
           <FadeUp>
-            <span className="v3-label">{fr ? 'Pour qui' : 'Who it’s for'}</span>
+            <span className="v3-label">{d('Pour qui', 'Who it’s for', 'Kinek szól')}</span>
             <h2 className="lx-title">
               {pillar.whoTitle[lang][0]}
               <span className="accent">{pillar.whoTitle[lang][1]}</span>
@@ -182,7 +202,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
       <section className="lx-section v3-night">
         <div className="lx-narrow">
           <FadeUp>
-            <span className="v3-label">{fr ? 'Aujourd’hui' : 'Today'}</span>
+            <span className="v3-label">{d('Aujourd’hui', 'Today', 'Ma')}</span>
             <p className="font-serif sp-pain">{t(pillar.pain)}</p>
           </FadeUp>
         </div>
@@ -192,7 +212,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
       <section className="lx-section">
         <div className="lx-wrap">
           <FadeUp>
-            <span className="v3-label">{fr ? 'Ce que nous construisons' : 'What we build'}</span>
+            <span className="v3-label">{d('Ce que nous construisons', 'What we build', 'Amit építünk')}</span>
             <h2 className="lx-title">
               {pillar.buildsTitle[lang][0]}
               <span className="accent">{pillar.buildsTitle[lang][1]}</span>
@@ -218,19 +238,19 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
       <section className="lx-section v3-night">
         <div className="lx-wrap">
           <FadeUp>
-            <span className="v3-label">{fr ? 'Le vrai choix' : 'The real choice'}</span>
+            <span className="v3-label">{d('Le vrai choix', 'The real choice', 'A valódi döntés')}</span>
             <h2 className="lx-title">
-              {pillar.compare.title ? pillar.compare.title[lang][0] : fr ? 'Sur mesure ou ' : 'Custom or '}
-              <span className="accent">{pillar.compare.title ? pillar.compare.title[lang][1] : fr ? 'logiciel du marché ?' : 'off-the-shelf?'}</span>
+              {pillar.compare.title ? pillar.compare.title[lang][0] : d('Sur mesure ou ', 'Custom or ', 'Egyedi vagy ')}
+              <span className="accent">{pillar.compare.title ? pillar.compare.title[lang][1] : d('logiciel du marché ?', 'off-the-shelf?', 'dobozos szoftver?')}</span>
             </h2>
             <p className="lx-lead">{t(pillar.compare.intro)}</p>
           </FadeUp>
           <FadeUp delay={0.06}>
-            <div className="sp-table" role="table" aria-label={fr ? 'Comparaison' : 'Comparison'}>
+            <div className="sp-table" role="table" aria-label={d('Comparaison', 'Comparison', 'Összehasonlítás')}>
               <div className="sp-row sp-row-head" role="row">
                 <span role="columnheader" />
-                <span role="columnheader" className="font-sans">{pillar.compare.marketLabel ? t(pillar.compare.marketLabel) : fr ? 'Logiciel du marché' : 'Off-the-shelf'}</span>
-                <span role="columnheader" className="font-sans sp-col-us">{fr ? 'Sur mesure, avec NateSystem' : 'Custom, with NateSystem'}</span>
+                <span role="columnheader" className="font-sans">{pillar.compare.marketLabel ? t(pillar.compare.marketLabel) : d('Logiciel du marché', 'Off-the-shelf', 'Dobozos szoftver')}</span>
+                <span role="columnheader" className="font-sans sp-col-us">{d('Sur mesure, avec NateSystem', 'Custom, with NateSystem', 'Egyedi, a NateSystemmel')}</span>
               </div>
               {pillar.compare.rows.map((r) => (
                 <div key={r.criterion.en} className="sp-row" role="row">
@@ -248,15 +268,17 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
       <section className="lx-section">
         <div className="lx-wrap">
           <FadeUp>
-            <span className="v3-label">{fr ? 'Où nous sommes' : 'Where we are'}</span>
+            <span className="v3-label">{d('Où nous sommes', 'Where we are', 'Hol vagyunk')}</span>
             <h2 className="lx-title">
-              {fr ? 'Depuis Tivat, ' : 'From Tivat, '}
-              <span className="accent">{fr ? 'sur place quand il le faut.' : 'on site when it matters.'}</span>
+              {d('Depuis Tivat, ', 'From Tivat, ', 'Tivatból, ')}
+              <span className="accent">{d('sur place quand il le faut.', 'on site when it matters.', 'személyesen, amikor számít.')}</span>
             </h2>
             <p className="lx-lead">
-              {fr
-                ? 'Basés à Tivat, sur la baie de Kotor. On vous rencontre sur place autour de Porto Montenegro et de Kotor, et on travaille à distance avec nos clients en France, en Suisse, en Espagne, en Hongrie, aux États-Unis et aux Émirats.'
-                : 'Based in Tivat, on the Bay of Kotor. We meet you in person around Porto Montenegro and Kotor, and work remotely with clients in France, Switzerland, Spain, Hungary, the United States and the UAE.'}
+              {d(
+                'Basés à Tivat, sur la baie de Kotor. On vous rencontre sur place autour de Porto Montenegro et de Kotor, et on travaille à distance avec nos clients en France, en Suisse, en Espagne, en Hongrie, aux États-Unis et aux Émirats.',
+                'Based in Tivat, on the Bay of Kotor. We meet you in person around Porto Montenegro and Kotor, and work remotely with clients in France, Switzerland, Spain, Hungary, the United States and the UAE.',
+                'Tivatban dolgozunk, a Kotori-öbölben. Porto Montenegro és Kotor környékén személyesen is találkozunk, ügyfeleinkkel pedig Franciaországban, Svájcban, Spanyolországban, Magyarországon, az Egyesült Államokban és az Egyesült Arab Emírségekben távolról dolgozunk.',
+              )}
             </p>
           </FadeUp>
           <WorldMap />
@@ -269,7 +291,7 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
       {(pillar.related?.length || GUIDES.some((g) => g.lang === lang && g.pillar.href === pillar.path[lang])) && (
         <section className="lx-section" style={{ paddingTop: 0 }}>
           <div className="lx-wrap">
-            <span className="v3-label">{pillar.related?.length ? (fr ? 'À voir aussi' : 'See also') : 'Guides'}</span>
+            <span className="v3-label">{pillar.related?.length ? d('À voir aussi', 'See also', 'Lásd még') : d('Guides', 'Guides', 'Útmutatók')}</span>
             <ul className="sp-guides">
               {pillar.related?.map((r) => (
                 <li key={r.href[lang]}>
@@ -296,10 +318,10 @@ export default function SectorPillar({ pillar }: { pillar: Pillar }) {
       <section className="lx-section v3-night">
         <div className="sp-faq-wrap">
           <FadeUp>
-            <span className="v3-label" style={{ textAlign: 'center' }}>FAQ</span>
+            <span className="v3-label" style={{ textAlign: 'center' }}>{d('FAQ', 'FAQ', 'GYIK')}</span>
             <h2 className="lx-title" style={{ margin: '18px auto 0', textAlign: 'center', maxWidth: 'none' }}>
-              {fr ? 'Ce qu’on nous demande ' : 'What people ask us '}
-              <span className="accent">{fr ? 'avant de commencer.' : 'before we start.'}</span>
+              {d('Ce qu’on nous demande ', 'What people ask us ', 'Amit kérdezni szoktak ')}
+              <span className="accent">{d('avant de commencer.', 'before we start.', 'mielőtt elkezdjük.')}</span>
             </h2>
           </FadeUp>
           <ol className="sp-faq">

@@ -98,7 +98,7 @@ export const EN_ONLY_ROUTES = [
   '/montenegro', '/montenegro/tivat', '/montenegro/kotor', '/adriatic',
   '/yacht-management-software', '/yacht-charter-software', '/luxury-concierge-software', '/luxury-villa-management-software',
   '/app-development', '/platform-development', '/custom-software-development', '/web-design-development',
-  '/interactive-3d-visualization', '/real-estate-developer-software',
+  '/interactive-3d-visualization', '/real-estate-developer-software', '/branding',
   '/guides', '/glossary',
   '/guides/yacht-charter-apa-tracking', '/guides/owner-statement',
   '/guides/yacht-management-software-custom-or-off-the-shelf', '/guides/luxury-concierge-software-custom-or-off-the-shelf',
@@ -107,19 +107,23 @@ export const EN_ONLY_ROUTES = [
 
 /**
  * LES PAIRES FRANÇAIS / ANGLAIS À SLUGS DIFFÉRENTS, en adresses publiques :
- * pages piliers, pages « Ce qu'on construit », guides, lexique.
+ * pages piliers, pages « Ce qu'on construit », guides, lexique. Les pages
+ * piliers et « Ce qu'on construit » ont aussi leur version hongroise depuis le
+ * 16/12/2026 (Nathan : « tout en hongrois quand on est en hongrois ») : avant,
+ * le menu hongrois menait aux pages anglaises.
  */
-export const PILLAR_ROUTE_PAIRS: { fr: string; en: string }[] = [
-  { fr: '/fr/logiciel-gestion-yacht-sur-mesure', en: '/yacht-management-software' },
-  { fr: '/fr/logiciel-yacht-charter', en: '/yacht-charter-software' },
-  { fr: '/fr/logiciel-conciergerie-de-luxe', en: '/luxury-concierge-software' },
-  { fr: '/fr/logiciel-gestion-villas-de-luxe', en: '/luxury-villa-management-software' },
-  { fr: '/fr/application-web-sur-mesure', en: '/app-development' },
-  { fr: '/fr/plateforme-sur-mesure', en: '/platform-development' },
-  { fr: '/fr/logiciel-gestion-sur-mesure', en: '/custom-software-development' },
-  { fr: '/fr/creation-site-internet-sur-mesure', en: '/web-design-development' },
-  { fr: '/fr/visualisation-3d-interactive', en: '/interactive-3d-visualization' },
-  { fr: '/fr/logiciel-promoteur-immobilier', en: '/real-estate-developer-software' },
+export const PILLAR_ROUTE_PAIRS: { fr: string; en: string; hu?: string }[] = [
+  { fr: '/fr/logiciel-gestion-yacht-sur-mesure', en: '/yacht-management-software', hu: '/hu/jachtkezelo-szoftver' },
+  { fr: '/fr/logiciel-yacht-charter', en: '/yacht-charter-software', hu: '/hu/jachtcharter-szoftver' },
+  { fr: '/fr/logiciel-conciergerie-de-luxe', en: '/luxury-concierge-software', hu: '/hu/luxus-concierge-szoftver' },
+  { fr: '/fr/logiciel-gestion-villas-de-luxe', en: '/luxury-villa-management-software', hu: '/hu/luxusvilla-kezelo-szoftver' },
+  { fr: '/fr/application-web-sur-mesure', en: '/app-development', hu: '/hu/alkalmazasfejlesztes' },
+  { fr: '/fr/plateforme-sur-mesure', en: '/platform-development', hu: '/hu/platformfejlesztes' },
+  { fr: '/fr/logiciel-gestion-sur-mesure', en: '/custom-software-development', hu: '/hu/egyedi-szoftverfejlesztes' },
+  { fr: '/fr/creation-site-internet-sur-mesure', en: '/web-design-development', hu: '/hu/weboldal-keszites' },
+  { fr: '/fr/visualisation-3d-interactive', en: '/interactive-3d-visualization', hu: '/hu/interaktiv-3d-vizualizacio' },
+  { fr: '/fr/logiciel-promoteur-immobilier', en: '/real-estate-developer-software', hu: '/hu/ingatlanfejlesztoi-szoftver' },
+  { fr: '/fr/creation-identite-visuelle', en: '/branding', hu: '/hu/arculattervezes' },
   { fr: '/fr/guides', en: '/guides' },
   { fr: '/fr/lexique', en: '/glossary' },
   { fr: '/fr/guides/releve-proprietaire', en: '/guides/owner-statement' },
@@ -233,6 +237,13 @@ export function localizedHref(path: string, lang: Lang): string {
   const base = hashAt === -1 ? path : path.slice(0, hashAt)
   const tail = hashAt === -1 ? '' : path.slice(hashAt)
   const c = clean(base)
+  /* Une page anglaise qui a sa jumelle dans la langue affichée y mène
+     (pages piliers : /yacht-management-software → /hu/jachtkezelo-szoftver). */
+  if (isEnglishOnly(c) && lang !== 'en') {
+    const pair = PILLAR_ROUTE_PAIRS.find((p) => p.en === c)
+    const twin = pair ? (lang === 'fr' ? pair.fr : pair.hu) : undefined
+    if (twin) return twin + tail
+  }
   if (/^\/(fr|hu)(?=\/|$)/.test(c) || isEnglishOnly(c)) return c + tail
   const target: Lang = lang !== 'fr' && hasTranslation(c, lang) ? lang : 'fr'
   return urlFor(c, target) + tail

@@ -118,7 +118,7 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
   const counter = useRef(0)
 
   const t = (x: L) => x[lang]
-  const tt = (fr: string, en: string) => (lang === 'fr' ? fr : en)
+  const tt = (fr: string, en: string, hu: string) => (lang === 'fr' ? fr : lang === 'hu' ? hu : en)
 
   /* L'invitation : l'anneau sur le menu apparaît après un temps, et disparaît au premier geste. */
   useEffect(() => {
@@ -159,37 +159,37 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
     if (r.status === 'needs') {
       setStatus(r.id, 'confirmed')
       setSheet(null)
-      say(tt(`Accord donné. ${r.supplier} est prévenu.`, `Approved. ${r.supplier} has been told.`))
+      say(tt(`Accord donné. ${r.supplier} est prévenu.`, `Approved. ${r.supplier} has been told.`, `Jóváhagyva. ${r.supplier} értesítve.`))
     } else if (r.status === 'new') {
       setStatus(r.id, 'progress')
-      say(tt('Confiée à Hélène. Elle s’en occupe.', 'Handed to Hélène. She’s on it.'))
+      say(tt('Confiée à Hélène. Elle s’en occupe.', 'Handed to Hélène. She’s on it.', 'Átadva Hélène-nek. Már intézi.'))
     } else if (r.status === 'progress') {
       setStatus(r.id, 'confirmed')
-      say(tt('Confirmée. Le client reçoit le détail.', 'Confirmed. The guest gets the details.'))
+      say(tt('Confirmée. Le client reçoit le détail.', 'Confirmed. The guest gets the details.', 'Megerősítve. A vendég megkapja a részleteket.'))
     } else if (r.status === 'waiting') {
-      say(tt(`Relance envoyée à ${r.supplier}.`, `Reminder sent to ${r.supplier}.`))
+      say(tt(`Relance envoyée à ${r.supplier}.`, `Reminder sent to ${r.supplier}.`, `Emlékeztető elküldve: ${r.supplier}.`))
       later(() => {
         setStatus(r.id, 'confirmed')
         setNotifs((n) => [
-          { id: `ok-${r.id}`, text: { fr: `${r.supplier} a confirmé : ${r.title.fr}.`, en: `${r.supplier} confirmed: ${r.title.en}.` }, time: { fr: 'à l’instant', en: 'just now' } },
+          { id: `ok-${r.id}`, text: { fr: `${r.supplier} a confirmé : ${r.title.fr}.`, en: `${r.supplier} confirmed: ${r.title.en}.`, hu: `${r.supplier} megerősítette: ${r.title.hu}.` }, time: { fr: 'à l’instant', en: 'just now', hu: 'épp most' } },
           ...n,
         ])
         setUnread((u) => u + 1)
-        say(tt(`${r.supplier} vient de confirmer.`, `${r.supplier} just confirmed.`))
+        say(tt(`${r.supplier} vient de confirmer.`, `${r.supplier} just confirmed.`, `${r.supplier} épp most megerősítette.`))
       }, 1900)
     } else if (r.status === 'confirmed') {
-      say(tt(`Message envoyé à ${r.guest}.`, `Message sent to ${r.guest}.`))
+      say(tt(`Message envoyé à ${r.guest}.`, `Message sent to ${r.guest}.`, `Üzenet elküldve: ${r.guest}.`))
     }
   }
 
   const actLabel = (st: ReqStatus) =>
     ({
-      needs: tt('Donner mon accord', 'Approve'),
-      new: tt('Confier à Hélène', 'Hand to Hélène'),
-      progress: tt('Marquer confirmée', 'Mark as confirmed'),
-      waiting: tt('Relancer le prestataire', 'Remind the supplier'),
-      confirmed: tt('Envoyer le détail au client', 'Send the details to the guest'),
-      done: tt('Terminée', 'Done'),
+      needs: tt('Donner mon accord', 'Approve', 'Jóváhagyás'),
+      new: tt('Confier à Hélène', 'Hand to Hélène', 'Átadás Hélène-nek'),
+      progress: tt('Marquer confirmée', 'Mark as confirmed', 'Megjelölés megerősítettként'),
+      waiting: tt('Relancer le prestataire', 'Remind the supplier', 'Emlékeztető a szolgáltatónak'),
+      confirmed: tt('Envoyer le détail au client', 'Send the details to the guest', 'Részletek küldése a vendégnek'),
+      done: tt('Terminée', 'Done', 'Teljesítve'),
     })[st]
 
   const addRequest = (r: DemoRequest) => {
@@ -199,14 +199,14 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
     go('requests')
     setFlash(r.id)
     later(() => setFlash(null), 1800)
-    say(tt('Demande créée. Hélène la voit déjà.', 'Request created. Hélène already sees it.'))
+    say(tt('Demande créée. Hélène la voit déjà.', 'Request created. Hélène already sees it.', 'Kérés létrehozva. Hélène már látja.'))
   }
 
   const CATS: L[] = [
-    { fr: 'Chef privé', en: 'Private chef' },
-    { fr: 'Bateau', en: 'Boat' },
-    { fr: 'Transfert', en: 'Transfer' },
-    { fr: 'Massage', en: 'Massage' },
+    { fr: 'Chef privé', en: 'Private chef', hu: 'Magánséf' },
+    { fr: 'Bateau', en: 'Boat', hu: 'Hajó' },
+    { fr: 'Transfert', en: 'Transfer', hu: 'Transzfer' },
+    { fr: 'Massage', en: 'Massage', hu: 'Masszázs' },
   ]
   const VILLAS = [
     { villa: 'Villa Solenne', guest: 'Claire Moreau' },
@@ -224,18 +224,18 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
     <div
       className={cx(s.app, dark && s.dark)}
       role="region"
-      aria-label={tt('Démo interactive d’une application, données fictives', 'Interactive app demo, sample data')}
+      aria-label={tt('Démo interactive d’une application, données fictives', 'Interactive app demo, sample data', 'Interaktív alkalmazásdemó, fiktív adatok')}
       onPointerDownCapture={() => setTouched(true)}
     >
       {/* La barre du haut */}
       <div className={s.top}>
-        <button type="button" className={cx(s.iconBtn, s.plain, hint && !touched && s.pulse)} onClick={() => setMenu(true)} aria-label={tt('Ouvrir le menu', 'Open the menu')}>
+        <button type="button" className={cx(s.iconBtn, s.plain, hint && !touched && s.pulse)} onClick={() => setMenu(true)} aria-label={tt('Ouvrir le menu', 'Open the menu', 'Menü megnyitása')}>
           <Menu />
         </button>
-        <button type="button" className={s.iconBtn} onClick={() => say(tt('La recherche trouve un client, une villa ou un prestataire.', 'Search finds any guest, villa or supplier.'))} aria-label={tt('Rechercher', 'Search')}>
+        <button type="button" className={s.iconBtn} onClick={() => say(tt('La recherche trouve un client, une villa ou un prestataire.', 'Search finds any guest, villa or supplier.', 'A keresés bármely vendéget, villát vagy szolgáltatót megtalál.'))} aria-label={tt('Rechercher', 'Search', 'Keresés')}>
           <Search />
         </button>
-        <span className={s.demoPill}>{tt('DÉMO', 'DEMO')}</span>
+        <span className={s.demoPill}>{tt('DÉMO', 'DEMO', 'DEMÓ')}</span>
         <button
           type="button"
           className={s.iconBtn}
@@ -243,7 +243,7 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
             setBell((b) => !b)
             setUnread(0)
           }}
-          aria-label={tt('Notifications', 'Notifications')}
+          aria-label={tt('Notifications', 'Notifications', 'Értesítések')}
         >
           <Bell />
           {unread > 0 && <span className={s.badge}>{unread}</span>}
@@ -251,8 +251,9 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
         <div className={s.langSwitch}>
           <button type="button" className={cx(lang === 'fr' && s.langOn)} onClick={() => setLang('fr')}>FR</button>
           <button type="button" className={cx(lang === 'en' && s.langOn)} onClick={() => setLang('en')}>EN</button>
+          <button type="button" className={cx(lang === 'hu' && s.langOn)} onClick={() => setLang('hu')}>HU</button>
         </div>
-        <button type="button" className={s.iconBtn} onClick={() => setDark((d) => !d)} aria-label={tt('Changer de thème', 'Switch theme')}>
+        <button type="button" className={s.iconBtn} onClick={() => setDark((d) => !d)} aria-label={tt('Changer de thème', 'Switch theme', 'Téma váltása')}>
           {dark ? <Sun /> : <Moon />}
         </button>
       </div>
@@ -260,7 +261,7 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
       <AnimatePresence>
         {hint && !touched && (
           <motion.div className={s.tip} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={ease}>
-            {tt('Touchez ici pour ouvrir le menu', 'Tap here to open the menu')}
+            {tt('Touchez ici pour ouvrir le menu', 'Tap here to open the menu', 'Koppintson ide a menü megnyitásához')}
           </motion.div>
         )}
       </AnimatePresence>
@@ -271,34 +272,34 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
           <motion.div key={screen} className={s.page} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -14 }} transition={ease}>
             {screen === 'today' && (
               <>
-                <p className={s.eyebrow}>{tt('Jeudi 18 juin · 8 h 45', 'Thursday 18 June · 8:45')}</p>
-                <p className={s.title}>{tt('Bonjour Camille', 'Good morning Camille')}</p>
+                <p className={s.eyebrow}>{tt('Jeudi 18 juin · 8 h 45', 'Thursday 18 June · 8:45', 'Június 18., csütörtök · 8:45')}</p>
+                <p className={s.title}>{tt('Bonjour Camille', 'Good morning Camille', 'Jó reggelt, Camille')}</p>
                 <p className={s.sub}>
                   {needs.length
-                    ? tt('Une demande a besoin de vous. Le reste, l’équipe s’en occupe.', 'One request needs you. The team handles the rest.')
-                    : tt('Rien ne vous attend : l’équipe a tout en main.', 'Nothing is waiting for you: the team has everything in hand.')}
+                    ? tt('Une demande a besoin de vous. Le reste, l’équipe s’en occupe.', 'One request needs you. The team handles the rest.', 'Egy kérés Önre vár. A többit a csapat intézi.')
+                    : tt('Rien ne vous attend : l’équipe a tout en main.', 'Nothing is waiting for you: the team has everything in hand.', 'Semmi nem vár Önre: a csapat mindent kézben tart.')}
                 </p>
                 <div className={s.actions}>
                   <button type="button" className={s.btn} onClick={() => { setParsed(false); setSheet({ kind: 'paste' }) }}>
-                    <ClipboardPaste /> {tt('Coller un message', 'Paste a message')}
+                    <ClipboardPaste /> {tt('Coller un message', 'Paste a message', 'Üzenet beillesztése')}
                   </button>
                   <button type="button" className={cx(s.btn, s.btnPrimary)} onClick={() => { setNewCat(null); setNewVilla(null); setSheet({ kind: 'new' }) }}>
-                    <Plus /> {tt('Nouvelle', 'New request')}
+                    <Plus /> {tt('Nouvelle', 'New request', 'Új kérés')}
                   </button>
                 </div>
 
                 <div className={s.stats}>
-                  <Stat label={tt('Ont besoin de vous', 'Need you')} value={String(needs.length)} hint={needs.length ? tt('à regarder ce matin', 'to look at this morning') : tt('l’équipe a tout en main', 'the team has everything in hand')} tone={needs.length ? 'accent' : 'ok'} icon={<Zap />} onClick={() => (needs[0] ? setSheet({ kind: 'req', id: needs[0].id }) : go('requests'))} />
-                  <Stat label={tt('Réglées par l’équipe', 'Settled by the team')} value={String(settled)} hint={tt('demandes en 7 jours, sans vous', 'requests in 7 days, without you')} tone="ok" icon={<Users />} onClick={() => go('team')} />
-                  <Stat label={tt('Arrivées cette semaine', 'Arrivals this week')} value="1" hint={tt('2 séjours en cours', '2 stays in progress')} tone="sand" icon={<BedDouble />} onClick={() => { setPhase('arriving'); go('stays') }} />
-                  <Stat label={tt('En retard', 'Overdue')} value={tt('37 800 €', '€37,800')} hint={tt('1 solde', '1 balance')} tone="risk" icon={<Wallet />} onClick={() => setSheet({ kind: 'stay', id: 'bianchi' })} />
+                  <Stat label={tt('Ont besoin de vous', 'Need you', 'Önre várnak')} value={String(needs.length)} hint={needs.length ? tt('à regarder ce matin', 'to look at this morning', 'ma reggel átnézendő') : tt('l’équipe a tout en main', 'the team has everything in hand', 'a csapat mindent kézben tart')} tone={needs.length ? 'accent' : 'ok'} icon={<Zap />} onClick={() => (needs[0] ? setSheet({ kind: 'req', id: needs[0].id }) : go('requests'))} />
+                  <Stat label={tt('Réglées par l’équipe', 'Settled by the team', 'A csapat intézte')} value={String(settled)} hint={tt('demandes en 7 jours, sans vous', 'requests in 7 days, without you', 'kérés 7 nap alatt, Ön nélkül')} tone="ok" icon={<Users />} onClick={() => go('team')} />
+                  <Stat label={tt('Arrivées cette semaine', 'Arrivals this week', 'Érkezések a héten')} value="1" hint={tt('2 séjours en cours', '2 stays in progress', '2 tartózkodás folyamatban')} tone="sand" icon={<BedDouble />} onClick={() => { setPhase('arriving'); go('stays') }} />
+                  <Stat label={tt('En retard', 'Overdue', 'Lejárt')} value={tt('37 800 €', '€37,800', '37 800 €')} hint={tt('1 solde', '1 balance', '1 egyenleg')} tone="risk" icon={<Wallet />} onClick={() => setSheet({ kind: 'stay', id: 'bianchi' })} />
                 </div>
 
                 <div className={s.card}>
                   <p className={s.cardTitle}>
-                    <Zap /> {tt('Pour vous', 'Need you')} <span className={cx(s.count, needs.length ? s.countAccent : s.countOk)}>{needs.length}</span>
+                    <Zap /> {tt('Pour vous', 'Need you', 'Önre vár')} <span className={cx(s.count, needs.length ? s.countAccent : s.countOk)}>{needs.length}</span>
                   </p>
-                  <p className={s.cardNote}>{tt('Seulement ce que vos règles font remonter : urgence, gros montant, client VIP.', 'Only what your rules escalate: urgent, large amount, VIP guest.')}</p>
+                  <p className={s.cardNote}>{tt('Seulement ce que vos règles font remonter : urgence, gros montant, client VIP.', 'Only what your rules escalate: urgent, large amount, VIP guest.', 'Csak az, amit a szabályai Önhöz irányítanak: sürgősség, nagy összeg, VIP vendég.')}</p>
                   {needs.length ? (
                     <div className={s.list}>
                       {needs.map((r) => (
@@ -306,19 +307,19 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
                       ))}
                     </div>
                   ) : (
-                    <p className={s.empty}><Check /> {tt('Tout est réglé.', 'All settled.')}</p>
+                    <p className={s.empty}><Check /> {tt('Tout est réglé.', 'All settled.', 'Minden elintézve.')}</p>
                   )}
                 </div>
 
                 <div className={s.card}>
                   <p className={s.cardTitle}>
-                    <BedDouble /> {tt('Arrivées', 'Arriving')}
+                    <BedDouble /> {tt('Arrivées', 'Arriving', 'Érkezők')}
                   </p>
                   <div className={s.list}>
                     <button type="button" className={s.row} onClick={() => setSheet({ kind: 'stay', id: 'moreau' })}>
                       <span className={s.rowMain}>
-                        <span className={s.rowTitle}>{tt('Famille Moreau · Villa Solenne', 'Moreau family · Villa Solenne')}</span>
-                        <span className={s.rowMeta}>{tt('Sam. 20 juin · 16 h · 10 personnes', 'Sat 20 June · 4 pm · 10 guests')}</span>
+                        <span className={s.rowTitle}>{tt('Famille Moreau · Villa Solenne', 'Moreau family · Villa Solenne', 'Moreau család · Villa Solenne')}</span>
+                        <span className={s.rowMeta}>{tt('Sam. 20 juin · 16 h · 10 personnes', 'Sat 20 June · 4 pm · 10 guests', 'Jún. 20., szombat · 16:00 · 10 fő')}</span>
                       </span>
                       <ChevronRight className={s.chev} />
                     </button>
@@ -329,18 +330,18 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
 
             {screen === 'requests' && (
               <>
-                <p className={s.eyebrow}>{tt('Opérations', 'Operations')}</p>
+                <p className={s.eyebrow}>{tt('Opérations', 'Operations', 'Üzemeltetés')}</p>
                 <div className={s.titleRow}>
-                  <p className={s.title}>{tt('Demandes', 'Requests')}</p>
-                  <button type="button" className={cx(s.iconBtn, s.accentBtn)} onClick={() => { setNewCat(null); setNewVilla(null); setSheet({ kind: 'new' }) }} aria-label={tt('Nouvelle demande', 'New request')}>
+                  <p className={s.title}>{tt('Demandes', 'Requests', 'Kérések')}</p>
+                  <button type="button" className={cx(s.iconBtn, s.accentBtn)} onClick={() => { setNewCat(null); setNewVilla(null); setSheet({ kind: 'new' }) }} aria-label={tt('Nouvelle demande', 'New request', 'Új kérés')}>
                     <Plus />
                   </button>
                 </div>
-                <p className={s.sub}>{tt(`${openCount} ouvertes · l’équipe suit le reste`, `${openCount} open · the team follows the rest`)}</p>
+                <p className={s.sub}>{tt(`${openCount} ouvertes · l’équipe suit le reste`, `${openCount} open · the team follows the rest`, `${openCount} nyitott · a többit a csapat követi`)}</p>
                 <div className={s.chips}>
                   {(['all', 'open', 'confirmed'] as Filter[]).map((f) => (
                     <button key={f} type="button" className={cx(s.chip, filter === f && s.chipOn)} onClick={() => setFilter(f)}>
-                      {f === 'all' ? tt('Toutes', 'All') : f === 'open' ? tt('À traiter', 'To handle') : tt('Confirmées', 'Confirmed')}
+                      {f === 'all' ? tt('Toutes', 'All', 'Összes') : f === 'open' ? tt('À traiter', 'To handle', 'Teendő') : tt('Confirmées', 'Confirmed', 'Megerősített')}
                     </button>
                   ))}
                 </div>
@@ -362,13 +363,13 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
 
             {screen === 'stays' && (
               <>
-                <p className={s.eyebrow}>{tt('Opérations', 'Operations')}</p>
-                <p className={s.title}>{tt('Séjours', 'Stays')}</p>
-                <p className={s.sub}>{tt('Chaque séjour, ce qui est prêt et ce qui manque.', 'Every stay, what is ready and what is missing.')}</p>
+                <p className={s.eyebrow}>{tt('Opérations', 'Operations', 'Üzemeltetés')}</p>
+                <p className={s.title}>{tt('Séjours', 'Stays', 'Tartózkodások')}</p>
+                <p className={s.sub}>{tt('Chaque séjour, ce qui est prêt et ce qui manque.', 'Every stay, what is ready and what is missing.', 'Minden tartózkodás: mi van kész, és mi hiányzik.')}</p>
                 <div className={s.segment}>
                   {(['in', 'arriving', 'upcoming'] as DemoStay['phase'][]).map((p) => (
                     <button key={p} type="button" className={cx(s.segBtn, phase === p && s.segOn)} onClick={() => setPhase(p)}>
-                      {p === 'in' ? tt('En cours', 'In house') : p === 'arriving' ? tt('Arrivent', 'Arriving') : tt('À venir', 'Upcoming')}
+                      {p === 'in' ? tt('En cours', 'In house', 'Folyamatban') : p === 'arriving' ? tt('Arrivent', 'Arriving', 'Érkeznek') : tt('À venir', 'Upcoming', 'Közelgő')}
                       <span className={s.segCount}>{stays.filter((x) => x.phase === p).length}</span>
                     </button>
                   ))}
@@ -402,27 +403,27 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
 
             {screen === 'yachts' && (
               <>
-                <p className={s.eyebrow}>{tt('Prochain embarquement · dans 4 jours', 'Next boarding · in 4 days')}</p>
-                <p className={s.title}>{tt('Bateaux', 'Yachts')}</p>
+                <p className={s.eyebrow}>{tt('Prochain embarquement · dans 4 jours', 'Next boarding · in 4 days', 'Következő beszállás · 4 nap múlva')}</p>
+                <p className={s.title}>{tt('Bateaux', 'Yachts', 'Hajók')}</p>
                 {reqs.find((r) => r.id === 'boat')?.status === 'needs' && (
                   <button type="button" className={s.why} onClick={() => setSheet({ kind: 'req', id: 'boat' })}>
-                    {tt('Le devis attend votre accord. Voir la demande', 'The quote is waiting for your approval. See the request')} →
+                    {tt('Le devis attend votre accord. Voir la demande', 'The quote is waiting for your approval. See the request', 'Az árajánlat az Ön jóváhagyására vár. A kérés megnyitása')} →
                   </button>
                 )}
                 <div className={s.card}>
                   <p className={s.cardTitle}>
-                    <Anchor /> {tt('Aurore · famille Moreau', 'Aurore · Moreau family')}
+                    <Anchor /> {tt('Aurore · famille Moreau', 'Aurore · Moreau family', 'Aurore · Moreau család')}
                   </p>
-                  <p className={s.cardNote}>{tt('Lun. 22 juin · day-boat 12 m', 'Mon 22 June · 12 m day-boat')}</p>
+                  <p className={s.cardNote}>{tt('Lun. 22 juin · day-boat 12 m', 'Mon 22 June · 12 m day-boat', 'Jún. 22., hétfő · 12 m-es, napi bérlésű hajó')}</p>
                   <div className={s.grid3}>
-                    <span><small>{tt('Embarquement', 'Boarding')}</small>10:00</span>
-                    <span><small>{tt('À bord', 'On board')}</small>{tt('10 pers.', '10 people')}</span>
-                    <span><small>{tt('Prix', 'Price')}</small>{tt('2 900 €', '€2,900')}</span>
+                    <span><small>{tt('Embarquement', 'Boarding', 'Beszállás')}</small>10:00</span>
+                    <span><small>{tt('À bord', 'On board', 'Fedélzeten')}</small>{tt('10 pers.', '10 people', '10 fő')}</span>
+                    <span><small>{tt('Prix', 'Price', 'Ár')}</small>{tt('2 900 €', '€2,900', '2 900 €')}</span>
                   </div>
-                  <p className={s.cardNote}>{tt('Îles de Lérins, déjeuner au mouillage, retour 17 h.', 'Lérins islands, lunch at anchor, back at 5 pm.')}</p>
+                  <p className={s.cardNote}>{tt('Îles de Lérins, déjeuner au mouillage, retour 17 h.', 'Lérins islands, lunch at anchor, back at 5 pm.', 'Lérins-szigetek, ebéd horgonyzás közben, visszaérkezés 17:00-kor.')}</p>
                 </div>
                 <div className={s.card}>
-                  <p className={s.smallTitle}>{tt('Avitaillement', 'Provisioning')}</p>
+                  <p className={s.smallTitle}>{tt('Avitaillement', 'Provisioning', 'Ellátmány')}</p>
                   {PROVISIONS.map((p) => (
                     <div key={p.id} className={s.kvRow}>
                       <span>
@@ -432,15 +433,15 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
                       <span>{t(p.price)}</span>
                     </div>
                   ))}
-                  <button type="button" className={cx(s.btn, ordered ? s.btnDone : s.btnPrimary, s.btnBlock)} onClick={() => { if (!ordered) { setOrdered(true); say(tt('Commande envoyée · livraison lun. 9 h au port.', 'Order sent · delivery Mon 9:00 at the port.')) } }}>
-                    {ordered ? <><Check /> {tt('Commande envoyée', 'Order sent')}</> : tt('Passer la commande', 'Place the order')}
+                  <button type="button" className={cx(s.btn, ordered ? s.btnDone : s.btnPrimary, s.btnBlock)} onClick={() => { if (!ordered) { setOrdered(true); say(tt('Commande envoyée · livraison lun. 9 h au port.', 'Order sent · delivery Mon 9:00 at the port.', 'Rendelés elküldve · kiszállítás hétfőn 9:00-kor a kikötőbe.')) } }}>
+                    {ordered ? <><Check /> {tt('Commande envoyée', 'Order sent', 'Rendelés elküldve')}</> : tt('Passer la commande', 'Place the order', 'Rendelés leadása')}
                   </button>
                 </div>
                 <div className={s.card}>
-                  <p className={s.smallTitle}>{tt('Brief équipage', 'Crew brief')}</p>
-                  <p className={s.cardNote}>{tt('Deux enfants de 4 et 7 ans : gilets enfants à bord. Anniversaire de mariage le soir.', 'Two children aged 4 and 7: kids’ life jackets on board. Wedding anniversary that evening.')}</p>
-                  <button type="button" className={cx(s.btn, briefSent && s.btnDone, s.btnBlock)} onClick={() => { if (!briefSent) { setBriefSent(true); say(tt('Brief envoyé au capitaine.', 'Brief sent to the captain.')) } }}>
-                    {briefSent ? <><Check /> {tt('Envoyé au capitaine', 'Sent to the captain')}</> : <><Send /> {tt('Envoyer au capitaine', 'Send to the captain')}</>}
+                  <p className={s.smallTitle}>{tt('Brief équipage', 'Crew brief', 'A legénység eligazítása')}</p>
+                  <p className={s.cardNote}>{tt('Deux enfants de 4 et 7 ans : gilets enfants à bord. Anniversaire de mariage le soir.', 'Two children aged 4 and 7: kids’ life jackets on board. Wedding anniversary that evening.', 'Egy 4 és egy 7 éves gyerek: gyerekméretű mentőmellények a fedélzeten. Este házassági évforduló.')}</p>
+                  <button type="button" className={cx(s.btn, briefSent && s.btnDone, s.btnBlock)} onClick={() => { if (!briefSent) { setBriefSent(true); say(tt('Brief envoyé au capitaine.', 'Brief sent to the captain.', 'Eligazítás elküldve a kapitánynak.')) } }}>
+                    {briefSent ? <><Check /> {tt('Envoyé au capitaine', 'Sent to the captain', 'Elküldve a kapitánynak')}</> : <><Send /> {tt('Envoyer au capitaine', 'Send to the captain', 'Küldés a kapitánynak')}</>}
                   </button>
                 </div>
               </>
@@ -448,9 +449,9 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
 
             {screen === 'team' && (
               <>
-                <p className={s.eyebrow}>{tt('Opérations', 'Operations')}</p>
-                <p className={s.title}>{tt('Équipe', 'Team')}</p>
-                <p className={s.sub}>{tt('Qui fait quoi aujourd’hui. Touchez une personne.', 'Who does what today. Tap a person.')}</p>
+                <p className={s.eyebrow}>{tt('Opérations', 'Operations', 'Üzemeltetés')}</p>
+                <p className={s.title}>{tt('Équipe', 'Team', 'Csapat')}</p>
+                <p className={s.sub}>{tt('Qui fait quoi aujourd’hui. Touchez une personne.', 'Who does what today. Tap a person.', 'Ki mit csinál ma. Koppintson valakire.')}</p>
                 <div className={s.card}>
                   <div className={s.list}>
                     {TEAM.map((m) => (
@@ -487,20 +488,20 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
         {menu && (
           <>
             <motion.div key="mb" className={s.backdrop} onClick={() => setMenu(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={ease} />
-            <motion.nav key="mn" className={s.drawer} initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} transition={spring} aria-label={tt('Menu de la démo', 'Demo menu')}>
+            <motion.nav key="mn" className={s.drawer} initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} transition={spring} aria-label={tt('Menu de la démo', 'Demo menu', 'A demó menüje')}>
               <p className={s.brand}>
                 Demeures <i>&amp;</i> Cimes
               </p>
               <p className={s.house}>
-                {tt('Toutes les maisons', 'All houses')} <span>{tt('8 maisons', '8 houses')}</span>
+                {tt('Toutes les maisons', 'All houses', 'Összes ház')} <span>{tt('8 maisons', '8 houses', '8 ház')}</span>
               </p>
-              <NavItem on={screen === 'today'} icon={<Sun />} label={tt('Aujourd’hui', 'Today')} onClick={() => go('today')} />
-              <p className={s.navGroup}>{tt('Opérations', 'Operations')}</p>
-              <NavItem on={screen === 'requests'} icon={<ConciergeBell />} label={tt('Demandes', 'Requests')} badge={openCount} onClick={() => go('requests')} />
-              <NavItem on={screen === 'stays'} icon={<BedDouble />} label={tt('Séjours', 'Stays')} onClick={() => go('stays')} />
-              <NavItem on={screen === 'yachts'} icon={<Anchor />} label={tt('Bateaux', 'Yachts')} onClick={() => go('yachts')} />
-              <NavItem on={screen === 'team'} icon={<UsersRound />} label={tt('Équipe', 'Team')} onClick={() => go('team')} />
-              <p className={s.drawerFoot}>{tt('Démo · données fictives', 'Demo · sample data')}</p>
+              <NavItem on={screen === 'today'} icon={<Sun />} label={tt('Aujourd’hui', 'Today', 'Ma')} onClick={() => go('today')} />
+              <p className={s.navGroup}>{tt('Opérations', 'Operations', 'Üzemeltetés')}</p>
+              <NavItem on={screen === 'requests'} icon={<ConciergeBell />} label={tt('Demandes', 'Requests', 'Kérések')} badge={openCount} onClick={() => go('requests')} />
+              <NavItem on={screen === 'stays'} icon={<BedDouble />} label={tt('Séjours', 'Stays', 'Tartózkodások')} onClick={() => go('stays')} />
+              <NavItem on={screen === 'yachts'} icon={<Anchor />} label={tt('Bateaux', 'Yachts', 'Hajók')} onClick={() => go('yachts')} />
+              <NavItem on={screen === 'team'} icon={<UsersRound />} label={tt('Équipe', 'Team', 'Csapat')} onClick={() => go('team')} />
+              <p className={s.drawerFoot}>{tt('Démo · données fictives', 'Demo · sample data', 'Demó · fiktív adatok')}</p>
             </motion.nav>
           </>
         )}
@@ -512,7 +513,7 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
           <>
             <motion.div key="bb" className={s.backdropClear} onClick={() => setBell(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
             <motion.div key="bp" className={s.bellPanel} initial={{ opacity: 0, y: -10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -10 }} transition={ease}>
-              <p className={s.smallTitle}>{tt('Notifications', 'Notifications')}</p>
+              <p className={s.smallTitle}>{tt('Notifications', 'Notifications', 'Értesítések')}</p>
               {notifs.map((n) => (
                 <div key={n.id} className={s.notif}>
                   <span className={s.notifDot} />
@@ -534,7 +535,7 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
             <motion.div key="sb" className={s.backdrop} onClick={() => setSheet(null)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={ease} />
             <motion.div key="sp" className={s.sheet} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={spring}>
               <div className={s.handle} />
-              <button type="button" className={cx(s.iconBtn, s.sheetClose)} onClick={() => setSheet(null)} aria-label={tt('Fermer', 'Close')}>
+              <button type="button" className={cx(s.iconBtn, s.sheetClose)} onClick={() => setSheet(null)} aria-label={tt('Fermer', 'Close', 'Bezárás')}>
                 <X />
               </button>
 
@@ -546,18 +547,18 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
                   {req.why && req.status === 'needs' && <p className={s.why}>{t(req.why)}</p>}
                   {req.supplier && (
                     <div className={s.kvRow}>
-                      <span>{tt('Prestataire', 'Supplier')}</span>
+                      <span>{tt('Prestataire', 'Supplier', 'Szolgáltató')}</span>
                       <span>{req.supplier}</span>
                     </div>
                   )}
                   {req.amount && (
                     <div className={s.kvRow}>
-                      <span>{tt('Montant', 'Amount')}</span>
+                      <span>{tt('Montant', 'Amount', 'Összeg')}</span>
                       <span>{t(req.amount)}</span>
                     </div>
                   )}
                   <div className={s.steps}>
-                    {[tt('Reçue', 'Received'), tt('Devis', 'Quote'), tt('Confirmée', 'Confirmed'), tt('Terminée', 'Done')].map((label, i) => (
+                    {[tt('Reçue', 'Received', 'Beérkezett'), tt('Devis', 'Quote', 'Árajánlat'), tt('Confirmée', 'Confirmed', 'Megerősítve'), tt('Terminée', 'Done', 'Teljesítve')].map((label, i) => (
                       <div key={label} className={cx(s.step, i <= STATUS_STEP[req.status] && s.stepOn)}>
                         <span className={s.stepBar} />
                         <span className={s.stepLabel}>{label}</span>
@@ -577,7 +578,7 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
                   <p className={s.sheetTitle}>{stay.villa}</p>
                   <p className={s.sheetMeta}>{t(stay.family)} · {t(stay.dates)} · {t(stay.guests)}</p>
                   <p className={s.smallTitle}>
-                    {tt('Avant l’arrivée', 'Before arrival')} · {stay.checks.filter((c) => c.done).length}/{stay.checks.length}
+                    {tt('Avant l’arrivée', 'Before arrival', 'Érkezés előtt')} · {stay.checks.filter((c) => c.done).length}/{stay.checks.length}
                   </p>
                   {stay.checks.map((c) => (
                     <button
@@ -590,22 +591,22 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
                       <span className={cx(c.done && s.checkDone)}>{t(c.label)}</span>
                     </button>
                   ))}
-                  <button type="button" className={cx(s.btn, s.btnPrimary, s.btnBlock)} onClick={() => say(tt(`Message envoyé à la ${t(stay.family).toLowerCase()}.`, `Message sent to the ${t(stay.family)}.`))}>
-                    <Send /> {stay.pay.tone === 'risk' ? tt('Relancer pour le solde', 'Send a balance reminder') : tt('Écrire au client', 'Message the guest')}
+                  <button type="button" className={cx(s.btn, s.btnPrimary, s.btnBlock)} onClick={() => say(tt(`Message envoyé à la ${t(stay.family).toLowerCase()}.`, `Message sent to the ${t(stay.family)}.`, `Üzenet elküldve: ${t(stay.family)}.`))}>
+                    <Send /> {stay.pay.tone === 'risk' ? tt('Relancer pour le solde', 'Send a balance reminder', 'Egyenleg-emlékeztető küldése') : tt('Écrire au client', 'Message the guest', 'Üzenet a vendégnek')}
                   </button>
                 </>
               )}
 
               {sheet.kind === 'new' && (
                 <>
-                  <p className={s.sheetTitle}>{tt('Nouvelle demande', 'New request')}</p>
-                  <p className={s.smallTitle}>{tt('Quoi', 'What')}</p>
+                  <p className={s.sheetTitle}>{tt('Nouvelle demande', 'New request', 'Új kérés')}</p>
+                  <p className={s.smallTitle}>{tt('Quoi', 'What', 'Mire van szükség')}</p>
                   <div className={s.chips}>
                     {CATS.map((c, i) => (
                       <button key={c.en} type="button" className={cx(s.chip, newCat === i && s.chipOn)} onClick={() => setNewCat(i)}>{t(c)}</button>
                     ))}
                   </div>
-                  <p className={s.smallTitle}>{tt('Pour quelle villa', 'For which villa')}</p>
+                  <p className={s.smallTitle}>{tt('Pour quelle villa', 'For which villa', 'Melyik villába')}</p>
                   <div className={s.chips}>
                     {VILLAS.map((v, i) => (
                       <button key={v.villa} type="button" className={cx(s.chip, newVilla === i && s.chipOn)} onClick={() => setNewVilla(i)}>{v.villa.replace('Villa ', '')}</button>
@@ -618,26 +619,26 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
                     onClick={() => {
                       if (newCat === null || newVilla === null) return
                       const v = VILLAS[newVilla]
-                      addRequest({ id: `new-${counter.current + 1}`, title: { fr: `${CATS[newCat].fr} · ${v.villa}`, en: `${CATS[newCat].en} · ${v.villa}` }, guest: v.guest, villa: v.villa, date: { fr: 'Aujourd’hui', en: 'Today' }, status: 'new' })
+                      addRequest({ id: `new-${counter.current + 1}`, title: { fr: `${CATS[newCat].fr} · ${v.villa}`, en: `${CATS[newCat].en} · ${v.villa}`, hu: `${CATS[newCat].hu} · ${v.villa}` }, guest: v.guest, villa: v.villa, date: { fr: 'Aujourd’hui', en: 'Today', hu: 'ma' }, status: 'new' })
                     }}
                   >
-                    <Plus /> {tt('Créer la demande', 'Create the request')}
+                    <Plus /> {tt('Créer la demande', 'Create the request', 'Kérés létrehozása')}
                   </button>
                 </>
               )}
 
               {sheet.kind === 'paste' && (
                 <>
-                  <p className={s.sheetTitle}>{tt('Coller un message', 'Paste a message')}</p>
+                  <p className={s.sheetTitle}>{tt('Coller un message', 'Paste a message', 'Üzenet beillesztése')}</p>
                   <p className={s.bubbleFrom}>WhatsApp · Erik Lindgren · 8:31</p>
-                  <p className={s.bubble}>Hi Camille! Could we book a private chef for lunch on the terrace on Friday? 8 of us. Thanks, Erik</p>
+                  <p className={s.bubble}>{tt('Bonjour Camille ! On pourrait réserver un chef privé pour déjeuner sur la terrasse vendredi ? Nous serons 8. Merci, Erik', 'Hi Camille! Could we book a private chef for lunch on the terrace on Friday? 8 of us. Thanks, Erik', 'Kedves Camille! Tudnánk magánséfet foglalni pénteken egy teraszos ebédhez? 8-an leszünk. Köszönöm, Erik')}</p>
                   <AnimatePresence>
                     {parsed && (
                       <motion.div className={s.parsed} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} transition={ease}>
                         {[
-                          [tt('Client', 'Guest'), 'Erik Lindgren · Villa Orsay'],
-                          [tt('Demande', 'Request'), tt('Chef privé · déjeuner, 8 personnes', 'Private chef · lunch for 8')],
-                          [tt('Quand', 'When'), tt('Ven. 19 juin, midi', 'Fri 19 June, lunch')],
+                          [tt('Client', 'Guest', 'Vendég'), 'Erik Lindgren · Villa Orsay'],
+                          [tt('Demande', 'Request', 'Kérés'), tt('Chef privé · déjeuner, 8 personnes', 'Private chef · lunch for 8', 'Magánséf · ebéd 8 főre')],
+                          [tt('Quand', 'When', 'Mikor'), tt('Ven. 19 juin, midi', 'Fri 19 June, lunch', 'Jún. 19., péntek délben')],
                         ].map(([k, v], i) => (
                           <motion.div key={k} className={s.kvRow} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={reduce ? { duration: 0 } : { delay: 0.15 + i * 0.22, duration: 0.25 }}>
                             <span>{k}</span>
@@ -648,12 +649,12 @@ function DemoApp({ initialLang }: { initialLang: DemoLang }) {
                     )}
                   </AnimatePresence>
                   {parsed ? (
-                    <button type="button" className={cx(s.btn, s.btnPrimary, s.btnBlock)} onClick={() => addRequest({ id: `paste-${counter.current + 1}`, title: { fr: 'Chef privé · déjeuner, 8 personnes', en: 'Private chef · lunch for 8' }, guest: 'Erik Lindgren', villa: 'Villa Orsay', date: { fr: 'Ven. 19 juin', en: 'Fri 19 June' }, supplier: 'Chef Bastide', status: 'new' })}>
-                      <Plus /> {tt('Créer la demande', 'Create the request')}
+                    <button type="button" className={cx(s.btn, s.btnPrimary, s.btnBlock)} onClick={() => addRequest({ id: `paste-${counter.current + 1}`, title: { fr: 'Chef privé · déjeuner, 8 personnes', en: 'Private chef · lunch for 8', hu: 'Magánséf · ebéd 8 főre' }, guest: 'Erik Lindgren', villa: 'Villa Orsay', date: { fr: 'Ven. 19 juin', en: 'Fri 19 June', hu: 'jún. 19., péntek' }, supplier: 'Chef Bastide', status: 'new' })}>
+                      <Plus /> {tt('Créer la demande', 'Create the request', 'Kérés létrehozása')}
                     </button>
                   ) : (
                     <button type="button" className={cx(s.btn, s.btnPrimary, s.btnBlock)} onClick={() => setParsed(true)}>
-                      {tt('Transformer en demande', 'Turn it into a request')}
+                      {tt('Transformer en demande', 'Turn it into a request', 'Kéréssé alakítás')}
                     </button>
                   )}
                 </>

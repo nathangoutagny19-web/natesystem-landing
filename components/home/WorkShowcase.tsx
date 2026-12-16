@@ -53,15 +53,15 @@ const t = (fr: string, en: string, hu: string): L3 => ({ fr, en, hu })
 const same = (s: string): L3 => ({ fr: s, en: s, hu: s })
 const both = (s: string) => ({ fr: s, en: s })
 
-/* Page links, per language. Capability and pillar pages have FR and EN paths
-   (HU visitors get the EN page); case studies go through localizedHref. */
+/* Page links, per language. Capability and pillar pages have FR, EN and,
+   since 16/12/2026, HU paths; case studies go through localizedHref. */
 const cap = (key: string): L3 => {
   const p = BUILD_LIST.find((b) => b.key === key)!.path
-  return { fr: p.fr, en: p.en, hu: p.en }
+  return { fr: p.fr, en: p.en, hu: p.hu }
 }
 const pillar = (key: string): L3 => {
   const p = PILLARS.find((x) => x.key === key)!.path
-  return { fr: p.fr, en: p.en, hu: p.en }
+  return { fr: p.fr, en: p.en, hu: p.hu }
 }
 const caseStudy = (slug: string): L3 => ({
   fr: localizedHref(`/case-studies/${slug}`, 'fr'),
@@ -188,7 +188,7 @@ const ITEMS: Item[] = [
     },
     phone: {
       src: { fr: '/showcase/hotel-fr.jpg', en: '/showcase/hotel-en.jpg' },
-      alt: t('Application de l’équipe : la journée d’une gouvernante, démo', 'Team app: a housekeeper’s day, demo', 'Csapat-app: egy gondnok napja, demó'),
+      alt: t('Application de l’équipe : la journée d’une gouvernante, démo', 'Team app: a housekeeper’s day, demo', 'Csapat-app: egy házvezetőnő napja, demó'),
     },
   },
 ]

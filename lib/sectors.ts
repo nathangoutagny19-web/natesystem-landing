@@ -87,17 +87,17 @@ export const sectorHash = (slug: SectorSlug) => `#secteur-${slug}`
  * sienne, tous les liens « secteur » du site y mènent (menu, pied de page,
  * accueil). Sinon, le détail sur la page Services.
  */
-const PILLAR_HREF: Partial<Record<SectorSlug, { fr: string; en: string }>> = {
-  yachting: { fr: '/fr/logiciel-gestion-yacht-sur-mesure', en: '/yacht-management-software' },
-  conciergerie: { fr: '/fr/logiciel-conciergerie-de-luxe', en: '/luxury-concierge-software' },
-  proprietes: { fr: '/fr/logiciel-gestion-villas-de-luxe', en: '/luxury-villa-management-software' },
+const PILLAR_HREF: Partial<Record<SectorSlug, { fr: string; en: string; hu: string }>> = {
+  yachting: { fr: '/fr/logiciel-gestion-yacht-sur-mesure', en: '/yacht-management-software', hu: '/hu/jachtkezelo-szoftver' },
+  conciergerie: { fr: '/fr/logiciel-conciergerie-de-luxe', en: '/luxury-concierge-software', hu: '/hu/luxus-concierge-szoftver' },
+  proprietes: { fr: '/fr/logiciel-gestion-villas-de-luxe', en: '/luxury-villa-management-software', hu: '/hu/luxusvilla-kezelo-szoftver' },
   /* hotels : plus de page pilier depuis le 07/12/2026 (hors métier, redirigée). */
-  promoteurs: { fr: '/fr/logiciel-promoteur-immobilier', en: '/real-estate-developer-software' },
+  promoteurs: { fr: '/fr/logiciel-promoteur-immobilier', en: '/real-estate-developer-software', hu: '/hu/ingatlanfejlesztoi-szoftver' },
 }
 
 export function sectorHref(slug: SectorSlug, lang: Lang): string {
   const p = PILLAR_HREF[slug]
-  if (p) return lang === 'fr' ? p.fr : p.en
+  if (p) return p[lang]
   return localizedHref('/services', lang) + sectorHash(slug)
 }
 
