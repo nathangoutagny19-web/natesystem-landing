@@ -117,7 +117,7 @@ export default function CookieConsent() {
           'Látogatottságmérő sütiket használunk, hogy jobb legyen az oldal.'
         )}{' '}
         <Link href={localizedHref('/mentions-legales', lang)} className="ns-cookie-link">
-          {d('En savoir plus', 'Learn more', 'Tudj meg többet')}
+          {d('En savoir plus', 'Learn more', 'Tudjon meg többet')}
         </Link>
       </p>
       <div className="ns-cookie-actions">

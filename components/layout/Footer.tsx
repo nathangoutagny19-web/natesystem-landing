@@ -64,9 +64,12 @@ export default function Footer() {
               {/* L'index des guides remplace Ressources (07/12/2026) ; le hongrois garde sa page. */}
               <FtLink href={lang === 'hu' ? '/resources' : lang === 'fr' ? '/fr/guides' : '/guides'}>{lang === 'hu' ? t('nav.resources') : 'Guides'}</FtLink>
               <FtLink href="/a-propos">{t('nav.about')}</FtLink>
-              {/* Pages Monténégro, en anglais ; Tivat a sa page française depuis le 13/12/2026. */}
+              {/* Les pages Monténégro n'existent qu'en anglais ; Tivat a sa page
+                  française depuis le 13/12/2026. Chaque langue ne montre que ses
+                  propres pages (16/12/2026 : « tout en hongrois quand on est en
+                  hongrois, pareil en anglais et en français »). */}
               {lang === 'fr' && <FtLink href="/fr/agence-site-web-tivat">Agence site web à Tivat</FtLink>}
-              <FtLink href="/montenegro">Montenegro · Tivat · Kotor</FtLink>
+              {lang === 'en' && <FtLink href="/montenegro">Montenegro · Tivat · Kotor</FtLink>}
             </div>
             <div className="ft-col">
               <span className="font-mono ft-col-label">{d('Contact', 'Contact', 'Kapcsolat')}</span>
@@ -84,6 +87,8 @@ export default function Footer() {
               <button type="button" className="ft-lang" onClick={() => setLang('fr')} aria-pressed={lang === 'fr'}>FR</button>
               <span aria-hidden="true">/</span>
               <button type="button" className="ft-lang" onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
+              <span aria-hidden="true">/</span>
+              <button type="button" className="ft-lang" onClick={() => setLang('hu')} aria-pressed={lang === 'hu'}>HU</button>
             </span>
           </div>
           <p className="font-mono ft-copy">© 2026 NateSystem · Nathan Goutagny · SIRET 92949816000035</p>

@@ -41,7 +41,7 @@ const personJsonLd = {
     'Intégration de l\'IA en entreprise',
     'IA agentique',
     'Automatisation des processus',
-    'Data analytics',
+    'Analyse de données',
     'Architecture logicielle',
     'PME',
   ],

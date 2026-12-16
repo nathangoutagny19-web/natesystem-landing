@@ -87,7 +87,7 @@ export default function FaqNight() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="fq-wrap">
         <FadeUp>
-          <span className="v3-label" style={{ textAlign: 'center' }}>FAQ</span>
+          <span className="v3-label" style={{ textAlign: 'center' }}>{d('FAQ', 'FAQ', 'GYIK')}</span>
           <h2 className="lx-title fq-title">
             {d('Ce qu’on nous demande ', 'What people ask us ', 'Amit kérdezni szoktak ')}
             <span className="accent">{d('avant de commencer.', 'before we start.', 'mielőtt elkezdjük.')}</span>

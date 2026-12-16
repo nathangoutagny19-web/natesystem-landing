@@ -164,7 +164,7 @@ export default function ReviewsNav({ onRequestDemo }: { onRequestDemo?: () => vo
       <button
         className="fixed top-5 right-6 z-[100] md:hidden flex flex-col gap-[5px] p-2 cursor-pointer bg-transparent border-none"
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Menu"
+        aria-label={lang === 'hu' ? 'Menü' : 'Menu'}
       >
         {[0, 1, 2].map((i) => (
           <span

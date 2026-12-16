@@ -281,7 +281,7 @@ export default function Nav({ tone }: { tone?: 'dark' } = {}) {
       <button
         className="nav-burger flex flex-col gap-[5px] p-3 cursor-pointer bg-transparent border-none"
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Menu"
+        aria-label={lang === 'hu' ? 'Menü' : 'Menu'}
       >
         {[0, 1, 2].map(i => (
           <span key={i} className="block h-[1px] w-6 transition-all duration-300" style={{

@@ -95,7 +95,7 @@ export default function AProposPage() {
             <span className="lx-eyebrow">{d('À propos', 'About', 'Rólunk')}</span>
             <h1 className="lx-title" style={{ fontSize: 'clamp(40px, 5.4vw, 72px)', maxWidth: 'none' }}>
               {d('Une agence ', 'A ', 'Egy ')}
-              <span className="accent">{d('human to human.', 'human-to-human agency.', 'human to human ügynökség.')}</span>
+              <span className="accent">{d('d’humain à humain.', 'human-to-human agency.', 'emberközeli ügynökség.')}</span>
             </h1>
             <p className="lx-lead" style={{ maxWidth: 600 }}>
               {d(

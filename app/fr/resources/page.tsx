@@ -115,11 +115,11 @@ export default function ResourcesPage() {
             </h3>
             <div className="res-value-videos">
               <div>
-                <div className="res-video"><LiteYouTube id={VALUE_VIDEO_FR} title="Pourquoi votre conciergerie de luxe ne grandit plus alors que la demande est là" /></div>
+                <div className="res-video"><LiteYouTube id={VALUE_VIDEO_FR} title={`${d('Pourquoi votre conciergerie de luxe ne grandit plus alors que la demande est là', 'Why your luxury concierge business stops growing while the demand is there', 'Miért nem nő tovább a luxus concierge-vállalkozása, miközben a kereslet megvan')} (${d('vidéo en français', 'video in French', 'francia nyelvű videó')})`} /></div>
                 <p className="font-mono res-value-lang">{d('En français', 'In French', 'Franciául')}</p>
               </div>
               <div>
-                <div className="res-video"><LiteYouTube id={VALUE_VIDEO_EN} title="Why your luxury concierge business stops growing while the demand is there" /></div>
+                <div className="res-video"><LiteYouTube id={VALUE_VIDEO_EN} title={`${d('Pourquoi votre conciergerie de luxe ne grandit plus alors que la demande est là', 'Why your luxury concierge business stops growing while the demand is there', 'Miért nem nő tovább a luxus concierge-vállalkozása, miközben a kereslet megvan')} (${d('vidéo en anglais', 'video in English', 'angol nyelvű videó')})`} /></div>
                 <p className="font-mono res-value-lang">{d('En anglais', 'In English', 'Angolul')}</p>
               </div>
             </div>
@@ -136,7 +136,7 @@ export default function ResourcesPage() {
                 </h3>
                 <p className="font-sans" style={{ fontSize: '14.5px', fontWeight: 300, color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: 6 }}>
                   {d('Catherine F., General Manager d’un groupe de restauration à Saint-Étienne, raconte comment deux plateformes sur-mesure ont remplacé leur stack et libéré 14 heures par semaine.',
-                     'Catherine F., General Manager of a restaurant group in Saint-Étienne, on how two custom platforms replaced their stack and freed 14 hours a week.', 'Catherine F., egy saint-étienne-i étteremcsoport General Managere elmeséli, hogyan váltotta ki két egyedi platform az addigi eszközeiket, és hogyan szabadított fel heti 14 órát.')}
+                     'Catherine F., General Manager of a restaurant group in Saint-Étienne, on how two custom platforms replaced their stack and freed 14 hours a week.', 'Catherine F., egy saint-étienne-i étteremcsoport ügyvezetője elmeséli, hogyan váltotta ki két egyedi platform az addigi eszközeiket, és hogyan szabadított fel heti 14 órát.')}
                 </p>
               </div>
 

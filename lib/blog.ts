@@ -1782,7 +1782,7 @@ export const blogPosts: BlogPost[] = [
   <li><strong>Verdict :</strong> excellent rapport qualité/prix, idéal pour les PME qui veulent scaler</li>
 </ul>
 
-<h3>Option 3 : Infrastructure custom (NateSystem)</h3>
+<h3>Option 3 : Infrastructure sur mesure (NateSystem)</h3>
 
 <ul>
   <li><strong>Pour qui :</strong> PME sérieuses qui veulent une infrastructure complète, propriétaire, et prête pour l'IA</li>
@@ -1845,7 +1845,7 @@ export const blogPosts: BlogPost[] = [
 <ul>
   <li><strong>Airtable :</strong> 0-20 euros/mois par utilisateur. Rapide à mettre en place, mais les limites arrivent vite (50k lignes, formules limitées, pas de vraie API).</li>
   <li><strong>Supabase :</strong> 0-25 euros/mois. Beaucoup plus de capacité, vraie base PostgreSQL, API complète. Le meilleur rapport qualité/prix du marché.</li>
-  <li><strong>Infrastructure custom NateSystem :</strong> inclus dans le package d'infrastructure IA. Pas de coût séparé pour la base de données, elle fait partie intégrante de votre système. C'est la solution la plus économique à long terme parce que tout est intégré.</li>
+  <li><strong>Infrastructure sur mesure NateSystem :</strong> inclus dans le package d'infrastructure IA. Pas de coût séparé pour la base de données, elle fait partie intégrante de votre système. C'est la solution la plus économique à long terme parce que tout est intégré.</li>
 </ul>
 
 
@@ -2981,7 +2981,7 @@ export const blogPosts: BlogPost[] = [
     author: 'Nathan Goutagny',
     readTime: '12 min',
     category: 'Infrastructure',
-    tags: ['Logiciel interne', 'Build vs Buy', 'Sur-mesure', 'PME'],
+    tags: ['Logiciel interne', 'Développer ou acheter', 'Sur-mesure', 'PME'],
     content: `
 <p>Quand un outil du marché ne colle pas à votre façon de travailler, trois chemins s'ouvrent : <strong>développer un logiciel en interne</strong> (recruter une équipe), <strong>acheter un SaaS</strong> et s'y adapter, ou <strong>externaliser un développement sur-mesure</strong> dont vous gardez la propriété. Le débat est trop souvent réduit aux deux premiers, alors que le troisième neutralise leurs inconvénients respectifs.</p>
 

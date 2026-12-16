@@ -46,7 +46,7 @@ type ClientRef =
   // et elle mene au cas client au lieu du site du client. `internal` dit
   // qu'on reste sur le site : pas de target _blank, et le prefixe de
   // langue s'applique.
-  | { name: string; type: 'photo'; src: string; href: string; internal: true }
+  | { name: string; type: 'photo'; src: string; href: string; internal: true; caption: Record<Lang, string> }
 
 // Vendéglátás Menedzsment Kft. is the Hungarian hospitality reference. Its
 // official logo (the header logo of vendeglatasmenedzsment.hu, 450 px,
@@ -99,6 +99,11 @@ const clients: ClientRef[] = [
   { name: 'Université Jean Monnet', type: 'logo', src: '/logos/ujm.webp', href: 'https://www.univ-st-etienne.fr/fr/index.html' },
   {
     name: 'Institut des Chartreux, sur la terrasse à Lyon',
+    caption: {
+      fr: 'Institut des Chartreux, sur la terrasse à Lyon',
+      en: 'Institut des Chartreux, on the terrace in Lyon',
+      hu: 'Institut des Chartreux, a lyoni teraszon',
+    },
     type: 'photo',
     src: '/realisations/bandeau/chartreux.webp',
     href: '/case-studies',
@@ -108,6 +113,7 @@ const clients: ClientRef[] = [
   { name: 'Vendéglátás Menedzsment Kft.', type: 'logo', src: '/logos/vendeglatas.webp', href: 'https://vendeglatasmenedzsment.hu/', compact: true },
   {
     name: 'Kis Zoltán, à Budapest',
+    caption: { fr: 'Kis Zoltán, à Budapest', en: 'Zoltán Kis, in Budapest', hu: 'Kis Zoltán, Budapesten' },
     type: 'photo',
     src: '/realisations/bandeau/zoltan.webp',
     href: '/case-studies', // l'étude Budapest est redirigée (hors métier, 07/12/2026)
@@ -121,6 +127,7 @@ const clients: ClientRef[] = [
   // Goutagny Élagage retiré de la rangée le 8 novembre 2026 (Nathan).
   {
     name: 'Catherine F., pendant le podcast',
+    caption: { fr: 'Catherine F., pendant le podcast', en: 'Catherine F., during the podcast', hu: 'Catherine F., a podcast közben' },
     type: 'photo',
     src: '/realisations/bandeau/catherine.webp',
     href: '/case-studies', // l'étude Chromosome est redirigée (hors métier, 07/12/2026)
@@ -196,10 +203,10 @@ export default function ClientsBar({ hideLabel = false, split = false }: { hideL
           <ul className="clients-meetings">
             {photos.map((c) => (
               <li key={c.name}>
-                <a href={localizedHref(c.href, lang)} aria-label={c.name} className="clients-meeting">
+                <a href={localizedHref(c.href, lang)} aria-label={c.caption[lang]} className="clients-meeting">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.src} alt={c.name} loading="lazy" />
-                  <span className="font-mono">{c.name}</span>
+                  <img src={c.src} alt={c.caption[lang]} loading="lazy" />
+                  <span className="font-mono">{c.caption[lang]}</span>
                 </a>
               </li>
             ))}
@@ -434,12 +441,12 @@ function ClientItem({ c, lang }: { c: ClientRef; lang: Lang }) {
       href={interne ? localizedHref(c.href, lang) : c.href}
       target={interne ? undefined : '_blank'}
       rel={interne ? undefined : 'noopener noreferrer'}
-      aria-label={c.name}
+      aria-label={c.type === 'photo' ? c.caption[lang] : c.name}
       className="clients-link"
     >
       {c.type === 'photo' ? (
         /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={c.src} alt={c.name} className="clients-photo" loading="lazy" />
+        <img src={c.src} alt={c.caption[lang]} className="clients-photo" loading="lazy" />
       ) : c.type === 'logo' ? (
         /* eslint-disable-next-line @next/next/no-img-element */
         <img src={c.src} alt={c.name} className={`clients-logo${c.compact ? ' clients-logo--sm' : ''}`} />

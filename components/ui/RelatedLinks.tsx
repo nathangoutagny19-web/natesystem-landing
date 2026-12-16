@@ -4,6 +4,7 @@ import Link from '@/components/ui/Link'
 import { ArrowRight } from 'lucide-react'
 import { useLang } from '@/components/providers/LangProvider'
 import { localizedHref } from '@/lib/routes'
+import { makeD } from '@/lib/lang'
 
 export type RelatedLink = {
   href: string
@@ -26,7 +27,7 @@ export default function RelatedLinks({
   links: RelatedLink[]
 }) {
   const { lang } = useLang()
-  const heading = title ?? (lang === 'en' ? 'Go further' : 'Pour aller plus loin')
+  const heading = title ?? makeD(lang)('Pour aller plus loin', 'Go further', 'További olvasnivaló')
 
   return (
     <section style={{ padding: '64px 24px' }} aria-label={heading}>
