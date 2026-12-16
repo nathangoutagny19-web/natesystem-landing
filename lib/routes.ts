@@ -47,6 +47,7 @@ export const HU_TRANSLATED = [
   '/case-studies',
   '/resources',
   '/book',
+  '/rdv-confirme',
   '/audit-gratuit',
   '/glossaire',
   '/mentions-legales',
