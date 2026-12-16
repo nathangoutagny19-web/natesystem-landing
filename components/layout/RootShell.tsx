@@ -65,10 +65,60 @@ const ORG_TEXT = {
     jobTitle: 'Founder · Software engineer',
     slogan: 'The way you serve your clients is unique. Your software should be too.',
   },
+  hu: {
+    description:
+      'A NateSystem egyedi fejlesztőstúdió Tivatban, Montenegróban: alkalmazások, platformok, üzleti szoftverek és weboldalak. Azokra a vállalkozásokra szakosodott, amelyek egyedi élményt nyújtanak az ügyfeleiknek, különösen a jachtozásban, a luxus concierge-szolgáltatásokban, az ingatlankezelésben és a vendéglátásban. A kód és az adatok 100%-ban az ügyfélé.',
+    jobTitle: 'Alapító · Szoftvermérnök',
+    slogan: 'Az Ön vendégfogadása egyedi. A szoftvere is legyen az.',
+  },
 } as const
 
+/* Ce que l'organisation sait faire, dans la langue de la page : le JSON-LD
+   suit la langue, comme le reste (16/12/2026, « tout en hongrois quand on est
+   en hongrois, pareil en anglais et en français »). */
+const KNOWS_ABOUT: Record<Lang, string[]> = {
+  fr: [
+    'Studio de développement sur mesure',
+    'Logiciel sur mesure',
+    'Développement d’applications',
+    'Création de sites internet',
+    'Logiciel de gestion de yachts et de charter',
+    'Logiciel pour conciergerie de luxe',
+    'Logiciel pour travel designers',
+    'Gestion de propriétés de luxe : villas, chalets, domaines',
+    'Logiciel pour hôtels de luxe',
+    'Hospitalité de luxe',
+  ],
+  en: [
+    'Custom software development',
+    'Bespoke software',
+    'App development',
+    'Web design and development',
+    'Yacht management software',
+    'Yacht charter software',
+    'Luxury concierge software',
+    'Software for travel designers',
+    'Luxury villa management software',
+    'Luxury hotel software',
+    'Luxury hospitality',
+  ],
+  hu: [
+    'Egyedi szoftverfejlesztés',
+    'Alkalmazásfejlesztés',
+    'Weboldal-készítés',
+    'Jachtkezelő és jachtcharter-szoftver',
+    'Luxus concierge-szoftver',
+    'Szoftver utazástervezőknek',
+    'Luxusvilla- és ingatlankezelő szoftver',
+    'Luxusszálloda-szoftver',
+    'Luxus vendéglátás',
+  ],
+}
+
+const REGION: Record<Lang, string> = { fr: 'Baie de Kotor', en: 'Bay of Kotor', hu: 'Kotori-öböl' }
+
 export default function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
-  const text = lang === 'fr' ? ORG_TEXT.fr : ORG_TEXT.en
+  const text = ORG_TEXT[lang]
 
   return (
     <html lang={lang} className={`${publicSans.variable} ${inter.variable} light`} suppressHydrationWarning>
@@ -107,28 +157,10 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
               address: {
                 '@type': 'PostalAddress',
                 addressLocality: 'Tivat',
-                addressRegion: 'Baie de Kotor',
+                addressRegion: REGION[lang],
                 addressCountry: 'ME',
               },
-              knowsAbout: [
-                'Custom software development',
-                'App development',
-                'Web design and development',
-                'Studio de développement sur mesure',
-                'Logiciel sur mesure',
-                'Bespoke software',
-                'Logiciel de gestion de yachts et de charter',
-                'Yacht management software',
-                'Yacht charter software',
-                'Logiciel pour conciergerie de luxe',
-                'Luxury concierge software',
-                'Logiciel pour travel designers',
-                'Gestion de propriétés de luxe : villas, chalets, domaines',
-                'Luxury villa management software',
-                'Logiciel pour hôtels de luxe',
-                'Luxury hotel software',
-                'Hospitalité de luxe',
-              ],
+              knowsAbout: KNOWS_ABOUT[lang],
               slogan: text.slogan,
             }),
           }}

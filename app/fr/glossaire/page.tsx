@@ -71,10 +71,11 @@ function glossaryJsonLd(lang: Lang) {
     '@context': 'https://schema.org',
     '@type': 'DefinedTermSet',
     '@id': `${url}#glossary`,
-    name:
-      lang === 'en'
-        ? 'NateSystem glossary: custom software, AI & automation'
-        : 'Glossaire NateSystem, logiciel sur-mesure, IA & automatisation',
+    name: makeD(lang)(
+      'Glossaire NateSystem, logiciel sur-mesure, IA & automatisation',
+      'NateSystem glossary: custom software, AI & automation',
+      'NateSystem szószedet: egyedi szoftver, MI és automatizálás',
+    ),
     url,
     inLanguage: lang === 'en' ? 'en' : lang === 'hu' ? 'hu' : 'fr-FR',
     hasDefinedTerm: terms.map((t) => ({

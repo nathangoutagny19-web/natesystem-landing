@@ -1,3 +1,4 @@
+import { makeD } from '@/lib/lang'
 import type { Lang } from '@/lib/i18n'
 import type { Metadata } from 'next'
 import { localeAlternates } from '@/lib/en-metadata'
@@ -27,7 +28,8 @@ function methodeJsonLd(lang: Lang) {
   const base = 'https://www.natesystem.com'
   const root = absoluteUrl('/', lang)
   const page = absoluteUrl('/methode', lang)
-  const en = lang === 'en'
+  const d = makeD(lang)
+  const name = d('Notre approche', 'Our method', 'A módszerünk')
 
   return {
     '@context': 'https://schema.org',
@@ -35,18 +37,20 @@ function methodeJsonLd(lang: Lang) {
       {
         '@type': 'WebPage',
         '@id': `${page}#page`,
-        name: en ? 'Our method' : 'Notre approche',
-        description: en
-          ? 'The NateSystem method: we map your organisation (map, unify, automate, train) before building anything, then keep it evolving with you.'
-          : 'La méthode NateSystem : on cartographie votre organisation (cartographier, réunir, automatiser, former) avant de construire quoi que ce soit, puis on la fait évoluer avec vous.',
+        name,
+        description: d(
+          'La méthode NateSystem : on cartographie votre organisation (cartographier, réunir, automatiser, former) avant de construire quoi que ce soit, puis on la fait évoluer avec vous.',
+          'The NateSystem method: we map your organisation (map, unify, automate, train) before building anything, then keep it evolving with you.',
+          'A NateSystem módszere: mielőtt bármit megépítenénk, feltérképezzük a szervezetét (feltérképezés, egyesítés, automatizálás, betanítás), majd Önnel együtt fejlesztjük tovább.',
+        ),
         inLanguage: lang,
         isPartOf: { '@id': `${base}/#organization` },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: en ? 'Home' : 'Accueil', item: root },
-          { '@type': 'ListItem', position: 2, name: en ? 'Our method' : 'Notre approche', item: page },
+          { '@type': 'ListItem', position: 1, name: d('Accueil', 'Home', 'Főoldal'), item: root },
+          { '@type': 'ListItem', position: 2, name, item: page },
         ],
       },
     ],
