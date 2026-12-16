@@ -9,6 +9,7 @@ import Divider from '@/components/ui/Divider'
 import FadeUp from '@/components/ui/FadeUp'
 import RelatedLinks from '@/components/ui/RelatedLinks'
 import { AUDIT_LINK } from '@/lib/constants'
+import { localizedHref } from '@/lib/routes'
 
 const solutions = [
   {
@@ -65,7 +66,7 @@ export default function CrmSurMesurePage() {
               relances, pipeline, intégrations à vos outils, le tout avec une IA qui qualifie et relance. Un logiciel que
               votre entreprise possède à vie, pas un CRM standard que vous subissez.
             </p>
-            <Link href={AUDIT_LINK} className="btn-primary" style={{ margin: '0 auto', fontSize: 14 }}>
+            <Link href={localizedHref(AUDIT_LINK, 'fr')} className="btn-primary" style={{ margin: '0 auto', fontSize: 14 }}>
               <span className="btn-primary-dot" />Recevoir votre audit gratuit →
             </Link>
           </FadeUp>
@@ -241,7 +242,7 @@ export default function CrmSurMesurePage() {
                 identifie ce qu'un CRM sur-mesure ferait gagner à votre entreprise, en temps, en deals, en clarté.
                 Même si on ne travaille pas ensemble.
               </p>
-              <Link href={AUDIT_LINK} className="btn-primary" style={{ margin: '0 auto' }}>
+              <Link href={localizedHref(AUDIT_LINK, 'fr')} className="btn-primary" style={{ margin: '0 auto' }}>
                 <span className="btn-primary-dot" />Recevoir votre audit gratuit
               </Link>
             </div>

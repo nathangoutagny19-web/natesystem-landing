@@ -8,6 +8,7 @@ import Divider from '@/components/ui/Divider'
 import FadeUp from '@/components/ui/FadeUp'
 import RelatedLinks from '@/components/ui/RelatedLinks'
 import { AUDIT_LINK } from '@/lib/constants'
+import { localizedHref } from '@/lib/routes'
 
 const rows: { criterion: string; saas: string; custom: string }[] = [
   { criterion: 'Coût à l\'entrée', saas: 'Faible, abonnement mensuel', custom: 'Plus élevé, investissement initial' },
@@ -125,7 +126,7 @@ export default function VsPage() {
                 En un appel, on regarde vos abonnements actuels et vos process, et on vous dit franchement si le sur-mesure
                 est rentable pour vous, ou si un SaaS fait le job. Offert, sans pitch.
               </p>
-              <Link href={AUDIT_LINK} className="btn-primary" style={{ margin: '0 auto' }}>
+              <Link href={localizedHref(AUDIT_LINK, 'fr')} className="btn-primary" style={{ margin: '0 auto' }}>
                 <span className="btn-primary-dot" />Recevoir votre audit gratuit
               </Link>
             </div>
