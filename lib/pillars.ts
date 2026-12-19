@@ -442,7 +442,7 @@ export const CHARTER: Pillar = {
     },
     description: {
       fr: 'Demandes, disponibilités de la flotte, devis à vos couleurs, réservations, acomptes, APA et fichier clients, dans un outil fait pour vous. Le code est à vous.',
-      en: 'Enquiries, fleet availability, quotes in your colours, bookings, deposits, APA and a charter CRM in one tool, built around your company. You own the code.',
+      en: 'Enquiries, fleet availability, proposals in your colours, bookings, deposits, APA and a charter CRM in one tool, built around your company. You own the code.',
       hu: 'Megkeresések, a flotta elérhetősége, árajánlatok az Ön arculatával, foglalások, előlegek, APA és charter-CRM egy eszközben, az Ön cégére építve. A kód az Öné.',
     },
   },
@@ -1096,12 +1096,12 @@ export const DEVELOPERS: Pillar = {
   meta: {
     title: {
       fr: 'Maquette 3D interactive pour promoteurs | NateSystem',
-      en: 'Real Estate Developer Software: 3D Sales Tool | NateSystem',
+      en: 'Custom Real Estate Development Software | NateSystem',
       hu: 'Ingatlanfejlesztői szoftver: 3D értékesítés | NateSystem',
     },
     description: {
       fr: 'Votre programme immobilier en 3D interactive : choix du lot, vue, disponibilités en direct, demandes de visite. Pour les promoteurs au Monténégro.',
-      en: 'Your development in interactive 3D: unit selection, views, live availability, viewing requests. For real estate developers in Montenegro.',
+      en: 'Custom real estate software development for developers: your project in interactive 3D, unit selection, views, live availability and viewing requests.',
       hu: 'Az Ön ingatlanprojektje interaktív 3D-ben: lakásválasztás, kilátás, élő elérhetőség, megtekintési kérések. Ingatlanfejlesztőknek Montenegróban.',
     },
   },
