@@ -1,12 +1,13 @@
 'use client'
 
+import { Fragment } from 'react'
 import Link from '@/components/ui/Link'
 import Logo from '@/components/brand/Logo'
 import { useLang } from '@/components/providers/LangProvider'
 import { makeD } from '@/lib/lang'
 import { AUDIT_LINK } from '@/lib/constants'
 import { localizedHref } from '@/lib/routes'
-import { SECTOR_LIST, sectorHash, sectorHref } from '@/lib/sectors'
+import { CHARTER_HREF, SECTOR_LIST, sectorHash, sectorHref } from '@/lib/sectors'
 import { BUILD_LIST, buildHref } from '@/lib/capabilities'
 
 /**
@@ -43,11 +44,23 @@ export default function Footer() {
           <div className="ft-cols">
             <div className="ft-col">
               <span className="font-mono ft-col-label">{d('Secteurs', 'Industries', 'Ágazatok')}</span>
-              {SECTOR_LIST.map((s) => (
-                <Link key={s.slug} href={sectorHref(s.slug, lang)} className="font-sans ft-link">
-                  {s.name[lang]}
-                </Link>
-              ))}
+              {/* Le yachting a deux pages : la gestion de yachts et le charter. */}
+              {SECTOR_LIST.map((s) =>
+                s.slug === 'yachting' ? (
+                  <Fragment key={s.slug}>
+                    <Link href={sectorHref(s.slug, lang)} className="font-sans ft-link">
+                      {d('Gestion de yachts', 'Yacht management', 'Jachtkezelés')}
+                    </Link>
+                    <Link href={CHARTER_HREF[lang]} className="font-sans ft-link">
+                      {d('Yacht charter', 'Yacht charter', 'Jachtcharter')}
+                    </Link>
+                  </Fragment>
+                ) : (
+                  <Link key={s.slug} href={sectorHref(s.slug, lang)} className="font-sans ft-link">
+                    {s.name[lang]}
+                  </Link>
+                ),
+              )}
             </div>
             <div className="ft-col">
               <span className="font-mono ft-col-label">{d('Services', 'Services', 'Szolgáltatások')}</span>

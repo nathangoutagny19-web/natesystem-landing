@@ -95,6 +95,12 @@ const PILLAR_HREF: Partial<Record<SectorSlug, { fr: string; en: string; hu: stri
   promoteurs: { fr: '/fr/logiciel-promoteur-immobilier', en: '/real-estate-developer-software', hu: '/hu/ingatlanfejlesztoi-szoftver' },
 }
 
+/** La page yacht charter (13/12/2026) n'est pas un secteur du menu : le
+ *  yachting mène à la gestion de yachts. Le pied de page la montre à part,
+ *  sinon seules six pages du site y menaient (lecture Search Console du
+ *  19/12/2026 : « yacht charter software », la requête qui monte le plus). */
+export const CHARTER_HREF: Record<Lang, string> = { fr: '/fr/logiciel-yacht-charter', en: '/yacht-charter-software', hu: '/hu/jachtcharter-szoftver' }
+
 export function sectorHref(slug: SectorSlug, lang: Lang): string {
   const p = PILLAR_HREF[slug]
   if (p) return p[lang]
