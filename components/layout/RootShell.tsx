@@ -10,7 +10,7 @@ import CookieConsent from '@/components/site/CookieConsent'
 import DoorMemory from '@/components/providers/DoorMemory'
 import { Analytics } from '@vercel/analytics/next'
 import type { Lang } from '@/lib/i18n'
-import { FOUNDER_PROFILES } from '@/lib/constants'
+import { FOUNDER_PROFILES, GOOGLE_BUSINESS_MAPS, GOOGLE_BUSINESS_PROFILES, PHONE } from '@/lib/constants'
 import { absoluteUrl } from '@/lib/routes'
 
 /**
@@ -137,6 +137,10 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
               alternateName: 'Nate System',
               url: 'https://www.natesystem.com',
               email: 'nathan@natesystem.com',
+              telephone: PHONE,
+              /* La fiche Google : même nom, même numéro, même site. */
+              sameAs: GOOGLE_BUSINESS_PROFILES,
+              hasMap: GOOGLE_BUSINESS_MAPS,
               logo: 'https://www.natesystem.com/logo.png',
               image: 'https://www.natesystem.com/logo.png',
               description: text.description,

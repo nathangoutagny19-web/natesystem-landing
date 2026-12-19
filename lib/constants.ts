@@ -14,6 +14,17 @@ export const FOUNDER_PROFILES = [
   'https://www.youtube.com/@nathan.goutagny',
   'https://www.instagram.com/nathangoutagny/',
 ]
+
+/** La fiche Google Business Profile de NateSystem (lien donné par Nathan le
+ *  19/12/2026, résolu en identifiants stables : cid Maps et kgmid). Va sur
+ *  l'Organization (sameAs, hasMap) pour que Google relie le site à la fiche. */
+export const GOOGLE_BUSINESS_MAPS = 'https://www.google.com/maps?cid=2089950864399262341'
+export const GOOGLE_BUSINESS_PROFILES = [
+  GOOGLE_BUSINESS_MAPS,
+  'https://www.google.com/search?kgmid=/g/11nq2vz8g5',
+]
+/** Le même numéro que la fiche Google et le bouton WhatsApp. */
+export const PHONE = '+33 6 52 97 58 83'
 export const API_URL = 'https://natesystem-backend.vercel.app'
 
 // Calendly, le seul outil de prise de rendez-vous (depuis le 24/10/2026 ; Cal.com
