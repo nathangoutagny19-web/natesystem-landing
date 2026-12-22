@@ -24,6 +24,8 @@ import { makeD } from '@/lib/lang'
  *   - Budapest, au travail : la photo du 12 décembre 2026 envoyée par
  *     Nathan le 13/12 (« remplace cette photo par celle-ci »). Elle remplace
  *     l'image du tournage de Kotor du 8 novembre 2026.
+ *   - Saint-Étienne : la photo avec Aloess, envoyée par Nathan le 22/12/2026.
+ *     Légende « Avec Aloess », sans « association » (Nathan, même jour).
  *   Nommés : seulement les clients déjà publics sur le site. Jamais la
  *   conciergerie sous NDA, Wandering Yacht ni Services Exclusifs.
  *
@@ -59,6 +61,13 @@ export default function AProposPage() {
       place: d('Budapest · Hongrie', 'Budapest · Hungary', 'Budapest · Magyarország'),
       who: d('Avec Vendéglátás Menedzsment', 'With Vendéglátás Menedzsment', 'A Vendéglátás Menedzsmenttel'),
       alt: d('Nathan serre la main d’un client à Budapest', 'Nathan shaking hands with a client in Budapest', 'Nathan kezet fog egy ügyféllel Budapesten'),
+    },
+    {
+      src: '/a-propos/aloess-saint-etienne.webp',
+      pos: 'center 30%',
+      place: d('Saint-Étienne · France', 'Saint-Étienne · France', 'Saint-Étienne · Franciaország'),
+      who: d('Avec Aloess', 'With Aloess', 'Az Aloess-szel'),
+      alt: d('Nathan avec une cliente chez Aloess, à Saint-Étienne', 'Nathan with a client at Aloess in Saint-Étienne', 'Nathan egy ügyféllel az Aloessnél, Saint-Étienne-ben'),
     },
     {
       src: '/a-propos/nathan-budapest.webp',
@@ -191,10 +200,10 @@ export default function AProposPage() {
       <style jsx>{`
         .ap-photos {
           margin-top: clamp(48px, 6vw, 80px);
-          display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start;
+          display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start;
         }
-        /* La photo du milieu descend un peu : une rangée posée à la main, pas une grille. */
-        .ap-photos > :global(*:nth-child(2)) { margin-top: 56px; }
+        /* Une photo sur deux descend un peu : une rangée posée à la main, pas une grille. */
+        .ap-photos > :global(*:nth-child(2n)) { margin-top: 56px; }
         .ap-fig { margin: 0; }
         .ap-img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--bg-elevated); }
         .ap-fig figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; }
@@ -214,6 +223,10 @@ export default function AProposPage() {
         .ap-num { font-size: 11px; letter-spacing: 2px; color: var(--accent); }
         .ap-commit-title { font-size: clamp(21px, 2vw, 25px); font-weight: 300; line-height: 1.25; color: var(--text); margin: 16px 0 10px; }
         .ap-commit-text { font-size: 15px; font-weight: 300; line-height: 1.65; color: var(--text-secondary); margin: 0; }
+        /* Tablette : les quatre photos sur deux rangées. */
+        @media (max-width: 1024px) {
+          .ap-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
         @media (max-width: 860px) {
           .ap-team { grid-template-columns: 1fr; gap: 40px; }
           .ap-photo { width: 72%; max-width: 300px; }
@@ -228,7 +241,7 @@ export default function AProposPage() {
           }
           .ap-photos::-webkit-scrollbar { display: none; }
           .ap-photos > :global(*) { flex: 0 0 78%; scroll-snap-align: start; }
-          .ap-photos > :global(*:nth-child(2)) { margin-top: 0; }
+          .ap-photos > :global(*:nth-child(2n)) { margin-top: 0; }
         }
       `}</style>
     </main>
