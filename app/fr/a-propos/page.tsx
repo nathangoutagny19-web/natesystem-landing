@@ -143,7 +143,8 @@ export default function AProposPage() {
         <div className="lx-wrap ap-team">
           <FadeUp>
             <div className="ap-photo">
-              <Image src="/nathan.png" alt={d('Nathan Goutagny, fondateur de NateSystem', 'Nathan Goutagny, founder of NateSystem', 'Nathan Goutagny, a NateSystem alapítója')} fill sizes="(max-width: 860px) 70vw, 340px" style={{ objectFit: 'cover' }} />
+              {/* 22/12/2026 (Nathan) : la photo de Budapest au travail remplace le portrait sur fond noir. */}
+              <Image src="/a-propos/nathan-budapest.webp" alt={d('Nathan Goutagny, fondateur de NateSystem, au travail à Budapest', 'Nathan Goutagny, founder of NateSystem, at work in Budapest', 'Nathan Goutagny, a NateSystem alapítója, munka közben Budapesten')} fill sizes="(max-width: 860px) 70vw, 340px" style={{ objectFit: 'cover', objectPosition: 'center 60%' }} />
             </div>
           </FadeUp>
           <FadeUp delay={0.08}>
