@@ -21,11 +21,11 @@ import { makeD } from '@/lib/lang'
  *     sur la tuile Institut des Chartreux de l'accueil.
  *   - Budapest : la poignée de main déjà publiée sur la tuile Vendéglátás
  *     Menedzsment.
- *   - Budapest, au travail : la photo du 12 décembre 2026 envoyée par
- *     Nathan le 13/12 (« remplace cette photo par celle-ci »). Elle remplace
- *     l'image du tournage de Kotor du 8 novembre 2026.
  *   - Saint-Étienne : la photo avec Aloess, envoyée par Nathan le 22/12/2026.
  *     Légende « Avec Aloess », sans « association » (Nathan, même jour).
+ *   - Saint-Étienne : l'image du podcast avec Catherine F. (Chromosome), déjà
+ *     publiée sur la tuile Chromosome. Elle remplace « Budapest, au travail »
+ *     le 22/12/2026 (Nathan : « à droite faut la photo avec Catherine »).
  *   Nommés : seulement les clients déjà publics sur le site. Jamais la
  *   conciergerie sous NDA, Wandering Yacht ni Services Exclusifs.
  *
@@ -70,11 +70,12 @@ export default function AProposPage() {
       alt: d('Nathan avec une cliente chez Aloess, à Saint-Étienne', 'Nathan with a client at Aloess in Saint-Étienne', 'Nathan egy ügyféllel az Aloessnél, Saint-Étienne-ben'),
     },
     {
-      src: '/a-propos/nathan-budapest.webp',
-      pos: 'center 60%',
-      place: d('Budapest · Hongrie', 'Budapest · Hungary', 'Budapest · Magyarország'),
-      who: d('Au travail', 'At work', 'Munka közben'),
-      alt: d('Nathan au travail sur son ordinateur, à Budapest', 'Nathan working on his laptop in Budapest', 'Nathan a laptopján dolgozik Budapesten'),
+      src: '/realisations/podcast-chromosome.jpg',
+      pos: 'center',
+      wide: true,
+      place: d('Saint-Étienne · France', 'Saint-Étienne · France', 'Saint-Étienne · Franciaország'),
+      who: d('En podcast avec Chromosome', 'Podcast with Chromosome', 'Podcast a Chromosome-mal'),
+      alt: d('Nathan en podcast avec Catherine F., de Chromosome, à Saint-Étienne', 'Nathan on a podcast with Catherine F. from Chromosome, in Saint-Étienne', 'Nathan podcastot vesz fel Catherine F.-fel, a Chromosome-tól, Saint-Étienne-ben'),
     },
   ]
 
@@ -118,7 +119,7 @@ export default function AProposPage() {
           <div className="ap-photos">
             {photos.map((p, i) => (
               <FadeUp key={p.src} delay={0.08 * i}>
-                <figure className="ap-fig">
+                <figure className={`ap-fig${p.wide ? ' ap-fig-wide' : ''}`}>
                   <div className="ap-img">
                     <Image src={p.src} alt={p.alt} fill sizes="(max-width: 760px) 80vw, 400px" priority={i === 0} style={{ objectFit: 'cover', objectPosition: p.pos }} />
                   </div>
@@ -200,12 +201,17 @@ export default function AProposPage() {
       <style jsx>{`
         .ap-photos {
           margin-top: clamp(48px, 6vw, 80px);
-          display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start;
+          display: grid; gap: 24px; align-items: start;
+          /* La dernière photo (le podcast) est en paysage : sa colonne est 5/3
+             plus large, au format 4:3, pour garder la même hauteur que les
+             photos en 4:5. */
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.667fr);
         }
         /* Une photo sur deux descend un peu : une rangée posée à la main, pas une grille. */
         .ap-photos > :global(*:nth-child(2n)) { margin-top: 56px; }
         .ap-fig { margin: 0; }
         .ap-img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--bg-elevated); }
+        .ap-fig-wide .ap-img { aspect-ratio: 4 / 3; }
         .ap-fig figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; }
         .ap-place { font-size: 10.5px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--text-muted); }
         .ap-who { font-size: 15px; color: var(--text); }
