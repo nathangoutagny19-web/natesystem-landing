@@ -120,6 +120,21 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
             {d('Voir nos réalisations', 'See our work', 'Munkáink')}
           </Link>
         </div>
+        {/* 23/12/2026 (Nathan, après l'audit Dalton) : la propriété du code sur sa
+            propre ligne, juste sous les boutons, et les trois promesses
+            (option A, validée le 02/12/2026) remontées de sous la vidéo. */}
+        <p className="hc-own ns-in" style={{ animationDelay: '0.27s', '--ns-y': '10px' } as React.CSSProperties}>
+          {d('Le code et les données vous appartiennent.', 'You own the code and the data.', 'A kód és az adatok az Önéi.')}
+        </p>
+        <ul className="hc-proof ns-in" style={{ animationDelay: '0.3s', '--ns-y': '10px' } as React.CSSProperties}>
+          {[
+            d('40 h par mois rendues à l’équipe', '40 hours a month given back to the team', 'Havi 40 óra visszaadva a csapatnak'),
+            d('Une expérience client à la hauteur', 'A client experience that matches your standards', 'Az Ön színvonalához méltó ügyfélélmény'),
+            d('Des clients qui reviennent', 'Clients who come back', 'Visszatérő ügyfelek'),
+          ].map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
 
         <div className="hc-trust ns-in" style={{ animationDelay: '0.32s', '--ns-y': '10px' } as React.CSSProperties}>
           <p className="hc-trust-t">
@@ -156,19 +171,6 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
             title={t('hero.vslTitle')}
           />
         </div>
-        {/* LA PROMESSE, OPTION A (validée par Nathan le 02/12/2026). Depuis le
-            13/12 au soir (« les 3 lignes comme ça en dessous de la vidéo ça fait
-            bizarre ») : une seule rangée centrée, un petit carré devant chaque
-            promesse, plus de filets ni de colonnes. */}
-        <ul className="hc-proof">
-          {[
-            d('40 h par mois rendues à l’équipe', '40 hours a month given back to the team', 'Havi 40 óra visszaadva a csapatnak'),
-            d('Une expérience client à la hauteur', 'A client experience that matches your standards', 'Az Ön színvonalához méltó ügyfélélmény'),
-            d('Des clients qui reviennent', 'Clients who come back', 'Visszatérő ügyfelek'),
-          ].map((b) => (
-            <li key={b}>{b}</li>
-          ))}
-        </ul>
       </div>
 
       <style jsx>{`
@@ -260,25 +262,29 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
         .hc-logos li { display: flex; align-items: center; height: 64px; }
         .hc-logos img {
           display: block; width: auto; height: var(--h); max-width: 128px; object-fit: contain;
-          filter: brightness(0) invert(1); opacity: 0.72;
+          filter: brightness(0) invert(1); opacity: 1; /* blanc plein depuis le 23/12/2026 (audit Dalton : logos trop pâles) */
         }
 
-        /* La vidéo en grand, puis les trois promesses sur le bas clair. */
+        /* La vidéo en grand (les trois promesses sont sous les boutons depuis le 23/12/2026). */
         .hc-media { position: relative; z-index: 2; max-width: 940px; margin: 84px auto 0; }
         .hc-video :global(.vsl-frame) {
           max-width: none; border-radius: 4px;
           border-color: rgba(219, 234, 229, 0.18);
           box-shadow: 0 40px 90px -30px rgba(1, 1, 1, 0.55);
         }
+        .hc-own {
+          margin: 18px 0 0; font-family: var(--font-sans); font-weight: 400;
+          font-size: 15px; line-height: 1.5; color: #F6F7F7;
+        }
         .hc-proof {
           list-style: none; margin: 30px 0 0; padding: 0;
-          display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 40px;
+          display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 36px;
         }
         .hc-proof li {
           display: inline-flex; align-items: center; gap: 11px;
-          font-family: var(--font-sans); font-weight: 400; font-size: 15px; line-height: 1.5; color: #010101;
+          font-family: var(--font-sans); font-weight: 300; font-size: 15px; line-height: 1.5; color: rgba(246, 247, 247, 0.82);
         }
-        .hc-proof li::before { content: ''; flex: none; width: 6px; height: 6px; background: #3D616D; }
+        .hc-proof li::before { content: ''; flex: none; width: 6px; height: 6px; background: #8DA9AD; }
 
         @media (max-width: 767px) {
           .hc { padding: 116px 20px 96px; }
@@ -293,7 +299,8 @@ export default function HeroNight({ label, titleAs = 'h1' }: HeroNightProps = {}
           .hc-logos li { height: 52px; }
           .hc-logos img { height: calc(var(--h) * 0.8); max-width: 104px; }
           .hc-media { margin-top: 48px; }
-          .hc-proof { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 26px; }
+          .hc-own { margin-top: 16px; font-size: 14.5px; }
+          .hc-proof { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 22px; }
           .hc-proof li { font-size: 14.5px; }
         }
         @media (prefers-reduced-motion: reduce) {
