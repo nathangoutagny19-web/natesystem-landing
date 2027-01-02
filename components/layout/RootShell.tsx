@@ -10,7 +10,7 @@ import CookieConsent from '@/components/site/CookieConsent'
 import DoorMemory from '@/components/providers/DoorMemory'
 import { Analytics } from '@vercel/analytics/next'
 import type { Lang } from '@/lib/i18n'
-import { FOUNDER_PROFILES, GOOGLE_BUSINESS_MAPS, GOOGLE_BUSINESS_PROFILES, PHONE } from '@/lib/constants'
+import { COMPANY, FOUNDER_PROFILES, GOOGLE_BUSINESS_MAPS, GOOGLE_BUSINESS_PROFILES, PHONE } from '@/lib/constants'
 import { absoluteUrl } from '@/lib/routes'
 
 /**
@@ -155,6 +155,9 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
                 sameAs: FOUNDER_PROFILES,
               },
               /* Les pays de la carte de la page À propos (Nathan, 14/11/2026). */
+              /* La société (registre CRPS du Monténégro, 02/01/2027). */
+              legalName: COMPANY.legalName,
+              taxID: COMPANY.pib,
               areaServed: ['FR', 'CH', 'HU', 'ME', 'ES', 'US', 'AE'],
               /* La base : Tivat (19/11/2026, « je vais settle down à Tivat »).
                  Ville seulement, aucune adresse de rue inventée. */

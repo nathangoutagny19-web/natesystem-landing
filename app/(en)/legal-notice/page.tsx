@@ -10,7 +10,7 @@ import { localeAlternates } from '@/lib/en-metadata'
 export const metadata: Metadata = {
   title: 'Legal notice, NateSystem',
   description:
-    'Legal notice and privacy policy of NateSystem, Nathan Goutagny, sole trader, Lyon, France. Courtesy translation; the French version applies.',
+    'Legal notice and privacy policy of NateSystem D.O.O., a company registered in Montenegro and run by Nathan Goutagny. Courtesy translation; the French version applies.',
   robots: { index: false, follow: true },
   alternates: localeAlternates('en', '/mentions-legales'),
 }

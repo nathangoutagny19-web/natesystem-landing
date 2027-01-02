@@ -2,6 +2,7 @@ import Link from '@/components/ui/Link'
 import type { Lang } from '@/lib/i18n'
 import { makeD } from '@/lib/lang'
 import { localizedHref } from '@/lib/routes'
+import { COMPANY } from '@/lib/constants'
 
 /**
  * LES MENTIONS LÉGALES, DANS LES DEUX LANGUES.
@@ -43,8 +44,14 @@ export default function LegalNotice({ lang }: { lang: Lang }) {
         )}
 
         <Section title={d('Responsable du traitement', 'Data controller', 'Adatkezelő')}>
-          <p><strong>Nathan Goutagny, NateSystem</strong></p>
-          <p>{d('Entrepreneur Individuel', 'Sole trader (entrepreneur individuel)', 'Egyéni vállalkozó (entrepreneur individuel)')}<br />SIRET : 92949816000035<br />{d('Lyon, France', 'Lyon, France', 'Lyon, Franciaország')}</p>
+          <p><strong>{COMPANY.legalName}</strong></p>
+          <p>
+            {d('Société à responsabilité limitée de droit monténégrin', 'Limited liability company registered in Montenegro', 'Montenegrói korlátolt felelősségű társaság')}<br />
+            {d('N° d’immatriculation (CRPS)', 'Registration no. (CRPS)', 'Nyilvántartási szám (CRPS)')} : {COMPANY.regNo}<br />
+            {d('Identifiant fiscal (PIB)', 'Tax ID (PIB)', 'Adószám (PIB)')} : {COMPANY.pib}<br />
+            {d('Siège', 'Registered office', 'Székhely')} : {COMPANY.seat}, {d('Monténégro', 'Montenegro', 'Montenegró')}<br />
+            {d('Directeur', 'Director', 'Ügyvezető')} : Nathan Goutagny
+          </p>
           <p>{d('Contact', 'Contact', 'Kapcsolat')} : <a href="mailto:nathan@natesystem.com" style={{ color: 'var(--accent)', textDecoration: 'none' }}>nathan@natesystem.com</a></p>
         </Section>
 

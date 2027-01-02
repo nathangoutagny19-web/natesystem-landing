@@ -6,6 +6,16 @@
 export const AUDIT_LINK = '/#rendez-vous'
 export const SITE_URL = 'https://www.natesystem.com'
 
+/** La société qui édite le site et facture depuis janvier 2027 : inscrite au
+ *  registre CRPS du Monténégro le 20/11/2026. Elle remplace l'entreprise
+ *  individuelle française dans les mentions légales (02/01/2027). */
+export const COMPANY = {
+  legalName: 'NateSystem D.O.O.',
+  regNo: '5-0139927/001',
+  pib: '04454537',
+  seat: 'Slovačka 19, 81000 Podgorica',
+}
+
 /** Les profils publics de Nathan (donnés par lui le 29/11/2026). Ce sont des
  *  comptes personnels : ils vont sur la Person du fondateur (sameAs), pas sur
  *  l'Organization, que Google traite comme une autre entité. */

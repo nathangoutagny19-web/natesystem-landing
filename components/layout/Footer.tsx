@@ -5,7 +5,7 @@ import Link from '@/components/ui/Link'
 import Logo from '@/components/brand/Logo'
 import { useLang } from '@/components/providers/LangProvider'
 import { makeD } from '@/lib/lang'
-import { AUDIT_LINK } from '@/lib/constants'
+import { AUDIT_LINK, COMPANY } from '@/lib/constants'
 import { localizedHref } from '@/lib/routes'
 import { CHARTER_HREF, SECTOR_LIST, sectorHash, sectorHref } from '@/lib/sectors'
 import { BUILD_LIST, buildHref } from '@/lib/capabilities'
@@ -104,13 +104,16 @@ export default function Footer() {
               <button type="button" className="ft-lang" onClick={() => setLang('hu')} aria-pressed={lang === 'hu'}>HU</button>
             </span>
           </div>
-          <p className="font-mono ft-copy">© 2026 NateSystem · Nathan Goutagny · SIRET 92949816000035</p>
+          <p className="font-mono ft-copy">
+            © {new Date().getFullYear()} {COMPANY.legalName} · <span className="ft-nowrap">{d('Immatriculation', 'Reg. no.', 'Nyilv. sz.')} {COMPANY.regNo}</span> · <span className="ft-nowrap">PIB {COMPANY.pib}</span>
+          </p>
         </div>
       </div>
 
       <span aria-hidden="true" className="font-serif ft-mark">Nate System</span>
 
       <style jsx>{`
+        .ft-nowrap { white-space: nowrap; }
         .ft { position: relative; overflow: hidden; background: #010101; color: #F6F7F7; border-top: 1px solid rgba(255, 255, 255, 0.06); }
         .ft-inner { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 112px) 24px 32px; }
         .ft-top { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: clamp(40px, 6vw, 96px); }

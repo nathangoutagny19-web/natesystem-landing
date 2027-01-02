@@ -11,7 +11,7 @@ import { localeAlternates } from '@/lib/en-metadata'
 export const metadata: Metadata = {
   title: 'Jogi nyilatkozat, NateSystem',
   description:
-    'A NateSystem jogi nyilatkozata és adatvédelmi tájékoztatója. Nathan Goutagny, egyéni vállalkozó, Lyon, Franciaország. Udvariassági fordítás; a francia változat az irányadó.',
+    'A NateSystem jogi nyilatkozata és adatvédelmi tájékoztatója. NateSystem D.O.O., montenegrói társaság, ügyvezető: Nathan Goutagny. Udvariassági fordítás; a francia változat az irányadó.',
   robots: { index: false, follow: true },
   alternates: localeAlternates('hu', '/mentions-legales'),
 }

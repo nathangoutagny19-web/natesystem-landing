@@ -112,8 +112,8 @@ export default function PolitiqueAntiSpam({ lang = 'fr' }: { lang?: Lang }) {
 
             <Section title="Éditeur">
               <p>
-                NateSystem, Nathan Goutagny, entrepreneur individuel.<br />
-                SIRET 929 498 160 00035, RCS Saint-Étienne, France.
+                NateSystem D.O.O., société à responsabilité limitée de droit monténégrin, dirigée par Nathan Goutagny.<br />
+                N° d’immatriculation (CRPS) 5-0139927/001, PIB 04454537. Siège : Slovačka 19, 81000 Podgorica, Monténégro.
               </p>
               <p>
                 Voir aussi les{' '}
@@ -201,8 +201,8 @@ export default function PolitiqueAntiSpam({ lang = 'fr' }: { lang?: Lang }) {
 
             <Section title="Publisher">
               <p>
-                NateSystem, Nathan Goutagny, Entrepreneur Individuel.<br />
-                SIRET 929 498 160 00035, RCS Saint-Étienne, France.
+                NateSystem D.O.O., a limited liability company registered in Montenegro, run by Nathan Goutagny.<br />
+                Registration no. (CRPS) 5-0139927/001, tax ID (PIB) 04454537. Registered office: Slovačka 19, 81000 Podgorica, Montenegro.
               </p>
               <p>
                 See also the{' '}
@@ -289,8 +289,8 @@ export default function PolitiqueAntiSpam({ lang = 'fr' }: { lang?: Lang }) {
 
             <Section title="Kiadó">
               <p>
-                NateSystem, Nathan Goutagny, egyéni vállalkozó.<br />
-                SIRET 929 498 160 00035, RCS Saint-Étienne, Franciaország.
+                NateSystem D.O.O., montenegrói korlátolt felelősségű társaság, ügyvezető: Nathan Goutagny.<br />
+                Nyilvántartási szám (CRPS): 5-0139927/001, adószám (PIB): 04454537. Székhely: Slovačka 19, 81000 Podgorica, Montenegró.
               </p>
               <p>
                 Lásd még a{' '}
